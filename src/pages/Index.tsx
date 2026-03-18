@@ -178,6 +178,7 @@ const Index = () => {
   const { width } = useWindowSize();
   const belowHeroRef = useRef<HTMLElement>(null);
   const [showRecruiterCard, setShowRecruiterCard] = useState(false);
+  const [mobileBadgeRotated, setMobileBadgeRotated] = useState(false);
   const [hireEmail, setHireEmail] = useState({
     subject: "",
     body: "",
@@ -246,7 +247,10 @@ const Index = () => {
       {/* ═══════ HERO ═══════ */}
       <section className="min-h-[100dvh] md:min-h-0 w-full flex flex-col justify-center md:block px-4 sm:px-6 pt-20 md:pt-24 pb-16 relative">
         {/* open to work badge - absolute positioned in hero FOR MOBILE ONLY */}
-        <div className="md:hidden absolute top-24 right-8 -rotate-[16deg] px-1 py-0.5 border border-terminal/50 rounded-sm bg-background z-20 select-none cursor-default">
+        <div 
+          onClick={() => setMobileBadgeRotated(!mobileBadgeRotated)}
+          className={`md:hidden absolute top-24 right-8 ${mobileBadgeRotated ? "rotate-0" : "-rotate-[16deg]"} transition-transform duration-300 px-1 py-0.5 border border-terminal/50 rounded-sm bg-background z-20 select-none cursor-pointer`}
+        >
           <div className="border border-terminal/30 px-1.5 py-px whitespace-nowrap">
             <span className="text-terminal font-bold text-[9px] tracking-widest uppercase">OPEN TO WORK</span>
           </div>
