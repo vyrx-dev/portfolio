@@ -90,27 +90,27 @@
 }
 
 .ncmpcpp-bar:nth-child(1) {
-  height: 30%;
+  height: 4px;
   animation-delay: 0s;
 }
 
 .ncmpcpp-bar:nth-child(2) {
-  height: 60%;
+  height: 7px;
   animation-delay: 0.15s;
 }
 
 .ncmpcpp-bar:nth-child(3) {
-  height: 90%;
+  height: 11px;
   animation-delay: 0.3s;
 }
 
 .ncmpcpp-bar:nth-child(4) {
-  height: 50%;
+  height: 6px;
   animation-delay: 0.2s;
 }
 
 .ncmpcpp-bar:nth-child(5) {
-  height: 70%;
+  height: 8px;
   animation-delay: 0.35s;
 }
 

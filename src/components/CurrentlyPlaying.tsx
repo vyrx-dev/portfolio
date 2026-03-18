@@ -45,7 +45,6 @@ const CurrentlyPlaying = () => {
       className="flex items-center gap-2 text-xs text-terminal-dim hover:text-terminal transition-colors"
     >
       <Music className="w-3 h-3" />
-      <span className="hidden sm:inline">listening to</span>
       <span className="truncate max-w-[150px]">{track.name}</span>
       <span className="text-terminal-dim/50 hidden sm:inline">—</span>
       <span className="truncate max-w-[100px] hidden sm:inline">{track.artist}</span>
