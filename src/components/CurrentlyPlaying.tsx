@@ -42,13 +42,13 @@ const CurrentlyPlaying = () => {
       href={`https://www.last.fm/user/${LASTFM_USERNAME}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center gap-2 text-xs text-terminal-dim hover:text-terminal transition-colors"
+      className="flex items-center gap-1.5 text-xs text-terminal-dim hover:text-terminal transition-colors"
     >
       <Music className="w-3 h-3" />
       <span className="truncate max-w-[150px]">{track.name}</span>
       <span className="text-terminal-dim/50 hidden sm:inline">—</span>
       <span className="truncate max-w-[100px] hidden sm:inline">{track.artist}</span>
-      <span className="ncmpcpp-viz">
+      <span className="ncmpcpp-viz -translate-y-[1.5px]">
         <span className="ncmpcpp-bar" />
         <span className="ncmpcpp-bar" />
         <span className="ncmpcpp-bar" />
