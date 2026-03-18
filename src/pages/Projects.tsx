@@ -145,17 +145,6 @@ const PROJECTS: Project[] = [
     status: "completed",
   },
   {
-    name: "fitness-basic-ui",
-    desc: "flutter fitness tracking app UI",
-    longDesc: "a clean fitness tracking app UI built completely with flutter and dart. focuses heavily on providing smooth animations and a highly responsive workout tracking interface.",
-    lang: "Dart · Flutter",
-    color: "text-terminal-blue",
-    url: "https://github.com/vyrx-dev/fitness-basic-ui",
-    image: "",
-    section: "other",
-    status: "completed",
-  },
-  {
     name: "omarchy-void-theme",
     desc: "void theme for omarchy",
     longDesc: "a deep, vibrant dark theme with a touch of red, inspired by a dark void palette but distinct from typical dracula colors. currently the 5th most popular theme on omarchytheme.com and featured in the official manual.",
