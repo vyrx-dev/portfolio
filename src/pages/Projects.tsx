@@ -178,6 +178,7 @@ const other = PROJECTS.filter((p) => p.section === "other");
 
 const ProjectImage = ({ project, alwaysPlay = false }: { project: Project; alwaysPlay?: boolean }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [imgLoaded, setImgLoaded] = useState(false);
 
   const shouldPlay = alwaysPlay;
 
@@ -201,8 +202,10 @@ const ProjectImage = ({ project, alwaysPlay = false }: { project: Project; alway
           <img
             src={project.image}
             alt={project.name}
-            className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-300 ${shouldPlay && project.video ? "opacity-0" : "opacity-100"
-              }`}
+            onLoad={() => setImgLoaded(true)}
+            className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-500 ease-out ${
+              !imgLoaded ? "opacity-0" : shouldPlay && project.video ? "opacity-0" : "opacity-100"
+            }`}
           />
         )}
         {project.video && (
