@@ -202,7 +202,7 @@ const Index = () => {
     // client-side validation
     const emailVal = hireEmail.email.trim();
     if (!emailVal) {
-      setEmailError("please add your email so i can reply");
+      setEmailError("please add your email so I can reply");
       return;
     }
     const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
@@ -567,7 +567,7 @@ const Index = () => {
         </p>
         <div className="p-6 border border-terminal-dim/20 rounded-lg">
           <p className="text-sm font-mono text-muted-foreground leading-relaxed">
-            i don't believe in sticking to just one domain. i spend most of my time building mobile apps, but i'll also dive into writing lower-level systems or crafting terminal user interfaces. i want to understand things properly so the knowledge compounds across the stack. this turns out to be incredibly useful—having a broad understanding helps me build better, more resilient applications and push the quality of my mobile work even further.
+                        I don't believe in sticking to just one domain. I spend most of my time building mobile apps, but I'll also dive into writing lower-level systems or crafting terminal user interfaces. I want to understand things properly so the knowledge compounds across the stack. This turns out to be incredibly useful, having a broad understanding helps me build better, more resilient applications and push the quality of my mobile work even further.
           </p>
         </div>
       </section>

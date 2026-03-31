@@ -4,6 +4,7 @@ import { ExternalLink, X, Clock } from "lucide-react";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 
+// ─── POST DATA ─────────────────────────────────────────────────
 interface Post {
   title: string;
   date?: string;
@@ -15,28 +16,28 @@ interface Post {
   comingSoon?: boolean;
 }
 
-const POSTS: Post[] = [
+const TECH: Post[] = [
   {
-    title: "stop treating your context window like a garbage disposal",
+    title: "Stop treating your context window like a garbage disposal",
     date: "2026-02-04",
     tags: ["ai", "mcp", "software-engineering"],
     readTime: "2 min",
     teaser: "my weekly MCP cost dropped 75%. one architectural decision made the difference.",
     summary:
-      "every MCP session was loading all tool schemas upfront, regardless of whether the agent would use them. thousands of tokens gone before the agent even starts working. i switched to lazy-loading, where a tool's schema only enters the context when the agent requests it, and added a relevance score to cycle out stale context. weekly cost dropped from around 4000 to 1000 rupees with zero change in output quality.",
+      "Every MCP session was loading all tool schemas upfront, regardless of whether the agent would use them. Thousands of tokens gone before the agent even starts working. I switched to lazy-loading, where a tool's schema only enters the context when the agent requests it, and added a relevance score to cycle out stale context. Weekly cost dropped from around 4000 to 1000 rupees with zero change in output quality.",
     url: "https://medium.com/@amitwt/stop-treating-your-context-window-like-a-garbage-disposal-999171771878",
   },
   {
-    title: "i tried neovim for 6 months as a college student",
+    title: "I tried neovim for 6 months as a college student",
     date: "2025-07-23",
     tags: ["neovim", "productivity", "linux"],
     readTime: "7 min",
     teaser: "six months with neovim during college. here's what that actually looked like.",
-    summary: "vscode was getting slow and i kept seeing devs navigate code without ever reaching for the mouse. so i switched to neovim in my second year and committed to it. the first week was miserable. by week three i had a functioning setup and the speed difference was obvious. eventually i outgrew lazyvim and rewrote my entire config from scratch. now every plugin and keybind is something i deliberately chose and understand. this post covers the full arc from that first painful week to where i am now.",
+    summary: "VSCode was getting slow and I kept seeing devs navigate code without ever reaching for the mouse. So I switched to neovim in my second year and committed to it. The first week was miserable. By week three I had a functioning setup and the speed difference was obvious. Eventually I outgrew lazyvim and rewrote my entire config from scratch. Now every plugin and keybind is something I deliberately chose and understand. This post covers the full arc from that first painful week to where I am now.",
     url: "https://medium.com/@amitwt/im-a-college-student-who-tried-neovim-for-6-months-here-s-what-actually-happened-c16342339536",
   },
   {
-    title: "obsidian changed how i think, not just how i take notes",
+    title: "Obsidian changed how i think, not just how i take notes",
     tags: [],
     teaser: "what happened to my brain after a year of using linked notes.",
     summary: "",
@@ -44,6 +45,19 @@ const POSTS: Post[] = [
   },
 ];
 
+const THOUGHTS: Post[] = [
+  {
+    title: "Am i still normal?",
+    date: "2026-03-31",
+    tags: ["personal", "life"],
+    readTime: "3 min",
+    teaser: "since when did having the same tastes become a requirement to be seen as normal?",
+    summary: "I don't follow popular artists, quit Instagram a year ago, never been to a club. None of this is something I'm ashamed of, but I keep getting judged for it by close friends and family. Somewhere along the way, shared consumption became the price of admission to being \"normal.\" I'm not trying to catch up. I just wish they'd extend the same courtesy back.",
+    url: "https://medium.com/@amitwt/am-i-still-normal-737d3b565d06",
+  },
+];
+
+// ─── COMPONENT ─────────────────────────────────────────────────
 const BlogCard = ({
   post,
   onClick,
@@ -94,6 +108,7 @@ const BlogCard = ({
 
 const Blog = () => {
   const [selected, setSelected] = useState<Post | null>(null);
+  const [activeTab, setActiveTab] = useState<"tech" | "thoughts">("tech");
 
   useEffect(() => {
     if (!selected) return;
@@ -103,6 +118,8 @@ const Blog = () => {
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, [selected]);
+
+  const posts = activeTab === "tech" ? TECH : THOUGHTS;
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -120,14 +137,34 @@ const Blog = () => {
         </Helmet>
 
         <h1 className="sr-only">blog</h1>
-        <div className="flex items-center justify-between flex-wrap gap-y-2 mb-8">
-          <p className="text-xs text-muted-foreground">
-            <span className="text-terminal">$</span> ls ~/blog
-          </p>
+
+        {/* ── TAB SWITCHER ── */}
+        <div className="flex items-center gap-1 mb-8">
+          <button
+            onClick={() => setActiveTab("tech")}
+            className={`px-3 py-1 text-xs border rounded-sm transition-colors duration-150 ${
+              activeTab === "tech"
+                ? "bg-card text-terminal border-terminal/30"
+                : "text-muted-foreground border-border hover:text-foreground"
+            }`}
+          >
+            tech
+          </button>
+          <span className="text-border mx-1">/</span>
+          <button
+            onClick={() => setActiveTab("thoughts")}
+            className={`px-3 py-1 text-xs border rounded-sm transition-colors duration-150 ${
+              activeTab === "thoughts"
+                ? "bg-card text-terminal border-terminal/30"
+                : "text-muted-foreground border-border hover:text-foreground"
+            }`}
+          >
+            thoughts
+          </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {POSTS.map((post) => (
+          {posts.map((post) => (
             <BlogCard
               key={post.title}
               post={post}

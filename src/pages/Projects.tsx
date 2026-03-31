@@ -44,7 +44,7 @@ const PROJECTS: Project[] = [
   {
     name: "Lumix",
     desc: "Mobile flashlight intensity controller",
-    longDesc: "a minimalist flashlight app built with flutter. the gesture-based interface was heavily inspired by the simplicity of olauncher. i used flutter's platform channels (MethodChannel) to communicate directly with native android kotlin code - something i hadn't explored before - to control the actual hardware flashlight intensity.",
+    longDesc: "A minimalist flashlight app built with Flutter. The gesture-based interface was heavily inspired by the simplicity of Olauncher. I used Flutter's platform channels (MethodChannel) to communicate directly with native Android Kotlin code, something I hadn't explored before, to control the actual hardware flashlight intensity.",
     lang: "Dart · Flutter",
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/lumix.git",
@@ -62,7 +62,7 @@ const PROJECTS: Project[] = [
   {
     name: "portfolio",
     desc: "this terminal-themed website",
-    longDesc: "a personal portfolio built from scratch around the gruvbox material dark palette (with a few custom tweaks) and terminal aesthetics. i had used templates for a long time but was never satisfied, so i built this to look and function exactly like my custom daily setup. this is more than just a developer portfolio. i added a personal section to share my actual journey, because being a developer is shaped by real experiences, not just coding projects.",
+    longDesc: "A personal portfolio built from scratch around the Gruvbox Material Dark palette (with a few custom tweaks) and terminal aesthetics. I had used templates for a long time but was never satisfied, so I built this to look and function exactly like my custom daily setup. This is more than just a developer portfolio. I added a personal section to share my actual journey, because being a developer is shaped by real experiences, not just coding projects.",
     lang: "React · TypeScript · Redis",
     color: "text-terminal-purple",
     url: "#",
@@ -80,7 +80,7 @@ const PROJECTS: Project[] = [
   {
     name: "Self-Driving-Car",
     desc: "neural network car sim from scratch",
-    longDesc: "a 2D car simulation where a neural network learns to drive. built entirely in vanilla JS without dropping in external ML or physics libraries, a challenge i took to genuinely understand how these systems work under the hood.",
+    longDesc: "A 2D car simulation where a neural network learns to drive. Built entirely in vanilla JS without dropping in external ML or physics libraries, a challenge I took to genuinely understand how these systems work under the hood.",
     lang: "JavaScript",
     color: "text-terminal-yellow",
     url: "https://github.com/vyrx-dev/Self-Driving-Car",
