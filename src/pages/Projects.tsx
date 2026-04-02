@@ -115,6 +115,24 @@ const PROJECTS: Project[] = [
     ]
   },
   {
+    name: "toofan",
+    desc: "monkeytype for the terminal",
+    longDesc: "a beautiful terminal typing practice tool built with Go. designed to look good enough to share screenshots on reddit or anywhere. you can switch between normal english words and code mode, which lets you practice typing actual code snippets across go, javascript, dart, lua, shell, and more.",
+    lang: "Go",
+    color: "text-terminal-aqua",
+    url: "",
+    image: "/projects/toofan/toofan-image.png",
+    video: "/projects/toofan/toofan-video.mp4",
+    section: "tui",
+    status: "building",
+    features: [
+      "per-language lessons to practice typing specific syntax patterns",
+      "various time modes from quick 15s sprints to infinite sessions",
+      "detailed stats with last 10 results, personal bests, and a github-style activity heatmap to track consistency",
+      "11 color themes and easy backup/restore with simple keybindings"
+    ]
+  },
+  {
     name: "void.nvim",
     desc: "neovim colorscheme — void palette for late-night coding",
     longDesc: "a neovim colorscheme plugin built around the void color palette. dark, minimal, and explicitly designed to be easy on the eyes during late night coding sessions. listed officially on vimcolorschemes.com.",
