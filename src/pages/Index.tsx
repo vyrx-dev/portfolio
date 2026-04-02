@@ -176,6 +176,7 @@ const ISTClock = () => {
 
 const Index = () => {
   const { width } = useWindowSize();
+  const isMobile = "ontouchstart" in window || navigator.maxTouchPoints > 0;
   const belowHeroRef = useRef<HTMLElement>(null);
   const [showRecruiterCard, setShowRecruiterCard] = useState(false);
   const [mobileBadgeRotated, setMobileBadgeRotated] = useState(false);
@@ -341,14 +342,17 @@ const Index = () => {
             <div className="mt-5 flex items-center gap-1">
               {SOCIALS.map((s) => {
                 const Icon = s.icon;
+                const href = s.label === "email" && isMobile
+                  ? `mailto:${HIRE_EMAIL}`
+                  : s.href;
                 return (
                   <a
                     key={s.label}
-                    href={s.href}
-                    target={s.href.startsWith("http") ? "_blank" : undefined}
-                    rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    href={href}
+                    target={href.startsWith("http") ? "_blank" : undefined}
+                    rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
                     onClick={() => {
-                      if (s.href === "#hire") {
+                      if (href === "#hire") {
                         triggerHireHighlight();
                       }
                     }}
