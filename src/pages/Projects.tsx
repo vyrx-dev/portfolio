@@ -66,7 +66,8 @@ const PROJECTS: Project[] = [
     lang: "Lua",
     color: "text-terminal-aqua",
     url: "https://github.com/vyrx-dev/sloat",
-    image: "/projects/sloat.png",
+    image: "/projects/sloat/sloat-image.png",
+    video: "/projects/sloat/sloat-video.mp4",
     section: "featured",
     status: "completed",
     features: [
