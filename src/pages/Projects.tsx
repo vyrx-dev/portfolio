@@ -60,21 +60,20 @@ const PROJECTS: Project[] = [
     ]
   },
   {
-    name: "portfolio",
-    desc: "this terminal-themed website",
-    longDesc: "A personal portfolio built from scratch around the Gruvbox Material Dark palette (with a few custom tweaks) and terminal aesthetics. I had used templates for a long time but was never satisfied, so I built this to look and function exactly like my custom daily setup. This is more than just a developer portfolio. I added a personal section to share my actual journey, because being a developer is shaped by real experiences, not just coding projects.",
-    lang: "React · TypeScript · Redis",
-    color: "text-terminal-purple",
-    url: "#",
-    live: "https://vyrx.dev",
-    image: "/projects/portfolio.png",
+    name: "sloat.nvim",
+    desc: "minimal float/bottom terminal plugin for neovim",
+    longDesc: "minimal neovim plugin for toggleable float and bottom terminals. persists across buffers so you never lose your session.",
+    lang: "Lua",
+    color: "text-terminal-aqua",
+    url: "https://github.com/vyrx-dev/sloat",
+    image: "/projects/sloat.png",
     section: "featured",
-    status: "building",
+    status: "completed",
     features: [
-      "learned JS pixel manipulation to generate the dynamic ascii art portrait on the home page",
-      "integrated a custom book suggestion section backed by a redis database",
-      "focused heavily on SEO optimization and performance for better google ranking",
-      "added subtle terminal-like touches using CLI commands and keybindings"
+      "works with lazy.nvim, packer, or any plugin manager",
+      "configurable width and height for the floating terminal",
+      "adjustable height for the bottom split terminal",
+      "auto-detects project root from .git, Makefile, or package.json"
     ]
   },
   {
@@ -94,6 +93,24 @@ const PROJECTS: Project[] = [
       "genetic algorithm iteratively evolves driving behavior over generations",
       "feed-forward network and 2D spatial collision detection written from scratch",
       "custom canvas rendering and game loop without relying on a game engine"
+    ]
+  },
+  {
+    name: "portfolio",
+    desc: "this terminal-themed website",
+    longDesc: "A personal portfolio built from scratch around the Gruvbox Material Dark palette (with a few custom tweaks) and terminal aesthetics. I had used templates for a long time but was never satisfied, so I built this to look and function exactly like my custom daily setup. This is more than just a developer portfolio. I added a personal section to share my actual journey, because being a developer is shaped by real experiences, not just coding projects.",
+    lang: "React · TypeScript · Redis",
+    color: "text-terminal-purple",
+    url: "#",
+    live: "https://vyrx.dev",
+    image: "/projects/portfolio.png",
+    section: "featured",
+    status: "building",
+    features: [
+      "learned JS pixel manipulation to generate the dynamic ascii art portrait on the home page",
+      "integrated a custom book suggestion section backed by a redis database",
+      "focused heavily on SEO optimization and performance for better google ranking",
+      "added subtle terminal-like touches using CLI commands and keybindings"
     ]
   },
   {
