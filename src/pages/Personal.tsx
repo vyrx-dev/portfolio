@@ -425,7 +425,7 @@ const Personal = () => {
             <div className="flex items-center justify-between flex-wrap gap-y-2 mb-8">
               <p className="text-xs text-muted-foreground"><span className="text-terminal">$</span> cat setup.yml</p>
               <div className="flex items-center gap-3">
-                <a href="https://github.com/vyrx-dev/symphony" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-foreground transition-colors group">
+                <a href="https://github.com/vyrx-dev/dotfiles.git" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-foreground transition-colors group">
                   <Github className="w-3.5 h-3.5 group-hover:text-terminal transition-colors" />
                   <span>dotfiles</span>
                 </a>
