@@ -16,18 +16,27 @@ import RecruiterCard from "@/components/RecruiterCard";
 // ── data ──
 
 const STACK = [
-  { name: "javascript", color: "text-terminal-yellow" },
+  // primary
   { name: "dart", color: "text-terminal-blue" },
-  { name: "lua", color: "text-terminal-purple" },
-  { name: "bash", color: "text-terminal" },
-  { name: "go", color: "text-terminal-aqua" },
-  { name: "node.js", color: "text-terminal" },
   { name: "flutter", color: "text-terminal-blue" },
+  { name: "javascript", color: "text-terminal-yellow" },
+  { name: "lua", color: "text-terminal-purple" },
+  { name: "go", color: "text-terminal-aqua" },
+  { name: "bash", color: "text-terminal" },
+  // frameworks & platforms
+  { name: "node.js", color: "text-terminal" },
+  { name: "firebase", color: "text-terminal-orange" },
+  { name: "redis", color: "text-terminal-red" },
+  { name: "vercel", color: "text-foreground" },
+  // tools
+  { name: "android studio", color: "text-terminal" },
+  { name: "neovim", color: "text-terminal" },
   { name: "docker", color: "text-terminal-aqua" },
   { name: "git", color: "text-terminal-orange" },
-  { name: "neovim", color: "text-terminal" },
-  { name: "arch linux", color: "text-terminal-blue" },
-  { name: "notion", color: "text-foreground" },
+  { name: "postman", color: "text-terminal-orange" },
+  { name: "bruno", color: "text-terminal-yellow" },
+  { name: "linux", color: "text-terminal-blue" },
+  { name: "obsidian", color: "text-terminal-purple" },
 ];
 
 const SOCIALS = [
@@ -71,6 +80,12 @@ const CONTRIBUTIONS = [
     stars: "20k+",
     desc: "added kitty terminal configs for all themes with automatic theme switching",
     url: "https://github.com/basecamp/omarchy",
+  },
+  {
+    repo: "ViscousPot/GitSync",
+    stars: "1.6k+",
+    desc: "fixed duplicate directory creation bug in the file explorer — second call was outside try-catch",
+    url: "https://github.com/ViscousPot/GitSync",
   },
   {
     repo: "bjarneo/aether",
@@ -318,9 +333,10 @@ const Index = () => {
 
             {/* currently building */}
             <div className="mt-4 flex items-center">
-              <span className="text-sm font-mono text-muted-foreground">
+              <span className="text-sm font-mono text-muted-foreground flex flex-wrap items-center">
                 <span className="text-terminal mr-2">▸</span>
-                building <span className="text-terminal-orange font-medium">frat</span> — a mobile chat app
+                building <span className="text-terminal-orange font-medium ml-1.5 mr-2">ooly</span>
+                <span className="text-muted-foreground/70">- journal for your readings</span>
               </span>
             </div>
 
@@ -400,7 +416,6 @@ const Index = () => {
           <p className="text-xs text-terminal-dim">
             $ cat activity.log
           </p>
-          <span className="text-[10px] text-muted-foreground/40 font-mono">130 wpm peak</span>
         </div>
         <div className="border border-border rounded-sm p-4 w-full flex justify-center overflow-x-auto sm:custom-scrollbar [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           <div className="flex-shrink-0">

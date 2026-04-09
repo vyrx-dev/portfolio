@@ -3,6 +3,8 @@ import { Helmet } from "react-helmet-async";
 import { ExternalLink, Star, Github, Code } from "lucide-react";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import Modal from "@/components/Modal";
+import TabSwitcher from "@/components/TabSwitcher";
 
 interface Project {
   name: string;
@@ -60,7 +62,7 @@ const PROJECTS: Project[] = [
     ]
   },
   {
-    name: "sloat.nvim",
+    name: "sloat",
     desc: "minimal float/bottom terminal plugin for neovim",
     longDesc: "minimal neovim plugin for toggleable float and bottom terminals. persists across buffers so you never lose your session.",
     lang: "Lua",
@@ -310,104 +312,6 @@ const ProjectCard = ({
   </button>
 );
 
-const ProjectModal = ({
-  project,
-  onClose,
-}: {
-  project: Project;
-  onClose: () => void;
-}) => {
-  const backdropRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [onClose]);
-
-  return (
-    <div
-      ref={backdropRef}
-      onClick={(e) => {
-        if (e.target === backdropRef.current) onClose();
-      }}
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-background/80 backdrop-blur-sm p-4"
-    >
-      <div className="relative w-full max-w-2xl border border-border rounded-sm bg-card p-5 shadow-lg max-h-[90vh] overflow-y-auto my-4">
-        <ProjectImage project={project} alwaysPlay={true} />
-
-        <div className="flex items-center gap-2 mt-4 mb-2">
-          <h2 className="text-base font-medium text-foreground">
-            {project.name}
-          </h2>
-          {project.status && (
-            <span className={`text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded-sm border ${project.status === "completed" ? "text-terminal border-terminal/30 bg-terminal/5" :
-              project.status === "building" ? "text-terminal-yellow border-terminal-yellow/30 bg-terminal-yellow/5" :
-                "text-terminal-dim border-terminal-dim/30 bg-terminal-dim/5"
-              }`}>
-              {project.status}
-            </span>
-          )}
-        </div>
-
-        <div className="space-y-4 mb-4 mt-2">
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            {project.longDesc}
-          </p>
-          {project.features && project.features.length > 0 && (
-            <ul className="text-xs text-muted-foreground space-y-2 ml-4 list-none">
-              {project.features.map((f, i) => (
-                <li key={i} className="flex items-start gap-2 leading-relaxed">
-                  <span className={`${project.color} shrink-0`}>▸</span>
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        <div className="flex items-center gap-3 text-xs mb-4">
-          <span
-            className={`${project.color} border border-border rounded-sm px-2 py-0.5`}
-          >
-            {project.lang}
-          </span>
-          {project.stars !== undefined && (
-            <span className="flex items-center gap-1 text-terminal-dim">
-              <Star className="w-3 h-3" /> {project.stars}
-            </span>
-          )}
-        </div>
-
-        <div className="flex items-center gap-3">
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-xs text-foreground border border-border rounded-sm px-3 py-1.5 hover:border-terminal/50 hover:bg-muted hover:text-terminal transition-colors duration-75"
-          >
-            <Code className="w-3.5 h-3.5" />
-            source
-          </a>
-          {project.live && (
-            <a
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs text-foreground border border-border rounded-sm px-3 py-1.5 hover:border-terminal/50 hover:bg-muted hover:text-terminal transition-colors duration-75"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              live
-            </a>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-};
-
 const Projects = () => {
   const [activeTab, setActiveTab] = useState<"projects" | "tui">("projects");
   const [activeProject, setActiveProject] = useState<Project | null>(null);
@@ -447,28 +351,14 @@ const Projects = () => {
           </a>
         </div>
 
-        {/* tabs */}
-        <div className="flex items-center gap-1 mb-6">
-          <button
-            onClick={() => setActiveTab("projects")}
-            className={`px-3 py-1 text-xs border rounded-sm transition-colors duration-75 ${activeTab === "projects"
-              ? "bg-card text-terminal border-terminal/40"
-              : "text-muted-foreground border-border hover:text-foreground"
-              }`}
-          >
-            projects
-          </button>
-          <span className="text-border mx-1">/</span>
-          <button
-            onClick={() => setActiveTab("tui")}
-            className={`px-3 py-1 text-xs border rounded-sm transition-colors duration-75 ${activeTab === "tui"
-              ? "bg-card text-terminal border-terminal/40"
-              : "text-muted-foreground border-border hover:text-foreground"
-              }`}
-          >
-            TUI
-          </button>
-        </div>
+        <TabSwitcher
+          tabs={[
+            { id: "projects", label: "projects" },
+            { id: "tui", label: "TUI" },
+          ]}
+          active={activeTab}
+          onChange={(id) => setActiveTab(id as "projects" | "tui")}
+        />
 
         {activeTab === "projects" && (
           <div className="animate-in fade-in duration-300">
@@ -534,10 +424,77 @@ const Projects = () => {
 
       {/* modal */}
       {activeProject && (
-        <ProjectModal
-          project={activeProject}
-          onClose={() => setActiveProject(null)}
-        />
+        <Modal open={!!activeProject} onClose={() => setActiveProject(null)} label={activeProject.name}>
+          <div className="p-5">
+            <ProjectImage project={activeProject} alwaysPlay={true} />
+
+            <div className="flex items-center gap-2 mt-4 mb-2">
+              <h2 className="text-base font-medium text-foreground">
+                {activeProject.name}
+              </h2>
+              {activeProject.status && (
+                <span className={`text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded-sm border ${activeProject.status === "completed" ? "text-terminal border-terminal/30 bg-terminal/5" :
+                  activeProject.status === "building" ? "text-terminal-yellow border-terminal-yellow/30 bg-terminal-yellow/5" :
+                    "text-terminal-dim border-terminal-dim/30 bg-terminal-dim/5"
+                  }`}>
+                  {activeProject.status}
+                </span>
+              )}
+            </div>
+
+            <div className="space-y-4 mb-4 mt-2">
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                {activeProject.longDesc}
+              </p>
+              {activeProject.features && activeProject.features.length > 0 && (
+                <ul className="text-xs text-muted-foreground space-y-2 ml-4 list-none">
+                  {activeProject.features.map((f, i) => (
+                    <li key={i} className="flex items-start gap-2 leading-relaxed">
+                      <span className={`${activeProject.color} shrink-0`}>▸</span>
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div className="flex items-center gap-3 text-xs mb-4">
+              <span
+                className={`${activeProject.color} border border-border rounded-sm px-2 py-0.5`}
+              >
+                {activeProject.lang}
+              </span>
+              {activeProject.stars !== undefined && (
+                <span className="flex items-center gap-1 text-terminal-dim">
+                  <Star className="w-3 h-3" /> {activeProject.stars}
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-3">
+              <a
+                href={activeProject.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 text-xs text-foreground border border-border rounded-sm px-3 py-1.5 hover:border-terminal/50 hover:bg-muted hover:text-terminal transition-colors duration-75"
+              >
+                <Code className="w-3.5 h-3.5" />
+                source
+              </a>
+              {activeProject.live && (
+                <a
+                  href={activeProject.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-xs text-foreground border border-border rounded-sm px-3 py-1.5 hover:border-terminal/50 hover:bg-muted hover:text-terminal transition-colors duration-75"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  live
+                </a>
+              )}
+            </div>
+          </div>
+        </Modal>
       )}
     </div>
   );
