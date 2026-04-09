@@ -1,8 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { ExternalLink, X, Clock } from "lucide-react";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import Modal from "@/components/Modal";
+import TabSwitcher from "@/components/TabSwitcher";
 
 // ─── POST DATA ─────────────────────────────────────────────────
 interface Post {
@@ -110,15 +112,6 @@ const Blog = () => {
   const [selected, setSelected] = useState<Post | null>(null);
   const [activeTab, setActiveTab] = useState<"tech" | "thoughts">("tech");
 
-  useEffect(() => {
-    if (!selected) return;
-    const close = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelected(null);
-    };
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
-  }, [selected]);
-
   const posts = activeTab === "tech" ? TECH : THOUGHTS;
 
   return (
@@ -138,30 +131,14 @@ const Blog = () => {
 
         <h1 className="sr-only">blog</h1>
 
-        {/* ── TAB SWITCHER ── */}
-        <div className="flex items-center gap-1 mb-8">
-          <button
-            onClick={() => setActiveTab("tech")}
-            className={`px-3 py-1 text-xs border rounded-sm transition-colors duration-150 ${
-              activeTab === "tech"
-                ? "bg-card text-terminal border-terminal/30"
-                : "text-muted-foreground border-border hover:text-foreground"
-            }`}
-          >
-            tech
-          </button>
-          <span className="text-border mx-1">/</span>
-          <button
-            onClick={() => setActiveTab("thoughts")}
-            className={`px-3 py-1 text-xs border rounded-sm transition-colors duration-150 ${
-              activeTab === "thoughts"
-                ? "bg-card text-terminal border-terminal/30"
-                : "text-muted-foreground border-border hover:text-foreground"
-            }`}
-          >
-            thoughts
-          </button>
-        </div>
+        <TabSwitcher
+          tabs={[
+            { id: "tech", label: "tech" },
+            { id: "thoughts", label: "thoughts" },
+          ]}
+          active={activeTab}
+          onChange={(id) => setActiveTab(id as "tech" | "thoughts")}
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {posts.map((post) => (
@@ -187,23 +164,10 @@ const Blog = () => {
         </div>
       </main>
 
-      {selected && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-background/80 backdrop-blur-sm"
-          onClick={() => setSelected(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={selected.title}
-        >
-          <div
-            className="w-full max-w-lg border border-border rounded-sm bg-card p-6 relative max-h-[90vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setSelected(null)}
-              className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors duration-150"
-              aria-label="close"
-            >
+      <Modal open={!!selected} onClose={() => setSelected(null)} label={selected?.title}>
+        {selected && (
+          <div className="p-6 relative">
+            <button onClick={() => setSelected(null)} className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors duration-150" aria-label="close">
               <X className="w-4 h-4" />
             </button>
 
@@ -245,11 +209,9 @@ const Blog = () => {
                 read on medium <ExternalLink className="w-3 h-3" />
               </a>
             )}
-
-
           </div>
-        </div>
-      )}
+        )}
+      </Modal>
 
       <Footer />
     </div>

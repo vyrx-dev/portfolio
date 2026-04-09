@@ -7,6 +7,8 @@ import {
 } from "lucide-react";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import Modal from "@/components/Modal";
+import TabSwitcher from "@/components/TabSwitcher";
 
 // ─── ABOUT DATA ────────────────────────────────────────────────
 const TIMELINE = [
@@ -20,7 +22,7 @@ const TIMELINE = [
 ];
 
 const FAVORITES = [
-  { category: "shows / movies", color: "text-terminal-red", items: ["succession", "mr robot", "game of thrones", "sherlock", "the office", "friends", "dune", "whiplash", "la la land"] },
+  { category: "shows / movies", color: "text-terminal-red", items: ["succession", "mr robot", "attack on titan", "vinland saga", "game of thrones", "sherlock", "the office", "friends", "dune", "whiplash", "la la land"] },
   { category: "podcasts", color: "text-terminal-aqua", items: ["business movers", "my dad wrote a porno", "smartless", "permanent roommates", "the retrievals"] },
   { category: "songs", color: "text-terminal-yellow", items: ["linkin park — everything", "gracie abrams — that's so true", "gayle — abcdefu", "lamb of god — laid to rest", "ac/dc — tnt", "emiway — kyu jaane de"] },
   { category: "hobbies", color: "text-terminal-orange", items: ["chess", "tinkering my setup", "calisthenics", "making my own life hard"] },
@@ -179,13 +181,6 @@ const Personal = () => {
       .catch(() => {});
   }, [activeTab]);
 
-  useEffect(() => {
-    if (!showSuggestions) return;
-    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") closeModal(); };
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, [showSuggestions]);
-
   const handleSuggest = async () => {
     const title = suggestInput.trim();
     if (!title) return;
@@ -220,13 +215,6 @@ const Personal = () => {
     else { setAdminKey(""); setAdminKeyConfirmed(false); }
   };
 
-
-  useEffect(() => {
-    if (!showLaunchers) return;
-    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") setShowLaunchers(false); };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [showLaunchers]);
 
   const changeScreenshot = useCallback((newIdx: number) => {
     if (isAnimating || newIdx === screenshotIdx) return;
@@ -289,30 +277,14 @@ const Personal = () => {
 
         <h1 className="sr-only">personal</h1>
 
-        {/* ── TAB SWITCHER ── */}
-        <div className="flex items-center gap-1 mb-8">
-          <button
-            onClick={() => setActiveTab("about")}
-            className={`px-3 py-1 text-xs border rounded-sm transition-colors duration-150 ${
-              activeTab === "about"
-                ? "bg-card text-terminal border-terminal/30"
-                : "text-muted-foreground border-border hover:text-foreground"
-            }`}
-          >
-            about
-          </button>
-          <span className="text-border mx-1">/</span>
-          <button
-            onClick={() => setActiveTab("gear")}
-            className={`px-3 py-1 text-xs border rounded-sm transition-colors duration-150 ${
-              activeTab === "gear"
-                ? "bg-card text-terminal border-terminal/30"
-                : "text-muted-foreground border-border hover:text-foreground"
-            }`}
-          >
-            uses
-          </button>
-        </div>
+        <TabSwitcher
+          tabs={[
+            { id: "about", label: "about" },
+            { id: "gear", label: "uses" },
+          ]}
+          active={activeTab}
+          onChange={(id) => setActiveTab(id as "about" | "gear")}
+        />
 
         {/* ════════════════════ ABOUT TAB ════════════════════ */}
         {activeTab === "about" && (
@@ -552,67 +524,59 @@ const Personal = () => {
 
         {/* ════════ MODALS ════════ */}
 
-        {/* suggestions modal */}
-        {showSuggestions && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm" onClick={() => { setShowSuggestions(false); setAdminKey(""); }}>
-            <div className="w-full max-w-md border border-border rounded-sm bg-card" onClick={(e) => e.stopPropagation()}>
-              <div className="px-4 pt-4 pb-3 border-b border-border">
-                <p className="text-[10px] text-terminal-dim mb-1">$ cat ~/reading/suggestions</p>
-                <p className="text-xs text-muted-foreground">{suggestions.length} book{suggestions.length !== 1 ? "s" : ""} suggested</p>
-              </div>
-              <div className="px-4 py-3 max-h-64 overflow-y-auto space-y-1.5">
-                {suggestions.map((s, i) => (
-                  <div key={i} onClick={() => adminKeyConfirmed && deleteSuggestion(s)} className={`flex items-center gap-2 py-0.5 rounded-sm transition-colors ${adminKeyConfirmed ? "cursor-pointer hover:bg-terminal-red/10" : ""}`}>
-                    <span className="text-xs text-foreground flex-1 truncate">{s.title}</span>
-                    <span className="text-[10px] text-terminal-dim">— {s.name}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="px-4 py-3 border-t border-border flex items-center gap-2">
-                <span className="text-terminal-dim text-xs font-mono">$ sudo</span>
-                <input type="password" value={adminKey} onChange={(e) => setAdminKey(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") setAdminKeyConfirmed(true); }} placeholder="admin key..." className="flex-1 bg-transparent text-xs text-foreground placeholder:text-muted-foreground/50 outline-none font-mono" />
-              </div>
-            </div>
+        <Modal open={showSuggestions} onClose={closeModal} label="book suggestions">
+          <div className="px-4 pt-4 pb-3 border-b border-border">
+            <p className="text-[10px] text-terminal-dim mb-1">$ cat ~/reading/suggestions</p>
+            <p className="text-xs text-muted-foreground">{suggestions.length} book{suggestions.length !== 1 ? "s" : ""} suggested</p>
           </div>
-        )}
+          <div className="px-4 py-3 max-h-64 overflow-y-auto space-y-1.5">
+            {suggestions.map((s, i) => (
+              <div key={i} onClick={() => adminKeyConfirmed && deleteSuggestion(s)} className={`flex items-center gap-2 py-0.5 rounded-sm transition-colors ${adminKeyConfirmed ? "cursor-pointer hover:bg-terminal-red/10" : ""}`}>
+                <span className="text-xs text-foreground flex-1 truncate">{s.title}</span>
+                <span className="text-[10px] text-terminal-dim">— {s.name}</span>
+              </div>
+            ))}
+          </div>
+          <div className="px-4 py-3 border-t border-border flex items-center gap-2">
+            <span className="text-terminal-dim text-xs font-mono">$ sudo</span>
+            <input type="password" value={adminKey} onChange={(e) => setAdminKey(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") setAdminKeyConfirmed(true); }} placeholder="admin key..." className="flex-1 bg-transparent text-xs text-foreground placeholder:text-muted-foreground/50 outline-none font-mono" />
+          </div>
+        </Modal>
 
-        {/* launchers modal */}
-        {showLaunchers && (
-          <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowLaunchers(false)}>
-            <div className="border border-border rounded-sm bg-card p-4 sm:p-6 max-w-[280px] sm:max-w-3xl w-full mx-auto" onClick={(e) => e.stopPropagation()}>
-              <div className="flex items-center justify-between mb-4">
-                <p className="text-xs text-terminal">launchers i use</p>
-                <button onClick={() => setShowLaunchers(false)} className="text-xs text-muted-foreground hover:text-foreground">
-                  <span className="hidden sm:inline">esc</span>
-                  <span className="sm:hidden">close</span>
-                </button>
-              </div>
-              <div className="hidden sm:grid sm:grid-cols-3 gap-4">
-                {LAUNCHERS.map((l) => (
-                  <div key={l.name} className="text-center">
-                    <img src={l.image} alt={l.name} className="w-full rounded-sm border border-border object-contain mb-2 max-h-[70vh]" />
-                    <p className="text-[10px] text-muted-foreground">{l.name}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="sm:hidden flex flex-col items-center w-full">
-                <div className="w-full mb-3 overflow-hidden">
-                  <div className="flex transition-transform duration-300 ease-out" style={{ transform: `translateX(-${launcherIdx * 100}%)` }} onTouchStart={handleLauncherTouchStart} onTouchMove={handleLauncherTouchMove} onTouchEnd={handleLauncherTouchEnd}>
-                    {LAUNCHERS.map((l) => (
-                      <img key={l.name} src={l.image} alt={l.name} className="w-full flex-shrink-0 object-contain max-h-[65vh]" />
-                    ))}
-                  </div>
+        <Modal open={showLaunchers} onClose={() => setShowLaunchers(false)} label="launchers">
+          <div className="p-4 sm:p-6">
+            <div className="flex items-center justify-between mb-4">
+              <p className="text-xs text-terminal">launchers i use</p>
+              <button onClick={() => setShowLaunchers(false)} className="text-xs text-muted-foreground hover:text-foreground">
+                <span className="hidden sm:inline">esc</span>
+                <span className="sm:hidden">close</span>
+              </button>
+            </div>
+            <div className="hidden sm:grid sm:grid-cols-3 gap-4">
+              {LAUNCHERS.map((l) => (
+                <div key={l.name} className="text-center">
+                  <img src={l.image} alt={l.name} className="w-full rounded-sm border border-border object-contain mb-2 max-h-[70vh]" />
+                  <p className="text-[10px] text-muted-foreground">{l.name}</p>
                 </div>
-                <p className="text-[10px] text-muted-foreground mb-3 text-center">{LAUNCHERS[launcherIdx].name}</p>
-                <div className="flex items-center justify-center gap-2">
-                  {LAUNCHERS.map((_, i) => (
-                    <button key={i} onClick={() => setLauncherIdx(i)} className={`w-2 h-2 rounded-full transition-colors duration-150 ${i === launcherIdx ? "bg-terminal" : "bg-border hover:bg-muted-foreground"}`} />
+              ))}
+            </div>
+            <div className="sm:hidden flex flex-col items-center w-full">
+              <div className="w-full mb-3 overflow-hidden">
+                <div className="flex transition-transform duration-300 ease-out" style={{ transform: `translateX(-${launcherIdx * 100}%)` }} onTouchStart={handleLauncherTouchStart} onTouchMove={handleLauncherTouchMove} onTouchEnd={handleLauncherTouchEnd}>
+                  {LAUNCHERS.map((l) => (
+                    <img key={l.name} src={l.image} alt={l.name} className="w-full flex-shrink-0 object-contain max-h-[65vh]" />
                   ))}
                 </div>
               </div>
+              <p className="text-[10px] text-muted-foreground mb-3 text-center">{LAUNCHERS[launcherIdx].name}</p>
+              <div className="flex items-center justify-center gap-2">
+                {LAUNCHERS.map((_, i) => (
+                  <button key={i} onClick={() => setLauncherIdx(i)} className={`w-2 h-2 rounded-full transition-colors duration-150 ${i === launcherIdx ? "bg-terminal" : "bg-border hover:bg-muted-foreground"}`} />
+                ))}
+              </div>
             </div>
           </div>
-        )}
+        </Modal>
 
         <p className="text-xs text-terminal-dim mt-8">
           <span className="text-terminal" style={{ animation: "blink 900ms steps(1) infinite" }}>▊</span> end of file

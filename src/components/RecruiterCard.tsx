@@ -41,10 +41,17 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                     {/* building */}
                     <div>
                         <p className="text-[10px] text-terminal-dim mb-1.5">building</p>
-                        <div className="flex items-center gap-2">
-                            <span className="text-terminal animate-pulse text-xs">▸</span>
-                            <span className="text-sm text-foreground">frat</span>
-                            <span className="text-xs text-muted-foreground">— mobile chat app</span>
+                        <div className="flex items-center flex-wrap gap-x-2 gap-y-1">
+                            <span className="text-terminal text-xs">▸</span>
+                            <span className="text-sm text-foreground">ooly</span>
+                            <span className="text-[10px] text-muted-foreground/50">(app)</span>
+                            <span className="text-xs text-muted-foreground/60">- journal for your readings</span>
+                        </div>
+                        <div className="flex items-center flex-wrap gap-x-2 gap-y-1 mt-1.5">
+                            <span className="text-terminal text-xs">▸</span>
+                            <span className="text-sm text-foreground">toofan</span>
+                            <span className="text-[10px] text-muted-foreground/50">(tui)</span>
+                            <span className="text-xs text-muted-foreground/60">- monkeytype alternative</span>
                         </div>
                     </div>
 
@@ -66,14 +73,14 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                                 </span>
                             </a>
                             <a
-                                href="https://github.com/vyrx-dev/lumix.git"
+                                href="https://github.com/vyrx-dev/sloat"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-2 group"
                             >
                                 <Github className="w-3 h-3 text-muted-foreground flex-shrink-0" />
-                                <span className="text-sm text-foreground group-hover:text-terminal transition-colors duration-150">Lumix</span>
-                                <span className="text-xs text-muted-foreground">mobile flashlight app</span>
+                                <span className="text-sm text-foreground group-hover:text-terminal transition-colors duration-150">sloat</span>
+                                <span className="text-xs text-muted-foreground">neovim terminal plugin</span>
                             </a>
                         </div>
                     </div>
