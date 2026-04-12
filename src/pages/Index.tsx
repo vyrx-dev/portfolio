@@ -111,17 +111,17 @@ const CONTRIBUTIONS = [
 const EXPERIENCE = [
   {
     role: "freelance — local vendor site",
-    desc: "built a custom responsive storefront for a local business. focused on clean product listings, functional routing, and a solid mobile-first layout.",
+    desc: "built and deployed a responsive storefront for a local business, handling everything from product listings and client-side routing to making sure the layout held up cleanly across all screen sizes.",
     color: "terminal" as const,
   },
   {
     role: "workshop lead — linux & git",
-    desc: "taught practical linux and version control sessions entirely via the cli. walked students through core administrative concepts like disk partitioning, file permissions, ssh workflows, bash scripting, and git branching.",
+    desc: "taught practical linux and git sessions entirely through the cli, walking students through disk partitioning, file permissions, ssh workflows, bash scripting, branching strategies, systemd service management, user and group administration and merge conflict resolution and rebasing workflows.",
     color: "terminal-aqua" as const,
   },
   {
     role: "maintainer — lineageOS (lancelot)",
-    desc: "compiled and shipped stable lineageos custom rom builds for the redmi 9 / poco m2. managed device trees, modified kernel configurations, and handled proprietary vendor blobs.",
+    desc: "compiled and maintained stable lineageos builds for the redmi 9 / poco m2, working directly with device trees, kernel configurations, and proprietary vendor blobs to produce reliable releases for the community.",
     color: "terminal-yellow" as const,
   },
 ];

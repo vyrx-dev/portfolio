@@ -99,24 +99,6 @@ const PROJECTS: Project[] = [
     ]
   },
   {
-    name: "portfolio",
-    desc: "this terminal-themed website",
-    longDesc: "A personal portfolio built from scratch around the Gruvbox Material Dark palette (with a few custom tweaks) and terminal aesthetics. I had used templates for a long time but was never satisfied, so I built this to look and function exactly like my custom daily setup. This is more than just a developer portfolio. I added a personal section to share my actual journey, because being a developer is shaped by real experiences, not just coding projects.",
-    lang: "React · TypeScript · Redis",
-    color: "text-terminal-purple",
-    url: "#",
-    live: "https://vyrx.dev",
-    image: "/projects/portfolio.png",
-    section: "featured",
-    status: "building",
-    features: [
-      "learned JS pixel manipulation to generate the dynamic ascii art portrait on the home page",
-      "integrated a custom book suggestion section backed by a redis database",
-      "focused heavily on SEO optimization and performance for better google ranking",
-      "added subtle terminal-like touches using CLI commands and keybindings"
-    ]
-  },
-  {
     name: "symphony-tui",
     desc: "TUI manager for symphony & omarchy themes",
     longDesc: "a bash-based terminal UI designed for Symphony. it fetches the latest themes from omarchythemes.com and dynamically converts color schemes to support all symphony applications interactively.",
