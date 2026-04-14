@@ -122,7 +122,7 @@ const PROJECTS: Project[] = [
     longDesc: "a beautiful terminal typing practice tool built with Go. designed to look good enough to share screenshots on reddit or anywhere. you can switch between normal english words and code mode, which lets you practice typing actual code snippets across go, javascript, dart, lua, shell, and more.",
     lang: "Go",
     color: "text-terminal-aqua",
-    url: "",
+    url: "https://github.com/vyrx-dev/toofan.git",
     image: "/projects/toofan/toofan-image.png",
     video: "/projects/toofan/toofan-video.mp4",
     section: "tui",
