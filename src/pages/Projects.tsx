@@ -122,7 +122,7 @@ const PROJECTS: Project[] = [
     name: "toofan",
     desc: "monkeytype for the terminal",
     longDesc: "a beautiful terminal typing practice tool built with Go. designed to look good enough to share screenshots on reddit or anywhere. you can switch between normal english words and code mode, which lets you practice typing actual code snippets across go, javascript, dart, lua, shell, and more.",
-    stars: "9",
+    stars: "60+",
     lang: "Go",
     color: "text-terminal-aqua",
     url: "https://github.com/vyrx-dev/toofan.git",
