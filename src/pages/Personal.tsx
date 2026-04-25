@@ -31,7 +31,8 @@ const FAVORITES = [
 interface Book { title: string; by: string; status: string; }
 
 const READING: Book[] = [
-  { title: "the little prince", by: "antoine de saint-exupéry", status: "reading" },
+  { title: "maybe you should talk to someone", by: "lori gottlieb", status: "reading" },
+  { title: "the little prince", by: "antoine de saint-exupéry", status: "done" },
   { title: "the book thief", by: "markus zusak", status: "done" },
   { title: "ikigai", by: "héctor garcía & francesc miralles", status: "done" },
   { title: "10 complete novels of sherlock holmes", by: "arthur conan doyle", status: "done" },
@@ -71,7 +72,7 @@ const CATEGORIES: UsesCategory[] = [
     { key: "phone", value: "cmf phone 1", action: "launchers" },
     { key: "testing phone", value: "redmi 9 prime (lineageos)", url: "https://www.flipkart.com/redmi-9-prime-matte-black-64-gb/p/itmeeb1764ec0fcf" },
     { key: "keyboard", value: "aula f75 (black)", url: "https://hardwarecorpus.in/products/aula-f75-75-wireless-gasket-mechanical-keyboard?_pos=1&_psq=aula+&_ss=e&_v=1.0&variant=50285314670895" },
-    { key: "mouse", value: "evofox blaze", url: "https://www.flipkart.com/evofox-blaze-12800-dpi-gaming-sensor-8-buttons-rgb-wired-ambidextrous-optical-mouse/p/itm90ddb8ff5d08f?pid=ACCHFQXVKZ4ZFGJD&marketplace=FLIPKART&lid=LSTACCHFQXVKZ4ZFGJD6SQNAR&pageUID=1773577357787" },
+    { key: "mouse", value: "amkette xs series flow", url: "https://dl.flipkart.com/s/Q9xBAxNNNN" },
     { key: "monitor", value: "acer EK220Q", url: "https://www.flipkart.com/acer-21-5-inch-full-hd-led-backlit-va-panel-monitor-ek220q/p/itm53fe18f0d4eaa" },
   ]},
   { name: "audio", items: [
@@ -104,9 +105,10 @@ const CATEGORIES: UsesCategory[] = [
     { key: "git", value: "lazygit", url: "https://github.com/jesseduffield/lazygit" },
     { key: "system monitor", value: "btop", url: "https://github.com/aristocratos/btop" },
     { key: "dotfiles manager", value: "stow", url: "https://github.com/aspiers/stow.git" },
+    { key: "docker", value: "lazydocker", url: "https://github.com/jesseduffield/lazydocker" },
   ]},
   { name: "gui", items: [
-    { key: "browser (primary)", value: "brave", url: "https://brave.com/" },
+    { key: "browser (primary)", value: "helium" },
     { key: "browser (secondary)", value: "zen", url: "https://zen-browser.app/" },
     { key: "messaging", value: "vesktop (vencord)", url: "https://vesktop.dev/" },
     { key: "email", value: "geary", url: "https://github.com/GNOME/geary" },
@@ -121,7 +123,7 @@ const CATEGORIES: UsesCategory[] = [
   { name: "browser extensions", items: [
     { key: "password manager", value: "bitwarden", url: "https://chromewebstore.google.com/detail/bitwarden-password-manage/nngceckbapebfimnlniiiahkandclblb" },
     { key: "content blocker", value: "ublock origin", url: "https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" },
-    { key: "privacy", value: "dark reader", url: "https://chromewebstore.google.com/detail/dark-reader/eimadpbcbfnmbkopoojfekhnkhdbieeh" },
+    { key: "reader", value: "dark reader", url: "https://chromewebstore.google.com/detail/dark-reader/eimadpbcbfnmbkopoojfekhnkhdbieeh" },
     { key: "clipper", value: "obsidian web clipper", url: "https://chromewebstore.google.com/detail/obsidian-web-clipper/cnjifjpddelmedmihgijeibhnjfabmlf" },
     { key: "navigation", value: "vimium", url: "https://chromewebstore.google.com/detail/vimium/dbepggeogbaibhgnhhndojpepiihcmeb" },
     { key: "vpn", value: "windscribe", url: "https://chromewebstore.google.com/detail/windscribe-free-proxy-and/hnmpcagpplmpfojmgmnngilcnanddlhb" },

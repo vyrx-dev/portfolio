@@ -49,9 +49,9 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                         </div>
                         <div className="flex items-center flex-wrap gap-x-2 gap-y-1 mt-1.5">
                             <span className="text-terminal text-xs">▸</span>
-                            <span className="text-sm text-foreground">toofan</span>
-                            <span className="text-[10px] text-muted-foreground/50">(tui)</span>
-                            <span className="text-xs text-muted-foreground/60">- monkeytype alternative</span>
+                            <span className="text-sm text-foreground">kalam</span>
+                            <span className="text-[10px] text-muted-foreground/50">(app)</span>
+                            <span className="text-xs text-muted-foreground/60">- note to self app with tasks</span>
                         </div>
                     </div>
 
@@ -73,14 +73,17 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                                 </span>
                             </a>
                             <a
-                                href="https://github.com/vyrx-dev/sloat"
+                                href="https://github.com/vyrx-dev/toofan"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-2 group"
                             >
                                 <Github className="w-3 h-3 text-muted-foreground flex-shrink-0" />
-                                <span className="text-sm text-foreground group-hover:text-terminal transition-colors duration-150">sloat</span>
-                                <span className="text-xs text-muted-foreground">neovim terminal plugin</span>
+                                <span className="text-sm text-foreground group-hover:text-terminal transition-colors duration-150">toofan</span>
+                                <span className="text-xs text-muted-foreground">monkeytype for terminal</span>
+                                <span className="text-xs text-terminal-dim ml-auto">
+                                    ★ 160+
+                                </span>
                             </a>
                         </div>
                     </div>
@@ -92,6 +95,8 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                             flutter
                             <span className="text-terminal-dim mx-1">·</span>
                             cybersecurity
+                            <span className="text-terminal-dim mx-1">·</span>
+                            2d pixel art
                         </p>
                     </div>
 
@@ -99,9 +104,9 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                     <div>
                         <p className="text-[10px] text-terminal-dim mb-1.5">reading</p>
                         <p className="text-xs text-foreground leading-snug">
-                            the little prince
+                            maybe you should talk to someone
                             <span className="text-terminal-dim mx-1">·</span>
-                            <span className="text-muted-foreground">antoine de saint-exupéry</span>
+                            <span className="text-muted-foreground">lori gottlieb</span>
                         </p>
                     </div>
                 </div>

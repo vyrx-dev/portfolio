@@ -4,7 +4,6 @@ import { ExternalLink, Star, Github, Code } from "lucide-react";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import Modal from "@/components/Modal";
-import TabSwitcher from "@/components/TabSwitcher";
 
 interface Project {
   name: string;
@@ -13,11 +12,12 @@ interface Project {
   stars?: string;
   lang: string;
   color: string;
-  url: string;
+  url?: string;
   live?: string;
   image?: string;
   video?: string;
-  section: "featured" | "tui" | "other";
+  tags: string[];
+  featured: boolean;
   status?: "completed" | "building" | "pending";
   features?: string[];
 }
@@ -34,13 +34,34 @@ const PROJECTS: Project[] = [
     live: "https://symphony.vyrx.dev",
     image: "/projects/symphony/symphony-website.png",
     video: "/projects/symphony/symphony-showcase-opt.mp4",
-    section: "featured",
+    tags: [],
+    featured: true,
     status: "building",
     features: [
       "seamlessly switches between beautiful aesthetics 'vibe mode' and distraction-free 'focus mode'",
       "beautifully written and organized scripts for maintainability",
       "custom CLI commands to control the entire environment from the terminal",
       "bundled with symphony-tui to effortlessly install and manage external themes"
+    ]
+  },
+  {
+    name: "toofan",
+    desc: "monkeytype for the terminal",
+    longDesc: "a beautiful terminal typing practice tool built with Go. designed to look good enough to share screenshots on reddit or anywhere. you can switch between normal english words and code mode, which lets you practice typing actual code snippets across go, javascript, dart, lua, shell, and more.",
+    stars: "160+",
+    lang: "Go",
+    color: "text-terminal-aqua",
+    url: "https://github.com/vyrx-dev/toofan.git",
+    image: "/projects/toofan/toofan-image.png",
+    video: "/projects/toofan/toofan-video.mp4",
+    tags: ["tui"],
+    featured: true,
+    status: "building",
+    features: [
+      "per-language lessons to practice typing specific syntax patterns",
+      "various time modes from quick 15s sprints to infinite sessions",
+      "detailed stats with last 10 results, personal bests, and a github-style activity heatmap to track consistency",
+      "11 color themes and easy backup/restore with simple keybindings"
     ]
   },
   {
@@ -52,32 +73,14 @@ const PROJECTS: Project[] = [
     url: "https://github.com/vyrx-dev/lumix.git",
     live: "https://lumix-website-delta.vercel.app/",
     image: "/projects/lumix/lumix-website.png",
-    section: "featured",
+    tags: ["apps"],
+    featured: true,
     status: "completed",
     features: [
       "horizontal swipe for straightforward flashlight on/off toggling",
       "vertical drag gesture for precise brightness intensity control",
       "screen light mode (double tap) to illuminate your face in the dark",
       "warm/white toggle specifically designed to look better during late night video calls"
-    ]
-  },
-  {
-    name: "sloat",
-    desc: "minimal float/bottom terminal plugin for neovim",
-    longDesc: "minimal neovim plugin for toggleable float and bottom terminals. persists across buffers so you never lose your session.",
-    stars: "1",
-    lang: "Lua",
-    color: "text-terminal-aqua",
-    url: "https://github.com/vyrx-dev/sloat",
-    image: "/projects/sloat/sloat-image.png",
-    video: "/projects/sloat/sloat-video.mp4",
-    section: "featured",
-    status: "completed",
-    features: [
-      "works with lazy.nvim, packer, or any plugin manager",
-      "configurable width and height for the floating terminal",
-      "adjustable height for the bottom split terminal",
-      "auto-detects project root from .git, Makefile, or package.json"
     ]
   },
   {
@@ -91,7 +94,8 @@ const PROJECTS: Project[] = [
     live: "https://self-driving-car-sooty.vercel.app",
     image: "/projects/self-driving-car/car.png",
     video: "/projects/self-driving-car/car-video-opt.mp4",
-    section: "featured",
+    tags: [],
+    featured: true,
     status: "completed",
     features: [
       "artificial ray-cast sensors to detect track boundaries and obstacles",
@@ -101,41 +105,35 @@ const PROJECTS: Project[] = [
     ]
   },
   {
-    name: "symphony-tui",
-    desc: "TUI manager for symphony & omarchy themes",
-    longDesc: "a bash-based terminal UI designed for Symphony. it fetches the latest themes from omarchythemes.com and dynamically converts color schemes to support all symphony applications interactively.",
-    lang: "Bash",
-    color: "text-terminal-orange",
-    url: "https://github.com/vyrx-dev/symphony/blob/symphony-3.0/install/themes/symphony-tui",
-    image: "/projects/symphony-tui/symphony-tui-image.png",
-    video: "/projects/symphony-tui/symphony-tui-video-opt.mp4",
-    section: "tui",
+    name: "sloat",
+    desc: "minimal float/bottom terminal plugin for neovim",
+    longDesc: "minimal neovim plugin for toggleable float and bottom terminals. persists across buffers so you never lose your session.",
+    stars: "1",
+    lang: "Lua",
+    color: "text-terminal-aqua",
+    url: "https://github.com/vyrx-dev/sloat",
+    image: "/projects/sloat/sloat-image.png",
+    video: "/projects/sloat/sloat-video.mp4",
+    tags: [],
+    featured: true,
     status: "completed",
     features: [
-      "browse community themes directly in the terminal with image previews",
-      "interactively choose and set your preferred shell",
-      "install, switch, or delete themes and web apps directly from the TUI",
-      "built with gum and fzf for a fluid, mouse-free terminal experience and chafa for image rendering"
+      "works with lazy.nvim, packer, or any plugin manager",
+      "configurable width and height for the floating terminal",
+      "adjustable height for the bottom split terminal",
+      "auto-detects project root from .git, Makefile, or package.json"
     ]
   },
   {
-    name: "toofan",
-    desc: "monkeytype for the terminal",
-    longDesc: "a beautiful terminal typing practice tool built with Go. designed to look good enough to share screenshots on reddit or anywhere. you can switch between normal english words and code mode, which lets you practice typing actual code snippets across go, javascript, dart, lua, shell, and more.",
-    stars: "100+",
-    lang: "Go",
-    color: "text-terminal-aqua",
-    url: "https://github.com/vyrx-dev/toofan.git",
-    image: "/projects/toofan/toofan-image.png",
-    video: "/projects/toofan/toofan-video.mp4",
-    section: "tui",
-    status: "building",
-    features: [
-      "per-language lessons to practice typing specific syntax patterns",
-      "various time modes from quick 15s sprints to infinite sessions",
-      "detailed stats with last 10 results, personal bests, and a github-style activity heatmap to track consistency",
-      "11 color themes and easy backup/restore with simple keybindings"
-    ]
+    name: "truth & dare",
+    desc: "the party game that doesn't gatekeep the good questions",
+    longDesc: "casually built a truth and dare app to play with friends. every version on the playstore either has boring questions or puts the actually fun ones behind a paywall. this one doesn't hold back — the questions are spicy enough that the source code stays private.",
+    lang: "Dart · Flutter",
+    color: "text-terminal-purple",
+    image: "/projects/truth-and-dare.png",
+    tags: ["apps"],
+    featured: false,
+    status: "completed",
   },
   {
     name: "void.nvim",
@@ -147,7 +145,8 @@ const PROJECTS: Project[] = [
     url: "https://github.com/vyrx-dev/void.nvim",
     live: "https://vimcolorschemes.com/vyrx-dev/void.nvim",
     image: "/projects/void-nvim.png",
-    section: "other",
+    tags: [],
+    featured: false,
     status: "pending",
     features: [
       "easy installation support explicitly out-of-the-box for the lazy.nvim plugin manager",
@@ -164,8 +163,28 @@ const PROJECTS: Project[] = [
     url: "https://github.com/vyrx-dev/rasoi",
     live: "https://rasoi-nine.vercel.app/",
     image: "/projects/rasoi.png",
-    section: "other",
+    tags: [],
+    featured: false,
     status: "completed",
+  },
+  {
+    name: "symphony-tui",
+    desc: "TUI manager for symphony & omarchy themes",
+    longDesc: "a bash-based terminal UI designed for Symphony. it fetches the latest themes from omarchythemes.com and dynamically converts color schemes to support all symphony applications interactively.",
+    lang: "Bash",
+    color: "text-terminal-orange",
+    url: "https://github.com/vyrx-dev/symphony/blob/symphony-3.0/install/themes/symphony-tui",
+    image: "/projects/symphony-tui/symphony-tui-image.png",
+    video: "/projects/symphony-tui/symphony-tui-video-opt.mp4",
+    tags: ["tui"],
+    featured: false,
+    status: "completed",
+    features: [
+      "browse community themes directly in the terminal with image previews",
+      "interactively choose and set your preferred shell",
+      "install, switch, or delete themes and web apps directly from the TUI",
+      "built with gum and fzf for a fluid, mouse-free terminal experience and chafa for image rendering"
+    ]
   },
   {
     name: "omarchy-void-theme",
@@ -177,7 +196,8 @@ const PROJECTS: Project[] = [
     url: "https://github.com/vyrx-dev/omarchy-void-theme",
     live: "https://omarchytheme.com/themes/void",
     image: "/projects/void-theme.png",
-    section: "other",
+    tags: [],
+    featured: false,
     status: "completed",
   },
   {
@@ -190,14 +210,19 @@ const PROJECTS: Project[] = [
     url: "https://github.com/vyrx-dev/omarchy-aamis-theme",
     live: "https://omarchytheme.com/themes/aamis",
     image: "/projects/aamis-theme.png",
-    section: "other",
+    tags: [],
+    featured: false,
     status: "completed",
   }
 ];
 
-const featured = PROJECTS.filter((p) => p.section === "featured");
-const tuiProjects = PROJECTS.filter((p) => p.section === "tui");
-const other = PROJECTS.filter((p) => p.section === "other");
+type FilterId = "all" | "apps" | "tui";
+
+const FILTERS: { id: FilterId; label: string }[] = [
+  { id: "all", label: "all" },
+  { id: "apps", label: "apps" },
+  { id: "tui", label: "tui" },
+];
 
 const ProjectImage = ({ project, alwaysPlay = false }: { project: Project; alwaysPlay?: boolean }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -298,8 +323,16 @@ const ProjectCard = ({
 );
 
 const Projects = () => {
-  const [activeTab, setActiveTab] = useState<"projects" | "tui">("projects");
+  const [activeFilter, setActiveFilter] = useState<FilterId>("all");
   const [activeProject, setActiveProject] = useState<Project | null>(null);
+
+  const filtered = activeFilter === "all"
+    ? PROJECTS
+    : PROJECTS.filter((p) => p.tags.includes(activeFilter));
+
+  const showSections = activeFilter === "all";
+  const featured = filtered.filter((p) => p.featured);
+  const other = filtered.filter((p) => !p.featured);
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -321,10 +354,10 @@ const Projects = () => {
 
         {/* header */}
         <h1 className="sr-only">projects</h1>
-        <div className="flex items-center justify-between flex-wrap gap-y-2 mb-8">
+        <div className="flex items-center justify-between flex-wrap gap-y-2 mb-6">
           <p className="text-xs text-muted-foreground">
             <span className="text-terminal mr-2">$</span>
-            ls ~/{activeTab === "projects" ? "projects" : "tui"}
+            ls ~/projects{activeFilter !== "all" ? `/${activeFilter}` : ""}
           </p>
           <a
             href="https://github.com/vyrx-dev"
@@ -336,26 +369,66 @@ const Projects = () => {
           </a>
         </div>
 
-        <TabSwitcher
-          tabs={[
-            { id: "projects", label: "projects" },
-            { id: "tui", label: "TUI" },
-          ]}
-          active={activeTab}
-          onChange={(id) => setActiveTab(id as "projects" | "tui")}
-        />
-
-        {activeTab === "projects" && (
-          <div className="animate-in fade-in duration-300">
-            {/* featured */}
-            <div className="flex items-center gap-3 mb-4">
-              <span className="text-xs font-medium text-terminal tracking-widest uppercase">
-                featured
-              </span>
-              <div className="flex-1 h-px bg-border" />
+        {/* filter pills */}
+        <div className="flex items-center gap-1 mb-8">
+          {FILTERS.map((f, i) => (
+            <div key={f.id} className="flex items-center">
+              {i > 0 && <span className="text-border mx-1">/</span>}
+              <button
+                onClick={() => setActiveFilter(f.id)}
+                className={`px-3 py-1 text-xs border rounded-sm transition-colors duration-150 ${
+                  activeFilter === f.id
+                    ? "bg-card text-terminal border-terminal/30"
+                    : "text-muted-foreground border-border hover:text-foreground"
+                }`}
+              >
+                {f.label}
+              </button>
             </div>
+          ))}
+        </div>
+
+        <div className="animate-in fade-in duration-300">
+          {showSections ? (
+            <>
+              {/* featured section */}
+              <div className="flex items-center gap-3 mb-4">
+                <span className="text-xs font-medium text-terminal tracking-widest uppercase">
+                  featured
+                </span>
+                <div className="flex-1 h-px bg-border" />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
+                {featured.map((p) => (
+                  <ProjectCard
+                    key={p.name}
+                    project={p}
+                    onClick={() => setActiveProject(p)}
+                  />
+                ))}
+              </div>
+
+              {/* other section */}
+              <div className="flex items-center gap-3 mb-4">
+                <span className="text-xs font-medium text-terminal tracking-widest uppercase">
+                  other
+                </span>
+                <div className="flex-1 h-px bg-border" />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
+                {other.map((p) => (
+                  <ProjectCard
+                    key={p.name}
+                    project={p}
+                    onClick={() => setActiveProject(p)}
+                  />
+                ))}
+              </div>
+            </>
+          ) : (
+            /* flat grid when filtered */
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
-              {featured.map((p) => (
+              {filtered.map((p) => (
                 <ProjectCard
                   key={p.name}
                   project={p}
@@ -363,46 +436,8 @@ const Projects = () => {
                 />
               ))}
             </div>
-
-            {/* other */}
-            <div className="flex items-center gap-3 mb-4">
-              <span className="text-xs font-medium text-terminal tracking-widest uppercase">
-                other
-              </span>
-              <div className="flex-1 h-px bg-border" />
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
-              {other.map((p) => (
-                <ProjectCard
-                  key={p.name}
-                  project={p}
-                  onClick={() => setActiveProject(p)}
-                />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {activeTab === "tui" && (
-          <div className="animate-in fade-in duration-300">
-            {/* TUI */}
-            <div className="flex items-center gap-3 mb-4">
-              <span className="text-xs font-medium text-terminal tracking-widest uppercase">
-                TUI
-              </span>
-              <div className="flex-1 h-px bg-border" />
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
-              {tuiProjects.map((p) => (
-                <ProjectCard
-                  key={p.name}
-                  project={p}
-                  onClick={() => setActiveProject(p)}
-                />
-              ))}
-            </div>
-          </div>
-        )}
+          )}
+        </div>
       </main>
 
       <Footer />
@@ -457,15 +492,17 @@ const Projects = () => {
             </div>
 
             <div className="flex items-center gap-3">
-              <a
-                href={activeProject.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-xs text-foreground border border-border rounded-sm px-3 py-1.5 hover:border-terminal/50 hover:bg-muted hover:text-terminal transition-colors duration-75"
-              >
-                <Code className="w-3.5 h-3.5" />
-                source
-              </a>
+              {activeProject.url && (
+                <a
+                  href={activeProject.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-xs text-foreground border border-border rounded-sm px-3 py-1.5 hover:border-terminal/50 hover:bg-muted hover:text-terminal transition-colors duration-75"
+                >
+                  <Code className="w-3.5 h-3.5" />
+                  source
+                </a>
+              )}
               {activeProject.live && (
                 <a
                   href={activeProject.live}

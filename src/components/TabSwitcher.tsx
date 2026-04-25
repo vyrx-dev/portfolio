@@ -7,11 +7,12 @@ interface TabSwitcherProps {
   tabs: TabOption[];
   active: string;
   onChange: (id: string) => void;
+  className?: string;
 }
 
-export default function TabSwitcher({ tabs, active, onChange }: TabSwitcherProps) {
+export default function TabSwitcher({ tabs, active, onChange, className = "mb-8" }: TabSwitcherProps) {
   return (
-    <div className="flex items-center gap-1 mb-8">
+    <div className={`flex items-center gap-1 ${className}`}>
       {tabs.map((tab, i) => (
         <>
           {i > 0 && <span className="text-border mx-1">/</span>}

@@ -16,6 +16,8 @@ interface Post {
   url?: string;
   readTime?: string;
   comingSoon?: boolean;
+  rating?: number;
+  category?: string;
 }
 
 const TECH: Post[] = [
@@ -56,8 +58,45 @@ const THOUGHTS: Post[] = [
     teaser: "since when did having the same tastes become a requirement to be seen as normal?",
     summary: "I don't follow popular artists, quit Instagram a year ago, never been to a club. None of this is something I'm ashamed of, but I keep getting judged for it by close friends and family. Somewhere along the way, shared consumption became the price of admission to being \"normal.\" I'm not trying to catch up. I just wish they'd extend the same courtesy back.",
     url: "https://medium.com/@amitwt/am-i-still-normal-737d3b565d06",
+    category: "personal",
+  },
+  {
+    title: "Aula F75 review",
+    date: "2026-04-26",
+    tags: ["review", "keyboard", "hardware"],
+    readTime: "5 min",
+    rating: 4.5,
+    category: "review",
+    teaser: "my first mechanical keyboard. checking if the hype around thocky and creamy switches is actually real.",
+    summary: "Picked this up for around ₹6k after researching budget mechanical keyboards for weeks. This is my first mechanical keyboard so I didn't have a baseline for comparison. People online described it as \"thocky\" and \"creamy,\" and I finally understand what that means. The gasket mount is incredibly soft and the pre-lubed Reaper switches feel buttery smooth right out of the box. I was a bit worried it might be too loud for late-night coding sessions. It's definitely audible enough that someone in the room knows you're typing, but the sound profile is deep and muted, not high-pitched or annoying. The build quality feels far more premium than the price suggests, though the companion software leaves a lot to be desired. Honestly, I've found myself coding and typing more just because the keyboard feels so satisfying to use.",
   },
 ];
+
+// ─── RATING COMPONENT ─────────────────────────────────────────
+const RatingDisplay = ({ rating, max = 5 }: { rating: number; max?: number }) => (
+  <div className="flex items-center gap-0.5">
+    {Array.from({ length: max }, (_, i) => {
+      // Handle half stars visually if needed, but for blocks we can round or show fractional if possible.
+      // Since we use blocks, let's just do solid/empty based on Math.floor
+      const isFilled = i < Math.floor(rating);
+      return (
+        <span
+          key={i}
+          className={`text-[10px] ${
+            isFilled
+              ? "text-terminal-yellow"
+              : "text-border"
+          }`}
+        >
+          {isFilled ? "█" : "░"}
+        </span>
+      );
+    })}
+    <span className="text-[10px] text-terminal-dim ml-1.5 tabular-nums">
+      {rating}/{max}
+    </span>
+  </div>
+);
 
 // ─── COMPONENT ─────────────────────────────────────────────────
 const BlogCard = ({
@@ -90,14 +129,23 @@ const BlogCard = ({
       onClick={onClick}
       className="text-left p-4 border border-border rounded-sm hover:border-terminal/30 transition-all duration-150 group flex flex-col"
     >
-      <div className="flex items-center gap-2 text-xs text-terminal-dim mb-2">
-        <time dateTime={post.date}>{post.date}</time>
-        <span className="text-border">|</span>
-        <span className="flex items-center gap-1">
-          <Clock className="w-3 h-3" />
-          {post.readTime}
-        </span>
+      <div className="flex items-start justify-between gap-4 mb-2">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-terminal-dim">
+          <time dateTime={post.date}>{post.date}</time>
+          <span className="text-border">|</span>
+          <span className="flex items-center gap-1">
+            <Clock className="w-3 h-3" />
+            {post.readTime}
+          </span>
+        </div>
+        
+        {post.rating !== undefined && (
+          <div className="shrink-0 mt-0.5">
+            <RatingDisplay rating={post.rating} />
+          </div>
+        )}
       </div>
+
       <h2 className="text-sm font-medium text-foreground group-hover:text-terminal transition-colors duration-150 leading-snug mb-2">
         {post.title}
       </h2>
@@ -112,7 +160,13 @@ const Blog = () => {
   const [selected, setSelected] = useState<Post | null>(null);
   const [activeTab, setActiveTab] = useState<"tech" | "thoughts">("tech");
 
-  const posts = activeTab === "tech" ? TECH : THOUGHTS;
+  // group thoughts by category
+  const thoughtsByCategory = THOUGHTS.reduce<Record<string, Post[]>>((acc, post) => {
+    const cat = post.category ?? "uncategorized";
+    if (!acc[cat]) acc[cat] = [];
+    acc[cat].push(post);
+    return acc;
+  }, {});
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -131,37 +185,66 @@ const Blog = () => {
 
         <h1 className="sr-only">blog</h1>
 
-        <TabSwitcher
-          tabs={[
-            { id: "tech", label: "tech" },
-            { id: "thoughts", label: "thoughts" },
-          ]}
-          active={activeTab}
-          onChange={(id) => setActiveTab(id as "tech" | "thoughts")}
-        />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {posts.map((post) => (
-            <BlogCard
-              key={post.title}
-              post={post}
-              onClick={() => {
-                if (!post.comingSoon) setSelected(post);
-              }}
-            />
-          ))}
-        </div>
-
-        <div className="mt-10 text-center">
+        <div className="flex items-center justify-between flex-wrap gap-y-2 mb-8">
+          <TabSwitcher
+            tabs={[
+              { id: "tech", label: "tech" },
+              { id: "thoughts", label: "thoughts" },
+            ]}
+            active={activeTab}
+            onChange={(id) => setActiveTab(id as "tech" | "thoughts")}
+            className=""
+          />
           <a
             href="https://medium.com/@amitwt"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-muted-foreground hover:text-terminal transition-colors duration-150"
+            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-150"
           >
-            more on medium/@amitwt
+            <ExternalLink className="w-3.5 h-3.5" /> more on medium
           </a>
         </div>
+
+        {activeTab === "tech" && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {TECH.map((post) => (
+              <BlogCard
+                key={post.title}
+                post={post}
+                onClick={() => {
+                  if (!post.comingSoon) setSelected(post);
+                }}
+              />
+            ))}
+          </div>
+        )}
+
+        {activeTab === "thoughts" && (
+          <div>
+            {Object.entries(thoughtsByCategory).map(([category, posts]) => (
+              <div key={category} className="mb-8">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="text-xs font-medium text-terminal tracking-widest uppercase">
+                    {category}
+                  </span>
+                  <div className="flex-1 h-px bg-border" />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {posts.map((post) => (
+                    <BlogCard
+                      key={post.title}
+                      post={post}
+                      onClick={() => {
+                        if (!post.comingSoon) setSelected(post);
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
       </main>
 
       <Modal open={!!selected} onClose={() => setSelected(null)} label={selected?.title}>
@@ -178,11 +261,23 @@ const Blog = () => {
                 <Clock className="w-3 h-3" />
                 {selected.readTime}
               </span>
+              {selected.category && (
+                <>
+                  <span className="text-border">|</span>
+                  <span className="text-terminal-dim">{selected.category}</span>
+                </>
+              )}
             </div>
 
             <h2 className="text-lg font-semibold text-foreground mb-3 pr-8">
               {selected.title}
             </h2>
+
+            {selected.rating !== undefined && (
+              <div className="mb-4">
+                <RatingDisplay rating={selected.rating} />
+              </div>
+            )}
 
             <div className="flex flex-wrap gap-1.5 mb-4">
               {selected.tags.map((t) => (
