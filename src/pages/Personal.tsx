@@ -108,7 +108,7 @@ const CATEGORIES: UsesCategory[] = [
     { key: "docker", value: "lazydocker", url: "https://github.com/jesseduffield/lazydocker" },
   ]},
   { name: "gui", items: [
-    { key: "browser (primary)", value: "helium" },
+    { key: "browser (primary)", value: "helium", url: "https://helium.computer/" },
     { key: "browser (secondary)", value: "zen", url: "https://zen-browser.app/" },
     { key: "messaging", value: "vesktop (vencord)", url: "https://vesktop.dev/" },
     { key: "email", value: "geary", url: "https://github.com/GNOME/geary" },
