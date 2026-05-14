@@ -74,7 +74,7 @@ const PROJECTS: Project[] = [
     live: "https://lumix-website-delta.vercel.app/",
     image: "/projects/lumix/lumix-website.png",
     tags: ["apps"],
-    featured: true,
+    featured: false,
     status: "completed",
     features: [
       "horizontal swipe for straightforward flashlight on/off toggling",
