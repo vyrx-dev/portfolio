@@ -439,7 +439,7 @@ const Personal = () => {
               </button>
 
               {showFetch && (
-                <div className="flex flex-col sm:flex-row gap-6 p-5 border border-border bg-transparent animate-in fade-in slide-in-from-top-2 duration-300">
+                <div className="flex flex-col sm:flex-row gap-6 p-5 border border-border bg-transparent animate-in fade-in duration-300">
                   <div className="w-[120px] h-[120px] flex-shrink-0 mx-auto sm:mx-0 flex items-center justify-center">
                     <pre className="text-terminal font-bold text-[10px] leading-tight select-none">
 {`       /\\
@@ -487,7 +487,7 @@ const Personal = () => {
                 const Icon = style?.icon ?? Monitor;
                 const colorClass = style?.color ?? "text-terminal-dim";
                 return (
-                  <section key={category.name} className="animate-in fade-in slide-in-from-bottom-3 duration-700">
+                  <section key={category.name} className="animate-in fade-in duration-700">
                     <div className="flex items-center gap-2 mb-4 border-b border-border/30 pb-2">
                       <Icon className={`w-3.5 h-3.5 ${colorClass} opacity-90`} />
                       <p className={`text-[11px] uppercase tracking-[0.2em] font-bold ${colorClass}`}>{category.name}</p>
