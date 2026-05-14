@@ -327,16 +327,16 @@ const Index = () => {
             </h1>
 
             <p className="text-muted-foreground text-sm mt-4 leading-relaxed max-w-lg">
-              i build mobile apps and linux tools. currently learning flutter
-              and getting into cybersecurity on the side.
+              I build mobile apps and terminal tools. Sometimes I build things
+              that shouldn't exist, and those are usually my favorites.
             </p>
 
             {/* currently building */}
             <div className="mt-4 flex items-center">
               <span className="text-sm font-mono text-muted-foreground flex flex-wrap items-center">
                 <span className="text-terminal mr-2">▸</span>
-                building <span className="text-terminal-orange font-medium ml-1.5 mr-2">ooly</span>
-                <span className="text-muted-foreground/70">- journal for your readings</span>
+                building <a href="https://x.com/kalamapp" target="_blank" rel="noopener noreferrer" className="text-terminal-orange font-medium ml-1.5 mr-2 hover:text-terminal transition-colors">kalam</a>
+                <span className="text-muted-foreground/70">- note to self with voice memos</span>
               </span>
             </div>
 
