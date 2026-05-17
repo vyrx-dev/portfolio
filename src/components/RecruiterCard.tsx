@@ -69,7 +69,7 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                                 <span className="text-sm text-foreground group-hover:text-terminal transition-colors duration-150">symphony</span>
                                 <span className="text-xs text-muted-foreground">arch linux dotfiles</span>
                                 <span className="text-xs text-terminal-dim ml-auto">
-                                    ★ 500+
+                                    ★ 505+
                                 </span>
                             </a>
                             <a
@@ -82,7 +82,7 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                                 <span className="text-sm text-foreground group-hover:text-terminal transition-colors duration-150">toofan</span>
                                 <span className="text-xs text-muted-foreground">monkeytype for terminal</span>
                                 <span className="text-xs text-terminal-dim ml-auto">
-                                    ★ 240+
+                                    ★ 250+
                                 </span>
                             </a>
                         </div>

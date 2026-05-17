@@ -19,6 +19,7 @@ const STACK = [
   // primary
   { name: "dart", color: "text-terminal-blue" },
   { name: "flutter", color: "text-terminal-blue" },
+  { name: "riverpod", color: "text-terminal-blue" },
   { name: "javascript", color: "text-terminal-yellow" },
   { name: "lua", color: "text-terminal-purple" },
   { name: "go", color: "text-terminal-aqua" },
@@ -77,33 +78,39 @@ const SOCIALS = [
 const CONTRIBUTIONS = [
   {
     repo: "basecamp/omarchy",
-    stars: "20k+",
+    stars: "23k+",
     desc: "added kitty terminal configs for all themes with automatic theme switching",
     url: "https://github.com/basecamp/omarchy",
   },
   {
     repo: "ViscousPot/GitSync",
-    stars: "1.6k+",
+    stars: "1.8k+",
     desc: "fixed duplicate directory creation bug in the file explorer — second call was outside try-catch",
     url: "https://github.com/ViscousPot/GitSync",
   },
   {
     repo: "bjarneo/aether",
-    stars: "350+",
+    stars: "560+",
     desc: "omarchy theme builder — added gruvbox-material dark preset + neovim plugin",
     url: "https://github.com/bjarneo/aether",
   },
   {
     repo: "bjarneo/tema",
-    stars: "100+",
+    stars: "105+",
     desc: "theme generator — added kitty terminal template support",
     url: "https://github.com/bjarneo/tema",
   },
   {
     repo: "AHS-Mobile-Labs/openpdf_tools",
-    stars: "4",
+    stars: "6+",
     desc: "polished dark mode UI and responsive layouts for mobile/desktop",
     url: "https://github.com/AHS-Mobile-Labs/openpdf_tools",
+  },
+  {
+    repo: "priyanshuwq/RC-Remote",
+    stars: "5+",
+    desc: "fixed AGP 8+ android build failure and refactored a 1600-line monolith screen into clean, modular flutter architecture",
+    url: "https://github.com/priyanshuwq/RC-Remote",
   },
 ];
 
@@ -321,9 +328,15 @@ const Index = () => {
 
             <h1 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight leading-none">
               amit
-              <span className="text-terminal-dim font-normal text-base ml-2">
+              <a 
+                href="https://www.google.com/search?q=who+is+vyrx-dev" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="text-terminal-dim font-normal text-base ml-2 hover:text-terminal transition-colors cursor-pointer"
+                title="google search vyrx-dev"
+              >
                 / vyrx
-              </span>
+              </a>
             </h1>
 
             <p className="text-muted-foreground text-sm mt-4 leading-relaxed max-w-lg">
