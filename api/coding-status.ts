@@ -49,7 +49,9 @@ export default async function handler() {
 
     const cachedAt = json.cached_at ? new Date(json.cached_at).getTime() : 0;
     const now = Date.now();
-    const isLive = codedToday && now - cachedAt < 5 * 60 * 1000;
+    
+    // Increased the threshold to 15 minutes because WakaTime's cache updates lazily
+    const isLive = codedToday && now - cachedAt < 15 * 60 * 1000;
 
     const topProject = data?.projects?.[0]?.name ?? null;
     const topLanguage = data?.languages?.[0]?.name ?? null;
@@ -61,6 +63,11 @@ export default async function handler() {
           total_today: data?.grand_total?.text ?? "",
           project: topProject,
           language: topLanguage,
+          _debug: {
+            cached_at: json.cached_at,
+            now: new Date(now).toISOString(),
+            delta_mins: Math.round((now - cachedAt) / 60000)
+          }
         },
       },
       {
