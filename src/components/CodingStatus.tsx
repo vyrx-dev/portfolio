@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 type CodingStatus = {
   is_live: boolean;
@@ -11,6 +12,11 @@ const CodingStatus = () => {
   const [status, setStatus] = useState<CodingStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const fetchStatus = async () => {
@@ -62,6 +68,61 @@ const CodingStatus = () => {
     );
   }
 
+  const modalContent = open ? (
+    <div
+      className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm"
+      onClick={() => setOpen(false)}
+    >
+      <div
+        className="w-full max-w-xs border border-border rounded-sm bg-card shadow-lg"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="p-5 space-y-4">
+          <div>
+            <p className="text-[10px] text-terminal-dim mb-1">$ cat status</p>
+            <div className="flex items-center gap-2">
+              <div className="relative flex items-center justify-center w-2 h-2">
+                {status!.is_live && (
+                  <span className="absolute inline-flex w-full h-full rounded-full bg-terminal opacity-40 animate-pulse" />
+                )}
+                <span
+                  className={`relative inline-flex w-[6px] h-[6px] rounded-full ${
+                    status!.is_live ? "bg-terminal" : "bg-muted-foreground/50"
+                  }`}
+                />
+              </div>
+              <span className="text-sm font-medium text-foreground">
+                {status!.is_live ? "online — coding" : "offline"}
+              </span>
+            </div>
+          </div>
+
+          {status!.is_live && status!.project && (
+            <div>
+              <p className="text-[10px] text-terminal-dim mb-1">project</p>
+              <div className="flex items-center gap-1.5 text-sm text-foreground">
+                <span className="text-terminal">▸</span>
+                <span>{status!.project}</span>
+              </div>
+            </div>
+          )}
+
+          {status!.is_live && status!.language && (
+            <div>
+              <p className="text-[10px] text-terminal-dim mb-1">language</p>
+              <p className="text-sm text-foreground">{status!.language}</p>
+            </div>
+          )}
+
+          <div>
+            <p className="text-[10px] text-terminal-dim mb-1">coded today</p>
+            <p className="text-sm text-foreground">{status!.total_today || "0 mins"}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  ) : null;
+
   return (
     <>
       <button
@@ -81,60 +142,7 @@ const CodingStatus = () => {
         <span>{status!.is_live ? "online" : "offline"}</span>
       </button>
 
-      {open && (
-        <div
-          className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm"
-          onClick={() => setOpen(false)}
-        >
-          <div
-            className="w-full max-w-xs border border-border rounded-sm bg-card shadow-lg"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="p-5 space-y-4">
-              <div>
-                <p className="text-[10px] text-terminal-dim mb-1">$ cat status</p>
-                <div className="flex items-center gap-2">
-                  <div className="relative flex items-center justify-center w-2 h-2">
-                    {status!.is_live && (
-                      <span className="absolute inline-flex w-full h-full rounded-full bg-terminal opacity-40 animate-pulse" />
-                    )}
-                    <span
-                      className={`relative inline-flex w-[6px] h-[6px] rounded-full ${
-                        status!.is_live ? "bg-terminal" : "bg-muted-foreground/50"
-                      }`}
-                    />
-                  </div>
-                  <span className="text-sm font-medium text-foreground">
-                    {status!.is_live ? "online — coding" : "offline"}
-                  </span>
-                </div>
-              </div>
-
-              {status!.is_live && status!.project && (
-                <div>
-                  <p className="text-[10px] text-terminal-dim mb-1">project</p>
-                  <div className="flex items-center gap-1.5 text-sm text-foreground">
-                    <span className="text-terminal">▸</span>
-                    <span>{status!.project}</span>
-                  </div>
-                </div>
-              )}
-
-              {status!.is_live && status!.language && (
-                <div>
-                  <p className="text-[10px] text-terminal-dim mb-1">language</p>
-                  <p className="text-sm text-foreground">{status!.language}</p>
-                </div>
-              )}
-
-              <div>
-                <p className="text-[10px] text-terminal-dim mb-1">coded today</p>
-                <p className="text-sm text-foreground">{status!.total_today || "0 mins"}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      {mounted && modalContent && createPortal(modalContent, document.body)}
     </>
   );
 };
