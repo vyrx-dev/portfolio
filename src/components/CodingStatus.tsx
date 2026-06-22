@@ -90,27 +90,27 @@ const CodingStatus = () => {
             className="w-full max-w-xs border border-border rounded-sm bg-card shadow-lg"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 pt-5 pb-4 border-b border-border">
-              <p className="text-[10px] text-terminal-dim mb-1">$ cat status</p>
-              <div className="flex items-center gap-2">
-                <div className="relative flex items-center justify-center w-2 h-2">
-                  {status!.is_live && (
-                    <span className="absolute inline-flex w-full h-full rounded-full bg-terminal opacity-40 animate-pulse" />
-                  )}
-                  <span
-                    className={`relative inline-flex w-[6px] h-[6px] rounded-full ${
-                      status!.is_live ? "bg-terminal" : "bg-muted-foreground/50"
-                    }`}
-                  />
+            <div className="p-5 space-y-4">
+              <div>
+                <p className="text-[10px] text-terminal-dim mb-1">$ cat status</p>
+                <div className="flex items-center gap-2">
+                  <div className="relative flex items-center justify-center w-2 h-2">
+                    {status!.is_live && (
+                      <span className="absolute inline-flex w-full h-full rounded-full bg-terminal opacity-40 animate-pulse" />
+                    )}
+                    <span
+                      className={`relative inline-flex w-[6px] h-[6px] rounded-full ${
+                        status!.is_live ? "bg-terminal" : "bg-muted-foreground/50"
+                      }`}
+                    />
+                  </div>
+                  <span className="text-sm font-medium text-foreground">
+                    {status!.is_live ? "online — coding" : "offline"}
+                  </span>
                 </div>
-                <span className="text-sm font-medium text-foreground">
-                  {status!.is_live ? "online — coding" : "offline"}
-                </span>
               </div>
-            </div>
 
-            <div className="px-5 py-4 space-y-3">
-              {status!.project && (
+              {status!.is_live && status!.project && (
                 <div>
                   <p className="text-[10px] text-terminal-dim mb-1">project</p>
                   <div className="flex items-center gap-1.5 text-sm text-foreground">
@@ -120,7 +120,7 @@ const CodingStatus = () => {
                 </div>
               )}
 
-              {status!.language && (
+              {status!.is_live && status!.language && (
                 <div>
                   <p className="text-[10px] text-terminal-dim mb-1">language</p>
                   <p className="text-sm text-foreground">{status!.language}</p>
