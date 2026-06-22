@@ -24,6 +24,7 @@ Terminal-themed developer portfolio. React 19, TypeScript, Tailwind CSS v4, Vite
 - Contact form via Resend API (serverless edge functions)
 - SEO optimized (JSON-LD Person + project schemas, OG tags, Twitter cards, sitemap)
 - Visitor counter (session-aware, Redis-backed)
+- Live coding status via WakaTime (online/offline badge with project details popup)
 
 ## Development
 
@@ -47,6 +48,7 @@ RESEND_API_KEY            # contact form email
 ADMIN_SECRET              # book suggestion admin auth
 UPSTASH_REDIS_REST_URL    # redis for suggestions + visitor count
 UPSTASH_REDIS_REST_TOKEN  # redis auth token
+WAKATIME_API_KEY          # live coding status badge (from wakatime.com/api-key)
 ```
 
 ## Structure
@@ -54,8 +56,8 @@ UPSTASH_REDIS_REST_TOKEN  # redis auth token
 ```
 src/
   pages/        Index (home), Projects, Blog, Personal, NotFound
-  components/   NavBar, Footer, AsciiPortrait, CurrentlyPlaying, KeybindOverlay, RecruiterCard
-api/            Vercel serverless functions (send, suggest-book, get-suggestions, visitor-count)
+  components/   NavBar, Footer, AsciiPortrait, CurrentlyPlaying, CodingStatus, KeybindOverlay, RecruiterCard
+api/            Vercel serverless functions (send, suggest-book, get-suggestions, visitor-count, coding-status)
 dev/
   api-mock.ts   Local dev mock for all API endpoints
 public/

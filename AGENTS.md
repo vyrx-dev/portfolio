@@ -98,8 +98,17 @@ All serverless functions are in `api/` and use Upstash Redis + Resend:
 - `api/get-suggestions.ts` — fetch suggestions (Redis)
 - `api/delete-suggestion.ts` — admin delete (Redis + auth)
 - `api/visitor-count.ts` — visitor counter (Redis)
+- `api/coding-status.ts` — live coding status via WakaTime API (shows online/offline, project, language, time coded today)
 
 Mock versions for local dev are in `dev/api-mock.ts`.
+
+### WakaTime Setup
+
+The coding status badge requires a WakaTime API key:
+1. Install the [WakaTime plugin](https://wakatime.com/neovim) for your editor
+2. Get your API key from [wakatime.com/api-key](https://wakatime.com/api-key)
+3. Add `WAKATIME_API_KEY` to your Vercel project environment variables
+4. The badge hides itself automatically if no API key is configured
 
 ## Important Rules
 

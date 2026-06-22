@@ -12,6 +12,7 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { GitHubCalendar } from "react-github-calendar";
 import RecruiterCard from "@/components/RecruiterCard";
+import CodingStatus from "@/components/CodingStatus";
 
 // ── data ──
 
@@ -308,6 +309,8 @@ const Index = () => {
                   <ISTClock />
                 </span>
               </div>
+
+              <CodingStatus />
             </div>
           </div>
 

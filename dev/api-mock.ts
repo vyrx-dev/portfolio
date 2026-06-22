@@ -123,5 +123,19 @@ export const apiPlugin = () => ({
         res.end(JSON.stringify({ count: devVisitorCount }));
       }
     );
+    // /api/coding-status — returns error in dev (needs WAKATIME_API_KEY on Vercel)
+    server.middlewares.use(
+      "/api/coding-status",
+      (_req: IncomingMessage, res: ServerResponse) => {
+        res.statusCode = 503;
+        res.setHeader("Content-Type", "application/json");
+        res.end(
+          JSON.stringify({
+            status: null,
+            error: "WAKATIME_API_KEY not configured",
+          })
+        );
+      }
+    );
   },
 });
