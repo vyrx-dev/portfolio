@@ -298,13 +298,9 @@ const Index = () => {
               </button>
               
               <div
-                className="flex items-center justify-center gap-2 px-3 h-[26px] text-[11px] font-medium tracking-wide border border-border rounded-[3px] text-foreground/80 bg-card/50 shadow-sm cursor-default"
+                className="flex items-center justify-center px-3 h-[26px] text-[11px] font-medium tracking-wide border border-border rounded-[3px] text-foreground/80 bg-card/50 shadow-sm cursor-default"
                 title="current local time"
               >
-                <div className="relative flex items-center justify-center w-1.5 h-1.5">
-                  <span className="absolute inline-flex w-full h-full rounded-full bg-terminal opacity-40 animate-pulse" />
-                  <span className="relative inline-flex w-[4px] h-[4px] rounded-full bg-terminal" />
-                </div>
                 <span className="truncate max-w-[200px] sm:max-w-none">
                   <ISTClock />
                 </span>
