@@ -133,21 +133,21 @@ export const apiPlugin = () => ({
           JSON.stringify({
             status: {
               is_live: true,
-              total_today: "2 hrs 14 mins",
+              total_today: "9 hrs 99 mins",
               today_projects: [
-                { name: "portfolio", text: "1 hr 23 mins", percent: 63 },
-                { name: "symphony", text: "51 mins", percent: 37 },
+                { name: "mock-project", text: "5 hrs 00 mins", percent: 50 },
+                { name: "fake-repo", text: "4 hrs 99 mins", percent: 50 },
               ],
-              week_total: "4 hrs 11 mins",
+              week_total: "99 hrs 99 mins",
               week_languages: [
-                { name: "JavaScript", percent: 34, text: "1 hr 25 mins" },
-                { name: "TypeScript", percent: 24, text: "59 mins" },
-                { name: "Lua", percent: 23, text: "59 mins" },
+                { name: "BrainFuck", percent: 50, text: "49 hrs" },
+                { name: "COBOL", percent: 30, text: "30 hrs" },
+                { name: "Assembly", percent: 20, text: "20 hrs" },
               ],
-              week_additions: 196,
-              week_deletions: 122,
-              ai_additions: 80,
-              ai_deletions: 82,
+              week_additions: 9999,
+              week_deletions: 1111,
+              ai_additions: 8888,
+              ai_deletions: 2222,
             },
           })
         );
