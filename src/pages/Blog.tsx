@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { ExternalLink, X, Clock } from "lucide-react";
+import { ExternalLink, Clock } from "lucide-react";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import Modal from "@/components/Modal";
@@ -151,11 +151,7 @@ const Blog = () => {
 
       <Modal open={!!selected} onClose={() => setSelected(null)} label={selected?.title}>
         {selected && (
-          <div className="p-6 relative">
-            <button onClick={() => setSelected(null)} className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors duration-150" aria-label="close">
-              <X className="w-4 h-4" />
-            </button>
-
+          <div className="p-6">
             <div className="flex items-center gap-2 text-xs text-terminal-dim mb-2">
               <time dateTime={selected.date}>{selected.date}</time>
               <span className="text-border">|</span>
@@ -165,7 +161,7 @@ const Blog = () => {
               </span>
             </div>
 
-            <h2 className="text-lg font-semibold text-foreground mb-3 pr-8">
+            <h2 className="text-lg font-semibold text-foreground mb-3">
               {selected.title}
             </h2>
 

@@ -547,13 +547,7 @@ const Personal = () => {
 
         <Modal open={showLaunchers} onClose={() => setShowLaunchers(false)} label="launchers">
           <div className="p-4 sm:p-6">
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-xs text-terminal">launchers i use</p>
-              <button onClick={() => setShowLaunchers(false)} className="text-xs text-muted-foreground hover:text-foreground">
-                <span className="hidden sm:inline">esc</span>
-                <span className="sm:hidden">close</span>
-              </button>
-            </div>
+            <p className="text-xs text-terminal mb-4">launchers i use</p>
             <div className="hidden sm:grid sm:grid-cols-3 gap-4">
               {LAUNCHERS.map((l) => (
                 <div key={l.name} className="text-center">
