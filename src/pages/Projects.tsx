@@ -338,8 +338,7 @@ const ProjectCard = ({
       </div>
       <div className="flex-1" />
       {project.live && (
-        <span className="flex items-center gap-1 text-[10px] text-terminal bg-terminal/10 px-1.5 py-0.5 rounded-sm border border-terminal/20">
-          <span className="w-1.5 h-1.5 rounded-full bg-terminal animate-pulse" />
+        <span className="text-[10px] text-terminal bg-terminal/10 px-1.5 py-0.5 rounded-sm border border-terminal/20">
           live
         </span>
       )}
