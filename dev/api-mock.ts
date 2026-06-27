@@ -123,16 +123,32 @@ export const apiPlugin = () => ({
         res.end(JSON.stringify({ count: devVisitorCount }));
       }
     );
-    // /api/coding-status — returns error in dev (needs WAKATIME_API_KEY on Vercel)
+    // /api/coding-status — realistic mock so the component renders in local dev
     server.middlewares.use(
       "/api/coding-status",
       (_req: IncomingMessage, res: ServerResponse) => {
-        res.statusCode = 503;
+        res.statusCode = 200;
         res.setHeader("Content-Type", "application/json");
         res.end(
           JSON.stringify({
-            status: null,
-            error: "WAKATIME_API_KEY not configured",
+            status: {
+              is_live: true,
+              total_today: "2 hrs 14 mins",
+              today_projects: [
+                { name: "portfolio", text: "1 hr 23 mins", percent: 63 },
+                { name: "symphony", text: "51 mins", percent: 37 },
+              ],
+              week_total: "4 hrs 11 mins",
+              week_languages: [
+                { name: "JavaScript", percent: 34, text: "1 hr 25 mins" },
+                { name: "TypeScript", percent: 24, text: "59 mins" },
+                { name: "Lua", percent: 23, text: "59 mins" },
+              ],
+              week_additions: 196,
+              week_deletions: 122,
+              ai_additions: 80,
+              ai_deletions: 82,
+            },
           })
         );
       }
