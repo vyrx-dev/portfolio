@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
-import { ExternalLink, Star, Github, Code } from "lucide-react";
+import { ExternalLink, Github, Code } from "lucide-react";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import Modal from "@/components/Modal";
+import StarCounter from "@/components/StarCounter";
 
 interface Project {
   name: string;
@@ -289,9 +290,8 @@ const ProjectImage = ({ project, alwaysPlay = false }: { project: Project; alway
             src={project.image}
             alt={project.name}
             onLoad={() => setImgLoaded(true)}
-            className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-500 ease-out ${
-              !imgLoaded ? "opacity-0" : shouldPlay && project.video ? "opacity-0" : "opacity-100"
-            }`}
+            className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-500 ease-out ${!imgLoaded ? "opacity-0" : shouldPlay && project.video ? "opacity-0" : "opacity-100"
+              }`}
           />
         )}
         {project.video && (
@@ -351,9 +351,7 @@ const ProjectCard = ({
     <div className="flex items-center gap-3 text-xs">
       <span className={project.color}>{project.lang}</span>
       {project.stars !== undefined && (
-        <span className="flex items-center gap-1 text-terminal-dim">
-          <Star className="w-3 h-3" /> {project.stars}
-        </span>
+        <StarCounter url={project.url} fallback={project.stars} className="text-terminal-dim" />
       )}
     </div>
   </button>
@@ -413,11 +411,10 @@ const Projects = () => {
               {i > 0 && <span className="text-border mx-1">/</span>}
               <button
                 onClick={() => setActiveFilter(f.id)}
-                className={`px-3 py-1 text-xs border rounded-sm transition-colors duration-150 ${
-                  activeFilter === f.id
+                className={`px-3 py-1 text-xs border rounded-sm transition-colors duration-150 ${activeFilter === f.id
                     ? "bg-card text-terminal border-terminal/30"
                     : "text-muted-foreground border-border hover:text-foreground"
-                }`}
+                  }`}
               >
                 {f.label}
               </button>
@@ -522,9 +519,11 @@ const Projects = () => {
                 {activeProject.lang}
               </span>
               {activeProject.stars !== undefined && (
-                <span className="flex items-center gap-1 text-terminal-dim">
-                  <Star className="w-3 h-3" /> {activeProject.stars}
-                </span>
+                <StarCounter 
+                  url={activeProject.url} 
+                  fallback={activeProject.stars} 
+                  className="opacity-80 whitespace-nowrap text-[11px]" 
+                />
               )}
             </div>
 

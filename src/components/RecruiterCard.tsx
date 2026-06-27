@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Github, FileText, Mail } from "lucide-react";
+import StarCounter from "@/components/StarCounter";
 
 interface RecruiterCardProps {
     onClose: () => void;
@@ -68,9 +69,12 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                                 <Github className="w-3 h-3 text-muted-foreground flex-shrink-0" />
                                 <span className="text-sm text-foreground group-hover:text-terminal transition-colors duration-150">symphony</span>
                                 <span className="text-xs text-muted-foreground">arch linux dotfiles</span>
-                                <span className="text-xs text-terminal-dim ml-auto">
-                                    ★ 505+
-                                </span>
+                                <StarCounter 
+                                    url="https://github.com/vyrx-dev/symphony" 
+                                    fallback="505+" 
+                                    icon="★" 
+                                    className="text-xs text-terminal-dim ml-auto" 
+                                />
                             </a>
                             <a
                                 href="https://github.com/vyrx-dev/toofan"
@@ -81,9 +85,12 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                                 <Github className="w-3 h-3 text-muted-foreground flex-shrink-0" />
                                 <span className="text-sm text-foreground group-hover:text-terminal transition-colors duration-150">toofan</span>
                                 <span className="text-xs text-muted-foreground">monkeytype for terminal</span>
-                                <span className="text-xs text-terminal-dim ml-auto">
-                                    ★ 260+
-                                </span>
+                                <StarCounter 
+                                    url="https://github.com/vyrx-dev/toofan" 
+                                    fallback="260+" 
+                                    icon="★" 
+                                    className="text-xs text-terminal-dim ml-auto" 
+                                />
                             </a>
                         </div>
                     </div>

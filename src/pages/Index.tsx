@@ -13,6 +13,7 @@ import Footer from "@/components/Footer";
 import { GitHubCalendar } from "react-github-calendar";
 import RecruiterCard from "@/components/RecruiterCard";
 import CodingStatus from "@/components/CodingStatus";
+import StarCounter from "@/components/StarCounter";
 
 // ── data ──
 
@@ -271,7 +272,7 @@ const Index = () => {
       {/* ═══════ HERO ═══════ */}
       <section className="min-h-[100dvh] md:min-h-0 w-full flex flex-col justify-center md:block px-4 sm:px-6 pt-20 md:pt-24 pb-16 relative">
         {/* open to work badge - absolute positioned in hero FOR MOBILE ONLY */}
-        <div 
+        <div
           onClick={() => setMobileBadgeRotated(!mobileBadgeRotated)}
           className={`md:hidden absolute top-24 right-8 ${mobileBadgeRotated ? "rotate-0" : "-rotate-[16deg]"} transition-transform duration-300 px-1 py-0.5 border border-terminal/50 rounded-sm bg-background z-20 select-none cursor-pointer`}
         >
@@ -296,7 +297,7 @@ const Index = () => {
               >
                 tl;dr
               </button>
-              
+
               <div
                 className="flex items-center justify-center px-3 h-[26px] text-[11px] font-medium tracking-wide border border-border rounded-[3px] text-foreground/80 bg-card/50 shadow-sm cursor-default"
                 title="current local time"
@@ -327,10 +328,10 @@ const Index = () => {
 
             <h1 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight leading-none">
               amit
-              <a 
-                href="https://www.google.com/search?q=who+is+vyrx-dev" 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href="https://www.google.com/search?q=who+is+vyrx-dev"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-terminal-dim font-normal text-base ml-2 hover:text-terminal transition-colors cursor-pointer"
                 title="google search vyrx-dev"
               >
@@ -517,9 +518,12 @@ const Index = () => {
                   {c.desc}
                 </p>
               </div>
-              <span className="text-xs text-terminal-dim flex-shrink-0">
-                ★ {c.stars}
-              </span>
+              <StarCounter 
+                url={c.url} 
+                fallback={c.stars} 
+                icon="★" 
+                className="text-xs text-terminal-dim flex-shrink-0" 
+              />
             </a>
           ))}
         </div>
@@ -598,7 +602,7 @@ const Index = () => {
         </p>
         <div className="p-6 border border-terminal-dim/20 rounded-lg">
           <p className="text-sm font-mono text-muted-foreground leading-relaxed">
-                        I don't believe in sticking to just one domain. I spend most of my time building mobile apps, but I'll also dive into writing lower-level systems or crafting terminal user interfaces. I want to understand things properly so the knowledge compounds across the stack. This turns out to be incredibly useful, having a broad understanding helps me build better, more resilient applications and push the quality of my mobile work even further.
+            I don't believe in sticking to just one domain. I spend most of my time building mobile apps, but I'll also dive into writing lower-level systems or crafting terminal user interfaces. I want to understand things properly so the knowledge compounds across the stack. This turns out to be incredibly useful, having a broad understanding helps me build better, more resilient applications and push the quality of my mobile work even further.
           </p>
         </div>
       </section>
