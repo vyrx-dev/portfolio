@@ -44,7 +44,7 @@ const DonutChart = ({ segments }: { segments: { percent: number }[] }) => {
       <circle cx="35" cy="35" r={r} fill="none" stroke="var(--color-border)" strokeWidth="6" />
       {segments.map((seg, i) => {
         const dashLen = Math.max(0, (seg.percent / 100) * C - GAP);
-        const offset = C * (1 - cumPct / 100);
+        const offset = -(cumPct / 100) * C;
         cumPct += seg.percent;
         return (
           <circle
