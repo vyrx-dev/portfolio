@@ -520,7 +520,6 @@ const Index = () => {
               </div>
               <StarCounter 
                 url={c.url} 
-                fallback={c.stars} 
                 icon="★" 
                 className="text-xs text-terminal-dim flex-shrink-0" 
               />

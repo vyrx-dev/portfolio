@@ -110,6 +110,13 @@ The coding status badge requires a WakaTime API key:
 3. Add `WAKATIME_API_KEY` to your Vercel project environment variables
 4. The badge hides itself automatically if no API key is configured
 
+### GitHub Stars
+
+Star counts for projects and contributions are fetched live on the client side using the `StarCounter` component. 
+- It uses the public unauthenticated GitHub REST API.
+- If it hits rate limits (60/hr/IP) or fails, it gracefully and silently falls back to the hardcoded `fallback` prop strings.
+- Never remove the hardcoded fallbacks in `Projects.tsx` or `Index.tsx`.
+
 ## Important Rules
 
 - Never add `meta keywords` tag — Google ignores it and it looks amateur

@@ -71,7 +71,6 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                                 <span className="text-xs text-muted-foreground">arch linux dotfiles</span>
                                 <StarCounter 
                                     url="https://github.com/vyrx-dev/symphony" 
-                                    fallback="505+" 
                                     icon="★" 
                                     className="text-xs text-terminal-dim ml-auto" 
                                 />
@@ -87,7 +86,6 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                                 <span className="text-xs text-muted-foreground">monkeytype for terminal</span>
                                 <StarCounter 
                                     url="https://github.com/vyrx-dev/toofan" 
-                                    fallback="260+" 
                                     icon="★" 
                                     className="text-xs text-terminal-dim ml-auto" 
                                 />

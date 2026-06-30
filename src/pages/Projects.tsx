@@ -350,8 +350,8 @@ const ProjectCard = ({
 
     <div className="flex items-center gap-3 text-xs">
       <span className={project.color}>{project.lang}</span>
-      {project.stars !== undefined && (
-        <StarCounter url={project.url} fallback={project.stars} className="text-terminal-dim" />
+      {project.url && project.url.includes("github.com") && (
+        <StarCounter url={project.url} className="text-terminal-dim" />
       )}
     </div>
   </button>
@@ -518,10 +518,9 @@ const Projects = () => {
               >
                 {activeProject.lang}
               </span>
-              {activeProject.stars !== undefined && (
+              {activeProject.url && activeProject.url.includes("github.com") && (
                 <StarCounter 
                   url={activeProject.url} 
-                  fallback={activeProject.stars} 
                   className="opacity-80 whitespace-nowrap text-[11px]" 
                 />
               )}
