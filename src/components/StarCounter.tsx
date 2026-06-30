@@ -11,7 +11,7 @@ const StarCounter = ({ url, className = "", icon = <Star className="w-3 h-3" /> 
   const [stars, setStars] = useState<number | null>(null);
 
   useEffect(() => {
-    const match = url.match(/github\.com\/([^/]+\/[^/]+)/);
+    const match = url.match(/github\.com\/([^/]+\/[^/]+?)(?:\.git)?\/?$/);
     if (!match) return;
 
     fetch(`https://api.github.com/repos/${match[1]}`)
