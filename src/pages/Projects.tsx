@@ -10,7 +10,6 @@ interface Project {
   name: string;
   desc: string;
   longDesc: string;
-  stars?: string;
   lang: string;
   color: string;
   url?: string;
@@ -28,7 +27,6 @@ const PROJECTS: Project[] = [
     name: "symphony",
     desc: "a setup i wish already existed",
     longDesc: "my arch linux environment, refined over 8 years of daily driving linux. It's a carefully crafted ecosystem of applications, scripts, and custom themes designed for smooth performance and aesthetics. includes a plug-and-play installation script that automatically handles daemons, services, and global settings.",
-    stars: "505+",
     lang: "Shell · Lua · CSS",
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/symphony",
@@ -49,10 +47,9 @@ const PROJECTS: Project[] = [
     name: "toofan",
     desc: "monkeytype for the terminal",
     longDesc: "a beautiful terminal typing practice tool built with Go. designed to look good enough to share screenshots on reddit or anywhere. you can switch between normal english words and code mode, which lets you practice typing actual code snippets across go, javascript, dart, lua, shell, and more.",
-    stars: "260+",
     lang: "Go",
     color: "text-terminal-aqua",
-    url: "https://github.com/vyrx-dev/toofan.git",
+    url: "https://github.com/vyrx-dev/toofan",
     image: "/projects/toofan/toofan-image.png",
     video: "/projects/toofan/toofan-video.mp4",
     tags: ["tui"],
@@ -106,7 +103,6 @@ const PROJECTS: Project[] = [
     name: "sloat",
     desc: "minimal float/bottom terminal plugin for neovim",
     longDesc: "minimal neovim plugin for toggleable float and bottom terminals. persists across buffers so you never lose your session.",
-    stars: "6",
     lang: "Lua",
     color: "text-terminal-aqua",
     url: "https://github.com/vyrx-dev/sloat",
@@ -126,7 +122,6 @@ const PROJECTS: Project[] = [
     name: "Self-Driving-Car",
     desc: "neural network car sim from scratch",
     longDesc: "A 2D car simulation where a neural network learns to drive. Built entirely in vanilla JS without dropping in external ML or physics libraries, a challenge I took to genuinely understand how these systems work under the hood.",
-    stars: "2",
     lang: "JavaScript",
     color: "text-terminal-yellow",
     url: "https://github.com/vyrx-dev/Self-Driving-Car",
@@ -177,7 +172,6 @@ const PROJECTS: Project[] = [
     name: "void.nvim",
     desc: "neovim colorscheme — void palette for late-night coding",
     longDesc: "a neovim colorscheme plugin built around the void color palette. dark, minimal, and explicitly designed to be easy on the eyes during late night coding sessions. listed officially on vimcolorschemes.com.",
-    stars: "4",
     lang: "Lua",
     color: "text-terminal-aqua",
     url: "https://github.com/vyrx-dev/void.nvim",
@@ -196,7 +190,6 @@ const PROJECTS: Project[] = [
     name: "rasoi",
     desc: "food delivery website",
     longDesc: "a fully responsive food-themed delivery website built purely with HTML, CSS, and vanilla JS. 'rasoi' means kitchen in hindi.",
-    stars: "2",
     lang: "HTML · CSS",
     color: "text-terminal-red",
     url: "https://github.com/vyrx-dev/rasoi",
@@ -229,7 +222,6 @@ const PROJECTS: Project[] = [
     name: "omarchy-void-theme",
     desc: "void theme for omarchy",
     longDesc: "a deep, vibrant dark theme with a touch of red, inspired by a dark void palette but distinct from typical dracula colors. currently the 5th most popular theme on omarchytheme.com and featured in the official manual.",
-    stars: "55+",
     lang: "CSS",
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/omarchy-void-theme",
@@ -243,7 +235,6 @@ const PROJECTS: Project[] = [
     name: "omarchy-aamis-theme",
     desc: "aamis theme for omarchy",
     longDesc: "a premium dark theme featuring a black gradient with yellow accents. currently the 3rd most popular omarchy theme. features comprehensive syntax highlighting support for neovim.",
-    stars: "67+",
     lang: "CSS",
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/omarchy-aamis-theme",
@@ -350,7 +341,8 @@ const ProjectCard = ({
 
     <div className="flex items-center gap-3 text-xs">
       <span className={project.color}>{project.lang}</span>
-      {project.url && project.url.includes("github.com") && (
+      {project.url && project.url.includes("github.com") && 
+       !project.url.includes("/blob/") && !project.url.includes("/tree/") && (
         <StarCounter url={project.url} className="text-terminal-dim" />
       )}
     </div>
@@ -518,7 +510,8 @@ const Projects = () => {
               >
                 {activeProject.lang}
               </span>
-              {activeProject.url && activeProject.url.includes("github.com") && (
+              {activeProject.url && activeProject.url.includes("github.com") &&
+               !activeProject.url.includes("/blob/") && !activeProject.url.includes("/tree/") && (
                 <StarCounter 
                   url={activeProject.url} 
                   className="opacity-80 whitespace-nowrap text-[11px]" 
