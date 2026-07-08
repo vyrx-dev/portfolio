@@ -34,7 +34,7 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                         <span className="text-terminal-dim font-normal text-sm">/ vyrx</span>
                     </h2>
                     <p className="text-xs text-muted-foreground mt-1">
-                        mobile developer · tui tools · linux
+                        mobile dev → backend · tui tools · linux
                     </p>
                 </div>
 
@@ -97,11 +97,11 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                     <div>
                         <p className="text-[10px] text-terminal-dim mb-1.5">learning</p>
                         <p className="text-xs text-foreground">
-                            flutter
+                            go
+                            <span className="text-terminal-dim mx-1">·</span>
+                            backend systems
                             <span className="text-terminal-dim mx-1">·</span>
                             cybersecurity
-                            <span className="text-terminal-dim mx-1">·</span>
-                            2d pixel art
                         </p>
                     </div>
 
@@ -109,9 +109,9 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                     <div>
                         <p className="text-[10px] text-terminal-dim mb-1.5">reading</p>
                         <p className="text-xs text-foreground leading-snug">
-                            maybe you should talk to someone
+                            designing data-intensive applications
                             <span className="text-terminal-dim mx-1">·</span>
-                            <span className="text-muted-foreground">lori gottlieb</span>
+                            <span className="text-muted-foreground">martin kleppmann</span>
                         </p>
                     </div>
                 </div>

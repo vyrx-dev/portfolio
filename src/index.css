@@ -37,6 +37,56 @@
   --radius-sm: calc(0.375rem - 4px);
 }
 
+/* ── blog-only reading themes ──
+   Scoped to a [data-reading-theme] wrapper (the blog list + post pages only),
+   so the rest of the site stays on the default dark terminal palette. Each is a
+   deliberate, comfortable reading palette rather than a random recolor. */
+[data-reading-theme="dark"] {
+  /* gruvbox dark — same as the site default */
+  --color-background: #0d0e0f;
+  --color-foreground: #d4be98;
+  --color-card: #131415;
+  --color-muted-foreground: #7c6f64;
+  --color-border: #252729;
+  --color-terminal: #b8c572;
+  --color-terminal-dim: #7a736a;
+}
+
+[data-reading-theme="paper"] {
+  /* gruvbox light — warm cream, easy on the eyes for long reads */
+  color-scheme: light;
+  --color-background: #fbf1c7;
+  --color-foreground: #3c3836;
+  --color-card: #f4e8be;
+  --color-muted-foreground: #6b5d52;
+  --color-border: #d5c4a1;
+  --color-terminal: #5e7034;
+  --color-terminal-dim: #8a7a64;
+}
+
+[data-reading-theme="sepia"] {
+  /* sepia — softer, warmer paper with a muted brown-orange accent */
+  color-scheme: light;
+  --color-background: #f4ecd8;
+  --color-foreground: #433422;
+  --color-card: #ece2c9;
+  --color-muted-foreground: #7d6f59;
+  --color-border: #e0d4b8;
+  --color-terminal: #9d5c26;
+  --color-terminal-dim: #a08a6a;
+}
+
+[data-reading-theme="nord"] {
+  /* nord — cool, low-glare dark that's gentle for night reading */
+  --color-background: #2e3440;
+  --color-foreground: #e5e9f0;
+  --color-card: #3b4252;
+  --color-muted-foreground: #9aa2b1;
+  --color-border: #434c5e;
+  --color-terminal: #a3be8c;
+  --color-terminal-dim: #7b8496;
+}
+
 @keyframes blink {
 
   0%,
@@ -59,59 +109,6 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-@keyframes ncmpcpp-bar {
-
-  0%,
-  100% {
-    transform: scaleY(0.3);
-    opacity: 0.5;
-  }
-
-  50% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-}
-
-.ncmpcpp-viz {
-  display: inline-flex;
-  gap: 1px;
-  align-items: flex-end;
-  height: 12px;
-}
-
-.ncmpcpp-bar {
-  width: 3px;
-  background: var(--color-terminal);
-  animation: ncmpcpp-bar 1s ease-in-out infinite;
-  transform-origin: bottom;
-}
-
-.ncmpcpp-bar:nth-child(1) {
-  height: 4px;
-  animation-delay: 0s;
-}
-
-.ncmpcpp-bar:nth-child(2) {
-  height: 7px;
-  animation-delay: 0.15s;
-}
-
-.ncmpcpp-bar:nth-child(3) {
-  height: 11px;
-  animation-delay: 0.3s;
-}
-
-.ncmpcpp-bar:nth-child(4) {
-  height: 6px;
-  animation-delay: 0.2s;
-}
-
-.ncmpcpp-bar:nth-child(5) {
-  height: 8px;
-  animation-delay: 0.35s;
 }
 
 @layer base {

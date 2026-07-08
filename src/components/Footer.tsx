@@ -1,40 +1,31 @@
-import { useState, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
-import CurrentlyPlaying from "./CurrentlyPlaying";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
-  const [visitors, setVisitors] = useState<number | null>(null);
-
-  useEffect(() => {
-    const isFirstVisit = !sessionStorage.getItem("vyrx_visited");
-    if (isFirstVisit) sessionStorage.setItem("vyrx_visited", "1");
-
-    fetch("/api/visitor-count", { method: isFirstVisit ? "POST" : "GET" })
-      .then((r) => r.json())
-      .then((d) => d.count != null && setVisitors(d.count))
-      .catch(() => {});
-  }, []);
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
     <footer className="mt-auto max-w-4xl mx-auto w-full px-6 pt-3 pb-4 border-t border-border/30">
-      <div className="flex items-center text-xs text-terminal-dim">
-        <span className="flex-shrink-0">vyrx &copy; {new Date().getFullYear()}</span>
+      <div className="flex items-center justify-between text-xs text-terminal-dim">
+        <span>vyrx &copy; {new Date().getFullYear()}</span>
 
-        {visitors !== null && (
-          <span className="flex items-center gap-1 flex-shrink-0 ml-2 sm:ml-3 text-muted-foreground">
-            <ArrowUp className="w-3 h-3" />
-            {visitors.toLocaleString()}
-          </span>
-        )}
-
-        <div className="flex-1 flex justify-end sm:justify-center ml-4 sm:ml-0">
-          <CurrentlyPlaying />
+        <div className="flex items-center gap-4">
+          <Link
+            to="/gear"
+            className="text-muted-foreground hover:text-terminal transition-colors duration-150"
+          >
+            gears
+          </Link>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            className="inline-flex items-center gap-1 text-muted-foreground hover:text-terminal transition-colors duration-150"
+          >
+            top
+            <ArrowUp className="w-3.5 h-3.5" />
+          </button>
         </div>
-
-        <span className="hidden sm:flex items-center gap-1 flex-shrink-0 ml-4 text-muted-foreground">
-          <kbd className="px-1 py-0.5 border border-border rounded text-[10px]">?</kbd>
-          <span className="text-[10px]">keybinds</span>
-        </span>
       </div>
     </footer>
   );

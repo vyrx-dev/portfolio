@@ -365,7 +365,7 @@ const Projects = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <NavBar />
 
-      <main className="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-20 pb-6 flex-1">
+      <main className="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-16 pb-6 flex-1">
         <Helmet>
           <title>Projects | vyrx</title>
           <meta
@@ -379,13 +379,25 @@ const Projects = () => {
           <meta property="og:image" content="https://vyrx.dev/og-image.png" />
         </Helmet>
 
-        {/* header */}
+        {/* filter pills + all repos on one line */}
         <h1 className="sr-only">projects</h1>
-        <div className="flex items-center justify-between flex-wrap gap-y-2 mb-6">
-          <p className="text-xs text-muted-foreground">
-            <span className="text-terminal mr-2">$</span>
-            ls ~/projects{activeFilter !== "all" ? `/${activeFilter}` : ""}
-          </p>
+        <div className="flex items-center justify-between gap-4 mb-8">
+          <div className="flex items-center gap-1">
+            {FILTERS.map((f, i) => (
+              <div key={f.id} className="flex items-center">
+                {i > 0 && <span className="text-border mx-1">/</span>}
+                <button
+                  onClick={() => setActiveFilter(f.id)}
+                  className={`px-3 py-1 text-xs border rounded-sm transition-colors duration-150 ${activeFilter === f.id
+                      ? "bg-card text-terminal border-terminal/30"
+                      : "text-muted-foreground border-border hover:text-foreground"
+                    }`}
+                >
+                  {f.label}
+                </button>
+              </div>
+            ))}
+          </div>
           <a
             href="https://github.com/vyrx-dev"
             target="_blank"
@@ -394,24 +406,6 @@ const Projects = () => {
           >
             <Github className="w-3.5 h-3.5" /> all repos
           </a>
-        </div>
-
-        {/* filter pills */}
-        <div className="flex items-center gap-1 mb-8">
-          {FILTERS.map((f, i) => (
-            <div key={f.id} className="flex items-center">
-              {i > 0 && <span className="text-border mx-1">/</span>}
-              <button
-                onClick={() => setActiveFilter(f.id)}
-                className={`px-3 py-1 text-xs border rounded-sm transition-colors duration-150 ${activeFilter === f.id
-                    ? "bg-card text-terminal border-terminal/30"
-                    : "text-muted-foreground border-border hover:text-foreground"
-                  }`}
-              >
-                {f.label}
-              </button>
-            </div>
-          ))}
         </div>
 
         <div className="animate-in fade-in duration-300">
