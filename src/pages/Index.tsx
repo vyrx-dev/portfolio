@@ -5,7 +5,6 @@ import {
   Mail,
   FileText,
   ExternalLink,
-  Briefcase,
 } from "lucide-react";
 import AsciiPortrait from "@/components/AsciiPortrait";
 import NavBar from "@/components/NavBar";
@@ -19,15 +18,14 @@ import StarCounter from "@/components/StarCounter";
 
 const STACK = [
   // primary
+  { name: "go", color: "text-terminal-aqua" },
   { name: "dart", color: "text-terminal-blue" },
   { name: "flutter", color: "text-terminal-blue" },
   { name: "riverpod", color: "text-terminal-blue" },
   { name: "javascript", color: "text-terminal-yellow" },
   { name: "lua", color: "text-terminal-purple" },
-  { name: "go", color: "text-terminal-aqua" },
   { name: "bash", color: "text-terminal" },
   // frameworks & platforms
-  { name: "node.js", color: "text-terminal" },
   { name: "firebase", color: "text-terminal-orange" },
   { name: "redis", color: "text-terminal-red" },
   { name: "vercel", color: "text-foreground" },
@@ -119,8 +117,8 @@ const CONTRIBUTIONS = [
 
 const EXPERIENCE = [
   {
-    role: "freelance — local vendor site",
-    desc: "built and deployed a responsive storefront for a local business, handling everything from product listings and client-side routing to making sure the layout held up cleanly across all screen sizes.",
+    role: "freelancing",
+    desc: "worked with a range of clients, building and shipping production projects across web and mobile.",
     color: "terminal" as const,
   },
   {
@@ -340,16 +338,16 @@ const Index = () => {
             </h1>
 
             <p className="text-muted-foreground text-sm mt-4 leading-relaxed max-w-lg">
-              I build mobile apps and terminal tools. Sometimes I build things
-              that shouldn't exist, and those are usually my favorites.
+              I'm a mobile developer transitioning into backend roles. Sometimes I
+              build things that shouldn't exist, and those end up being my favorites.
             </p>
 
-            {/* currently building */}
+            {/* currently */}
             <div className="mt-4 flex items-center">
               <span className="text-sm font-mono text-muted-foreground flex flex-wrap items-center">
                 <span className="text-terminal mr-2">▸</span>
-                building <a href="https://x.com/kalamapp" target="_blank" rel="noopener noreferrer" className="text-terminal-orange font-medium ml-1.5 mr-2 hover:text-terminal transition-colors">kalam</a>
-                <span className="text-muted-foreground/70">- note to self with voice memos</span>
+                building backend systems with
+                <span className="text-terminal-blue font-medium ml-1.5">go</span>
               </span>
             </div>
 
@@ -425,11 +423,6 @@ const Index = () => {
         ref={belowHeroRef}
         className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-6"
       >
-        <div className="flex items-center justify-between mb-4">
-          <p className="text-xs text-terminal-dim">
-            $ cat activity.log
-          </p>
-        </div>
         <div className="border border-border rounded-sm p-4 w-full flex justify-center overflow-x-auto sm:custom-scrollbar [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           <div className="flex-shrink-0">
             <GitHubCalendar
@@ -460,7 +453,6 @@ const Index = () => {
       <section className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-6">
         <div className="flex items-center gap-2 text-xs text-muted-foreground mb-6">
           <span className="text-terminal">$</span> cat experience.log
-          <Briefcase className="w-3 h-3 ml-auto" />
         </div>
         <div className="relative ml-3">
           {EXPERIENCE.map((exp, i) => {
@@ -495,7 +487,7 @@ const Index = () => {
       {/* ── contributions — external ── */}
       <section className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-6">
         <p className="text-xs text-muted-foreground mb-4">
-          <span className="text-terminal">$</span> gh contributions --external
+          <span className="text-terminal">$</span> cat contributions.md
         </p>
         <div className="space-y-2">
           {CONTRIBUTIONS.map((c) => (
@@ -597,11 +589,11 @@ const Index = () => {
       {/* ── why ── */}
       <section className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-6">
         <p className="text-xs text-muted-foreground mb-4">
-          <span className="text-terminal">$</span> cat why.md
+          <span className="text-terminal">$</span> cat why-hire-me.md
         </p>
         <div className="p-6 border border-terminal-dim/20 rounded-lg">
           <p className="text-sm font-mono text-muted-foreground leading-relaxed">
-            I don't believe in sticking to just one domain. I spend most of my time building mobile apps, but I'll also dive into writing lower-level systems or crafting terminal user interfaces. I want to understand things properly so the knowledge compounds across the stack. This turns out to be incredibly useful, having a broad understanding helps me build better, more resilient applications and push the quality of my mobile work even further.
+            I pick things up by going deep, not wide. When I commit to learning something I stick with it until I actually understand how it works, not just enough to copy-paste from docs. I'm not the fastest or the most experienced, but I close gaps quickly and I don't pretend to know things I haven't learned yet. What I'd bring to a team is someone who shows up consistently, asks good questions, and gets meaningfully better at things week over week.
           </p>
         </div>
       </section>

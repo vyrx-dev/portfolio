@@ -1,198 +1,53 @@
-import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { ExternalLink, Clock } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ExternalLink } from "lucide-react";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
-import Modal from "@/components/Modal";
-import TabSwitcher from "@/components/TabSwitcher";
-
-// ─── POST DATA ─────────────────────────────────────────────────
-interface Post {
-  title: string;
-  date: string;
-  tags: string[];
-  teaser: string;
-  summary: string;
-  url: string;
-  readTime: string;
-}
-
-const TECH: Post[] = [
-  {
-    title: "Stop treating your context window like a garbage disposal",
-    date: "2026-02-04",
-    tags: ["ai", "mcp", "software-engineering"],
-    readTime: "2 min",
-    teaser: "my weekly MCP cost dropped 75%. one architectural decision made the difference.",
-    summary:
-      "Every MCP session was loading all tool schemas upfront, regardless of whether the agent would use them. Thousands of tokens gone before the agent even starts working. I switched to lazy-loading, where a tool's schema only enters the context when the agent requests it, and added a relevance score to cycle out stale context. Weekly cost dropped from around 4000 to 1000 rupees with zero change in output quality.",
-    url: "https://medium.com/@amitwt/stop-treating-your-context-window-like-a-garbage-disposal-999171771878",
-  },
-  {
-    title: "I tried neovim for 6 months as a college student",
-    date: "2025-07-23",
-    tags: ["neovim", "productivity", "linux"],
-    readTime: "7 min",
-    teaser: "six months with neovim during college. here's what that actually looked like.",
-    summary: "VSCode was getting slow and I kept seeing devs navigate code without ever reaching for the mouse. So I switched to neovim in my second year and committed to it. The first week was miserable. By week three I had a functioning setup and the speed difference was obvious. Eventually I outgrew lazyvim and rewrote my entire config from scratch. Now every plugin and keybind is something I deliberately chose and understand. This post covers the full arc from that first painful week to where I am now.",
-    url: "https://medium.com/@amitwt/im-a-college-student-who-tried-neovim-for-6-months-here-s-what-actually-happened-c16342339536",
-  },
-];
-
-const THOUGHTS: Post[] = [
-  {
-    title: "Am i still normal?",
-    date: "2026-03-31",
-    tags: ["personal", "life"],
-    readTime: "3 min",
-    teaser: "since when did having the same tastes become a requirement to be seen as normal?",
-    summary: "I don't follow popular artists, quit Instagram a year ago, never been to a club. None of this is something I'm ashamed of, but I keep getting judged for it by close friends and family. Somewhere along the way, shared consumption became the price of admission to being \"normal.\" I'm not trying to catch up. I just wish they'd extend the same courtesy back.",
-    url: "https://medium.com/@amitwt/am-i-still-normal-737d3b565d06",
-  },
-];
-
-
-// ─── COMPONENT ─────────────────────────────────────────────────
-const BlogCard = ({
-  post,
-  onClick,
-}: {
-  post: Post;
-  onClick: () => void;
-}) => (
-  <button
-    onClick={onClick}
-    className="text-left p-4 border border-border rounded-sm hover:border-terminal/30 transition-all duration-150 group flex flex-col"
-  >
-    <div className="flex flex-wrap items-center gap-2 text-xs text-terminal-dim mb-2">
-      <time dateTime={post.date}>{post.date}</time>
-      <span className="text-border">|</span>
-      <span className="flex items-center gap-1">
-        <Clock className="w-3 h-3" />
-        {post.readTime}
-      </span>
-    </div>
-
-    <h2 className="text-sm font-medium text-foreground group-hover:text-terminal transition-colors duration-150 leading-snug mb-2">
-      {post.title}
-    </h2>
-    <p className="text-xs text-muted-foreground leading-relaxed">
-      {post.teaser}
-    </p>
-  </button>
-);
+import { POSTS } from "@/data/posts";
 
 const Blog = () => {
-  const [selected, setSelected] = useState<Post | null>(null);
-  const [activeTab, setActiveTab] = useState<"tech" | "thoughts">("tech");
-
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Helmet>
+        <title>Blog | vyrx</title>
+        <meta name="description" content="writing by Amit (vyrx) — go, linux, neovim, and building in public." />
+        <link rel="canonical" href="https://vyrx.dev/blog" />
+      </Helmet>
+
       <NavBar />
 
-      <main className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 pt-20 pb-8">
-        <Helmet>
-          <title>Blog | vyrx</title>
-          <meta name="description" content="writing by Amit (vyrx) — flutter, linux, neovim, and building in public." />
-          <link rel="canonical" href="https://vyrx.dev/blog" />
-          <meta property="og:title" content="Blog | vyrx" />
-          <meta property="og:description" content="flutter, linux, neovim, and building in public." />
-          <meta property="og:url" content="https://vyrx.dev/blog" />
-          <meta property="og:image" content="https://vyrx.dev/og-image.png" />
-        </Helmet>
+      <main className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 pt-16 pb-8">
+        <h1 className="sr-only">Blog</h1>
 
-        <h1 className="sr-only">blog</h1>
+        <ul className="flex flex-col divide-y divide-border/60">
+          {POSTS.map((post) => (
+            <li key={post.slug}>
+              <Link to={`/blog/${post.slug}`} className="group block py-5">
+                <time dateTime={post.date} className="text-xs text-terminal-dim">
+                  {post.date}
+                </time>
+                <h2 className="mt-1.5 text-sm font-medium text-foreground group-hover:text-terminal transition-colors duration-150">
+                  {post.title}
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
+                  {post.excerpt}
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-        <div className="flex items-center justify-between flex-wrap gap-y-2 mb-8">
-          <TabSwitcher
-            tabs={[
-              { id: "tech", label: "tech" },
-              { id: "thoughts", label: "thoughts" },
-            ]}
-            active={activeTab}
-            onChange={(id) => setActiveTab(id as "tech" | "thoughts")}
-            className=""
-          />
+        <div className="mt-8 pt-6 border-t border-border/40 flex justify-center">
           <a
             href="https://medium.com/@amitwt"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-150"
           >
-            <ExternalLink className="w-3.5 h-3.5" /> more on medium
+            more on medium <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
-
-        {activeTab === "tech" && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {TECH.map((post) => (
-              <BlogCard
-                key={post.title}
-                post={post}
-                onClick={() => setSelected(post)}
-              />
-            ))}
-          </div>
-        )}
-
-        {activeTab === "thoughts" && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {THOUGHTS.map((post) => (
-              <BlogCard
-                key={post.title}
-                post={post}
-                onClick={() => setSelected(post)}
-              />
-            ))}
-          </div>
-        )}
-
       </main>
-
-      <Modal open={!!selected} onClose={() => setSelected(null)} label={selected?.title}>
-        {selected && (
-          <div className="p-6">
-            <div className="flex items-center gap-2 text-xs text-terminal-dim mb-2">
-              <time dateTime={selected.date}>{selected.date}</time>
-              <span className="text-border">|</span>
-              <span className="flex items-center gap-1">
-                <Clock className="w-3 h-3" />
-                {selected.readTime}
-              </span>
-            </div>
-
-            <h2 className="text-lg font-semibold text-foreground mb-3">
-              {selected.title}
-            </h2>
-
-            <div className="flex flex-wrap gap-1.5 mb-4">
-              {selected.tags.map((t) => (
-                <span
-                  key={t}
-                  className="text-[10px] px-1.5 py-0.5 border border-border rounded-sm text-terminal-dim"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-
-            <p className="text-sm text-muted-foreground leading-relaxed mb-5">
-              {selected.summary}
-            </p>
-
-            {selected.url && (
-              <a
-                href={selected.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs border border-terminal/30 rounded-sm text-terminal hover:bg-terminal/10 transition-colors duration-150"
-              >
-                read on medium <ExternalLink className="w-3 h-3" />
-              </a>
-            )}
-          </div>
-        )}
-      </Modal>
 
       <Footer />
     </div>
