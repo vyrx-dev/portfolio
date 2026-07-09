@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ScrollToTop from "@/components/ScrollToTop";
 import Index from "@/pages/Index";
 import Projects from "@/pages/Projects";
 import Blog from "@/pages/Blog";
@@ -8,6 +9,7 @@ import NotFound from "@/pages/NotFound";
 
 const App = () => (
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/projects" element={<Projects />} />
