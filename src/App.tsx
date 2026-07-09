@@ -15,7 +15,7 @@ const App = () => (
         <Route path="/projects" element={<Projects />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
-        <Route path="/gear" element={<Gear />} />
+        <Route path="/gears" element={<Gear />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

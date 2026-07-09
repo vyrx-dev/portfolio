@@ -11,7 +11,7 @@ const Footer = () => {
 
         <div className="flex items-center gap-4">
           <Link
-            to="/gear"
+            to="/gears"
             className="text-muted-foreground hover:text-terminal transition-colors duration-150"
           >
             gears
