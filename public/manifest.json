@@ -1,12 +1,12 @@
 {
-  "name": "Amit (vyrx) — Mobile Dev & Open Source Contributor",
+  "name": "vyrx",
   "short_name": "vyrx",
-  "description": "flutter apps, TUI tools, neovim plugins. open source on arch linux.",
+  "description": "backend engineer. terminal tools and mobile apps. oss lover.",
   "id": "/",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#141617",
-  "theme_color": "#141617",
+  "background_color": "#0d0e0f",
+  "theme_color": "#0d0e0f",
   "scope": "/",
   "icons": [
     {
