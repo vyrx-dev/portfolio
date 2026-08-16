@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# generated at build time by scripts/generate-sitemap.mjs
+public/sitemap.xml
+
 # env files
 .env*
 
