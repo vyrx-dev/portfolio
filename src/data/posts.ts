@@ -4,7 +4,8 @@
 //   ---
 //   title: My post title
 //   date: 2026-06-01
-//   excerpt: One line shown in the blog list.
+//   excerpt: One line used for the meta description. (optional — falls back to the
+//            first ~150 chars of the post body)
 //   pinned: true                        (optional — keeps it at the top of the list)
 //   ---
 //
@@ -56,6 +57,24 @@ const firstImage = (md: string): string | undefined => {
   return m?.[1] || undefined;
 };
 
+// Derive a meta description from the post body: strip markdown syntax, collapse
+// whitespace, and cut at roughly 150 characters on a word boundary.
+const firstSentence = (md: string): string => {
+  const plain = md
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/!\[.*?\]\(.*?\)/g, "")
+    .replace(/\[([^\]]*)\]\(.*?\)/g, "$1")
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/[*_~>#]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!plain) return "";
+  if (plain.length <= 150) return plain;
+  const cut = plain.slice(0, 150);
+  const space = cut.lastIndexOf(" ");
+  return `${cut.slice(0, space === -1 ? 150 : space)}…`;
+};
+
 const files = import.meta.glob("../content/blog/*.md", {
   query: "?raw",
   import: "default",
@@ -70,7 +89,7 @@ export const POSTS: Post[] = Object.entries(files)
       slug,
       title: data.title ?? slug,
       date: data.date ?? "",
-      excerpt: data.excerpt ?? "",
+      excerpt: data.excerpt ?? firstSentence(body),
       readTime: data.readTime ?? readingTime(body),
       ogImage: data.ogImage || firstImage(body),
       pinned: data.pinned === "true",
