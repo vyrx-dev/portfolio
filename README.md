@@ -1,6 +1,6 @@
 # vyrx.dev
 
-Terminal-themed developer portfolio. React 19, TypeScript, Tailwind CSS v4, Vite 7. Uses a Gruvbox Material Dark colorscheme with vim-style keybinds.
+Terminal-themed developer portfolio. React 19, TypeScript, Tailwind CSS v4, Vite 7. Uses a Gruvbox Material Dark colorscheme.
 
 **Live:** [vyrx.dev](https://vyrx.dev)
 
@@ -15,49 +15,44 @@ Terminal-themed developer portfolio. React 19, TypeScript, Tailwind CSS v4, Vite
 ## Features
 
 - Animated ASCII portrait with interactive particle physics (canvas-based)
-- Vim-style keybinds (`?` for help, shortcuts for socials/resume/cal)
 - `tl;dr` recruiter summary card
 - GitHub activity calendar
-- Last.fm "currently playing" scrobble display
-- Blog with popup reader + Medium integration
-- Book suggestion system backed by Redis
+- Blog rendered from local markdown posts
+- Gears page (`/gears`) — desktop setup, tools, and screenshots
 - Contact form via Resend API (serverless edge functions)
-- SEO optimized (JSON-LD Person + project schemas, OG tags, Twitter cards, sitemap)
-- Visitor counter (session-aware, Redis-backed)
 - Live coding status via WakaTime (online/offline badge with project details popup)
+- SEO optimized (JSON-LD Person + project schemas, OG tags, Twitter cards, auto-generated sitemap)
+- PWA installable (manifest + icons)
 
 ## Development
 
 ```bash
 npm install
 npm run dev       # starts on :8080
-npm run build     # production build
+npm run build     # production build (also regenerates sitemap)
 npm run lint      # eslint
 ```
 
 ## Env
 
-Copy `.env.example` to `.env` and fill in:
+Server-side vars go in **Vercel dashboard → Settings → Environment Variables**:
 
 ```
-# client-side (bundled into app)
-VITE_LASTFM_API_KEY       # last.fm scrobbling display
-
-# server-side (set in Vercel dashboard, not prefixed with VITE_)
-RESEND_API_KEY            # contact form email
-ADMIN_SECRET              # book suggestion admin auth
-UPSTASH_REDIS_REST_URL    # redis for suggestions + visitor count
-UPSTASH_REDIS_REST_TOKEN  # redis auth token
-WAKATIME_API_KEY          # live coding status badge (from wakatime.com/api-key)
+RESEND_API_KEY       # contact form email
+WAKATIME_API_KEY     # live coding status badge (from wakatime.com/api-key)
 ```
+
+Both are optional — the features degrade silently if missing.
 
 ## Structure
 
 ```
 src/
-  pages/        Index (home), Projects, Blog, Personal, NotFound
-  components/   NavBar, Footer, AsciiPortrait, CurrentlyPlaying, CodingStatus, KeybindOverlay, RecruiterCard
-api/            Vercel serverless functions (send, suggest-book, get-suggestions, visitor-count, coding-status)
+  pages/        Index (home), Projects, Blog, BlogPost (post page), Gear, NotFound
+  components/   NavBar, Footer, AsciiPortrait, RecruiterCard, CodingStatus, StarCounter, Modal, Lightbox, Breadcrumbs, BlogThemePicker, ScrollToTop
+  content/blog/ markdown posts (<slug>.md with frontmatter)
+  data/         posts.ts (loads + parses blog frontmatter)
+api/            Vercel serverless functions (send, coding-status)
 dev/
   api-mock.ts   Local dev mock for all API endpoints
 public/
@@ -68,14 +63,14 @@ public/
   resume.pdf    Resume served at /resume.pdf
 ```
 
-To add/edit projects: `src/pages/Projects.tsx` → `PROJECTS` array.
-To add/edit blog posts: `src/pages/Blog.tsx` → `POSTS` array.
+- To add/edit projects: `src/pages/Projects.tsx` → `PROJECTS` array.
+- To add a blog post: drop a `<slug>.md` file into `src/content/blog/` with `title`, `date`, and `excerpt` frontmatter.
 
 ## Use as Template
 
 Fork this repo and make it yours:
 
-- **Customizing yourself?** See [`CUSTOMIZATION.md`](CUSTOMIZATION.md) — section-by-section guide for editing projects, blog, tl;dr card, SEO, deploying to Vercel, setting up Redis/Resend, and everything in between.
+- **Customizing yourself?** See [`CUSTOMIZATION.md`](CUSTOMIZATION.md) — section-by-section guide for editing projects, blog, tl;dr card, SEO, deploying to Vercel, setting up Resend/WakaTime, and everything in between.
 - **Using an AI coding assistant?** It will automatically read [`AGENTS.md`](AGENTS.md), ask for your info, and apply all the changes for you.
 
 ## License

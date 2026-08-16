@@ -28,7 +28,7 @@ npm run lint      # eslint check — must pass with 0 errors AND 0 warnings
 ## Architecture
 
 ```
-src/pages/       → full page components (Index, Projects, Blog, Personal, NotFound)
+src/pages/       → full page components (Index, Projects, Blog, BlogPost, Gear, NotFound)
 src/components/  → shared components (NavBar, Footer, AsciiPortrait, etc.)
 api/             → Vercel serverless edge functions
 dev/api-mock.ts  → local dev mock for all API endpoints
@@ -73,11 +73,11 @@ If a user has cloned or forked this repo and asks you to help them customize it,
 2. **Hero section** — `src/pages/Index.tsx` (name, subtitle, STACK array, SOCIALS array)
 3. **Projects** — `src/pages/Projects.tsx` (PROJECTS array), add images to `public/projects/<name>/`
 4. **tl;dr card** — `src/components/RecruiterCard.tsx` (all sections are hardcoded text)
-5. **Blog** — `src/pages/Blog.tsx` (POSTS array, or remove if no blog)
-6. **Personal** — `src/pages/Personal.tsx` (books, favorites, gear — or remove sections they don't need)
+5. **Blog** — add markdown files to `src/content/blog/` (`<slug>.md` with `title`, `date`, `excerpt` frontmatter), or remove the blog if none
+6. **Gears** — `src/pages/Gear.tsx` (CATEGORIES array, or remove the page if they don't want it)
 7. **Contributions** — `src/pages/Index.tsx` (CONTRIBUTIONS array — remove if none)
 8. **Experience** — `src/pages/Index.tsx` (EXPERIENCE array)
-9. **SEO** — Update `public/sitemap.xml` domain, `public/robots.txt` sitemap URL, `public/manifest.json`
+9. **SEO** — Update `public/robots.txt` sitemap URL and `scripts/generate-sitemap.mjs` domain, plus `public/manifest.json`
 10. **Assets** — Replace `public/og-image.png`, `public/avatar.png`, favicon in `public/icons/`, resume in `public/resume.pdf`
 
 If the user has fewer projects than the template, remove extras from the PROJECTS array — the grid layout handles any count automatically. Same for blog posts, contributions, and experience entries.
@@ -92,12 +92,8 @@ npm run lint     # must show 0 errors, 0 warnings
 
 ## API Endpoints
 
-All serverless functions are in `api/` and use Upstash Redis + Resend:
+All serverless functions are in `api/`:
 - `api/send.ts` — contact form (Resend email)
-- `api/suggest-book.ts` — submit book suggestion (Redis)
-- `api/get-suggestions.ts` — fetch suggestions (Redis)
-- `api/delete-suggestion.ts` — admin delete (Redis + auth)
-- `api/visitor-count.ts` — visitor counter (Redis)
 - `api/coding-status.ts` — live coding status via WakaTime API (shows online/offline, project, language, time coded today)
 
 Mock versions for local dev are in `dev/api-mock.ts`.

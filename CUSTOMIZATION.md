@@ -8,11 +8,11 @@ Quick reference for editing every section. Find the file, edit the data, done.
 
 | What | File | What to edit |
 |---|---|---|
-| Name & subtitle | `src/pages/Index.tsx` | Search for `amit` in the hero JSX (~line 270) |
-| Tech stack pills | `src/pages/Index.tsx` | `STACK` array (line 18) |
-| Social links | `src/pages/Index.tsx` | `SOCIALS` array (line 33) |
-| Open source contributions | `src/pages/Index.tsx` | `CONTRIBUTIONS` array (line 68) |
-| Work experience | `src/pages/Index.tsx` | `EXPERIENCE` array (line 96) |
+| Name & subtitle | `src/pages/Index.tsx` | Search for `amit` in the hero JSX (~line 326) |
+| Tech stack pills | `src/pages/Index.tsx` | `STACK` array (line 19) |
+| Social links | `src/pages/Index.tsx` | `SOCIALS` array (line 42) |
+| Open source contributions | `src/pages/Index.tsx` | `CONTRIBUTIONS` array (line 77) |
+| Work experience | `src/pages/Index.tsx` | `EXPERIENCE` array (line 117) |
 | "Open to Work" badge | `src/pages/Index.tsx` | Search for `OPEN TO WORK` — remove or toggle |
 | ASCII portrait | `src/components/AsciiPortrait.tsx` | The ASCII string data |
 | GitHub calendar username | `src/pages/Index.tsx` | Search for `vyrx-dev` in the calendar component |
@@ -26,16 +26,16 @@ Quick reference for editing every section. Find the file, edit the data, done.
 Everything is hardcoded for simplicity — just edit the text directly:
 
 - **Name & tagline** — lines 33–38
-- **Currently building** — line 47 (`frat — mobile chat app`)
+- **Currently building** — line 47 (`tarang — effects library for tui`)
 - **Notable projects** — lines 57–78 (links + descriptions)
-- **Learning** — line 86 (`flutter · cybersecurity`)
-- **Currently reading** — line 95 (update book title + author when you finish one)
+- **Learning** — line 100 (`backend system design`)
+- **Currently reading** — line 109 (update book title + author when you finish one)
 
 ---
 
 ## Projects
 
-**File:** `src/pages/Projects.tsx` → `PROJECTS` array (line 23)
+**File:** `src/pages/Projects.tsx` → `PROJECTS` array (line 25)
 
 Each project object:
 ```ts
@@ -58,36 +58,36 @@ Each project object:
 
 ## Blog Posts
 
-**File:** `src/pages/Blog.tsx` → `POSTS` array (line 18)
+**File:** `src/content/blog/<slug>.md`
 
-Each post:
-```ts
-{
-  title: "post title",
-  date: "2026-01-01",
-  tags: ["tag1", "tag2"],
-  readTime: "5 min",
-  teaser: "one-line hook shown on the card",
-  summary: "paragraph shown in the popup",
-  url: "https://medium.com/...",    // link to full post
-  comingSoon: true,                 // optional — greys out the card
-}
+Posts are markdown files — drop one in and it shows up automatically (loaded by `src/data/posts.ts`).
+
+Each post's frontmatter:
+```md
+---
+title: My post title
+date: 2026-06-01
+excerpt: One line used for the meta description. (optional — falls back to the
+         first ~150 chars of the post body)
+pinned: true                  # optional — keeps it at the top of the list
+---
+
+Markdown body here...
 ```
+
+**Images** go in `public/blog/` and are referenced from frontmatter or the body.
 
 ---
 
-## Personal Page
+## Gear Page
 
-**File:** `src/pages/Personal.tsx`
+**File:** `src/pages/Gear.tsx`
 
 | Section | What to edit |
 |---|---|
-| Books / reading list | `READING` array (line 31) — set `status: "reading"` for current book |
-| Favorites (music, food, etc.) | `FAVORITES` array (line 13) |
-| Desktop screenshots | images in `public/desktop/`, referenced in the component |
-| Launcher screenshots | images in `public/launchers/`, referenced in the component |
-| Gear list | hardcoded in the JSX, search for `gear` |
-| Timeline | hardcoded in the JSX, search for `timeline` |
+| Tools / setup | `CATEGORIES` array (line 16) — hardware, audio, core, cli, gui, browser extensions |
+| Desktop screenshots | `SCREENSHOTS` array (line 77) — images in `public/desktop/` |
+| Launcher screenshots | `LAUNCHERS` array (line 78) — images in `public/launchers/` |
 
 ---
 
@@ -104,7 +104,8 @@ What people see when you paste your link on Twitter, Discord, WhatsApp, etc.
 **Subpages:** edit the `<Helmet>` block inside each page file:
 - `src/pages/Projects.tsx`
 - `src/pages/Blog.tsx`
-- `src/pages/Personal.tsx`
+- `src/pages/BlogPost.tsx`
+- `src/pages/Gear.tsx`
 
 ---
 
@@ -114,16 +115,16 @@ What people see when you paste your link on Twitter, Discord, WhatsApp, etc.
 
 | Section | What it does |
 |---|---|
-| `Person` schema (line 36) | Google Knowledge Panel — name, socials, skills |
+| `Person` schema (line 42) | Google Knowledge Panel — name, socials, skills |
 | `sameAs` array | links Google shows as your social profiles |
 | `knowsAbout` array | skills Google associates with you |
-| `SoftwareSourceCode` schemas (line 82) | your projects appearing in Google AI Overview |
-| `WebSite` schema (line 68) | site-level info for search |
+| `SoftwareSourceCode` schemas (line 84) | your projects appearing in Google AI Overview |
+| `WebSite` schema (line 69) | site-level info for search |
 
 **Other SEO files:**
-- `public/sitemap.xml` — update `<lastmod>` dates when you deploy
 - `public/robots.txt` — usually no changes needed
 - `public/manifest.json` — PWA name and description
+- `public/sitemap.xml` — auto-generated at build time by `scripts/generate-sitemap.mjs`, don't edit by hand. It's gitignored and rebuilt on every `npm run build`/deploy (static pages have no `lastmod`, posts use their frontmatter date).
 
 ---
 
@@ -145,17 +146,12 @@ public/
 
 ## Environment Variables
 
-Copy `.env.example` → `.env`:
+Server-side vars go in **Vercel dashboard → Settings → Environment Variables**. All are optional — the features degrade silently if missing:
 
 ```
-VITE_LASTFM_API_KEY       # last.fm (client-side, bundled)
-RESEND_API_KEY            # contact form (server-side, Vercel)
-ADMIN_SECRET              # book suggestion admin (server-side)
-UPSTASH_REDIS_REST_URL    # redis (server-side)
-UPSTASH_REDIS_REST_TOKEN  # redis (server-side)
+RESEND_API_KEY       # contact form (server-side)
+WAKATIME_API_KEY     # live coding status badge (server-side, wakatime.com/api-key)
 ```
-
-Server-side vars go in **Vercel dashboard → Settings → Environment Variables**.
 
 ---
 
@@ -171,18 +167,7 @@ Everything you need to go from clone to live site.
 4. Deploy — your site is now live at `your-project.vercel.app`
 5. To add a custom domain: Settings → Domains → add your domain and follow DNS instructions
 
-### 2. Upstash Redis (Book Suggestions + Visitor Counter)
-
-The contact form book suggestions and visitor counter use Redis. Without these keys, the features silently degrade (no crash).
-
-1. Go to [console.upstash.com](https://console.upstash.com) → create a free account
-2. Create a new Redis database (free tier is fine)
-3. Copy the **REST URL** and **REST Token** from the database details page
-4. Add to Vercel: Settings → Environment Variables:
-   - `UPSTASH_REDIS_REST_URL` → the REST URL
-   - `UPSTASH_REDIS_REST_TOKEN` → the REST token
-
-### 3. Resend (Contact Form Emails)
+### 2. Resend (Contact Form Emails)
 
 The contact form sends emails through Resend's API.
 
@@ -193,26 +178,15 @@ The contact form sends emails through Resend's API.
 4. Update the recipient email in `api/send.ts` (search for the email address)
 5. **Optional:** verify your domain in Resend for better deliverability (Settings → Domains)
 
-### 4. Admin Secret (Book Suggestion Deletion)
+### 3. WakaTime (Live Coding Status)
 
-This protects the delete endpoint so only you can remove book suggestions.
+Shows your coding status badge on the homepage. Optional — the badge hides itself if no key is set.
 
-1. Pick any strong secret string (e.g. `openssl rand -hex 32`)
-2. Add to Vercel: Settings → Environment Variables:
-   - `ADMIN_SECRET` → your secret string
+1. Install the [WakaTime plugin](https://wakatime.com/neovim) for your editor
+2. Get your API key from [wakatime.com/api-key](https://wakatime.com/api-key)
+3. Add `WAKATIME_API_KEY` to your Vercel environment variables
 
-### 5. Last.fm (Currently Playing)
-
-Shows what you're listening to on the homepage. Optional — if missing, the section just won't appear.
-
-1. Go to [last.fm/api/account/create](https://www.last.fm/api/account/create) → create an API account
-2. Copy the API key
-3. Add to your `.env` file (this one is client-side):
-   - `VITE_LASTFM_API_KEY` → your API key
-4. Also add it in Vercel env vars so it works in production
-5. Update the Last.fm username in the component that fetches scrobbles (search for the current username)
-
-### 6. Google Search Console (Indexing & Sitemap)
+### 4. Google Search Console (Indexing & Sitemap)
 
 This tells Google your site exists and submits your sitemap for crawling.
 
@@ -222,7 +196,7 @@ This tells Google your site exists and submits your sitemap for crawling.
 4. Once verified: Sitemaps → submit `https://yourdomain.com/sitemap.xml`
 5. Google will start indexing your pages within a few days
 
-### 7. Update Domain References
+### 5. Update Domain References
 
 Search and replace these across the project:
 
@@ -236,8 +210,8 @@ Search and replace these across the project:
 
 Files that contain domain references:
 - `index.html` (canonical URL, OG URLs, JSON-LD)
-- `public/sitemap.xml` (all `<loc>` URLs)
 - `public/robots.txt` (sitemap URL)
+- `scripts/generate-sitemap.mjs` (domain used to build sitemap URLs)
 - `src/pages/Index.tsx` (social links, GitHub links)
 - `src/components/RecruiterCard.tsx` (project links)
 
@@ -258,8 +232,8 @@ To add a new page: create `src/pages/NewPage.tsx`, add a route in `App.tsx`, add
 | Feature | How to remove |
 |---|---|
 | Contact form | Delete `api/send.ts`, remove the form from `Index.tsx` |
-| Book suggestions | Delete `api/suggest-book.ts`, `api/get-suggestions.ts`, `api/delete-suggestion.ts` |
-| Visitor counter | Delete `api/visitor-count.ts`, remove counter from `Footer.tsx` |
-| Blog | Remove blog route from `App.tsx`, delete `src/pages/Blog.tsx`, remove nav link |
-| Currently playing | Remove the `CurrentlyPlaying` component from `Index.tsx` |
+| Blog | Remove blog route from `App.tsx`, delete `src/pages/Blog.tsx` + `src/pages/BlogPost.tsx`, remove nav link |
+| Gears page | Remove route from `App.tsx`, delete `src/pages/Gear.tsx`, remove nav link |
+| Live coding status | Remove the `CodingStatus` component from `Index.tsx` |
+| GitHub calendar | Remove the `GitHubCalendar` component + `react-github-calendar` dep from `Index.tsx` |
 | "Open to Work" badge | Search `OPEN TO WORK` in `Index.tsx` and delete those blocks |
