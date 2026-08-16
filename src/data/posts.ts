@@ -4,6 +4,7 @@
 //   ---
 //   title: My post title
 //   date: 2026-06-01
+//   tags: [neovim, linux]        (optional — drives the tech / off-topic filter)
 //   excerpt: One line used for the meta description. (optional — falls back to the
 //            first ~150 chars of the post body)
 //   pinned: true                        (optional — keeps it at the top of the list)
@@ -17,6 +18,7 @@ export type Post = {
   date: string;
   readTime: string;
   excerpt: string;
+  tags: string[];
   ogImage?: string;
   pinned: boolean;
   content: string;
@@ -25,11 +27,19 @@ export type Post = {
 type Frontmatter = {
   title?: string;
   date?: string;
+  tags?: string;
   excerpt?: string;
   readTime?: string;
   ogImage?: string;
   pinned?: string;
 };
+
+const parseTags = (raw: string): string[] =>
+  raw
+    .replace(/^\[|\]$/g, "")
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
 
 const parse = (raw: string): { data: Frontmatter; body: string } => {
   const match = /^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/.exec(raw);
@@ -91,6 +101,7 @@ export const POSTS: Post[] = Object.entries(files)
       date: data.date ?? "",
       excerpt: data.excerpt ?? firstSentence(body),
       readTime: data.readTime ?? readingTime(body),
+      tags: data.tags ? parseTags(data.tags) : [],
       ogImage: data.ogImage || firstImage(body),
       pinned: data.pinned === "true",
       content: body.trim(),
