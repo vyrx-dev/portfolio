@@ -31,48 +31,42 @@ const CATEGORIES: GearCategory[] = [
     { key: "music daemon", value: "mpd", url: "https://github.com/MusicPlayerDaemon/MPD" },
     { key: "music client", value: "rmpc", url: "https://rmpc.mierak.dev/" },
     { key: "equalizer", value: "easyeffects", url: "https://github.com/wwmm/easyeffects.git" },
-    { key: "online", value: "spotify (spicetify)", url: "https://open.spotify.com/user/r7n7kb5goi0nwnfhhwtr3j8sg" },
+    { key: "streaming (desktop)", value: "spotify (spicetify)", url: "https://open.spotify.com/user/r7n7kb5goi0nwnfhhwtr3j8sg" },
+    { key: "streaming (mobile)", value: "apple music", url: "https://music.apple.com/" },
   ]},
   { name: "core", items: [
-    { key: "os", value: "cachyos (arch)" },
-    { key: "wm", value: "niri | sway" },
-    { key: "terminal", value: "ghostty" },
+    { key: "operating system", value: "nixos", url: "https://nixos.org/" },
+    { key: "window manager", value: "sway | niri" },
+    { key: "terminal", value: "kitty", url: "https://sw.kovidgoyal.net/kitty/" },
     { key: "shell", value: "fish | starship" },
     { key: "font", value: "jetbrains mono nerd font" },
-    { key: "editor", value: "neovim "},
+    { key: "editor", value: "neovim", url: "https://neovim.io/" },
   ]},
   { name: "cli", items: [
     { key: "multiplexer", value: "tmux", url: "https://github.com/tmux/tmux" },
     { key: "fuzzy finder", value: "fzf", url: "https://github.com/junegunn/fzf" },
     { key: "git", value: "lazygit", url: "https://github.com/jesseduffield/lazygit" },
     { key: "system monitor", value: "btop", url: "https://github.com/aristocratos/btop" },
-    { key: "dotfiles manager", value: "stow", url: "https://github.com/aspiers/stow.git" },
     { key: "ai coding", value: "opencode", url:"https://opencode.ai/" },
     { key: "docker", value: "lazydocker", url: "https://github.com/jesseduffield/lazydocker" },
+    { key: "phone mirror", value: "scrcpy", url: "https://scrcpy.org/" },
   ]},
   { name: "gui", items: [
-    { key: "browser (primary)", value: "helium", url: "https://helium.computer/" },
-    { key: "browser (secondary)", value: "zen", url: "https://zen-browser.app/" },
+    { key: "browser", value: "brave", url: "https://brave.com/" },
     { key: "messaging", value: "vesktop (vencord)", url: "https://vesktop.dev/" },
-    { key: "email", value: "geary", url: "https://github.com/GNOME/geary" },
     { key: "games", value: "steam", url: "https://store.steampowered.com/" },
-    { key: "sway launcher", value: "fuzzel", url:"https://github.com/emersion/mako.git" },
-    { key: "niri launcher", value: "vicinae", url:"https://www.vicinae.com/" },
+    { key: "app launcher", value: "fuzzel", url: "https://codeberg.org/dnkl/fuzzel" },
     { key: "notifications", value: "mako", url:"https://github.com/emersion/mako.git"},
     { key: "notes", value: "obsidian", url: "https://obsidian.md/" },
     { key: "file manager", value: "thunar", url:"https://gitlab.xfce.org/xfce/thunar" },
     { key: "flash cards", value: "anki", url: "https://ankiweb.net/" },
-    { key: "office", value: "libreoffice", url: "https://www.libreoffice.org/" },
-    { key: "phone mirror", value: "scrcpy", url: "https://scrcpy.org/" },
     { key: "file sharing", value: "localsend", url: "https://localsend.org/" },
     { key: "screen recording", value: "obs", url: "https://obsproject.com/" },
-    { key: "login manager", value: "ly", url:"https://github.com/fairyglade/ly.git" },
-    { key: "sway bar", value: "waybar",url:"https://github.com/Alexays/Waybar.git" },
-    { key: "niri shell", value: "noctalia", url:"https://noctalia.dev/" },
+    { key: "login manager", value: "tuigreetd", url: "https://github.com/apognu/tuigreet" },
+    { key: "bar", value: "waybar", url:"https://github.com/Alexays/Waybar.git" },
   ]},
   { name: "browser extensions", items: [
     { key: "password manager", value: "bitwarden", url: "https://chromewebstore.google.com/detail/bitwarden-password-manage/nngceckbapebfimnlniiiahkandclblb" },
-    { key: "add blocker", value: "ublock origin", url: "https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/" },
     { key: "reader", value: "dark reader", url: "https://chromewebstore.google.com/detail/dark-reader/eimadpbcbfnmbkopoojfekhnkhdbieeh" },
     { key: "clipper", value: "obsidian web clipper", url: "https://chromewebstore.google.com/detail/obsidian-web-clipper/cnjifjpddelmedmihgijeibhnjfabmlf" },
     { key: "navigation", value: "vimium", url: "https://chromewebstore.google.com/detail/vimium/dbepggeogbaibhgnhhndojpepiihcmeb" },
@@ -80,7 +74,7 @@ const CATEGORIES: GearCategory[] = [
   ]},
 ];
 
-const SCREENSHOTS = ["/desktop/desktop-1.jpg", "/desktop/desktop-2.jpg", "/desktop/desktop-3.jpg"];
+const SCREENSHOTS = ["/desktop/desktop-1.png", "/desktop/desktop-2.png", "/desktop/desktop-3.png"];
 const LAUNCHERS = [
   { name: "Nothing Launcher", image: "/launchers/nothing.png" },
   { name: "Olauncher", image: "/launchers/olauncher.png" },
@@ -99,7 +93,6 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
 
 // ─── COMPONENT ─────────────────────────────────────────────────
 const Gear = () => {
-  const [showFetch, setShowFetch] = useState(false);
   const [screenshotIdx, setScreenshotIdx] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [showLaunchers, setShowLaunchers] = useState(false);
@@ -197,61 +190,9 @@ const Gear = () => {
           </div>
         </div>
 
-        {/* ── FASTFETCH STYLE HEADER ── */}
-        <div className={showFetch ? "mb-10" : "mb-2"}>
-          <button
-            onClick={() => setShowFetch(!showFetch)}
-            className={`flex items-center gap-2 text-xs text-terminal-dim hover:text-terminal transition-colors duration-150 ${showFetch ? "mb-4" : "mb-0"}`}
-          >
-            <span className="text-terminal">❯_</span>
-            <span>$ {showFetch ? "exit" : "fastfetch"}</span>
-          </button>
-
-          {showFetch && (
-            <div className="flex flex-col sm:flex-row gap-6 p-5 border border-border bg-transparent animate-in fade-in duration-300">
-              <div className="w-[120px] h-[120px] flex-shrink-0 mx-auto sm:mx-0 flex items-center justify-center">
-                <pre className="text-terminal font-bold text-[10px] leading-tight select-none">
-{`       /\\
-      /  \\
-     /    \\
-    /      \\
-   /   ,,   \\
-  /   |  |   \\
- /_-''    ''-_\\`}
-                </pre>
-              </div>
-              <div className="flex-1 text-[11px] space-y-2">
-                <div className="flex items-center gap-1 pb-1 border-b border-border/50 mb-2">
-                  <span className="font-bold text-terminal-aqua">amit</span>
-                  <span className="text-muted-foreground">@</span>
-                  <span className="font-bold text-terminal-orange">vyrx</span>
-                </div>
-                {CATEGORIES.find(c => c.name === "core")?.items.slice(0, 8).map(item => (
-                  <div key={item.key} className="flex">
-                    <span className="text-terminal-blue font-medium w-24 flex-shrink-0">{item.key}</span>
-                    <span className="text-foreground">{item.value}</span>
-                  </div>
-                ))}
-                <div className="flex gap-1.5 mt-3 pt-2">
-                  {[...Array(7)].map((_, i) => (
-                    <span key={i} className={`w-3 h-3 rounded-full ${
-                      i === 0 ? "bg-terminal-red" :
-                      i === 1 ? "bg-terminal-orange" :
-                      i === 2 ? "bg-terminal-yellow" :
-                      i === 3 ? "bg-terminal-aqua" :
-                      i === 4 ? "bg-terminal-blue" :
-                      i === 5 ? "bg-terminal-purple" :
-                      "bg-terminal"
-                    }`} />
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-
+{/* ── GEAR CATEGORIES ── */}
         <div className="flex flex-col gap-12 mt-10 max-w-4xl">
-          {CATEGORIES.filter(c => c.name !== "core").map((category) => {
+          {CATEGORIES.map((category) => {
             const style = CATEGORY_STYLES[category.name];
             const Icon = style?.icon ?? Monitor;
             const colorClass = style?.color ?? "text-terminal-dim";
