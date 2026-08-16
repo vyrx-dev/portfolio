@@ -342,8 +342,9 @@ const Index = () => {
 
             {/* currently */}
             <div className="mt-4 flex flex-col gap-1.5">
-              <span className="text-sm font-mono flex flex-wrap items-center">
+              <p className="text-sm font-mono text-muted-foreground">
                 <span className="text-terminal mr-2">▸</span>
+                building{" "}
                 <a
                   href="https://github.com/vyrx-dev/tarang.git"
                   target="_blank"
@@ -352,9 +353,8 @@ const Index = () => {
                 >
                   tarang
                 </a>
-                <span className="text-muted-foreground ml-1.5">·</span>
-                <span className="text-muted-foreground ml-1.5">effects library for tui</span>
-              </span>
+                {` — effects library for tui`}
+              </p>
             </div>
 
             {/* stack */}
@@ -531,7 +531,7 @@ const Index = () => {
         <p className="text-xs text-muted-foreground mb-4">
           <span className="text-terminal">$</span> cat why-hire-me.md
         </p>
-        <div className="p-6 border border-terminal-dim/20 rounded-lg space-y-4">
+        <div className="p-6 border border-terminal-dim/20 rounded-sm space-y-4">
           <p className="text-sm font-mono text-muted-foreground leading-relaxed">
             I taught myself to code. I read the source, not summaries. I test edge cases. I break my own work before you ever see it.
           </p>

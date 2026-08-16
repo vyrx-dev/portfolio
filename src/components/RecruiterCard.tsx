@@ -42,19 +42,19 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                     {/* building */}
                     <div>
                         <p className="text-[10px] text-terminal-dim mb-1.5">building</p>
-                        <div className="flex items-center flex-wrap gap-x-2 gap-y-1">
-                            <span className="text-terminal text-xs">▸</span>
+                        <p className="text-xs text-foreground">
+                            <span className="text-terminal">▸ </span>
                             <a
                                 href="https://github.com/vyrx-dev/tarang.git"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-sm text-terminal-yellow font-semibold hover:text-terminal transition-colors cursor-pointer"
+                                className="text-foreground hover:text-terminal transition-colors cursor-pointer"
                             >
                                 tarang
                             </a>
-                            <span className="text-[10px] text-muted-foreground/50">(tui)</span>
-                            <span className="text-xs text-muted-foreground/60">- effects library for tui</span>
-                        </div>
+                            <span className="text-muted-foreground/50"> (tui)</span>
+                            <span className="text-muted-foreground/60"> — effects library for tui</span>
+                        </p>
                     </div>
 
                     {/* notable projects */}
