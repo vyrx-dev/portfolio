@@ -34,7 +34,7 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                         <span className="text-terminal-dim font-normal text-sm">/ vyrx</span>
                     </h2>
                     <p className="text-xs text-muted-foreground mt-1">
-                        backend engineer · terminal tools · mobile apps · linux
+                        backend engineer · terminal tools · mobile apps
                     </p>
                 </div>
 
@@ -69,7 +69,7 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                             >
                                 <Github className="w-3 h-3 text-muted-foreground flex-shrink-0" />
                                 <span className="text-sm text-foreground group-hover:text-terminal transition-colors duration-150">symphony</span>
-                                <span className="text-xs text-muted-foreground">nix config</span>
+                                <span className="text-xs text-muted-foreground">a setup i wish already existed</span>
                                 <StarCounter 
                                     url="https://github.com/vyrx-dev/symphony" 
                                     icon="★" 
