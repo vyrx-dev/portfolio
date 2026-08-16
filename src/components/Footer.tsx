@@ -1,5 +1,4 @@
 import { ArrowUp } from "lucide-react";
-import { Link } from "react-router-dom";
 
 const Footer = () => {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
@@ -10,12 +9,6 @@ const Footer = () => {
         <span>vyrx &copy; {new Date().getFullYear()}</span>
 
         <div className="flex items-center gap-4">
-          <Link
-            to="/gears"
-            className="text-muted-foreground hover:text-terminal transition-colors duration-150"
-          >
-            gears
-          </Link>
           <button
             type="button"
             onClick={scrollToTop}

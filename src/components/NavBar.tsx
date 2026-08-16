@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 const NAV = [
   { to: "/projects", label: "projects" },
   { to: "/blog", label: "blog" },
+  { to: "/gears", label: "gears" },
 ] as const;
 
 const NavBar = () => {
