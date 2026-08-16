@@ -5,7 +5,6 @@
 //   title: My post title
 //   date: 2026-06-01
 //   excerpt: One line shown in the blog list.
-//   mediumUrl: https://medium.com/...   (optional — adds a "Read on Medium" link)
 //   pinned: true                        (optional — keeps it at the top of the list)
 //   ---
 //
@@ -17,7 +16,6 @@ export type Post = {
   date: string;
   readTime: string;
   excerpt: string;
-  mediumUrl?: string;
   ogImage?: string;
   pinned: boolean;
   content: string;
@@ -28,7 +26,6 @@ type Frontmatter = {
   date?: string;
   excerpt?: string;
   readTime?: string;
-  mediumUrl?: string;
   ogImage?: string;
   pinned?: string;
 };
@@ -75,7 +72,6 @@ export const POSTS: Post[] = Object.entries(files)
       date: data.date ?? "",
       excerpt: data.excerpt ?? "",
       readTime: data.readTime ?? readingTime(body),
-      mediumUrl: data.mediumUrl || undefined,
       ogImage: data.ogImage || firstImage(body),
       pinned: data.pinned === "true",
       content: body.trim(),

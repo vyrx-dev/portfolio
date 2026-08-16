@@ -3,8 +3,8 @@ title: Am i still normal?
 date: 2026-03-31
 tags: [personal, life]
 readTime: 4 min
+
 excerpt: since when did having the same tastes become a requirement to be seen as normal?
-mediumUrl: https://medium.com/@amitwt/am-i-still-normal-737d3b565d06
 ---
 
 ![am i still normal?](/blog/am-i-still-normal.webp)

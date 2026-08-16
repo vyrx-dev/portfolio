@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useParams } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Components } from "react-markdown";
@@ -311,19 +310,6 @@ const BlogPost = () => {
               {post.content}
             </ReactMarkdown>
           </div>
-
-          {post.mediumUrl && (
-            <div className="mt-10 pt-6 border-t border-border/60">
-              <a
-                href={post.mediumUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-terminal hover:underline underline-offset-4"
-              >
-                Read on Medium <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          )}
         </article>
       </main>
 

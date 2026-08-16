@@ -3,8 +3,8 @@ title: Stop treating your context window like a garbage disposal
 date: 2026-02-04
 tags: [ai, mcp, software-engineering]
 readTime: 5 min
+
 excerpt: my weekly MCP cost dropped 75%. one architectural decision made the difference.
-mediumUrl: https://medium.com/@amitwt/stop-treating-your-context-window-like-a-garbage-disposal-999171771878
 ---
 
 ![context window](/blog/context-window.webp)

@@ -1,6 +1,5 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { ExternalLink } from "lucide-react";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { POSTS } from "@/data/posts";
@@ -22,31 +21,17 @@ const Blog = () => {
         <ul className="flex flex-col divide-y divide-border/60">
           {POSTS.map((post) => (
             <li key={post.slug}>
-              <Link to={`/blog/${post.slug}`} className="group block py-5">
-                <time dateTime={post.date} className="text-xs text-terminal-dim">
+              <Link to={`/blog/${post.slug}`} className="group flex items-baseline gap-3 py-4">
+                <time dateTime={post.date} className="text-xs text-terminal-dim tabular-nums shrink-0">
                   {post.date}
                 </time>
-                <h2 className="mt-1.5 text-sm font-medium text-foreground group-hover:text-terminal transition-colors duration-150">
+                <span className="text-sm font-medium text-foreground group-hover:text-terminal transition-colors duration-150 truncate">
                   {post.title}
-                </h2>
-                <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                  {post.excerpt}
-                </p>
+                </span>
               </Link>
             </li>
           ))}
         </ul>
-
-        <div className="mt-8 pt-6 border-t border-border/40 flex justify-center">
-          <a
-            href="https://medium.com/@amitwt"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-150"
-          >
-            more on medium <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        </div>
       </main>
 
       <Footer />

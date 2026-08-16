@@ -238,7 +238,6 @@ Files that contain domain references:
 - `index.html` (canonical URL, OG URLs, JSON-LD)
 - `public/sitemap.xml` (all `<loc>` URLs)
 - `public/robots.txt` (sitemap URL)
-- `src/pages/Blog.tsx` (Medium link)
 - `src/pages/Index.tsx` (social links, GitHub links)
 - `src/components/RecruiterCard.tsx` (project links)
 
