@@ -34,7 +34,6 @@ const STACK = [
   { name: "neovim", color: "text-terminal" },
   { name: "docker", color: "text-terminal-aqua" },
   { name: "git", color: "text-terminal-orange" },
-  { name: "postman", color: "text-terminal-orange" },
   { name: "bruno", color: "text-terminal-yellow" },
   { name: "linux", color: "text-terminal-blue" },
   { name: "obsidian", color: "text-terminal-purple" },
@@ -118,17 +117,17 @@ const CONTRIBUTIONS = [
 const EXPERIENCE = [
   {
     role: "freelancing",
-    desc: "worked with a range of clients, building and shipping production projects across web and mobile.",
+    desc: "worked with a range of clients, building and shipping projects across web and mobile.",
     color: "terminal" as const,
   },
   {
     role: "workshop lead — linux & git",
-    desc: "taught practical linux and git sessions entirely through the cli, walking students through disk partitioning, file permissions, ssh workflows, bash scripting, branching strategies, systemd service management, user and group administration and merge conflict resolution and rebasing workflows.",
+    desc: "taught a linux and git workshop. covered disk partitioning, file permissions, ssh, bash scripting, and git fundamentals like branching and resolving merge conflicts.",
     color: "terminal-aqua" as const,
   },
   {
     role: "maintainer — lineageOS (lancelot)",
-    desc: "compiled and maintained stable lineageos builds for the redmi 9 / poco m2, working directly with device trees, kernel configurations, and proprietary vendor blobs to produce reliable releases for the community.",
+    desc: "compiled and maintained stable lineageos builds for the redmi 9 and poco m2. worked with device trees, kernel configurations, and proprietary vendor blobs to ship reliable releases for the community.",
     color: "terminal-yellow" as const,
   },
 ];
@@ -338,16 +337,23 @@ const Index = () => {
             </h1>
 
             <p className="text-muted-foreground text-sm mt-4 leading-relaxed max-w-lg">
-              I'm a mobile developer transitioning into backend roles. Sometimes I
-              build things that shouldn't exist, and those end up being my favorites.
+              I'm a backend engineer who also loves building terminal tools and mobile apps.
             </p>
 
             {/* currently */}
-            <div className="mt-4 flex items-center">
-              <span className="text-sm font-mono text-muted-foreground flex flex-wrap items-center">
+            <div className="mt-4 flex flex-col gap-1.5">
+              <span className="text-sm font-mono flex flex-wrap items-center">
                 <span className="text-terminal mr-2">▸</span>
-                building backend systems with
-                <span className="text-terminal-blue font-medium ml-1.5">go</span>
+                <a
+                  href="https://github.com/vyrx-dev/tarang.git"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-terminal-yellow font-semibold hover:text-terminal transition-colors cursor-pointer"
+                >
+                  tarang
+                </a>
+                <span className="text-muted-foreground ml-1.5">·</span>
+                <span className="text-muted-foreground ml-1.5">effects library for tui</span>
               </span>
             </div>
 
@@ -520,6 +526,27 @@ const Index = () => {
         </div>
       </section>
 
+      {/* ── why ── */}
+      <section className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-6">
+        <p className="text-xs text-muted-foreground mb-4">
+          <span className="text-terminal">$</span> cat why-hire-me.md
+        </p>
+        <div className="p-6 border border-terminal-dim/20 rounded-lg space-y-4">
+          <p className="text-sm font-mono text-muted-foreground leading-relaxed">
+            I taught myself to code. I read the source, not summaries. I test edge cases. I break my own work before you ever see it.
+          </p>
+          <p className="text-sm font-mono text-muted-foreground leading-relaxed">
+            That's what you'd be hiring. I'm not the fastest or the most experienced, but I catch up quick and I'll tell you when I don't know something.
+          </p>
+          <p className="text-sm font-mono text-muted-foreground leading-relaxed">
+            What I'd bring to a team is someone who shows up, asks when they're stuck, and gets a little better every week.
+          </p>
+          <p className="text-sm font-mono text-muted-foreground leading-relaxed">
+            And I'm fun to be around.
+          </p>
+        </div>
+      </section>
+
       {/* ── hire me — TUI email compose ── */}
       <section id="hire" className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-6">
         <p className="text-xs text-muted-foreground mb-6">
@@ -582,19 +609,6 @@ const Index = () => {
               </button>
             </div>
           </div>
-        </div>
-      </section>
-
-
-      {/* ── why ── */}
-      <section className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-6">
-        <p className="text-xs text-muted-foreground mb-4">
-          <span className="text-terminal">$</span> cat why-hire-me.md
-        </p>
-        <div className="p-6 border border-terminal-dim/20 rounded-lg">
-          <p className="text-sm font-mono text-muted-foreground leading-relaxed">
-            I pick things up by going deep, not wide. When I commit to learning something I stick with it until I actually understand how it works, not just enough to copy-paste from docs. I'm not the fastest or the most experienced, but I close gaps quickly and I don't pretend to know things I haven't learned yet. What I'd bring to a team is someone who shows up consistently, asks good questions, and gets meaningfully better at things week over week.
-          </p>
         </div>
       </section>
 

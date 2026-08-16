@@ -34,7 +34,7 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                         <span className="text-terminal-dim font-normal text-sm">/ vyrx</span>
                     </h2>
                     <p className="text-xs text-muted-foreground mt-1">
-                        mobile dev → backend · tui tools · linux
+                        backend engineer · terminal tools · mobile apps · linux
                     </p>
                 </div>
 
@@ -44,15 +44,16 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                         <p className="text-[10px] text-terminal-dim mb-1.5">building</p>
                         <div className="flex items-center flex-wrap gap-x-2 gap-y-1">
                             <span className="text-terminal text-xs">▸</span>
-                            <span className="text-sm text-foreground">ooly</span>
-                            <span className="text-[10px] text-muted-foreground/50">(app)</span>
-                            <span className="text-xs text-muted-foreground/60">- journal for your readings</span>
-                        </div>
-                        <div className="flex items-center flex-wrap gap-x-2 gap-y-1 mt-1.5">
-                            <span className="text-terminal text-xs">▸</span>
-                            <span className="text-sm text-foreground">kalam</span>
-                            <span className="text-[10px] text-muted-foreground/50">(app)</span>
-                            <span className="text-xs text-muted-foreground/60">- note to self app with tasks</span>
+                            <a
+                                href="https://github.com/vyrx-dev/tarang.git"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-sm text-terminal-yellow font-semibold hover:text-terminal transition-colors cursor-pointer"
+                            >
+                                tarang
+                            </a>
+                            <span className="text-[10px] text-muted-foreground/50">(tui)</span>
+                            <span className="text-xs text-muted-foreground/60">- effects library for tui</span>
                         </div>
                     </div>
 
@@ -68,7 +69,7 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                             >
                                 <Github className="w-3 h-3 text-muted-foreground flex-shrink-0" />
                                 <span className="text-sm text-foreground group-hover:text-terminal transition-colors duration-150">symphony</span>
-                                <span className="text-xs text-muted-foreground">arch linux dotfiles</span>
+                                <span className="text-xs text-muted-foreground">nix config</span>
                                 <StarCounter 
                                     url="https://github.com/vyrx-dev/symphony" 
                                     icon="★" 
@@ -97,11 +98,7 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                     <div>
                         <p className="text-[10px] text-terminal-dim mb-1.5">learning</p>
                         <p className="text-xs text-foreground">
-                            go
-                            <span className="text-terminal-dim mx-1">·</span>
-                            backend systems
-                            <span className="text-terminal-dim mx-1">·</span>
-                            cybersecurity
+                            backend system design
                         </p>
                     </div>
 
