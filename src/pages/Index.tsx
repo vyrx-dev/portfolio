@@ -536,10 +536,7 @@ const Index = () => {
             I taught myself to code. I read the source, not summaries. I test edge cases. I break my own work before you ever see it.
           </p>
           <p className="text-sm font-mono text-muted-foreground leading-relaxed">
-            That's what you'd be hiring. I'm not the fastest or the most experienced, but I catch up quick and I'll tell you when I don't know something.
-          </p>
-          <p className="text-sm font-mono text-muted-foreground leading-relaxed">
-            What I'd bring to a team is someone who shows up, asks when they're stuck, and gets a little better every week.
+            That's what you'd be hiring. I'm not the fastest or the most experienced, but I catch up quick and I'll tell you when I don't know something. What I'd bring to a team is someone who shows up, asks when they're stuck, and gets a little better every week.
           </p>
           <p className="text-sm font-mono text-muted-foreground leading-relaxed">
             And I'm fun to be around.
