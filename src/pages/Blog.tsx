@@ -36,22 +36,35 @@ const Blog = () => {
       <main className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 pt-16 pb-8">
         <h1 className="sr-only">Blog</h1>
 
-        {/* filter pills */}
-        <div className="flex items-center gap-1 mb-8">
-          {FILTERS.map((f, i) => (
-            <div key={f.id} className="flex items-center">
-              {i > 0 && <span className="text-border mx-1">/</span>}
-              <button
-                onClick={() => setActiveFilter(f.id)}
-                className={`px-3 py-1 text-xs border rounded-sm transition-colors duration-150 ${activeFilter === f.id
-                    ? "bg-card text-terminal border-terminal/30"
-                    : "text-muted-foreground border-border hover:text-foreground"
-                  }`}
-              >
-                {f.label}
-              </button>
-            </div>
-          ))}
+        {/* filter tabs */}
+        <div className="flex items-center justify-between gap-4 mb-8">
+          <div className="flex items-center gap-3">
+            {FILTERS.map((f, i) => (
+              <div key={f.id} className="flex items-center gap-3">
+                {i > 0 && <span className="text-border">/</span>}
+                <button
+                  onClick={() => setActiveFilter(f.id)}
+                  className={`text-xs transition-colors duration-150 cursor-pointer ${activeFilter === f.id
+                      ? "text-terminal"
+                      : "text-muted-foreground hover:text-foreground"
+                    }`}
+                >
+                  {f.label}
+                </button>
+              </div>
+            ))}
+          </div>
+          <a
+            href="https://medium.com/@amitwt"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-75"
+          >
+            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="currentColor">
+              <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z" />
+            </svg>
+            medium
+          </a>
         </div>
 
         <ul className="flex flex-col divide-y divide-border/60">

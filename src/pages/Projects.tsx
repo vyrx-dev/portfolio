@@ -379,18 +379,18 @@ const Projects = () => {
           <meta property="og:image" content="https://vyrx.dev/og-image.png" />
         </Helmet>
 
-        {/* filter pills + all repos on one line */}
+        {/* filter tabs + all repos on one line */}
         <h1 className="sr-only">projects</h1>
         <div className="flex items-center justify-between gap-4 mb-8">
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-3">
             {FILTERS.map((f, i) => (
-              <div key={f.id} className="flex items-center">
-                {i > 0 && <span className="text-border mx-1">/</span>}
+              <div key={f.id} className="flex items-center gap-3">
+                {i > 0 && <span className="text-border">/</span>}
                 <button
                   onClick={() => setActiveFilter(f.id)}
-                  className={`px-3 py-1 text-xs border rounded-sm transition-colors duration-150 ${activeFilter === f.id
-                      ? "bg-card text-terminal border-terminal/30"
-                      : "text-muted-foreground border-border hover:text-foreground"
+                  className={`text-xs transition-colors duration-150 cursor-pointer ${activeFilter === f.id
+                      ? "text-terminal"
+                      : "text-muted-foreground hover:text-foreground"
                     }`}
                 >
                   {f.label}

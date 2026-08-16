@@ -18,7 +18,7 @@ const NavBar = () => {
         >
           vyrx
         </Link>
-        <div className="flex items-center gap-3 sm:gap-5 overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-2.5 sm:gap-4 overflow-x-auto scrollbar-none">
           {NAV.map((link) => (
             <Link
               key={link.to}
