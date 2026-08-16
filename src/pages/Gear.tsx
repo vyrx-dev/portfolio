@@ -153,18 +153,18 @@ const Gear = () => {
         <Helmet>
           <title>Gears | vyrx</title>
           <meta name="description" content="the hardware, software, and setup vyrx (Amit) uses day to day." />
-          <link rel="canonical" href="https://vyrx.dev/gear" />
+          <link rel="canonical" href="https://vyrx.dev/gears" />
           <meta property="og:title" content="Gears | vyrx" />
           <meta property="og:description" content="desktop setup, gears, and the tools I use." />
-          <meta property="og:url" content="https://vyrx.dev/gear" />
+          <meta property="og:url" content="https://vyrx.dev/gears" />
           <meta property="og:image" content="https://vyrx.dev/og-image.png" />
         </Helmet>
 
         <div className="flex items-center justify-between flex-wrap gap-y-2 mb-8">
           <p className="text-xs text-muted-foreground"><span className="text-terminal">$</span> cat setup.yml</p>
-          <a href="https://github.com/vyrx-dev/dotfiles.git" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-foreground transition-colors group">
+          <a href="https://github.com/vyrx-dev/nix-config.git" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-foreground transition-colors group">
             <Github className="w-3.5 h-3.5 group-hover:text-terminal transition-colors" />
-            <span>dotfiles</span>
+            <span>nix-config</span>
           </a>
         </div>
 
