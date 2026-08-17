@@ -8,16 +8,22 @@ const Lightbox = ({
   src,
   alt = "",
   onClose,
+  onPrev,
+  onNext,
 }: {
   src: string;
   alt?: string;
   onClose: () => void;
+  onPrev?: () => void;
+  onNext?: () => void;
 }) => {
   const [portrait, setPortrait] = useState(true);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      else if (e.key === "ArrowLeft" && onPrev) onPrev();
+      else if (e.key === "ArrowRight" && onNext) onNext();
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
@@ -25,7 +31,7 @@ const Lightbox = ({
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [onClose]);
+  }, [onClose, onPrev, onNext]);
 
   return (
     <div

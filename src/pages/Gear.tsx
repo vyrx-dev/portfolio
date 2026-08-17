@@ -8,6 +8,7 @@ import {
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import Modal from "@/components/Modal";
+import Lightbox from "@/components/Lightbox";
 
 // ─── GEAR DATA ─────────────────────────────────────────────────
 interface GearItem { key: string; value: string; url?: string; action?: "launchers"; }
@@ -94,6 +95,7 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
 // ─── COMPONENT ─────────────────────────────────────────────────
 const Gear = () => {
   const [screenshotIdx, setScreenshotIdx] = useState(0);
+  const [zoomed, setZoomed] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [showLaunchers, setShowLaunchers] = useState(false);
   const touchStartX = useRef(0);
@@ -174,7 +176,7 @@ const Gear = () => {
           <div className="mb-2 overflow-hidden rounded-sm border border-border">
             <div className="flex transition-transform duration-300 ease-out" style={{ transform: `translateX(-${screenshotIdx * 100}%)` }} onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
               {SCREENSHOTS.map((src, i) => (
-                <img key={i} src={src} alt={`setup screenshot ${i + 1}`} className="w-full flex-shrink-0 object-contain max-h-[500px]" />
+                <img key={i} src={src} alt={`setup screenshot ${i + 1}`} onClick={() => setZoomed(true)} className="w-full flex-shrink-0 object-contain max-h-[500px] cursor-zoom-in" />
               ))}
             </div>
           </div>
@@ -266,6 +268,16 @@ const Gear = () => {
           <span className="text-terminal" style={{ animation: "blink 900ms steps(1) infinite" }}>▊</span> end of file
         </p>
       </main>
+
+      {zoomed && (
+        <Lightbox
+          src={SCREENSHOTS[screenshotIdx]}
+          alt="setup screenshot"
+          onClose={() => setZoomed(false)}
+          onPrev={() => changeScreenshot((screenshotIdx - 1 + SCREENSHOTS.length) % SCREENSHOTS.length)}
+          onNext={() => changeScreenshot((screenshotIdx + 1) % SCREENSHOTS.length)}
+        />
+      )}
 
       <Footer />
     </div>
