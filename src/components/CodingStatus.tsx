@@ -16,54 +16,13 @@ type CodingStatus = {
   ai_deletions: number | null;
 };
 
-const CHART_COLORS = [
+const BAR_COLORS = [
   "var(--color-terminal)",
   "var(--color-terminal-aqua)",
   "var(--color-terminal-yellow)",
   "var(--color-terminal-orange)",
   "var(--color-terminal-purple)",
 ];
-
-const BAR_COLORS = [
-  "var(--color-terminal)",
-  "var(--color-terminal-aqua)",
-  "var(--color-terminal-yellow)",
-];
-
-// SVG donut — pure strokeDasharray math, no library.
-// offset = C * (1 - cumPct/100) is the positive-complement trick:
-// shifts each arc forward by the cumulative percent without negative dashOffset values.
-const DonutChart = ({ segments }: { segments: { percent: number }[] }) => {
-  const r = 26;
-  const C = 2 * Math.PI * r; // ≈ 163.4
-  const GAP = segments.length > 1 ? 2 : 0;
-  let cumPct = 0;
-
-  return (
-    <svg width="70" height="70" viewBox="0 0 70 70" className="shrink-0">
-      <circle cx="35" cy="35" r={r} fill="none" stroke="var(--color-border)" strokeWidth="6" />
-      {segments.map((seg, i) => {
-        const dashLen = Math.max(0, (seg.percent / 100) * C - GAP);
-        const offset = -(cumPct / 100) * C;
-        cumPct += seg.percent;
-        return (
-          <circle
-            key={i}
-            cx="35"
-            cy="35"
-            r={r}
-            fill="none"
-            stroke={CHART_COLORS[i % CHART_COLORS.length]}
-            strokeWidth="6"
-            strokeDasharray={`${dashLen} ${C}`}
-            strokeDashoffset={offset}
-            transform="rotate(-90 35 35)"
-          />
-        );
-      })}
-    </svg>
-  );
-};
 
 const CodingStatus = () => {
   const [status, setStatus] = useState<CodingStatus | null>(null);
@@ -124,7 +83,6 @@ const CodingStatus = () => {
   }
 
   const s = status!;
-  const hasProjects = s.today_projects.length > 0;
   const hasWeekLangs = s.week_languages.length > 0;
   const hasLines = s.week_additions != null && s.week_deletions != null;
   const hasAiLines = (s.ai_additions ?? 0) > 0 || (s.ai_deletions ?? 0) > 0;
@@ -140,26 +98,7 @@ const CodingStatus = () => {
       >
         <div className="p-5 space-y-5">
 
-          {/* 1 — today's project breakdown: donut + legend */}
-          {hasProjects && (
-            <div className="flex items-center gap-4">
-              <DonutChart segments={s.today_projects} />
-              <div className="flex-1 space-y-2 min-w-0">
-                {s.today_projects.map((proj, i) => (
-                  <div key={proj.name} className="flex items-center gap-2 min-w-0">
-                    <span
-                      className="w-1.5 h-1.5 rounded-full shrink-0"
-                      style={{ backgroundColor: CHART_COLORS[i % CHART_COLORS.length] }}
-                    />
-                    <span className="text-xs text-foreground truncate flex-1">{proj.name}</span>
-                    <span className="text-[10px] text-terminal-dim shrink-0">{proj.text}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* 2 — time: today + this week */}
+          {/* today + this week — side by side */}
           <div className="flex items-start gap-8">
             <div>
               <p className="text-[10px] text-terminal-dim">today</p>
@@ -173,9 +112,9 @@ const CodingStatus = () => {
             )}
           </div>
 
-          {/* 3 — language bars (self-evident in context) */}
+          {/* language bars */}
           {hasWeekLangs && (
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {s.week_languages.map((lang, i) => (
                 <div key={lang.name} className="flex items-center gap-2">
                   <span className="text-[11px] text-muted-foreground w-[72px] shrink-0 truncate">
@@ -195,12 +134,12 @@ const CodingStatus = () => {
             </div>
           )}
 
-          {/* 4 — lines written: human | ai side-by-side, same color treatment */}
+          {/* lines written */}
           {hasLines && (
-            <div className="font-mono text-xs space-y-1.5">
+            <div className="font-mono text-xs space-y-1">
               <div className="flex">
                 <span className="text-terminal-dim flex-1">human</span>
-                {hasAiLines && <span className="text-terminal-dim flex-1">ai</span>}
+                {hasAiLines && <span className="text-terminal-dim flex-1">ai-assisted</span>}
               </div>
               <div className="flex">
                 <div className="flex gap-2.5 flex-1">
@@ -217,8 +156,8 @@ const CodingStatus = () => {
             </div>
           )}
 
-          {/* footer — data freshness note */}
-          <p className="text-[10px] text-terminal-dim/80 flex items-center gap-1.5">
+          {/* footer */}
+          <p className="text-[10px] text-terminal-dim/70 flex items-center gap-1.5 pt-1 border-t border-border/20">
             <span>↻</span>
             <span>based on rolling 7-day activity</span>
           </p>

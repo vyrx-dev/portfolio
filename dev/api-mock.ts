@@ -46,10 +46,13 @@ export const apiPlugin = () => ({
           JSON.stringify({
             status: {
               is_live: true,
-              total_today: "9 hrs 99 mins",
+              total_today: "7 hrs 42 mins",
               today_projects: [
-                { name: "mock-project", text: "5 hrs 00 mins", percent: 50 },
-                { name: "fake-repo", text: "4 hrs 99 mins", percent: 50 },
+                { name: "portfolio", text: "3 hrs 15 mins", percent: 42 },
+                { name: "toofan", text: "2 hrs 05 mins", percent: 27 },
+                { name: "dotfiles", text: "1 hr 20 mins", percent: 17 },
+                { name: "nvim-config", text: "48 mins", percent: 10 },
+                { name: "scripts", text: "14 mins", percent: 4 },
               ],
               week_total: "99 hrs 99 mins",
               week_languages: [
