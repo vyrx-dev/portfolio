@@ -171,19 +171,9 @@ const CodingStatus = () => {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="flex items-center justify-center gap-2 px-3 h-[26px] text-[11px] font-medium tracking-wide border border-border rounded-[3px] text-foreground/80 bg-card/50 shadow-sm cursor-pointer hover:border-terminal/30 transition-colors duration-150"
+        className="flex items-center justify-center px-3 h-[26px] text-[11px] font-medium tracking-wide border border-border rounded-[3px] text-foreground/80 bg-card/50 shadow-sm cursor-pointer hover:border-terminal/40 hover:text-foreground transition-colors duration-150"
       >
-        <div className="relative flex items-center justify-center w-1.5 h-1.5">
-          {s.is_live && (
-            <span className="absolute inline-flex w-full h-full rounded-full bg-terminal opacity-40 animate-pulse" />
-          )}
-          <span
-            className={`relative inline-flex w-[4px] h-[4px] rounded-full ${
-              s.is_live ? "bg-terminal" : "bg-muted-foreground/50"
-            }`}
-          />
-        </div>
-        <span>{s.is_live ? "online" : "offline"}</span>
+        <span>coding</span>
       </button>
 
       {mounted && modalContent && createPortal(modalContent, document.body)}

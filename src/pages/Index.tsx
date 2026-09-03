@@ -175,25 +175,6 @@ const useWindowSize = () => {
   return windowSize;
 };
 
-const getISTTime = () =>
-  new Date().toLocaleString("en-IN", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-    timeZone: "Asia/Kolkata",
-  }).toLowerCase();
-
-const ISTClock = () => {
-  const [time, setTime] = useState(() => getISTTime());
-
-  useEffect(() => {
-    setTime(getISTTime());
-    const id = setInterval(() => setTime(getISTTime()), 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  return <>{time}</>;
-};
 
 const Index = () => {
   const { width } = useWindowSize();
@@ -285,24 +266,15 @@ const Index = () => {
               <AsciiPortrait colorSrc="/avatar.png" />
             </div>
 
-            {/* status badges (time + tldr) */}
+            {/* status badges */}
             <div className="flex items-center justify-center gap-2.5 flex-wrap max-w-[280px]">
               <button
                 onClick={() => setShowRecruiterCard(true)}
-                className="flex items-center justify-center px-3 h-[26px] text-[11px] font-medium tracking-wide border border-terminal/30 rounded-[3px] text-terminal bg-terminal/5 hover:bg-terminal/15 hover:border-terminal/50 transition-all duration-200 cursor-pointer"
+                className="flex items-center justify-center px-3 h-[26px] text-[11px] font-medium tracking-wide border border-border rounded-[3px] text-foreground/80 bg-card/50 shadow-sm cursor-pointer hover:border-terminal/40 hover:text-foreground transition-colors duration-150"
                 title="recruiter summary"
               >
                 tl;dr
               </button>
-
-              <div
-                className="flex items-center justify-center px-3 h-[26px] text-[11px] font-medium tracking-wide border border-border rounded-[3px] text-foreground/80 bg-card/50 shadow-sm cursor-default"
-                title="current local time"
-              >
-                <span className="truncate max-w-[200px] sm:max-w-none">
-                  <ISTClock />
-                </span>
-              </div>
 
               <CodingStatus />
             </div>
