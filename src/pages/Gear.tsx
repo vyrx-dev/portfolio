@@ -38,7 +38,7 @@ const CATEGORIES: GearCategory[] = [
   { name: "core", items: [
     { key: "operating system", value: "nixos", url: "https://nixos.org/" },
     { key: "window manager", value: "sway | niri" },
-    { key: "terminal", value: "kitty", url: "https://sw.kovidgoyal.net/kitty/" },
+    { key: "terminal", value: "foot", url: "https://codeberg.org/dnkl/foot" },
     { key: "shell", value: "fish | starship" },
     { key: "font", value: "jetbrains mono nerd font" },
     { key: "editor", value: "neovim", url: "https://neovim.io/" },
