@@ -28,7 +28,7 @@ const Blog = () => {
       <Helmet>
         <title>Blog | vyrx</title>
         <meta name="description" content="writing by Amit (vyrx) — go, linux, neovim, and building in public." />
-        <link rel="canonical" href="https://vyrx.dev/blog" />
+        <link rel="canonical" href="https://heyamit.dev/blog" />
       </Helmet>
 
       <NavBar />

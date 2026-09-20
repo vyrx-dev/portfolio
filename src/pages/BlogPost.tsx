@@ -280,14 +280,14 @@ const BlogPost = () => {
       <Helmet>
         <title>{post.title} | vyrx</title>
         <meta name="description" content={post.excerpt} />
-        <link rel="canonical" href={`https://vyrx.dev/blog/${post.slug}`} />
+        <link rel="canonical" href={`https://heyamit.dev/blog/${post.slug}`} />
         <meta property="og:title" content={`${post.title} | vyrx`} />
         <meta property="og:description" content={post.excerpt} />
-        <meta property="og:url" content={`https://vyrx.dev/blog/${post.slug}`} />
+        <meta property="og:url" content={`https://heyamit.dev/blog/${post.slug}`} />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content={post.ogImage ? `https://vyrx.dev${post.ogImage}` : "https://vyrx.dev/og-image.png"} />
+        <meta property="og:image" content={post.ogImage ? `https://heyamit.dev${post.ogImage}` : "https://heyamit.dev/og-image.png"} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content={post.ogImage ? `https://vyrx.dev${post.ogImage}` : "https://vyrx.dev/og-image.png"} />
+        <meta name="twitter:image" content={post.ogImage ? `https://heyamit.dev${post.ogImage}` : "https://heyamit.dev/og-image.png"} />
       </Helmet>
 
       <NavBar />

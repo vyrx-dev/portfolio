@@ -1,8 +1,8 @@
-# vyrx.dev
+# heyamit.dev
 
 Terminal-themed developer portfolio. React 19, TypeScript, Tailwind CSS v4, Vite 7. Uses a Gruvbox Material Dark colorscheme.
 
-**Live:** [vyrx.dev](https://vyrx.dev)
+**Live:** [heyamit.dev](https://heyamit.dev)
 
 ## Stack
 

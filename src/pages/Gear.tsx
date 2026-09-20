@@ -155,11 +155,11 @@ const Gear = () => {
         <Helmet>
           <title>Gears | vyrx</title>
           <meta name="description" content="the hardware, software, and setup vyrx (Amit) uses day to day." />
-          <link rel="canonical" href="https://vyrx.dev/gears" />
+          <link rel="canonical" href="https://heyamit.dev/gears" />
           <meta property="og:title" content="Gears | vyrx" />
           <meta property="og:description" content="desktop setup, gears, and the tools I use." />
-          <meta property="og:url" content="https://vyrx.dev/gears" />
-          <meta property="og:image" content="https://vyrx.dev/og-image.png" />
+          <meta property="og:url" content="https://heyamit.dev/gears" />
+          <meta property="og:image" content="https://heyamit.dev/og-image.png" />
         </Helmet>
 
         <div className="flex items-center justify-between flex-wrap gap-y-2 mb-8">

@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const DOMAIN = "https://vyrx.dev";
+const DOMAIN = "https://heyamit.dev";
 const BLOG_DIR = join(process.cwd(), "src/content/blog");
 const OUT = join(process.cwd(), "public/sitemap.xml");
 

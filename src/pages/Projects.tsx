@@ -30,7 +30,7 @@ const PROJECTS: Project[] = [
     lang: "Shell · Lua · CSS",
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/symphony",
-    live: "https://symphony.vyrx.dev",
+    live: "https://symphony.heyamit.dev",
     image: "/projects/symphony/symphony-website.png",
     video: "/projects/symphony/symphony-showcase-opt.mp4",
     tags: [],
@@ -372,11 +372,11 @@ const Projects = () => {
             name="description"
             content="projects by Amit (vyrx) — flutter apps, TUI tools, neovim plugins, omarchy themes."
           />
-          <link rel="canonical" href="https://vyrx.dev/projects" />
+          <link rel="canonical" href="https://heyamit.dev/projects" />
           <meta property="og:title" content="Projects | vyrx" />
           <meta property="og:description" content="flutter apps, TUI tools, neovim plugins, omarchy themes." />
-          <meta property="og:url" content="https://vyrx.dev/projects" />
-          <meta property="og:image" content="https://vyrx.dev/og-image.png" />
+          <meta property="og:url" content="https://heyamit.dev/projects" />
+          <meta property="og:image" content="https://heyamit.dev/og-image.png" />
         </Helmet>
 
         {/* filter tabs + all repos on one line */}

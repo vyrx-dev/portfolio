@@ -191,7 +191,7 @@ Shows your coding status badge on the homepage. Optional — the badge hides its
 This tells Google your site exists and submits your sitemap for crawling.
 
 1. Go to [search.google.com/search-console](https://search.google.com/search-console)
-2. Add Property → enter your domain (e.g. `vyrx.dev`)
+2. Add Property → enter your domain (e.g. `heyamit.dev`)
 3. Verify ownership (easiest method: DNS TXT record through your domain provider)
 4. Once verified: Sitemaps → submit `https://yourdomain.com/sitemap.xml`
 5. Google will start indexing your pages within a few days
@@ -202,7 +202,7 @@ Search and replace these across the project:
 
 | Find | Replace with |
 |---|---|
-| `vyrx.dev` | your domain |
+| `heyamit.dev` | your domain |
 | `vyrx-dev` | your GitHub username |
 | `amitwt` | your Twitter/X handle |
 | `Amit` | your name |
