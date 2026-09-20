@@ -190,9 +190,11 @@ const OpenSourceContributions = () => {
                 }`}
               >
                 {tab}
+                {/* 
                 {loadedTypes.has(tab) && prsByType[tab].length > 0 && (
                   <span className="ml-1 text-terminal-dim">{prsByType[tab].length}</span>
                 )}
+                */}
               </button>
             </>
           ))}
