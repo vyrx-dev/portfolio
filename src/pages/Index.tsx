@@ -252,22 +252,13 @@ const Index = () => {
             </div>
 
             <div className="flex items-start justify-between sm:items-center">
-              <p className="text-muted-foreground text-xs mb-1.5 tracking-wide pt-1 sm:pt-0">
-                <span className="text-terminal">~</span> whoami
+              <p className="text-muted-foreground text-xs mb-1.5 tracking-wide pt-1 sm:pt-0 flex items-center">
+                <span className="text-terminal mr-2">~</span> whoami
               </p>
             </div>
 
-            <h1 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight leading-none">
+            <h1 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight leading-none flex items-center">
               amit
-              <a
-                href="https://www.google.com/search?q=who+is+vyrx-dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-terminal-dim font-normal text-base ml-2 hover:text-terminal transition-colors cursor-pointer"
-                title="google search vyrx-dev"
-              >
-                / vyrx
-              </a>
             </h1>
 
             <p className="text-muted-foreground text-sm mt-4 leading-relaxed max-w-lg">

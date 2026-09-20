@@ -30,8 +30,7 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                 <div className="px-5 pt-5 pb-4 border-b border-border">
                     <p className="text-[10px] text-terminal-dim mb-1">$ whoami</p>
                     <h2 className="text-base font-semibold text-foreground">
-                        amit{" "}
-                        <span className="text-terminal-dim font-normal text-sm">/ vyrx</span>
+                        amit
                     </h2>
                     <p className="text-xs text-muted-foreground mt-1">
                         backend engineer · terminal tools · mobile apps
