@@ -26,8 +26,8 @@ const Blog = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Blog | vyrx</title>
-        <meta name="description" content="writing by Amit (vyrx) — go, linux, neovim, and building in public." />
+        <title>Blog | amit</title>
+        <meta name="description" content="writing by Amit — go, linux, neovim, and building in public." />
         <link rel="canonical" href="https://heyamit.dev/blog" />
       </Helmet>
 

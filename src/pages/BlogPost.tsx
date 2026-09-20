@@ -278,10 +278,10 @@ const BlogPost = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col" data-reading-theme={theme}>
       <Helmet>
-        <title>{post.title} | vyrx</title>
+        <title>{post.title} | amit</title>
         <meta name="description" content={post.excerpt} />
         <link rel="canonical" href={`https://heyamit.dev/blog/${post.slug}`} />
-        <meta property="og:title" content={`${post.title} | vyrx`} />
+        <meta property="og:title" content={`${post.title} | amit`} />
         <meta property="og:description" content={post.excerpt} />
         <meta property="og:url" content={`https://heyamit.dev/blog/${post.slug}`} />
         <meta property="og:type" content="article" />

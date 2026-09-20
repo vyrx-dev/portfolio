@@ -153,10 +153,10 @@ const Gear = () => {
 
       <main className="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-20 pb-6 flex-1">
         <Helmet>
-          <title>Gears | vyrx</title>
+          <title>Gears | amit</title>
           <meta name="description" content="the hardware, software, and setup vyrx (Amit) uses day to day." />
           <link rel="canonical" href="https://heyamit.dev/gears" />
-          <meta property="og:title" content="Gears | vyrx" />
+          <meta property="og:title" content="Gears | amit" />
           <meta property="og:description" content="desktop setup, gears, and the tools I use." />
           <meta property="og:url" content="https://heyamit.dev/gears" />
           <meta property="og:image" content="https://heyamit.dev/og-image.png" />

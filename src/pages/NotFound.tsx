@@ -5,7 +5,7 @@ import { Helmet } from "react-helmet-async";
 const NotFound = () => (
   <div className="min-h-screen bg-background flex flex-col">
     <Helmet>
-      <title>404 | vyrx</title>
+      <title>404 | amit</title>
       <meta name="robots" content="noindex" />
     </Helmet>
     <NavBar />

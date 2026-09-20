@@ -367,13 +367,13 @@ const Projects = () => {
 
       <main className="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-16 pb-6 flex-1">
         <Helmet>
-          <title>Projects | vyrx</title>
+          <title>Projects | amit</title>
           <meta
             name="description"
-            content="projects by Amit (vyrx) — flutter apps, TUI tools, neovim plugins, omarchy themes."
+            content="projects by Amit — flutter apps, TUI tools, neovim plugins, omarchy themes."
           />
           <link rel="canonical" href="https://heyamit.dev/projects" />
-          <meta property="og:title" content="Projects | vyrx" />
+          <meta property="og:title" content="Projects | amit" />
           <meta property="og:description" content="flutter apps, TUI tools, neovim plugins, omarchy themes." />
           <meta property="og:url" content="https://heyamit.dev/projects" />
           <meta property="og:image" content="https://heyamit.dev/og-image.png" />
