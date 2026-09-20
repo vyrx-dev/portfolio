@@ -106,6 +106,13 @@ The coding status badge requires a WakaTime API key:
 3. Add `WAKATIME_API_KEY` to your Vercel project environment variables
 4. The badge hides itself automatically if no API key is configured
 
+### GitHub Token Setup
+
+The Open Source Contributions section fetches data using a GitHub Personal Access Token (classic or fine-grained):
+1. Create a token with `read:user` and `public_repo` scopes.
+2. Add `GITHUB_TOKEN` to your Vercel project environment variables.
+3. If missing, it will gracefully show an empty state.
+
 ### GitHub Stars
 
 Star counts for projects and contributions are fetched live on the client side using the `StarCounter` component. 

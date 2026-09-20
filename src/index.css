@@ -3,7 +3,7 @@
 @theme {
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* gruvbox-inspired dark — deeper blacks, punchier accents */
+  /* gruvbox base */
   --color-background: #0d0e0f;
   --color-foreground: #d4be98;
 
@@ -22,7 +22,7 @@
   --color-border: #252729;
   --color-ring: #a9b665;
 
-  /* terminal accents — slightly brighter for contrast on deeper bg */
+  /* terminal colors */
   --color-terminal: #b8c572;
   --color-terminal-red: #ef7d6e;
   --color-terminal-orange: #f09658;
@@ -37,12 +37,9 @@
   --radius-sm: calc(0.375rem - 4px);
 }
 
-/* ── blog-only reading themes ──
-   Scoped to a [data-reading-theme] wrapper (the blog list + post pages only),
-   so the rest of the site stays on the default dark terminal palette. Each is a
-   deliberate, comfortable reading palette rather than a random recolor. */
+/* reading themes (blog only) */
 [data-reading-theme="dark"] {
-  /* gruvbox dark — same as the site default */
+  /* default gruvbox dark */
   --color-background: #0d0e0f;
   --color-foreground: #d4be98;
   --color-card: #131415;
@@ -53,7 +50,7 @@
 }
 
 [data-reading-theme="paper"] {
-  /* gruvbox light — warm cream, easy on the eyes for long reads */
+  /* light cream */
   color-scheme: light;
   --color-background: #fbf1c7;
   --color-foreground: #3c3836;
@@ -65,7 +62,7 @@
 }
 
 [data-reading-theme="sepia"] {
-  /* sepia — softer, warmer paper with a muted brown-orange accent */
+  /* warm sepia */
   color-scheme: light;
   --color-background: #f4ecd8;
   --color-foreground: #433422;
@@ -77,7 +74,7 @@
 }
 
 [data-reading-theme="nord"] {
-  /* nord — cool, low-glare dark that's gentle for night reading */
+  /* cool dark */
   --color-background: #2e3440;
   --color-foreground: #e5e9f0;
   --color-card: #3b4252;

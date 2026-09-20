@@ -4,7 +4,6 @@ import {
   Linkedin,
   Mail,
   FileText,
-  ExternalLink,
 } from "lucide-react";
 import AsciiPortrait from "@/components/AsciiPortrait";
 import NavBar from "@/components/NavBar";
@@ -12,7 +11,7 @@ import Footer from "@/components/Footer";
 import { GitHubCalendar } from "react-github-calendar";
 import RecruiterCard from "@/components/RecruiterCard";
 import CodingStatus from "@/components/CodingStatus";
-import StarCounter from "@/components/StarCounter";
+import OpenSourceContributions from "@/components/OpenSourceContributions";
 
 // ── data ──
 
@@ -74,44 +73,7 @@ const SOCIALS = [
 
 
 
-const CONTRIBUTIONS = [
-  {
-    repo: "basecamp/omarchy",
-    stars: "23k+",
-    desc: "added kitty terminal configs for all themes with automatic theme switching",
-    url: "https://github.com/basecamp/omarchy",
-  },
-  {
-    repo: "ViscousPot/GitSync",
-    stars: "1.8k+",
-    desc: "fixed duplicate directory creation bug in the file explorer — second call was outside try-catch",
-    url: "https://github.com/ViscousPot/GitSync",
-  },
-  {
-    repo: "bjarneo/aether",
-    stars: "560+",
-    desc: "omarchy theme builder — added gruvbox-material dark preset + neovim plugin",
-    url: "https://github.com/bjarneo/aether",
-  },
-  {
-    repo: "bjarneo/tema",
-    stars: "105+",
-    desc: "theme generator — added kitty terminal template support",
-    url: "https://github.com/bjarneo/tema",
-  },
-  {
-    repo: "AHS-Mobile-Labs/openpdf_tools",
-    stars: "6+",
-    desc: "polished dark mode UI and responsive layouts for mobile/desktop",
-    url: "https://github.com/AHS-Mobile-Labs/openpdf_tools",
-  },
-  {
-    repo: "priyanshuwq/RC-Remote",
-    stars: "5+",
-    desc: "fixed AGP 8+ android build failure and refactored a 1600-line monolith screen into clean, modular flutter architecture",
-    url: "https://github.com/priyanshuwq/RC-Remote",
-  },
-];
+
 
 
 const EXPERIENCE = [
@@ -439,7 +401,7 @@ const Index = () => {
               <div key={i} className="relative flex gap-4 pb-6">
                 {/* vertical line */}
                 {!isLast && (
-                  <div className="absolute left-[5px] top-3 bottom-0 w-px bg-border" />
+                  <div className="absolute left-[5px] top-3 -bottom-[9px] w-px bg-border" />
                 )}
                 {/* dot */}
                 <div
@@ -462,41 +424,8 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ── contributions — external ── */}
-      <section className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-6">
-        <p className="text-xs text-muted-foreground mb-4">
-          <span className="text-terminal">$</span> cat contributions.md
-        </p>
-        <div className="space-y-2">
-          {CONTRIBUTIONS.map((c) => (
-            <a
-              key={c.repo}
-              href={c.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-start gap-3 p-3 border border-border rounded-sm hover:border-terminal/30 transition-colors duration-150 group"
-            >
-              <Github className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="text-xs sm:text-sm text-foreground group-hover:text-terminal transition-colors duration-150 truncate">
-                    {c.repo}
-                  </span>
-                  <ExternalLink className="w-3 h-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex-shrink-0" />
-                </div>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  {c.desc}
-                </p>
-              </div>
-              <StarCounter 
-                url={c.url} 
-                icon="★" 
-                className="text-xs text-terminal-dim flex-shrink-0" 
-              />
-            </a>
-          ))}
-        </div>
-      </section>
+      {/* ── contributions — live from github ── */}
+      <OpenSourceContributions />
 
       {/* ── why ── */}
       <section className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-6">

@@ -151,6 +151,7 @@ Server-side vars go in **Vercel dashboard → Settings → Environment Variables
 ```
 RESEND_API_KEY       # contact form (server-side)
 WAKATIME_API_KEY     # live coding status badge (server-side, wakatime.com/api-key)
+GITHUB_TOKEN         # required for fetching open source contributions (needs read:user and public_repo scope)
 ```
 
 ---
