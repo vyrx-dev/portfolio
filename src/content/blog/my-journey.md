@@ -1,6 +1,6 @@
 ---
 title: My Journey
-date: 2026-07-08
+date: 2026-09-21
 excerpt: computers, linux, chess, and a lot of breaking things to figure out how they work.
 pinned: true
 ---
