@@ -79,17 +79,17 @@ const SOCIALS = [
 const EXPERIENCE = [
   {
     role: "freelancing",
-    desc: "worked with a range of clients, building and shipping projects across web and mobile.",
+    desc: "built and shipped web and mobile apps for various clients.",
     color: "terminal" as const,
   },
   {
     role: "workshop lead — linux & git",
-    desc: "taught a linux and git workshop. covered disk partitioning, file permissions, ssh, bash scripting, and git fundamentals like branching and resolving merge conflicts.",
+    desc: "taught linux and git in a workshop. covered essentials like disk partitioning, ssh, bash scripting, and handling git merge conflicts.",
     color: "terminal-aqua" as const,
   },
   {
     role: "maintainer — lineageOS (lancelot)",
-    desc: "compiled and maintained stable lineageos builds for the redmi 9 and poco m2. worked with device trees, kernel configurations, and proprietary vendor blobs to ship reliable releases for the community.",
+    desc: "maintained stable lineageos builds for the redmi 9 and poco m2. dealt with device trees, kernel configs, and vendor blobs. debloated google services, added microg out of the box, and improved battery life.",
     color: "terminal-yellow" as const,
   },
 ];
@@ -425,13 +425,13 @@ const Index = () => {
         </p>
         <div className="p-6 border border-terminal-dim/20 rounded-sm space-y-4">
           <p className="text-sm font-mono text-muted-foreground leading-relaxed">
-            I taught myself to code. I read the source, not summaries. I test edge cases. I break my own work before you ever see it.
+            I'm a self-taught developer. I just enjoy writing code and building things. I'm naturally curious about new tech, so I spend a lot of time learning and keeping myself updated.
           </p>
           <p className="text-sm font-mono text-muted-foreground leading-relaxed">
-            That's what you'd be hiring. I'm not the fastest or the most experienced, but I catch up quick and I'll tell you when I don't know something. What I'd bring to a team is someone who shows up, asks when they're stuck, and gets a little better every week.
+            I definitely don't know everything, but I catch on fast. If I'm stuck, I ask for help. Honestly, I just want to show up, do good work, and keep getting better.
           </p>
           <p className="text-sm font-mono text-muted-foreground leading-relaxed">
-            And I'm fun to be around.
+            And I'm fun to be around (at least that's what she said).
           </p>
         </div>
       </section>

@@ -12,11 +12,12 @@ const NavBar = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
       <nav className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
-        <span
-          className="text-terminal terminal-glow text-sm font-semibold tracking-wider shrink-0 cursor-default"
+        <Link
+          to="/"
+          className="text-terminal terminal-glow text-sm font-semibold tracking-wider shrink-0 hover:opacity-80 transition-opacity"
         >
           amit
-        </span>
+        </Link>
         <div className="flex items-center gap-2.5 sm:gap-4 overflow-x-auto scrollbar-none">
           {NAV.map((link) => (
             <Link

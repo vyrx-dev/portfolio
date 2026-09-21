@@ -172,11 +172,11 @@ const OpenSourceContributions = () => {
 
   return (
     <section className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-6">
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-5 gap-3">
         <p className="text-xs text-muted-foreground">
           <span className="text-terminal">$</span> cat contributions.md
         </p>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3 sm:gap-2">
           {tabs.map((tab, i) => (
             <>
               {i > 0 && <span key={`sep-${tab}`} className="text-border text-xs">/</span>}
@@ -249,7 +249,7 @@ const RepoGroup = ({ repoName, prs }: { repoName: string; prs: PR[] }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="mb-4 last:mb-0">
+    <div className="mb-5 sm:mb-4 last:mb-0">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-2 w-full text-left group cursor-pointer py-1"
@@ -269,11 +269,11 @@ const RepoGroup = ({ repoName, prs }: { repoName: string; prs: PR[] }) => {
       </button>
 
       {isOpen && (
-        <div className="relative ml-[34px] mt-2">
+        <div className="relative ml-6 sm:ml-[34px] mt-2">
           {prs.map((pr, i) => {
             const isLast = i === prs.length - 1;
             return (
-              <div key={pr.id} className="relative flex gap-4 pb-2">
+              <div key={pr.id} className="relative flex gap-2 sm:gap-3 pb-2">
                 {/* vertical tree line */}
                 {!isLast && (
                   <div 
@@ -290,7 +290,7 @@ const RepoGroup = ({ repoName, prs }: { repoName: string; prs: PR[] }) => {
                   href={pr.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 min-w-0 group/pr flex items-center gap-2 p-1.5 -ml-2"
+                  className="flex-1 min-w-0 group/pr flex items-center gap-2 py-1 sm:py-1.5 sm:px-1.5"
                 >
                   <span className="text-xs sm:text-sm text-foreground group-hover/pr:text-terminal transition-colors duration-150 truncate">
                     {pr.title}

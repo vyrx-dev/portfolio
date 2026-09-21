@@ -181,17 +181,19 @@ const createComponents = (onImageClick: (src: string) => void): Components => ({
       {children}
     </blockquote>
   ),
-  img: ({ src, alt }) =>
-    typeof src === "string" ? (
+  img: ({ src, alt }) => {
+    if (typeof src !== "string") return null;
+    return (
       <img
         src={src}
         alt={alt ?? ""}
         loading="lazy"
         decoding="async"
         onClick={() => onImageClick(src)}
-        className="my-6 w-full cursor-zoom-in rounded-md border border-border"
+        className="my-8 max-h-[600px] w-auto mx-auto rounded-md border border-border object-contain cursor-zoom-in shadow-sm"
       />
-    ) : null,
+    );
+  },
   code: ({ className, children }) => {
     const isBlock = className?.includes("language-");
     if (isBlock) {
