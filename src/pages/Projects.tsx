@@ -187,6 +187,22 @@ const PROJECTS: Project[] = [
     ]
   },
   {
+    name: "indie dev portfolio",
+    desc: "minimal portfolio for the creator of olauncher",
+    longDesc: "a minimal portfolio prototype for tanuj bhaiya, the indie dev behind olauncher and other digital minimalism apps. i've used his products for a long time, so building this for him was a lot of fun. note: he later customized the assets and text for the final live version.",
+    lang: "React · TypeScript · Tailwind · Vite",
+    color: "text-terminal-yellow",
+    live: "https://tanuj-portfolio-silk.vercel.app/",
+    image: "/projects/tanuj-bhaiya-portfolio/home.png",
+    tags: ["freelance"],
+    featured: false,
+    status: "completed",
+    features: [
+      "minimalist terminal-themed design inspired by my own portfolio",
+      "dedicated landing page section for his apps"
+    ]
+  },
+  {
     name: "rasoi",
     desc: "food delivery website",
     longDesc: "a fully responsive food-themed delivery website built purely with HTML, CSS, and vanilla JS. 'rasoi' means kitchen in hindi.",
