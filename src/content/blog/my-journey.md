@@ -1,6 +1,6 @@
 ---
 title: My Journey
-date: 2026-09-21
+date: 2026-09-22
 excerpt: computers, linux, chess, and a lot of breaking things to figure out how they work.
 pinned: true
 ---
@@ -19,7 +19,11 @@ Then the exact same thing started happening with my computer. I had bought a sec
 
 I found a video on debloating Windows. It helped a bit, but it was still sluggish. I looked into ChromeOS (which didn't support my laptop) and Android OS, but I didn't want a mobile OS on my computer. Eventually, I stumbled on a YouTube channel called Jagatgyan, which walked me through installing Zorin OS. I absolutely loved it. I even considered buying the Pro version, but realized the Core version was perfectly fine. It was way faster than Windows 10, but I still wanted something even snappier.
 
-That started a massive distro-hopping phase. I installed Ubuntu and absolutely hated everything about it. I tried Manjaro (*big mistake*), Nobara (*again, big mistake*), and Fedora (I really liked GNOME's minimalism, but the extensions were always breaking and I didn't know you could just install a different desktop environment). So I ditched it and installed Lubuntu, which comes with LXQt. That was the snappiest setup yet, and I stuck with it for a very long time on that old machine.
+That started a massive distro-hopping phase. I installed Ubuntu and absolutely hated everything about it. I tried Manjaro (*big mistake*), Nobara (*again, big mistake*), and Fedora (I really liked GNOME's minimalism, but the extensions were always breaking and I didn't know you could just install a different desktop environment). After that, I installed EndeavourOS, which was pretty minimal and way easier to install than Arch—back then, the Arch install script didn't really exist, or at least wasn't nearly as good as it is now. Eventually I ended up installing Lubuntu, which comes with LXQt. That was the snappiest setup yet, and I stuck with it for a very long time on that old machine.
+
+![old laptop 1](/blog/myjourney/old-laptop-1.jpg)
+
+![old laptop 2](/blog/myjourney/old-laptop-2.jpg)
 
 Eventually, I got a new laptop and discovered Window Managers. I started by using installation scripts from HyDE and JaKooLit. Once I got the hang of how Window Managers actually worked, I switched to **Arch + i3**. I spent the largest chunk of my time there, easily 6+ years. When Wayland got hyped and fixed a bunch of known issues, I switched to Hyprland. But it had breaking changes way too often, so I moved to **Sway** (which is basically i3 for Wayland). I also installed **Niri** specifically for gaming because it handles window resizing and app switching so effortlessly. So now I use **Sway** for coding and **Niri** for gaming, and I still use that exact setup today.
 
@@ -46,8 +50,9 @@ I started learning **Flutter** a year back. It was fun at the start, but then I 
 ### friend's birthday
 
 ![friend birthday](/blog/myjourney/friend-birthday.jpg)
+![friend birthday 2](/blog/myjourney/friend-birthday-2.jpg)
 
-This is an interesting story. In college, this was the only party we celebrated together. He spent *way* too much money on it. We all thought everyone else would have to match that when their birthdays came around. But when someone's birthday was near, they would either go visit their relatives or make up some excuse to avoid it. I felt bad for my friend, but honestly, I didn't want to spend that much money either lol.
+This is an interesting story. In college, this was the only birthday party we celebrated together. He spent *way* too much money on it. We all thought everyone else would have to match that when their birthdays came around. But when someone's birthday was near, they would either go visit their relatives or make up some excuse to avoid it. I felt bad for my friend, but honestly, I didn't want to spend that much money either lol.
 
 ### boxing
 
@@ -55,11 +60,17 @@ This is an interesting story. In college, this was the only party we celebrated 
 
 I started learning boxing from YouTube in my second year. Not gonna lie, I was getting pretty good. My cardiovascular health improved a lot, and it gave me way more confidence than just lifting at the gym.
 
-### avleen's birthday
+### pookie era
+
+![pookie era](/blog/myjourney/pookie-era.jpg)
+
+You see the two people I'm sitting in the middle of? They are obsessed with taking pictures. And trust me, this is the least embarrassing picture of mine ha ha 😂
+
+### friend's house
 
 ![avleen and friend](/blog/myjourney/avleen-friend.jpg)
 
-Avleen's birthday. This was the first time I actually went to a friend's home with an invitation lol. We enjoyed it a lot, it was a very memorable day.
+This was the first time I actually went to a friend's home with an invitation lol. We enjoyed it a lot, it was a very memorable day.
 
 ### farewell
 
