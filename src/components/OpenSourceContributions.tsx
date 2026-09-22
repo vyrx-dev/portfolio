@@ -249,10 +249,10 @@ const RepoGroup = ({ repoName, prs }: { repoName: string; prs: PR[] }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="mb-5 sm:mb-4 last:mb-0">
+    <div className="mb-4 last:mb-0">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 w-full text-left group cursor-pointer py-1"
+        className="flex items-center gap-2 w-full text-left group cursor-pointer py-1.5"
       >
         <ChevronDown
           className={`w-4 h-4 text-muted-foreground transition-transform duration-200 ${
@@ -277,12 +277,12 @@ const RepoGroup = ({ repoName, prs }: { repoName: string; prs: PR[] }) => {
                 {/* vertical tree line */}
                 {!isLast && (
                   <div 
-                    className="absolute left-[5px] top-3 -bottom-[16px] w-px bg-terminal-dim/30"
+                    className="absolute left-[4px] sm:left-[5px] top-3 -bottom-[16px] w-px bg-terminal-dim/30"
                   />
                 )}
                 {/* node dot */}
                 <div 
-                  className={`relative z-10 mt-[10px] w-[11px] h-[11px] rounded-full flex-shrink-0 border-[2px] border-background ${STATE_COLORS[pr.state]}`}
+                  className={`relative z-10 mt-[8px] sm:mt-[10px] w-[9px] h-[9px] sm:w-[11px] sm:h-[11px] rounded-full flex-shrink-0 border-[2px] border-background ${STATE_COLORS[pr.state]}`}
                 />
                 
                 {/* content card */}

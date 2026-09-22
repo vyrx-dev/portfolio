@@ -9,44 +9,44 @@ excerpt: since when did having the same tastes become a requirement to be seen a
 
 ![am i still normal?](/blog/am-i-still-normal.webp)
 
-A friend once asked me if I knew Eminem. I said not really. "Where are you? You're too stuck in your own world. You should know these artists."
+> **quick disclaimer before you read:** please put your judgments aside. it's easy to read this and think i'm just being a crybaby or making my friends look bad, but it's hard to relate unless you've been in the exact same situation. if you aren't interested, you can totally skip this one. but if you're willing to hear me out, let me tell you how it feels from my side.
 
-That tone. It keeps happening.
+A friend once asked me if I knew who Eminem was. I said not really. They looked at me like I was crazy and said, "Where are you? You're too stuck in your own world." 
 
-Haven't been to an Aujla concert. Still don't get the matcha obsession. Should I wait till I catch up and regain my "normal human" status?
+They didn't explicitly say that I need to know every single trending artist or show out there, but that is exactly what their tone implied. And honestly, I hear that tone a lot.
 
-I've never followed IPL. Not one season. In a country where cricket conversations happen everywhere, that makes me invisible in half the rooms I walk into. My friends debate players and matches. I sit there. Present but not really.
+## when did the timeline matter?
 
-I haven't used Instagram in a year. When someone references a reel or a story, the conversation just moves on without me. Am I left out? Disconnected?
+I haven't been to an Aujla concert and I still don't get the matcha obsession. It feels like I'm constantly expected to play catch-up.
 
-Maybe. But if a friendship only survives through stories and reels, if we don't talk normally, if it only exists in that curated, half-real world, I don't think I want it anyway.
+We all learn about artists and trends eventually. Maybe at 12, maybe at 20, or even 28. If I discover a famous artist today instead of five years ago, what exactly is the problem? Why does timing matter so much?
 
-Never been to a club. The music, the crowd. Just never pulled me. But saying that out loud feels like confessing to something.
+## is connection just a shared screen?
 
-## shared consumption as a toll
+I've never followed IPL. In a country where cricket conversations happen everywhere, that leaves me out of a lot of conversations. My friends debate matches while I just sit quietly. **Present, but not really there.**
 
-Here's what I keep thinking about. When you're born, you don't know anyone. Artists. Trends. Shows. You learn about them eventually. Maybe at 12. Maybe at 20. Maybe at 28. Someone tells you, or you stumble across them.
+I haven't used Instagram in two years. When people reference a reel, the conversation just moves on without me. It used to make me feel disconnected, but honestly, I realized I don't need validation from people projecting fake lives online *(not everyone, but you get the point)*. If a friendship only survives on sending reels back and forth instead of actually talking, it's probably not that deep anyway.
 
-So if I'm learning about a famous artist now instead of five years ago, what exactly is the problem? Why does timing matter so much?
+> **I wonder how much of our conversations are actual human connection, and how much is just confirming we've seen the exact same screen.**
 
-I never said any of this was bad. I don't judge anyone for what they watch or listen to. But I get judged. By close friends. Family. People who know me well enough to know this is just how I am.
+## is shared consumption the price of admission?
 
-That slightly disappointed, slightly annoyed tone. Like I failed a test nobody told me I was taking.
+I've never been to a club. The loud music and the crowds just aren't my thing, but whenever I mention that, people look at me like I'm crazy. 
 
-Somewhere along the way, shared references became the price of admission. Not shared values. Not shared curiosity. Shared consumption. If you haven't watched the same shows, followed the same accounts, listened to the same playlists, you're not just different. You're weird. Out of touch. Antisocial.
+I don't judge anyone for what they watch, listen to, or how they spend their weekends. For me, it's not just about media, it's about my general knowledge, my personal tastes, and how I choose to spend my time. But when it comes to my choices, I still get that same disappointed, annoyed tone, even from people who already know this is just how I am.
 
-Nobody would judge you for not having read Shakespeare. But not knowing a trending artist? That gets you looks.
+Shared references and shared habits somehow became the price of admission. **People don't seem to care if you share their actual values, they just care if you consume the exact same content.** If you haven't watched the same shows, gone to the same places, or followed the same trends, you aren't just different, you're weird and out of touch. 
 
-I think about this in conversations now. How much is actually connecting, and how much is just confirming we've all seen the same screen?
+Nobody judges you for not reading Shakespeare, but not knowing a trending artist gets you weird looks.
 
-## the ask
+## so what am i asking for?
 
-My music taste is different. My entertainment choices are different. I spend my time differently. None of this makes me broken. It makes me **me**.
+My music taste and entertainment choices are just different. None of this makes me broken, it just makes me ***me***. 
 
-But try explaining that to someone who's already decided you're missing out.
+Not everyone is like this, obviously. I have a few people in my life who genuinely understand me, like my parents and my childhood friend. But it feels impossible to explain that to someone who has already decided you're missing out.
 
-I don't think I'll catch up. Watch everything, get back on Instagram, learn what "pookie" means. That's not the point anyway.
+I'm never going to catch up on everything, get back on Instagram, or learn what pookie means. And that's not the point anyway. 
 
-The point is I never said their interests were wrong. I just wish they'd extend the same courtesy back.
+I never said their interests were wrong. I just wish they'd extend the same courtesy back to me.
 
-Being different isn't the hard part. Being made to feel wrong for it is.
+> **Being different isn't the hard part, being made to feel wrong for it is.**
