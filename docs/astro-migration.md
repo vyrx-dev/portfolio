@@ -122,10 +122,10 @@ consequences:
 - **accept:** shell renders pixel-parity, raw HTML has nav/footer text, zero JS for nav
 
 ### P3 — pages — 3 tasks (can run sequentially or split if agents editorial-disjoint)
-- [ ] **P3a `src/pages/index.astro`** — hero (AsciiPortrait island), stack, socials, recruiter card trigger, coding status, contributions, experience, github calendar, contact form (→ `/api/send`). copy exact strings from `legacy/src/pages/Index.tsx`
-- [ ] **P3b `src/pages/projects.astro`** — PROJECTS array, modal + lightbox, StarCounter fallbacks. source: `legacy/src/pages/Projects.tsx`
-- [ ] **P3c `src/pages/gears.astro` + `src/pages/404.astro`** — CATEGORIES, launchers modal, lightbox. source: `legacy/src/pages/Gear.tsx` + `legacy/src/pages/NotFound.tsx`
-- [ ] each: `grep` page's key phrase in `dist/**/index.html`, check/lint/build green
+- [x] **P3a `src/pages/index.astro`** — hero (AsciiPortrait island), stack, socials, recruiter card trigger, coding status, contributions, experience, github calendar, contact form (→ `/api/send`). copy exact strings from `legacy/src/pages/Index.tsx`. new islands: `ContactForm.tsx`, `GitHubCalendar.tsx`, `RecruiterModal.tsx`
+- [x] **P3b `src/pages/projects.astro`** — PROJECTS array, modal + lightbox, StarCounter fallbacks. source: `legacy/src/pages/Projects.tsx`. new: `ProjectCard.astro`, `ProjectsInteractive.tsx`
+- [x] **P3c `src/pages/gears.astro` + `src/pages/404.astro`** — CATEGORIES, launchers modal, lightbox. source: `legacy/src/pages/Gear.tsx` + `legacy/src/pages/NotFound.tsx`. new: `GearInteractions.tsx`
+- [x] each: `grep` page's key phrase in `dist/**/index.html`, check/lint/build green — orchestrator 2026-10-17: 4 pages built (`/`, `/projects`, `/gears`, 404.html); check 0 err/0 warn (7 hints: lucide `Github` deprecation, pre-existing); lint 0/0; content greps pass; zero `fonts.googleapis.com` refs; islands hydrate on `/` (6 × `client="visible"`)
 - **accept:** R1 for static pages, look parity
 
 ### P4 — blog system — agent
@@ -140,6 +140,7 @@ consequences:
 ### P5 — seo + og — agent
 - [ ] per-page canonical + title/description exactly as today's client-side values
 - [ ] og:image per post: frontmatter `ogImage` → first body image (absolute url) → generated card. site pages keep `/og-image.png` (+ twitter variant)
+- [ ] Layout may need a separate `ogDescription` prop — `/gears` legacy had a distinct og:description vs meta description (single `description` prop today)
 - [ ] `src/pages/og/[slug].png.ts` build-time card generator (satori + resvg-js; fonts caveat in research §8); `getStaticPaths` for every post
 - [ ] JSON-LD: ProfilePage+Person+WebSite+project list (copy from `legacy/index.html`) on `/`; `BlogPosting` per post; canonical urls
 - [ ] `@astrojs/sitemap` configured; robots.txt updated (`sitemap-index.xml`); remove stale `public/sitemap.xml`
@@ -188,5 +189,6 @@ consequences:
 
 - 2026-10-17 · orchestrator · P0 done: branch `feat/astro` + this checklist + AGENTS.md pointer · verify: n/a
 - 2026-10-17 · research agent · docs/astro-research.md added (13 sections: collections, fonts, endpoints+vercel, sitemap, rss, shiki gruvbox ids, satori OG, assets, 404, adsense) · no code change
+- 2026-10-17 · orchestrator · P3 done: index/projects/gears/404 ported (3 parallel agents, build centralized) · verify: check 0/0/7 hints, lint 0/0, build 4 pages green, R1 greps pass, no google-fonts refs
 - 2026-10-17 · opencode (deepseek-v4.1-flash-free) · P1 done: astro 7.4 scaffold (react islands, tailwind via @tailwindcss/vite, sitemap), strict tsconfig + flat eslint covering .astro, vite-era files git-moved to legacy/, dev smoke ok on :8080 · deps noted: eslint stack bumped (eslint 10, typescript-eslint 8.71, react-hooks 7, globals 17) because eslint-plugin-astro 3.2 requires eslint >=10; fixed StarCounter type-only ReactNode import + CodingStatus mounted flag (useSyncExternalStore) to satisfy astro strict + react-hooks recommended · verify: check/lint/build all pass
 - 2026-10-18 · opencode (deepseek-v4.1-flash-free) · P2 done: Layout shell (meta/og/twitter defaults, absolute urls, no-trailing-slash canonical, head slot) + static NavBar/Footer (inline IST clock + back-to-top) + self-hosted JetBrains Mono 300–700/italic-400 via astro fonts (3 woff2 in dist/_astro/fonts, zero google requests) · deviation: added `trailingSlash: "never"` to astro.config so `Astro.url.pathname`-based canonical matches legacy slash-free urls; no browser in env → look parity verified via class-token diff (nav 36/36 identical, footer 27/27 + lucide runtime classes) + raw dist html, not screenshot · breadcrumbs confirmed unused (self-reference only) → P8 delete · verify: check/lint/build all pass
