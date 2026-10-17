@@ -133,6 +133,66 @@ const TableOfContents = ({
   );
 };
 
+const CopyButton = ({ text }: { text: string }) => {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const copy = () => {
+    const clean = text.replace(/\n+$/, "") + "\n";
+    navigator.clipboard
+      .writeText(clean)
+      .then(() => {
+        setCopied(true);
+        window.clearTimeout(timer.current);
+        timer.current = window.setTimeout(() => setCopied(false), 1500);
+      })
+      .catch(() => {});
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-label="copy code"
+      className={`absolute right-2 top-2 select-none rounded bg-card px-2 py-1 text-[11px] transition-colors duration-150 focus-visible:text-terminal focus-visible:outline-none ${
+        copied ? "text-terminal" : "text-muted-foreground hover:text-terminal"
+      }`}
+    >
+      {copied ? "copied" : "copy"}
+    </button>
+  );
+};
+
+const COLLAPSE_AFTER_LINES = 40;
+
+const CodeBlock = ({ children }: { children?: React.ReactNode }) => {
+  const text = toText(children);
+  const lineCount = text.replace(/\n+$/, "").split("\n").length;
+  const collapsible = lineCount > COLLAPSE_AFTER_LINES;
+  const [expanded, setExpanded] = useState(false);
+  const collapsed = collapsible && !expanded;
+
+  return (
+    <div className="relative my-5">
+      <div className={collapsed ? "relative max-h-[400px] overflow-hidden rounded-md" : ""}>
+        <pre>{children}</pre>
+        {collapsed && (
+          <button
+            type="button"
+            onClick={() => setExpanded(true)}
+            className="absolute inset-x-0 bottom-0 flex h-28 items-end justify-center bg-linear-to-t from-card via-card/80 to-transparent pb-3 text-[11px] text-muted-foreground transition-colors duration-150 hover:text-terminal focus-visible:text-terminal focus-visible:outline-none"
+          >
+            expand
+          </button>
+        )}
+      </div>
+      <CopyButton text={text} />
+    </div>
+  );
+};
+
 const createComponents = (onImageClick: (src: string) => void): Components => ({
   h2: ({ children }) => (
     <h2
@@ -168,6 +228,9 @@ const createComponents = (onImageClick: (src: string) => void): Components => ({
   ul: ({ children }) => (
     <ul className="my-4 flex flex-col gap-1.5 text-sm text-foreground">{children}</ul>
   ),
+  ol: ({ children }) => (
+    <ol className="my-4 flex flex-col gap-1.5 text-sm text-foreground">{children}</ol>
+  ),
   li: ({ children }) => (
     <li className="flex gap-2">
       <span className="text-terminal" aria-hidden="true">
@@ -195,10 +258,10 @@ const createComponents = (onImageClick: (src: string) => void): Components => ({
     );
   },
   code: ({ className, children }) => {
-    const isBlock = className?.includes("language-");
+    const isBlock = className?.includes("language-") || toText(children).includes("\n");
     if (isBlock) {
       return (
-        <code className="block overflow-x-auto rounded-md border border-border bg-card p-4 text-[13px] leading-relaxed text-foreground">
+        <code className="block overflow-x-auto rounded-md border border-border bg-card p-4 pr-16 text-[13px] leading-relaxed text-foreground">
           {children}
         </code>
       );
@@ -209,7 +272,7 @@ const createComponents = (onImageClick: (src: string) => void): Components => ({
       </code>
     );
   },
-  pre: ({ children }) => <pre className="my-5">{children}</pre>,
+  pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
 });
 
 const NotFoundState = () => (
