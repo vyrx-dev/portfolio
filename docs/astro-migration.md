@@ -138,14 +138,14 @@ consequences:
 - **accept:** `dist/blog/<slug>/index.html` contains full post text (R1), look parity
 
 ### P5 — seo + og — agent
-- [ ] per-page canonical + title/description exactly as today's client-side values
-- [ ] og:image per post: frontmatter `ogImage` → first body image (absolute url) → generated card. site pages keep `/og-image.png` (+ twitter variant)
-- [ ] Layout may need a separate `ogDescription` prop — `/gears` legacy had a distinct og:description vs meta description (single `description` prop today)
-- [ ] `src/pages/og/[slug].png.ts` build-time card generator (satori + resvg-js; fonts caveat in research §8); `getStaticPaths` for every post
-- [ ] JSON-LD: ProfilePage+Person+WebSite+project list (copy from `legacy/index.html`) on `/`; `BlogPosting` per post; canonical urls
-- [ ] `@astrojs/sitemap` configured; robots.txt updated (`sitemap-index.xml`); remove stale `public/sitemap.xml`
-- [ ] remove catch-all rewrite from `vercel.json`; `404.astro` returns real 404
-- [ ] llms.txt (optional, cheap) listing pages + posts — nice for AI/LLM fetch
+- [x] per-page canonical + title/description exactly as today's client-side values
+- [x] og:image per post: frontmatter `ogImage` → first body image (absolute url) → generated card. site pages keep `/og-image.png` (+ twitter variant). og:image:width/height only for the site default (omitted on posts); `og:image:alt` = post title
+- [x] Layout may need a separate `ogDescription` prop — added (falls back to `description`); distinct legacy og strings restored on `/gears` and `/projects`
+- [x] `src/pages/og/[slug].png.ts` build-time card generator (satori + resvg-js; fonts caveat in research §8); `getStaticPaths` for every post
+- [x] JSON-LD: ProfilePage+Person+WebSite+project list (copy from `legacy/index.html`) on `/`; `BlogPosting` per post; canonical urls
+- [x] `@astrojs/sitemap` configured; robots.txt updated (`sitemap-index.xml`); remove stale `public/sitemap.xml` (was untracked, deleted)
+- [x] remove catch-all rewrite from `vercel.json`; `404.astro` returns real 404 (verified `/nope` → HTTP 404 in preview)
+- [x] llms.txt listing pages + posts — nice for AI/LLM fetch
 - **accept:** R2 + R4 verified via grep on `dist/`
 
 ### P6 — api endpoints — agent
@@ -192,3 +192,4 @@ consequences:
 - 2026-10-17 · orchestrator · P3 done: index/projects/gears/404 ported (3 parallel agents, build centralized) · verify: check 0/0/7 hints, lint 0/0, build 4 pages green, R1 greps pass, no google-fonts refs
 - 2026-10-17 · opencode (deepseek-v4.1-flash-free) · P1 done: astro 7.4 scaffold (react islands, tailwind via @tailwindcss/vite, sitemap), strict tsconfig + flat eslint covering .astro, vite-era files git-moved to legacy/, dev smoke ok on :8080 · deps noted: eslint stack bumped (eslint 10, typescript-eslint 8.71, react-hooks 7, globals 17) because eslint-plugin-astro 3.2 requires eslint >=10; fixed StarCounter type-only ReactNode import + CodingStatus mounted flag (useSyncExternalStore) to satisfy astro strict + react-hooks recommended · verify: check/lint/build all pass
 - 2026-10-18 · opencode (deepseek-v4.1-flash-free) · P2 done: Layout shell (meta/og/twitter defaults, absolute urls, no-trailing-slash canonical, head slot) + static NavBar/Footer (inline IST clock + back-to-top) + self-hosted JetBrains Mono 300–700/italic-400 via astro fonts (3 woff2 in dist/_astro/fonts, zero google requests) · deviation: added `trailingSlash: "never"` to astro.config so `Astro.url.pathname`-based canonical matches legacy slash-free urls; no browser in env → look parity verified via class-token diff (nav 36/36 identical, footer 27/27 + lucide runtime classes) + raw dist html, not screenshot · breadcrumbs confirmed unused (self-reference only) → P8 delete · verify: check/lint/build all pass
+- 2026-10-18 · opencode (deepseek-v4.1-flash-free) · P5 done: per-post og:image (frontmatter → first body image → generated card, absolute; alt=title, width/height only on site default), satori+resvg build-time cards at `/og/<slug>.png` (1200×630, gruvbox material, boxSizing border-box gotcha), JSON-LD ProfilePage+WebSite+Key Projects on `/` + BlogPosting per post (parses), `ogDescription` prop (gears+projects legacy strings restored), robots→`sitemap-index.xml`, stale untracked `public/sitemap.xml` deleted, `vercel.json` catch-all removed → preview `/nope` = HTTP 404 with 404 page, `/llms.txt` endpoint · deps: satori@0.62.0, @resvg/resvg-js@2.6.2; og fonts = JetBrainsMono-2.304 release ttf (SIL OFL) vendored `src/assets/fonts/og/` (build-only, not in dist) · verify: check 0 err/0 warn + 7 lucide hints, lint 0/0, build 10 pages; all 5 og:image == first body image; 5 PNGs 1200×630 valid magic bytes; sitemap = 4 pages + 5 posts; JSON-LD parsed via node

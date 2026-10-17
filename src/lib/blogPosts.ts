@@ -32,6 +32,9 @@ export const getExcerpt = (post: CollectionEntry<"blog">): string =>
 export const getOgImage = (post: CollectionEntry<"blog">): string | undefined =>
   post.data.ogImage ?? firstImage(post.body ?? "");
 
+export const getOgImagePath = (post: CollectionEntry<"blog">): string =>
+  post.data.ogImage ?? firstImage(post.body ?? "") ?? `/og/${post.id}.png`;
+
 export const formatDate = (date: Date): string => date.toISOString().slice(0, 10);
 
 export const sortPosts = (

@@ -79,9 +79,78 @@ const EXP_TEXT_CLASSES: Record<string, string> = {
   "terminal-yellow": "text-terminal-yellow",
   "terminal-orange": "text-terminal-orange",
 };
+
+const profilePageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  dateCreated: "2024-01-01",
+  dateModified: "2026-08-17",
+  mainEntity: {
+    "@type": "Person",
+    "@id": "https://heyamit.dev/#amit",
+    name: "Amit",
+    alternateName: ["vyrx", "amitwt", "vyrx-dev"],
+    url: "https://heyamit.dev",
+    image: "https://heyamit.dev/avatar.png",
+    jobTitle: "Backend Engineer",
+    description: "backend engineer. terminal tools and mobile apps. oss lover.",
+    sameAs: ["https://github.com/vyrx-dev", "https://x.com/amitwt", "https://linkedin.com/in/vyrx"],
+    knowsAbout: [
+      "Flutter", "Dart", "Go", "Node.js", "TypeScript", "JavaScript",
+      "React", "Bash", "Linux", "NixOS", "Docker", "Neovim",
+      "Mobile App Development", "TUI Development", "CLI Tools",
+      "Open Source", "Dotfiles", "Shell Scripting",
+    ],
+  },
+};
+
+const webSiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  url: "https://heyamit.dev",
+  name: "heyamit.dev",
+  description: "Amit — flutter apps, TUI tools, neovim plugins, and open source.",
+  author: { "@id": "https://heyamit.dev/#amit" },
+};
+
+const keyProjectsJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: "Symphony",
+    description: "a linux desktop environment built on omarchy with custom themes, a TUI manager, and integrated web apps.",
+    url: "https://symphony.heyamit.dev",
+    codeRepository: "https://github.com/vyrx-dev/symphony",
+    programmingLanguage: ["Bash", "Go"],
+    creator: { "@id": "https://heyamit.dev/#amit" },
+    operatingSystem: "Linux",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: "Lumix",
+    description: "a minimalist flashlight app with gesture-based brightness control, built with Flutter and native Android platform channels.",
+    codeRepository: "https://github.com/vyrx-dev/lumix.git",
+    programmingLanguage: ["Dart", "Kotlin"],
+    creator: { "@id": "https://heyamit.dev/#amit" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: "void.nvim",
+    description: "a neovim colorscheme plugin built around the void color palette. listed on vimcolorschemes.com.",
+    url: "https://vimcolorschemes.com/vyrx-dev/void.nvim",
+    codeRepository: "https://github.com/vyrx-dev/void.nvim",
+    programmingLanguage: "Lua",
+    creator: { "@id": "https://heyamit.dev/#amit" },
+  },
+];
 ---
 
 <Layout ogType="profile">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(profilePageJsonLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(webSiteJsonLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(keyProjectsJsonLd)} />
   <section class="min-h-[100dvh] md:min-h-0 w-full flex flex-col justify-center md:block px-4 sm:px-6 pt-20 md:pt-24 pb-16 relative">
     <div
       data-mobile-badge
