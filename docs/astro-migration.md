@@ -114,11 +114,11 @@ consequences:
 - **accept:** astro dev serves placeholder, build green, legacy intact
 
 ### P2 — design system + shell — agent
-- [ ] full theme port (`global.css` = legacy `index.css` verbatim incl. reading themes, keyframes, utilities)
-- [ ] self-hosted JetBrains Mono (300–700 + italic 400) via astro fonts (see research §3), no Google Fonts request
-- [ ] `Layout.astro`: charset/viewport, title+description props, canonical prop, og/twitter defaults, favicon/manifest links, theme-color, global.css
-- [ ] `NavBar.astro`, `Footer.astro` (static, exact look)
-- [ ] verify look vs legacy dev server (manual or screenshot); check/lint/build green
+- [x] full theme port (`global.css` = legacy `index.css` verbatim incl. reading themes, keyframes, utilities)
+- [x] self-hosted JetBrains Mono (300–700 + italic 400) via astro fonts (see research §3), no Google Fonts request
+- [x] `Layout.astro`: charset/viewport, title+description props, canonical prop, og/twitter defaults, favicon/manifest links, theme-color, global.css
+- [x] `NavBar.astro`, `Footer.astro` (static, exact look)
+- [x] verify look vs legacy dev server (manual or screenshot); check/lint/build green
 - **accept:** shell renders pixel-parity, raw HTML has nav/footer text, zero JS for nav
 
 ### P3 — pages — 3 tasks (can run sequentially or split if agents editorial-disjoint)
@@ -189,3 +189,4 @@ consequences:
 - 2026-10-17 · orchestrator · P0 done: branch `feat/astro` + this checklist + AGENTS.md pointer · verify: n/a
 - 2026-10-17 · research agent · docs/astro-research.md added (13 sections: collections, fonts, endpoints+vercel, sitemap, rss, shiki gruvbox ids, satori OG, assets, 404, adsense) · no code change
 - 2026-10-17 · opencode (deepseek-v4.1-flash-free) · P1 done: astro 7.4 scaffold (react islands, tailwind via @tailwindcss/vite, sitemap), strict tsconfig + flat eslint covering .astro, vite-era files git-moved to legacy/, dev smoke ok on :8080 · deps noted: eslint stack bumped (eslint 10, typescript-eslint 8.71, react-hooks 7, globals 17) because eslint-plugin-astro 3.2 requires eslint >=10; fixed StarCounter type-only ReactNode import + CodingStatus mounted flag (useSyncExternalStore) to satisfy astro strict + react-hooks recommended · verify: check/lint/build all pass
+- 2026-10-18 · opencode (deepseek-v4.1-flash-free) · P2 done: Layout shell (meta/og/twitter defaults, absolute urls, no-trailing-slash canonical, head slot) + static NavBar/Footer (inline IST clock + back-to-top) + self-hosted JetBrains Mono 300–700/italic-400 via astro fonts (3 woff2 in dist/_astro/fonts, zero google requests) · deviation: added `trailingSlash: "never"` to astro.config so `Astro.url.pathname`-based canonical matches legacy slash-free urls; no browser in env → look parity verified via class-token diff (nav 36/36 identical, footer 27/27 + lucide runtime classes) + raw dist html, not screenshot · breadcrumbs confirmed unused (self-reference only) → P8 delete · verify: check/lint/build all pass

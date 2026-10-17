@@ -1,13 +1,70 @@
 ---
+import { Font } from "astro:assets";
+import NavBar from "../components/NavBar.astro";
+import Footer from "../components/Footer.astro";
 import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+}
+
+const {
+  title = "amit",
+  description = "backend engineer · terminal tools · mobile apps · oss lover",
+  canonical = new URL(Astro.url.pathname, Astro.site).href,
+  ogImage = "/og-image.png",
+  ogType = "website",
+} = Astro.props;
+
+const canonicalUrl = new URL(canonical, Astro.site).href;
+const ogImageUrl = new URL(ogImage, Astro.site).href;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <title>amit</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="heyamit.dev" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@amitwt" />
+    <meta name="twitter:creator" content="@amitwt" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" href="/icons/favicon.ico" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <Font cssVariable="--font-jetbrains-mono" preload />
+
+    <meta name="theme-color" content="#0d0e0f" />
+
+    <slot name="head" />
   </head>
   <body>
-    <slot />
+    <div class="min-h-screen bg-background flex flex-col">
+      <NavBar />
+      <slot />
+      <Footer />
+    </div>
   </body>
 </html>
