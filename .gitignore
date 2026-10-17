@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# astro
+.astro/
+.vercel/
+
 # generated at build time by scripts/generate-sitemap.mjs
 public/sitemap.xml
 

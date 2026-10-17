@@ -102,15 +102,15 @@ consequences:
 - [x] AGENTS.md points to this file
 
 ### P1 — scaffold astro — agent
-- [ ] latest stable `astro`, `@astrojs/react`, `@astrojs/sitemap`, dev: `@astrojs/check`, `eslint-plugin-astro`, `astro-eslint-parser` installed (pin versions from `npm view` / docs/astro-research.md)
-- [ ] `astro.config.mjs`: `site: https://heyamit.dev`, `output: "static"`, integrations react+sitemap, tailwind vite plugin, `server.port: 8080`
-- [ ] `tsconfig.json` → extends `astro/tsconfigs/strict`, `@/*` path kept, jsx react, exclude `legacy`, `dist`
-- [ ] `src/env.d.ts` created; `eslint.config.js` covers `.astro` files, ignores `legacy/**`
-- [ ] `src/index.css` → `src/styles/global.css` (verbatim)
-- [ ] minimal `src/layouts/Layout.astro` + `src/pages/index.astro` placeholder
-- [ ] vite-era files moved to `legacy/` (index.html, vite.config.ts, main.tsx, App.tsx, ScrollToTop, pages/, data/, dev/, scripts/, tsconfig.*.json). NOT moved: `src/content/blog/*.md`, remaining `src/components/*`, `src/lib/*`, `public/*`
-- [ ] `.gitignore` += `.astro/`, `.vercel/`
-- [ ] verify `npm run check && npm run lint && npm run build` + dev smoke on :8080
+- [x] latest stable `astro`, `@astrojs/react`, `@astrojs/sitemap`, dev: `@astrojs/check`, `eslint-plugin-astro`, `astro-eslint-parser` installed (pin versions from `npm view` / docs/astro-research.md)
+- [x] `astro.config.mjs`: `site: https://heyamit.dev`, `output: "static"`, integrations react+sitemap, tailwind vite plugin, `server.port: 8080`
+- [x] `tsconfig.json` → extends `astro/tsconfigs/strict`, `@/*` path kept, jsx react, exclude `legacy`, `dist`
+- [x] `src/env.d.ts` created; `eslint.config.js` covers `.astro` files, ignores `legacy/**`
+- [x] `src/index.css` → `src/styles/global.css` (verbatim)
+- [x] minimal `src/layouts/Layout.astro` + `src/pages/index.astro` placeholder
+- [x] vite-era files moved to `legacy/` (index.html, vite.config.ts, main.tsx, App.tsx, ScrollToTop, pages/, data/, dev/, scripts/, tsconfig.*.json). NOT moved: `src/content/blog/*.md`, remaining `src/components/*`, `src/lib/*`, `public/*`
+- [x] `.gitignore` += `.astro/`, `.vercel/`
+- [x] verify `npm run check && npm run lint && npm run build` + dev smoke on :8080
 - **accept:** astro dev serves placeholder, build green, legacy intact
 
 ### P2 — design system + shell — agent
@@ -187,3 +187,4 @@ consequences:
 ## 8. progress log (append-only, newest last)
 
 - 2026-10-17 · orchestrator · P0 done: branch `feat/astro` + this checklist + AGENTS.md pointer · verify: n/a
+- 2026-10-17 · opencode (deepseek-v4.1-flash-free) · P1 done: astro 7.4 scaffold (react islands, tailwind via @tailwindcss/vite, sitemap), strict tsconfig + flat eslint covering .astro, vite-era files git-moved to legacy/, dev smoke ok on :8080 · deps noted: eslint stack bumped (eslint 10, typescript-eslint 8.71, react-hooks 7, globals 17) because eslint-plugin-astro 3.2 requires eslint >=10; fixed StarCounter type-only ReactNode import + CodingStatus mounted flag (useSyncExternalStore) to satisfy astro strict + react-hooks recommended · verify: check/lint/build all pass
