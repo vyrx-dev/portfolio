@@ -129,12 +129,12 @@ consequences:
 - **accept:** R1 for static pages, look parity
 
 ### P4 — blog system — agent
-- [ ] `src/content.config.ts`: collection `blog`, glob loader over `src/content/blog`, zod schema (title, date, tags[], excerpt?, readTime?, ogImage?, pinned?) — all 5 existing md files must parse
-- [ ] `src/pages/blog/index.astro` — list + tech/off-topic filter (island or vanilla), look parity with `legacy/src/pages/Blog.tsx`
-- [ ] `src/pages/blog/[slug].astro` — markdown render with custom components (h2/h3 anchors `##`/`###`, `▸` lists, blockquote, images→lightbox+lazy), TOC rail scroll-spy, code blocks: copy + collapse >40 lines, theme picker (4 themes)
-- [ ] shiki syntax highlighting, gruvbox tones (verify theme id in research §7); keep code chrome (card bg, border, radius) close to today
-- [ ] `/rss.xml` via `@astrojs/rss`
-- [ ] `astro check` includes `astro sync` for content types
+- [x] `src/content.config.ts`: collection `blog`, glob loader over `src/content/blog`, zod schema (title, date, tags[], excerpt?, readTime?, ogImage?, pinned?) — all 5 existing md files must parse
+- [x] `src/pages/blog/index.astro` — list + tech/off-topic filter (island or vanilla), look parity with `legacy/src/pages/Blog.tsx`
+- [x] `src/pages/blog/[slug].astro` — markdown render with custom components (h2/h3 anchors `##`/`###`, `▸` lists, blockquote, images→lightbox+lazy), TOC rail scroll-spy, code blocks: copy + collapse >40 lines, theme picker (4 themes)
+- [x] shiki syntax highlighting, gruvbox tones (verify theme id in research §7); keep code chrome (card bg, border, radius) close to today
+- [x] `/rss.xml` via `@astrojs/rss`
+- [x] `astro check` includes `astro sync` for content types — agent 2026-10-18: 10 pages built (5 posts + list + rss); check 0 err/0 warn (7 hints lucide, pre-existing); lint 0/0; R1 grep passes (4 posts); TOC href↔id match on neovim/windows/my-journey; rss = 5 items w/ absolute links; blog post page ships 0 external JS chunks (2 inline scripts ≈4.1KB incl. footer clock); deps added `@astrojs/rss@4.0.19`, `@astrojs/markdown-satteri@0.4.4`; shiki themes `gruvbox-light-medium`/`gruvbox-dark-medium`; research §9 note: `<Content components={...}>` overrides are IGNORED for `.md` in astro 7.4 — all element tweaks (code chrome buttons, img lazy/decoding, external link rel) done via satteri hastPlugin `src/lib/blogMarkdown.mjs` (processor: `satteri({ hastPlugins: [...] })`), component files deleted
 - **accept:** `dist/blog/<slug>/index.html` contains full post text (R1), look parity
 
 ### P5 — seo + og — agent

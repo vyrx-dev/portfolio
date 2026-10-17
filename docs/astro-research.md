@@ -324,7 +324,7 @@ import cover from "../assets/cover.png";
 ```
 
 - gives width/height → CLS fix allowed by R5. markdown body images stay plain `<img>`? no — body images in posts are `/blog/*` public paths; they render as `<img>` and keep working untouched.
-- lightbox wrap per P4: `<Content components={{ img: PostImage }} />` — `<Content />` accepts a `components` prop for markdown element overrides.
+- lightbox wrap per P4: `<Content components={{ img: PostImage }} />` — **WRONG (verified 2026-10-18):** astro 7.4 ignores `components` for `.md` renders (static html string; only MDX applies overrides). use a satteri hast plugin instead: `markdown: { processor: satteri({ hastPlugins: [plugin] }) }` in `astro.config.mjs` — see `src/lib/blogMarkdown.mjs` (P4).
 - og:image must be absolute and in static html:
 
 ```astro

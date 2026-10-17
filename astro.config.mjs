@@ -2,6 +2,8 @@ import { defineConfig, fontProviders } from "astro/config";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+import { satteri } from "@astrojs/markdown-satteri";
+import { blogMarkdown } from "./src/lib/blogMarkdown.mjs";
 
 export default defineConfig({
   site: "https://heyamit.dev",
@@ -9,6 +11,12 @@ export default defineConfig({
   trailingSlash: "never",
   integrations: [react(), sitemap()],
   server: { host: true, port: 8080 },
+  markdown: {
+    processor: satteri({ hastPlugins: [blogMarkdown()] }),
+    shikiConfig: {
+      themes: { light: "gruvbox-light-medium", dark: "gruvbox-dark-medium" },
+    },
+  },
   fonts: [
     {
       name: "JetBrains Mono",
