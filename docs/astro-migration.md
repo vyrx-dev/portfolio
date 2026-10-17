@@ -1,0 +1,189 @@
+# astro migration — checklist & agent memory
+
+**status:** IN PROGRESS · **branch:** `feat/astro` · **started:** 2026-10-17 · **owner:** user (vyrx-dev)
+
+> this file is the single source of truth for the SPA → Astro migration.
+> **if you are an agent:** read this whole file + `docs/astro-research.md` before touching anything, do only your assigned phase, check off every box you completed, append ONE line to the progress log, commit on `feat/astro`. never rewrite old log lines or uncheck boxes.
+
+---
+
+## 0. agent handoff protocol
+
+1. read this file fully, then `docs/astro-research.md` (verified API snippets — do not re-research, do not fetch docs unless something is missing).
+2. your task prompt tells you the phase (P1, P2, …). do that phase only.
+3. when done: tick the boxes (`- [x]`), add a progress-log line: `- 2026-10-17 · <agent> · P<N> done: <one sentence> · verify: check/lint/build all pass`.
+4. commit on `feat/astro` with message `P<N>: <summary>`. never push, never touch `master`.
+5. if blocked: tick nothing, mark the box `- [!]`, add a **BLOCKER** line to §7 and say so in your summary.
+6. return a ≤15-line summary. don't paste files into your reply.
+
+---
+
+## 1. why we're migrating (verified 2026-10-17)
+
+the current site is a client-rendered Vite + React SPA. `curl https://heyamit.dev/blog/am-i-still-normal` returns the **same empty HTML shell** as `/` — `<div id="root"></div>`, `<title>amit</title>`, homepage canonical, generic og-image. all content/meta arrive only after 520 KB JS executes.
+
+consequences:
+
+- LLM/agent/curl fetchers get zero content (user req #1).
+- social scrapers (X, Discord, WhatsApp, LinkedIn) never run JS → they never see the per-post `Helmet` tags in `legacy/src/pages/BlogPost.tsx:363` → every blog share shows the generic og-image (user req #2).
+- `vercel.json` catch-all rewrite `/(.*) → /index.html` → every unknown URL returns 200 (soft 404s).
+
+## 2. research summary (decisions — do not re-litigate)
+
+- **astro 6** (GA 2026-03, cloudflare-acquired team 2026-01, still MIT/open governance) is the pick. content site <2000 urls, no auth/no app → astro over next.js. next.js would work but ships the react runtime everywhere for zero benefit.
+- **content collections** = the "built-in blog type thing": typed frontmatter via zod + glob loader, `src/content/blog/*.md` stays exactly where it already is.
+- **react islands** (`@astrojs/react`) reuse existing `.tsx` components; only interactive components hydrate. zero JS on content pages.
+- **og images**: first image in post body → else build-time generated card (satori + resvg-js endpoint). all og:image tags must exist in static HTML, absolute URLs.
+- **adsense on static html is fine**; needs privacy policy, consent CMP (Google's, via AdSense dashboard), `ads.txt`, and ~10–15 quality posts. ads go on blog posts ONLY — `/`, `/projects`, `/gears` stay ad-free for recruiters.
+- **vercel**: static output + `@astrojs/vercel` adapter for the 3 API endpoints (`prerender = false`). env vars unchanged: `WAKATIME_API_KEY`, `GITHUB_TOKEN`, `RESEND_API_KEY`. details in `docs/astro-research.md`.
+
+## 3. acceptance criteria
+
+| id | requirement | how we verify |
+|----|-------------|---------------|
+| R1 | content fetchable by URL, no JS | `curl -s http://localhost:8080/blog/<slug>` contains full post text; `grep` on `dist/blog/<slug>/index.html` matches post body |
+| R2 | blog share thumbnail = first image of post (fallback: generated card, then site og) | `grep 'og:image' dist/blog/<slug>/index.html` → absolute URL of that post's first body image |
+| R3 | AdSense-ready | `/privacy` exists, `public/ads.txt` exists, ad slots render ONLY on `/blog/<slug>` html |
+| R4 | seo + fast | per-page `<title>`, canonical, JSON-LD in raw HTML; `/rss.xml` + `sitemap-index.xml` valid; unknown URL → HTTP 404; self-hosted fonts (no fonts.googleapis.com); content pages ship ~0 KB JS |
+| R5 | same look, gruvbox terminal | side-by-side dev server vs. current site; allowed upgrades only: shiki syntax highlight (gruvbox tones), self-hosted JetBrains Mono, `astro:assets` image dimensions (CLS), focus states. anything else → ask user |
+| R6 | recruiter-friendly | no ads and near-0 JS on `/`, `/projects`, `/gears` |
+| R7 | same urls, same domain, same vercel project | `/`, `/projects`, `/blog`, `/blog/<slug>`, `/gears` identical; canonical exactly as today (no trailing slash) |
+
+## 4. hard rules
+
+1. work on `feat/astro` only. `master` is frozen until user approves.
+2. `legacy/` is the reference for exact copy, data arrays and markup — read it, never edit it, never delete it (deletion happens in P9 after user says so).
+3. don't port our own invented text — copy the real strings from `legacy/`.
+4. after any phase: `npm run check && npm run lint && npm run build` → **0 errors, 0 warnings** (AGENTS.md rule).
+5. no code comments (AGENTS.md), lowercase UI text, no `meta keywords`, `rel="noopener noreferrer"` on external links.
+6. don't modify `AsciiPortrait.tsx` logic (canvas + particle physics) — wrap only.
+7. keep the blog theme localStorage key `vyrx_blog_theme` and the 4 reading themes (dark/paper/sepia/nord).
+8. don't add new dependencies without noting them in the progress log.
+9. no `any` types.
+
+## 5. current → new map
+
+| today (branch master) | after migration | notes |
+|---|---|---|
+| `src/pages/*.tsx` | → `legacy/src/pages/` then `src/pages/*.astro` | port one by one, keep look |
+| `src/components/*.tsx` | same path, imported as react islands | only interactive ones hydrate |
+| `src/index.css` | `src/styles/global.css` | theme ported verbatim (P1 moves it) |
+| `index.html` head/meta/JSON-LD | `src/layouts/Layout.astro` + per page | per-page canonical/og — fixes R1/R2 |
+| `src/data/posts.ts` + `.md` frontmatter | content collections `src/content.config.ts` | `firstImage()`/`firstSentence()` logic → reused for og/desc |
+| `scripts/generate-sitemap.mjs` | `@astrojs/sitemap` | `sitemap-index.xml` (update robots.txt) |
+| `api/{send,github,coding-status}.ts` | `src/pages/api/*.ts` (`prerender = false`) | same env vars, same response shapes |
+| `dev/api-mock.ts` | deleted (astro dev runs real endpoints) | graceful no-key behaviour already in components |
+| `vercel.json` catch-all rewrite | removed | real 404s from `src/pages/404.astro` |
+| `vite.config.ts`, `main.tsx`, `App.tsx` | → `legacy/` | reference only |
+| `public/*` | unchanged | og-image.png + og-image-twitter.png stay as site defaults |
+
+### interactivity inventory (what must hydrate)
+
+| component | type | notes |
+|---|---|---|
+| `AsciiPortrait.tsx` | island `client:visible` | wrap only, don't touch logic |
+| `CodingStatus.tsx` | island `client:visible` | fetches `/api/coding-status` every 120s |
+| `OpenSourceContributions.tsx` | island `client:visible` | posts graphql to `/api/github` |
+| `StarCounter.tsx` | island `client:visible` | keep hardcoded fallbacks (AGENTS.md) |
+| `react-github-calendar` | island `client:visible` | on `/` |
+| `RecruiterCard.tsx` | island (opened from `/`) | escape-to-close, modal |
+| `Modal.tsx` / `Lightbox.tsx` | islands | used by projects/gear/blog |
+| `BlogThemePicker.tsx` | island or vanilla | 4 themes, `data-reading-theme`, keep storage key |
+| `NavBar.tsx` | static `.astro` | active link from `Astro.url.pathname`, no JS |
+| `Footer.tsx` | static `.astro` + ~10-line inline script | IST clock + back-to-top |
+| `Breadcrumbs.tsx` | check usage first | appears unused (only self-reference) → delete in P8 if so |
+| `ScrollToTop.tsx` | not needed | astro = real page loads, scroll resets naturally |
+
+## 6. pipeline
+
+### P0 — bootstrap — DONE
+- [x] branch `feat/astro` created
+- [x] this checklist written
+- [x] AGENTS.md points to this file
+
+### P1 — scaffold astro — agent
+- [ ] latest stable `astro`, `@astrojs/react`, `@astrojs/sitemap`, dev: `@astrojs/check`, `eslint-plugin-astro`, `astro-eslint-parser` installed (pin versions from `npm view` / docs/astro-research.md)
+- [ ] `astro.config.mjs`: `site: https://heyamit.dev`, `output: "static"`, integrations react+sitemap, tailwind vite plugin, `server.port: 8080`
+- [ ] `tsconfig.json` → extends `astro/tsconfigs/strict`, `@/*` path kept, jsx react, exclude `legacy`, `dist`
+- [ ] `src/env.d.ts` created; `eslint.config.js` covers `.astro` files, ignores `legacy/**`
+- [ ] `src/index.css` → `src/styles/global.css` (verbatim)
+- [ ] minimal `src/layouts/Layout.astro` + `src/pages/index.astro` placeholder
+- [ ] vite-era files moved to `legacy/` (index.html, vite.config.ts, main.tsx, App.tsx, ScrollToTop, pages/, data/, dev/, scripts/, tsconfig.*.json). NOT moved: `src/content/blog/*.md`, remaining `src/components/*`, `src/lib/*`, `public/*`
+- [ ] `.gitignore` += `.astro/`, `.vercel/`
+- [ ] verify `npm run check && npm run lint && npm run build` + dev smoke on :8080
+- **accept:** astro dev serves placeholder, build green, legacy intact
+
+### P2 — design system + shell — agent
+- [ ] full theme port (`global.css` = legacy `index.css` verbatim incl. reading themes, keyframes, utilities)
+- [ ] self-hosted JetBrains Mono (300–700 + italic 400) via astro fonts (see research §3), no Google Fonts request
+- [ ] `Layout.astro`: charset/viewport, title+description props, canonical prop, og/twitter defaults, favicon/manifest links, theme-color, global.css
+- [ ] `NavBar.astro`, `Footer.astro` (static, exact look)
+- [ ] verify look vs legacy dev server (manual or screenshot); check/lint/build green
+- **accept:** shell renders pixel-parity, raw HTML has nav/footer text, zero JS for nav
+
+### P3 — pages — 3 tasks (can run sequentially or split if agents editorial-disjoint)
+- [ ] **P3a `src/pages/index.astro`** — hero (AsciiPortrait island), stack, socials, recruiter card trigger, coding status, contributions, experience, github calendar, contact form (→ `/api/send`). copy exact strings from `legacy/src/pages/Index.tsx`
+- [ ] **P3b `src/pages/projects.astro`** — PROJECTS array, modal + lightbox, StarCounter fallbacks. source: `legacy/src/pages/Projects.tsx`
+- [ ] **P3c `src/pages/gears.astro` + `src/pages/404.astro`** — CATEGORIES, launchers modal, lightbox. source: `legacy/src/pages/Gear.tsx` + `legacy/src/pages/NotFound.tsx`
+- [ ] each: `grep` page's key phrase in `dist/**/index.html`, check/lint/build green
+- **accept:** R1 for static pages, look parity
+
+### P4 — blog system — agent
+- [ ] `src/content.config.ts`: collection `blog`, glob loader over `src/content/blog`, zod schema (title, date, tags[], excerpt?, readTime?, ogImage?, pinned?) — all 5 existing md files must parse
+- [ ] `src/pages/blog/index.astro` — list + tech/off-topic filter (island or vanilla), look parity with `legacy/src/pages/Blog.tsx`
+- [ ] `src/pages/blog/[slug].astro` — markdown render with custom components (h2/h3 anchors `##`/`###`, `▸` lists, blockquote, images→lightbox+lazy), TOC rail scroll-spy, code blocks: copy + collapse >40 lines, theme picker (4 themes)
+- [ ] shiki syntax highlighting, gruvbox tones (verify theme id in research §7); keep code chrome (card bg, border, radius) close to today
+- [ ] `/rss.xml` via `@astrojs/rss`
+- [ ] `astro check` includes `astro sync` for content types
+- **accept:** `dist/blog/<slug>/index.html` contains full post text (R1), look parity
+
+### P5 — seo + og — agent
+- [ ] per-page canonical + title/description exactly as today's client-side values
+- [ ] og:image per post: frontmatter `ogImage` → first body image (absolute url) → generated card. site pages keep `/og-image.png` (+ twitter variant)
+- [ ] `src/pages/og/[slug].png.ts` build-time card generator (satori + resvg-js; fonts caveat in research §8); `getStaticPaths` for every post
+- [ ] JSON-LD: ProfilePage+Person+WebSite+project list (copy from `legacy/index.html`) on `/`; `BlogPosting` per post; canonical urls
+- [ ] `@astrojs/sitemap` configured; robots.txt updated (`sitemap-index.xml`); remove stale `public/sitemap.xml`
+- [ ] remove catch-all rewrite from `vercel.json`; `404.astro` returns real 404
+- [ ] llms.txt (optional, cheap) listing pages + posts — nice for AI/LLM fetch
+- **accept:** R2 + R4 verified via grep on `dist/`
+
+### P6 — api endpoints — agent
+- [ ] port `api/send.ts`, `api/github.ts`, `api/coding-status.ts` → `src/pages/api/*.ts` with `prerender = false`, same response shapes
+- [ ] add `@astrojs/vercel` adapter (config per research §4/§11)
+- [ ] `legacy/api/` archived, `dev/api-mock.ts` dropped; components' graceful fallbacks keep working without keys
+- [ ] `vercel.json` minimal (no rewrites needed for api)
+- **accept:** endpoints respond in `astro dev` (clear JSON error when key missing, no crash); build green
+
+### P7 — adsense-ready — agent
+- [ ] `/privacy` page (terminal-styled, honest copy; contact = theamit.969@gmail.com unless user says otherwise)
+- [ ] `public/ads.txt` placeholder (user pastes `pub-XXXX` after account approval)
+- [ ] `AdSlot.astro` component: renders only when a blog post page passes `ads={true}`; 2 placements (after intro, end of article); single adsbygoogle script in Layout behind the same flag
+- [ ] manual ads only (no auto-ads) — protects recruiter pages
+- **accept:** R3; ad markup absent from `/`, `/projects`, `/gears`, `/blog` built html
+
+### P8 — verification + cleanup — agent
+- [ ] full gate: check + lint + build
+- [ ] curl matrix on built output: R1, R2, R4 grep checks for every route
+- [ ] 404 status check; link check; a11y basics (alt, labels, focus)
+- [ ] bundle report: content pages should be ~0 KB JS; note numbers in log
+- [ ] if `Breadcrumbs` unused → removed; unused deps pruned (`react-router-dom`, `react-helmet-async`, `react-markdown`, `remark-gfm` if unused)
+- **accept:** all R1–R7 pass except user-side actions (AdSense account, deploy)
+
+### P9 — deploy + merge — orchestrator + user
+- [ ] user reviews preview deploy (smoke: heyamit.dev paths on preview url, opengraph.xyz, pagespeed)
+- [ ] Vercel env vars confirmed: `WAKATIME_API_KEY`, `GITHUB_TOKEN`, `RESEND_API_KEY`
+- [ ] AGENTS.md fully rewritten for astro (setup, structure, rules)
+- [ ] `legacy/` deleted + final cleanup commit
+- [ ] merge `feat/astro` → `master` after user OK, then domain deploy
+- [ ] user-side (not code): create AdSense account, replace `pub-XXXX`, enable Google CMP, apply once ~10–15 posts exist
+
+## 7. blockers / user actions
+
+- [!] AdSense publisher id (`pub-XXXX`) — needed in `ads.txt` after account approval (user)
+- AdSense approval realistically wants ~10–15 quality posts; repo has 5 today (user: content)
+- privacy page contact email: default `theamit.969@gmail.com` unless told otherwise
+- confirm existing Vercel env vars during P9
+
+## 8. progress log (append-only, newest last)
+
+- 2026-10-17 · orchestrator · P0 done: branch `feat/astro` + this checklist + AGENTS.md pointer · verify: n/a

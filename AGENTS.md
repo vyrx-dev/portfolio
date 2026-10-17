@@ -1,5 +1,7 @@
 # AGENTS.md
 
+> **migration in progress:** this repo is being ported from a Vite SPA to Astro on branch `feat/astro`. before doing anything, read `docs/astro-migration.md` (single source of truth + checklist) and `docs/astro-research.md` (verified API snippets). this file will be rewritten for Astro in phase P9.
+
 This file provides instructions for AI coding agents working on this repository.
 
 ## Project Overview
