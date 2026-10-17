@@ -30,7 +30,7 @@ consequences:
 
 ## 2. research summary (decisions — do not re-litigate)
 
-- **astro 6** (GA 2026-03, cloudflare-acquired team 2026-01, still MIT/open governance) is the pick. content site <2000 urls, no auth/no app → astro over next.js. next.js would work but ships the react runtime everywhere for zero benefit.
+- **astro 7.4.0** installed in P1 (research §1 notes 7.3.8 is the safer prior minor if 7.4 misbehaves — build is green on 7.4.0, keep it unless a phase hits a 7.4-only bug). cloudflare-acquired team (2026-01), MIT/open governance. content site <2000 urls, no auth/no app → astro over next.js. next.js would work but ships the react runtime everywhere for zero benefit.
 - **content collections** = the "built-in blog type thing": typed frontmatter via zod + glob loader, `src/content/blog/*.md` stays exactly where it already is.
 - **react islands** (`@astrojs/react`) reuse existing `.tsx` components; only interactive components hydrate. zero JS on content pages.
 - **og images**: first image in post body → else build-time generated card (satori + resvg-js endpoint). all og:image tags must exist in static HTML, absolute URLs.
@@ -187,4 +187,5 @@ consequences:
 ## 8. progress log (append-only, newest last)
 
 - 2026-10-17 · orchestrator · P0 done: branch `feat/astro` + this checklist + AGENTS.md pointer · verify: n/a
+- 2026-10-17 · research agent · docs/astro-research.md added (13 sections: collections, fonts, endpoints+vercel, sitemap, rss, shiki gruvbox ids, satori OG, assets, 404, adsense) · no code change
 - 2026-10-17 · opencode (deepseek-v4.1-flash-free) · P1 done: astro 7.4 scaffold (react islands, tailwind via @tailwindcss/vite, sitemap), strict tsconfig + flat eslint covering .astro, vite-era files git-moved to legacy/, dev smoke ok on :8080 · deps noted: eslint stack bumped (eslint 10, typescript-eslint 8.71, react-hooks 7, globals 17) because eslint-plugin-astro 3.2 requires eslint >=10; fixed StarCounter type-only ReactNode import + CodingStatus mounted flag (useSyncExternalStore) to satisfy astro strict + react-hooks recommended · verify: check/lint/build all pass
