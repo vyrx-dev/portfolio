@@ -172,10 +172,17 @@ const CodeBlock = ({ children }: { children?: React.ReactNode }) => {
   const lineCount = text.replace(/\n+$/, "").split("\n").length;
   const collapsible = lineCount > COLLAPSE_AFTER_LINES;
   const [expanded, setExpanded] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
   const collapsed = collapsible && !expanded;
 
+  const collapse = () => {
+    const top = ref.current ? ref.current.getBoundingClientRect().top + window.scrollY : 0;
+    setExpanded(false);
+    window.scrollTo({ top: Math.max(0, top - 96) });
+  };
+
   return (
-    <div className="relative my-5">
+    <div ref={ref} className="relative my-5">
       <div className={collapsed ? "relative max-h-[400px] overflow-hidden rounded-md" : ""}>
         <pre>{children}</pre>
         {collapsed && (
@@ -188,6 +195,17 @@ const CodeBlock = ({ children }: { children?: React.ReactNode }) => {
           </button>
         )}
       </div>
+      {collapsible && expanded && (
+        <div className="mt-2 flex justify-center">
+          <button
+            type="button"
+            onClick={collapse}
+            className="text-[11px] text-muted-foreground transition-colors duration-150 hover:text-terminal focus-visible:text-terminal focus-visible:outline-none"
+          >
+            collapse
+          </button>
+        </div>
+      )}
       <CopyButton text={text} />
     </div>
   );
