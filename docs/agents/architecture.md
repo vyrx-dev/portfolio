@@ -27,7 +27,7 @@ src/layouts/          → Layout.astro (head/meta/og/canonical + NavBar/Footer s
 src/components/       → .astro statics + .tsx islands (AsciiPortrait, CodingStatus, OpenSourceContributions, StarCounter, ContactForm, RecruiterModal, ProjectsInteractive, GearInteractions, AdSlot, …)
 src/content/blog/     → markdown posts
 src/content.config.ts → blog collection schema (zod)
-src/lib/              → blogTheme, blogPosts, blogMarkdown, adsense
+src/lib/              → blogTheme, blogPosts, blogMarkdown, adsense, devMocks
 src/assets/fonts/og/  → build-only og fonts (not shipped)
 public/               → static assets (projects/, blog/, icons/, og-image.png, resume.pdf, ads.txt, robots.txt)
 docs/                 → astro-migration.md + astro-research.md (migration history — read before large changes)
@@ -54,6 +54,19 @@ Build output goes to `.vercel/output/static/` (NOT `dist/`, Vercel adapter).
 
 - Islands use `client:visible`, but the island host is `display: contents` — an island whose component renders `null` on the server has no layout box, its IntersectionObserver never fires, and it never hydrates (silent: no console error).
 - Components that can render empty must either emit a same-size placeholder on the server (`GitHubCalendar`, `CodingStatus`) or use `client:load`/`client:idle`.
+
+## Palettes
+
+Default palette is gruvbox (token source of truth: the `@theme` block in `src/styles/global.css`). A Base16 Black Metal option can be toggled from the navbar (`#palette-toggle` in `NavBar.astro`; hidden on `/blog` pages):
+
+- `html[data-palette="black-metal"]` overrides the tokens (plus selection, scrollbar, terminal glow, and a `[data-reading-theme="dark"]` scope so blog posts follow the palette — `paper`/`sepia`/`nord` reading themes stay independent).
+- Choice persists in `localStorage` `vyrx_palette`; a pre-paint `is:inline` script in `Layout.astro` applies it and syncs the `theme-color` meta.
+- `GitHubCalendar.tsx` recolors live via the `palette-change` event (`CALENDAR_THEMES`).
+- Shiki code blocks keep their build-time gruvbox colors under black-metal (known limitation).
+
+## Blog Markdown Cache
+
+The content-collections store (`.astro/data-store.json` in dev; `node_modules/.astro/data-store.json` for builds) caches rendered markdown. After editing the render pipeline (`src/lib/blogMarkdown.mjs`), restart the daemon (`astro dev stop; astro dev`) or delete the store — otherwise posts keep rendering with the old pipeline.
 
 ## Local Env & Dev Mocks
 

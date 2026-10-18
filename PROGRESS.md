@@ -4,11 +4,11 @@
 
 ## What this is
 
-Astro migration of heyamit.dev (portfolio + blog). Branch `feat/astro`, `master` frozen until user approval. Goal: static HTML content, per-post og images, AdSense-ready blog, identical design. Phases P0–P8 complete + verified; round-2 post-review fixes applied + verified 2026-10-18; P9 (preview/merge) waiting on user. AGENTS.md split into focused files under `docs/agents/` (style, architecture, blog, api-endpoints, adsense, customization), auto-loaded via `opencode.json` `instructions` globs.
+Astro migration of heyamit.dev (portfolio + blog). Branch `feat/astro`, `master` frozen until user approval. Goal: static HTML content, per-post og images, AdSense-ready blog, identical design. Phases P0–P8 complete + verified; rounds 2–3 of user review applied + verified 2026-10-18; P9 (preview/merge) waiting on user. AGENTS.md split into focused files under `docs/agents/` (style, architecture, blog, api-endpoints, adsense, customization), auto-loaded via `opencode.json` `instructions` globs.
 
-## Current status (2026-10-18, round-2 post-review)
+## Current status (2026-10-18, round-3 design review)
 
-User re-reviewed dev and reported: broken blog layout, missing coding pill, site "not snappy", footer privacy presence, contributions animation, code-quality concerns. All code-side items fixed; the code-quality reading pass is queued.
+User re-reviewed dev and reported: tl;dr modal renders as a "narrow vertical" strip, blog list redesign request, stack chips look clickable, resume/book-a-call bloat, and asked to try the Base16 Black Metal palette as an option. Outcome: tl;dr fixed (portal to body) + book-a-call added to the card (`ef57e26`); blog redesign was rejected and fully reverted — only real big post headings kept (`ef57e26`); hero restored exactly as original (`8ea670c`); black-metal palette implemented as a navbar toggle, gruvbox stays default (`354f8ec`).
 
 - Coding pill root cause: the `CodingStatus` island SSR-renders nothing, and an empty island has no layout box (`display: contents` host) → its `client:visible` IntersectionObserver never fires → never hydrates (silent, no console error). Fixed with a same-size invisible placeholder (same pattern as `GitHubCalendar`); verified hydrating + rendering with the dev mock.
 - Blog "weird layout" root cause: `.blog-content li { display: flex }` in `[slug].astro` made every inline child a flex item → exploded ragged columns. Fixed: block list items + absolute `▸` marker; screenshot-verified.
@@ -26,6 +26,9 @@ Fix: `npm run dev:reset` = `astro dev stop; rm -rf node_modules/.vite && astro d
 
 ### Empty islands never hydrate (`client:visible`)
 An island whose component SSR-renders `null` has no layout box (`display: contents` host) → IntersectionObserver never fires → no hydration, no console error. Fix = same-size placeholder in the empty state (`GitHubCalendar`, `CodingStatus`) or `client:load`/`client:idle`.
+
+### Blog markdown cache (stale posts in dev)
+The content-collections store (`.astro/data-store.json`; `node_modules/.astro/data-store.json` for builds) caches rendered markdown. After changing the blog render pipeline (`src/lib/blogMarkdown.mjs`), restart the daemon (`astro dev stop; astro dev`) or delete the store, or posts keep rendering with the old pipeline in dev.
 
 ### Verification tooling
 - Gate: `npm run check && npm run lint && npm run build` → 0 errors, 0 warnings (7 lucide `Github` deprecation hints are pre-existing, OK).
@@ -48,6 +51,13 @@ No `.env` locally. In dev, `/api/coding-status` + `/api/github` serve fake sampl
 - Dev ergonomics — `npm run dev:reset` script.
 - Parity checks (no change needed): post `h1` font, tl;dr button classes (character-identical to legacy), inline code style — earlier "weird" impressions came from the poisoned daemon.
 
+## Applied fixes (round 3, 2026-10-18)
+
+- tl;dr modal "narrow vertical" — root cause: `RecruiterModal` lived inside the hero `fade-in` wrapper whose `animation … both` leaves a transform, so `position: fixed` was contained by the 280px portrait column (local 248×517.5 @x=206 vs live 448×428.5 @x=414). Fix: `createPortal(…, document.body)` in `RecruiterCard.tsx`; card now rect-equal to live. Added "book a call" (`https://cal.com/amitwt`) to the card action row (`ef57e26`).
+- Blog "real big headings" — removed the `content: "## "` / `"### "` `::before` markers; h2 1.5rem/600 + margin 2.5rem 0 1rem, h3 1.125rem/600 + margin 2rem 0 0.75rem (`ef57e26`). The full reading redesign (Agent 2: measure/prose/meta rows) was reverted per user — `src/lib/blogMarkdown.mjs`, `src/lib/blogPosts.ts`, `src/pages/blog/index.astro`, `src/pages/blog/[slug].astro` restored to baseline.
+- Hero restored exactly as original (bordered stack chips + resume/book-a-call buttons) after the boxed-stack/quiet-links and dot-text experiments were rejected (`8ea670c`).
+- Base16 Black Metal palette option (`354f8ec`): `html[data-palette="black-metal"]` token overrides in `global.css` (+ selection/scrollbar/glow, plus a `[data-reading-theme="dark"]` scope so blog posts follow it); navbar `#palette-toggle` (hidden on `/blog`) with `vyrx_palette` localStorage persistence; pre-paint script in `Layout.astro` + `theme-color` sync; `GitHubCalendar` `CALENDAR_THEMES` + `palette-change` event for live recolor. CDP-verified: gruvbox default unchanged, toggle → black-metal live (bg #000, nav/calendar rose #dd9999), persists across pages and reloads, post pages under black-metal + paper reading theme still independent, 0 console errors. Caveat: shiki code blocks keep gruvbox colors under black-metal.
+
 ## Reported issues — status
 
 | Issue | Status |
@@ -63,16 +73,21 @@ No `.env` locally. In dev, `/api/coding-status` + `/api/github` serve fake sampl
 | Post h1 font / tl;dr classes / inline code vs master | Verified identical (no change needed) |
 | Astro audit: use Image component on /projects | Fixed (A4, astro:assets + ImageMetadata, webp) |
 | "Is this the recommended markdown pipeline?" | Yes — content collections + satteri + shiki (standard; custom hast plugin only adds code-collapse, lazy images, link rels) |
-| Code quality (senior-dev readable, no AI-slop) | Queued — pass over round-2 touched files |
+| tl;dr modal "narrow vertical" | Fixed — `fade-in` transform contained `position:fixed`; portal to `body` + book-a-call on card (`ef57e26`) |
+| Blog list "make it readable" | Redesign rejected by user → reverted; kept only real big post headings (`ef57e26`) |
+| Stack chips look clickable / hero asymmetry | Original chips + resume/book-a-call restored (`8ea670c`) |
+| Try Base16 Black Metal palette | Implemented as navbar toggle option (`354f8ec`); gruvbox default; user to review |
+| Code quality (senior-dev readable, no AI-slop) | Queued — pass over round-2/3 touched files |
 
 ## Next steps
 
 1. [x] Apply A1–A4 → gate → CDP → commit `77fce1e` (done 2026-10-18).
 2. [x] AGENTS.md split + opencode.json instructions → commit `0c94aeb` (done 2026-10-18; restart opencode to load).
-3. [x] Round-2 fixes (blog li, coding pill, privacy removal, perf batch, dev mocks, dev:reset) → gate → CDP → commit (hash in Session log).
-4. [ ] Code-quality reading pass on round-2 touched files.
-5. [ ] User re-reviews dev (`:8080`, hard refresh) → preview deploy via `git push -u origin feat/astro` → smoke og images → delete `legacy/` → merge to `master`.
-6. [ ] User-side: AdSense account + `pub-` id (needs ~10–15 posts); Vercel env vars; optional local `.env`.
+3. [x] Round-2 fixes (blog li, coding pill, privacy removal, perf batch, dev mocks, dev:reset) → gate → CDP → commit `cc73a75` (done 2026-10-18).
+4. [x] Round-3 review fixes (tl;dr portal + book-a-call, big post headings, hero restore, black-metal palette option) → gate → commits `ef57e26` / `8ea670c` / `354f8ec` (done 2026-10-18).
+5. [ ] Code-quality reading pass on round-2/3 touched files.
+6. [ ] User re-reviews dev (`:8080`, hard refresh; try the navbar palette toggle) → preview deploy via `git push -u origin feat/astro` → smoke og images → delete `legacy/` → merge to `master`.
+7. [ ] User-side: AdSense account + `pub-` id (needs ~10–15 posts); Vercel env vars; optional local `.env`.
 
 ## Conventions quickref
 
@@ -90,3 +105,6 @@ No code comments. Lowercase UI text. Tailwind only (scoped `<style>` allowed onl
 - 2026-10-18 · opencode · round-2 perf batch + dev ergonomics (details in "Applied fixes"): prefetch viewport, videos `preload=none`, gears → `src/assets/desktop` webp, unused mp4 deleted, StarCounter fallback, canvas intrinsic attrs, font preload narrowed, `npm run dev:reset`, DEV-only api mocks.
 - 2026-10-18 · opencode · round-2 gate: `check` 0 errors/0 warnings (7 lucide hints) · `lint` 0/0 · `build` green (17 optimized images incl. gears webp; `.vercel/output/static`).
 - 2026-10-18 · opencode · commit: `cc73a75` `fix: post-review round 2 — blog list layout, coding pill hydration, perf pass, dev mocks` (23 files).
+- 2026-10-18 · opencode · round-3 review: tl;dr "narrow vertical" root cause found — hero `fade-in` animation (`animation-fill-mode: both`) leaves a transform, containing `position:fixed` modal in the 280px portrait column; fixed via `createPortal(…, document.body)` in `RecruiterCard.tsx` (rect now 448×428.5 @x=414, matching live) + book-a-call action added. Blog reading redesign (Agent 2) rejected by user ("made it worse") → full revert of `blogMarkdown.mjs`/`blogPosts.ts`/`blog/index.astro`/`blog/[slug].astro`; kept only real big headings (removed `## `/`### ` `::before` markers; h2 1.5rem/2rem margins, h3 1.125rem). Hero experiments (dot stack, boxed stack, quiet links) rejected → restored exactly original via `git checkout cc73a75 -- src/pages/index.astro`. Committed `ef57e26` (hero+tldr+headings), `8ea670c` (hero restore).
+- 2026-10-18 · opencode · black-metal palette option: Base16 Black Metal (tinted-theming) mapped onto the gruvbox token set in `global.css`; navbar toggle (`#palette-toggle`, hidden on `/blog`) + `vyrx_palette` persistence; `Layout.astro` pre-paint script + theme-color sync; `GitHubCalendar` rose ramp + `palette-change` live event; blog `dark` reading theme follows the palette (`html[data-palette="black-metal"] [data-reading-theme="dark"]`), `paper`/`sepia`/`nord` stay independent; picker dark swatch recolored to match. CDP-verified (palette-shots + post-probe): gruvbox default unchanged, live toggle, persistence across nav + reload, post under black-metal + paper override, 0 console errors. Commit `354f8ec`.
+- 2026-10-18 · opencode · round-3 gate: `check` 0 errors/0 warnings (7 lucide hints) · `lint` 0/0 (fixed two `no-empty` catches in the new inline scripts) · `build` green · `npm run dev:reset` (fresh daemon pid 192724).
