@@ -133,7 +133,7 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
                   return <div data-launchers class="block">{content}</div>;
                 }
                 if (item.url) {
-                  return <a href={item.url} target="_blank" rel="noopener noreferrer" class="block outline-none">{content}</a>;
+                  return <a href={item.url} target="_blank" rel="noopener noreferrer" class="block">{content}</a>;
                 }
                 return <div class="group/none cursor-default block">{content}</div>;
               })}

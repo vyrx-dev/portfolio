@@ -88,7 +88,7 @@ const GearInteractions = () => {
       </div>
       <div className="flex items-center justify-center gap-2">
         {SCREENSHOTS.map((_, i) => (
-          <button key={i} onClick={() => setScreenshotIdx(i)} className={`w-2 h-2 rounded-full transition-colors duration-150 ${i === screenshotIdx ? "bg-terminal shadow-[0_0_8px_rgba(var(--terminal),0.5)]" : "bg-border hover:bg-muted-foreground"}`} />
+          <button key={i} onClick={() => setScreenshotIdx(i)} aria-label={`screenshot ${i + 1}`} className={`w-2 h-2 rounded-full transition-colors duration-150 ${i === screenshotIdx ? "bg-terminal shadow-[0_0_8px_rgba(var(--terminal),0.5)]" : "bg-border hover:bg-muted-foreground"}`} />
         ))}
       </div>
 
@@ -114,7 +114,7 @@ const GearInteractions = () => {
             <p className="text-[10px] text-muted-foreground mb-3 text-center">{LAUNCHERS[launcherIdx].name}</p>
             <div className="flex items-center justify-center gap-2">
               {LAUNCHERS.map((_, i) => (
-                <button key={i} onClick={() => setLauncherIdx(i)} className={`w-2 h-2 rounded-full transition-colors duration-150 ${i === launcherIdx ? "bg-terminal" : "bg-border hover:bg-muted-foreground"}`} />
+                <button key={i} onClick={() => setLauncherIdx(i)} aria-label={`launcher ${i + 1}`} className={`w-2 h-2 rounded-full transition-colors duration-150 ${i === launcherIdx ? "bg-terminal" : "bg-border hover:bg-muted-foreground"}`} />
               ))}
             </div>
           </div>

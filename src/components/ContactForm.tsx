@@ -93,7 +93,7 @@ const ContactForm = () => {
             value={hireEmail.email}
             onChange={(e) => { setHireEmail(prev => ({ ...prev, email: e.target.value })); setEmailError(""); }}
             placeholder="you@example.com"
-            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/50 placeholder:italic outline-none"
+            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/50 placeholder:italic"
           />
         </div>
         <div className="px-4 py-2 border-b border-border flex items-center gap-2 text-sm">
@@ -104,7 +104,7 @@ const ContactForm = () => {
             onChange={(e) => setHireEmail(prev => ({ ...prev, subject: e.target.value }))}
             onKeyDown={(e) => e.key === "Enter" && handleSendEmail()}
             placeholder="What's this about?"
-            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/50 placeholder:italic outline-none"
+            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/50 placeholder:italic"
           />
         </div>
         <div className="px-4 py-3 flex flex-col gap-3">
@@ -113,7 +113,7 @@ const ContactForm = () => {
             onChange={(e) => setHireEmail(prev => ({ ...prev, body: e.target.value }))}
             placeholder="We found your profile and have an opportunity that matches your stack..."
             rows={4}
-            className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground/50 placeholder:italic outline-none resize-none leading-relaxed"
+            className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground/50 placeholder:italic resize-none leading-relaxed"
           />
           <div className="flex items-center justify-between mt-1">
             <span className={`text-xs ${emailStatus === "success" ? "text-terminal" : (emailStatus === "error" || emailError) ? "text-terminal-red" : ""}`}>
