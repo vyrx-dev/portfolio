@@ -30,6 +30,49 @@ const isActive = (to: string) =>
           {link.label}
         </a>
       ))}
+      {!pathname.startsWith("/blog") && (
+        <button
+          type="button"
+          id="palette-toggle"
+          class="text-xs text-terminal-dim hover:text-terminal transition-colors duration-150 whitespace-nowrap"
+          title="switch palette"
+        >
+          <span id="palette-label">gruvbox</span>
+        </button>
+      )}
     </div>
   </nav>
 </header>
+
+<script is:inline>
+  (() => {
+    const KEY = "vyrx_palette";
+    const root = document.documentElement;
+    const button = document.getElementById("palette-toggle");
+    const label = document.getElementById("palette-label");
+    if (!button || !label) return;
+    const current = () => (root.dataset.palette === "black-metal" ? "black-metal" : "gruvbox");
+    const persist = (value) => {
+      try {
+        localStorage.setItem(KEY, value);
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    label.textContent = current();
+    button.addEventListener("click", () => {
+      const next = current() === "black-metal" ? "gruvbox" : "black-metal";
+      if (next === "gruvbox") {
+        delete root.dataset.palette;
+      } else {
+        root.dataset.palette = next;
+      }
+      label.textContent = next;
+      persist(next);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", next === "black-metal" ? "#000000" : "#0d0e0f");
+      window.dispatchEvent(new Event("palette-change"));
+    });
+  })();
+</script>

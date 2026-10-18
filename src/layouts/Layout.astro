@@ -77,6 +77,22 @@ const twitterImageUrl = isSiteDefaultImage
 
     <meta name="theme-color" content="#0d0e0f" />
 
+    <script is:inline>
+      (() => {
+        const readPalette = () => {
+          try {
+            return localStorage.getItem("vyrx_palette");
+          } catch {
+            return null;
+          }
+        };
+        if (readPalette() === "black-metal") {
+          document.documentElement.dataset.palette = "black-metal";
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#000000");
+        }
+      })();
+    </script>
+
     {
       ads && adsEnabled() && (
         <script
