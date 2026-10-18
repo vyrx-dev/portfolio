@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { githubMock } from "../../lib/devMocks";
 
 export const prerender = false;
 
@@ -42,7 +43,7 @@ function isFilterType(value: unknown): value is FilterType {
 export const POST: APIRoute = async ({ request }) => {
   const token = process.env.GITHUB_TOKEN;
 
-  if (!token) {
+  if (!token && !import.meta.env.DEV) {
     return new Response(
       JSON.stringify({ error: "GITHUB_TOKEN not configured", message: "Bad credentials" }),
       { status: 503, headers: { "Content-Type": "application/json" } }
@@ -55,6 +56,13 @@ export const POST: APIRoute = async ({ request }) => {
     if (!isFilterType(body.filter)) {
       return new Response(JSON.stringify({ error: "invalid filter" }), {
         status: 400,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    if (!token) {
+      return new Response(JSON.stringify(githubMock(body.filter)), {
+        status: 200,
         headers: { "Content-Type": "application/json" },
       });
     }

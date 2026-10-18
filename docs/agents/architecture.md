@@ -6,7 +6,8 @@ Repo layout, setup, build/deploy, and dev-environment gotchas — read before la
 
 ```bash
 npm install
-npm run dev      # astro dev on :8080
+npm run dev      # astro dev on :8080 (background daemon)
+npm run dev:reset # dev server misbehaving — clean vite cache + restart (see below)
 npm run build    # astro build → .vercel/output (Vercel adapter output)
 npm run check    # astro check — type diagnostics
 npm run lint     # eslint — must pass with 0 errors AND 0 warnings
@@ -39,15 +40,29 @@ Before any commit: `npm run check && npm run lint && npm run build` → 0 errors
 
 Build output goes to `.vercel/output/static/` (NOT `dist/`, Vercel adapter).
 
-## Dev Interactivity Dies → Clear Vite Dep Cache
+## Dev Server (astro daemon)
+
+`astro dev` runs as a background daemon. `npm run dev` spawns it if absent, otherwise delegates to the running one; manage it with `npx astro dev status|stop|logs`.
+
+## Dev Interactivity Dies → `npm run dev:reset`
 
 - Symptom: all islands dead (buttons, modals, lightboxes, blank canvas, infinite shimmer), console shows `_jsxDEV is not a function` / `[astro-island] Error hydrating`.
-- Cause: `node_modules/.vite/deps` prebundled in production mode gets reused; `NODE_ENV` is not part of the cache hash.
-- Fix: `npx astro dev stop && rm -rf node_modules/.vite && npm run dev`.
+- Cause: `node_modules/.vite/deps` is shared between dev and production tooling. `astro check` / `astro build` prebundle it with production `NODE_ENV` (not part of the cache hash); after a vite-config or dependency change, a gate run can poison the running daemon's cache.
+- Fix: `npm run dev:reset` (`astro dev stop; rm -rf node_modules/.vite && astro dev`). Re-run it after any vite-config/dependency change that was followed by a gate run.
 
-## Local Env
+## Hydration Rules
 
-No `.env` locally → `/api/coding-status` badge hidden and `/api/github` empty state are EXPECTED (keys live in Vercel env). For local parity add `WAKATIME_API_KEY` / `GITHUB_TOKEN` to `.env`.
+- Islands use `client:visible`, but the island host is `display: contents` — an island whose component renders `null` on the server has no layout box, its IntersectionObserver never fires, and it never hydrates (silent: no console error).
+- Components that can render empty must either emit a same-size placeholder on the server (`GitHubCalendar`, `CodingStatus`) or use `client:load`/`client:idle`.
+
+## Local Env & Dev Mocks
+
+No `.env` locally. When keys are absent in dev, API routes serve fake sample data from `src/lib/devMocks.ts` (`import.meta.env.DEV` branches only — production builds untouched):
+
+- `/api/coding-status` → sample status (obviously fake: brainfuck/cobol, 99 hrs)
+- `/api/github` → sample PRs (basecamp/omarchy, ViscousPot/GitSync, bjarneo/\*)
+
+Real keys live in Vercel env: `WAKATIME_API_KEY`, `GITHUB_TOKEN`, `RESEND_API_KEY`.
 
 ## GitHub Stars
 

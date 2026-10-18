@@ -72,7 +72,7 @@ const CodingStatus = () => {
     return () => window.removeEventListener("keydown", handleKey);
   }, [open]);
 
-  if (!status && !error) return null;
+  if (!status && !error) return <div className="h-[26px] w-[74px]" aria-hidden="true" />;
 
   if (error) {
     return (

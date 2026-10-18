@@ -3,14 +3,19 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import Modal from "./Modal";
 import Lightbox from "./Lightbox";
 
-const SCREENSHOTS = ["/desktop/desktop-1.png", "/desktop/desktop-2.png", "/desktop/desktop-3.png"];
+interface GearScreenshot {
+  src: string;
+  width: number;
+  height: number;
+}
+
 const LAUNCHERS = [
   { name: "Nothing Launcher", image: "/launchers/nothing.png" },
   { name: "Olauncher", image: "/launchers/olauncher.png" },
   { name: "Niagara Launcher", image: "/launchers/niagara.png" },
 ];
 
-const GearInteractions = () => {
+const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) => {
   const [screenshotIdx, setScreenshotIdx] = useState(0);
   const [zoomed, setZoomed] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -29,12 +34,12 @@ const GearInteractions = () => {
   }, [isAnimating, screenshotIdx]);
 
   const prevScreenshot = useCallback(() => {
-    changeScreenshot((screenshotIdx - 1 + SCREENSHOTS.length) % SCREENSHOTS.length);
-  }, [screenshotIdx, changeScreenshot]);
+    changeScreenshot((screenshotIdx - 1 + screenshots.length) % screenshots.length);
+  }, [screenshotIdx, screenshots, changeScreenshot]);
 
   const nextScreenshot = useCallback(() => {
-    changeScreenshot((screenshotIdx + 1) % SCREENSHOTS.length);
-  }, [screenshotIdx, changeScreenshot]);
+    changeScreenshot((screenshotIdx + 1) % screenshots.length);
+  }, [screenshotIdx, screenshots, changeScreenshot]);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -76,8 +81,8 @@ const GearInteractions = () => {
     <>
       <div className="mb-2 overflow-hidden rounded-sm border border-border">
         <div className="flex transition-transform duration-300 ease-out" style={{ transform: `translateX(-${screenshotIdx * 100}%)` }} onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
-          {SCREENSHOTS.map((src, i) => (
-            <img key={i} src={src} alt={`setup screenshot ${i + 1}`} onClick={() => setZoomed(true)} className="w-full flex-shrink-0 object-contain max-h-[500px] cursor-zoom-in" />
+          {screenshots.map((s, i) => (
+            <img key={i} src={s.src} width={s.width} height={s.height} loading="lazy" decoding="async" alt={`setup screenshot ${i + 1}`} onClick={() => setZoomed(true)} className="w-full flex-shrink-0 object-contain max-h-[500px] cursor-zoom-in" />
           ))}
         </div>
       </div>
@@ -87,7 +92,7 @@ const GearInteractions = () => {
         <button onClick={nextScreenshot} className="flex items-center gap-1 text-xs text-muted-foreground hover:text-terminal transition-colors duration-150"><span>next</span><ChevronRight className="w-4 h-4" /></button>
       </div>
       <div className="flex items-center justify-center gap-2">
-        {SCREENSHOTS.map((_, i) => (
+        {screenshots.map((_, i) => (
           <button key={i} onClick={() => setScreenshotIdx(i)} aria-label={`screenshot ${i + 1}`} className={`w-2 h-2 rounded-full transition-colors duration-150 ${i === screenshotIdx ? "bg-terminal shadow-[0_0_8px_rgba(var(--terminal),0.5)]" : "bg-border hover:bg-muted-foreground"}`} />
         ))}
       </div>
@@ -123,11 +128,11 @@ const GearInteractions = () => {
 
       {zoomed && (
         <Lightbox
-          src={SCREENSHOTS[screenshotIdx]}
+          src={screenshots[screenshotIdx].src}
           alt="setup screenshot"
           onClose={() => setZoomed(false)}
-          onPrev={() => changeScreenshot((screenshotIdx - 1 + SCREENSHOTS.length) % SCREENSHOTS.length)}
-          onNext={() => changeScreenshot((screenshotIdx + 1) % SCREENSHOTS.length)}
+          onPrev={() => changeScreenshot((screenshotIdx - 1 + screenshots.length) % screenshots.length)}
+          onNext={() => changeScreenshot((screenshotIdx + 1) % screenshots.length)}
         />
       )}
     </>

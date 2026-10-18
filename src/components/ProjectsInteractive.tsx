@@ -63,7 +63,7 @@ const ProjectImage = ({ project, alwaysPlay = false }: { project: Project; alway
             muted
             playsInline
             loop
-            preload="auto"
+            preload="none"
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
               shouldPlay ? "opacity-100" : "opacity-0"
             }`}

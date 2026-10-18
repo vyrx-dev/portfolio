@@ -450,14 +450,15 @@ const blogPostingJsonLd = post
   }
 
   .blog-content li {
-    display: flex;
-    gap: 0.5rem;
+    position: relative;
+    padding-left: 1rem;
     line-height: 1.625;
   }
 
   .blog-content li::before {
     content: "▸";
-    flex: none;
+    position: absolute;
+    left: 0;
     color: var(--color-terminal);
   }
 

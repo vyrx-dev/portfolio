@@ -201,7 +201,7 @@ const OpenSourceContributions = () => {
               onClick={() => setExpanded(!expanded)}
               className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-150 cursor-pointer mx-auto"
             >
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} />
+              <ChevronDown className={`w-3.5 h-3.5 ${expanded ? "rotate-180" : ""}`} />
               {expanded ? "show less" : `${groupedRepos.length - INITIAL_COUNT} more repos`}
             </button>
           )}

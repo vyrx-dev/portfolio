@@ -1,10 +1,27 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import GearInteractions from "../components/GearInteractions";
+import { getImage } from "astro:assets";
+import desktop1 from "../assets/desktop/desktop-1.png";
+import desktop2 from "../assets/desktop/desktop-2.png";
+import desktop3 from "../assets/desktop/desktop-3.png";
 import {
   Monitor, Headphones, Terminal, SquareTerminal,
   AppWindow, Wrench, Globe, Github, ExternalLink
 } from "lucide-react";
+
+const SCREENSHOT_WIDTH = 1400;
+
+const screenshots = await Promise.all(
+  [desktop1, desktop2, desktop3].map(async (image) => {
+    const { src } = await getImage({ src: image, format: "webp", width: SCREENSHOT_WIDTH });
+    return {
+      src,
+      width: SCREENSHOT_WIDTH,
+      height: Math.round((image.height / image.width) * SCREENSHOT_WIDTH),
+    };
+  }),
+);
 
 interface GearItem { key: string; value: string; url?: string; action?: "launchers"; }
 interface GearCategory { name: string; items: GearItem[]; }
@@ -99,7 +116,7 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
 
     <div class="mb-10">
       <p class="text-xs text-terminal-dim mb-3">## setup</p>
-      <GearInteractions client:visible />
+      <GearInteractions client:visible screenshots={screenshots} />
     </div>
 
     <div class="flex flex-col gap-12 mt-10 max-w-4xl">

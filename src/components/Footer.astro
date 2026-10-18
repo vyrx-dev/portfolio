@@ -2,13 +2,6 @@
   <div class="flex items-center justify-between text-xs text-terminal-dim">
     <div class="flex items-center gap-4">
       <span id="ist-clock" class="font-mono"></span>
-      <span class="text-border">/</span>
-      <a
-        href="/privacy"
-        class="text-muted-foreground hover:text-terminal transition-colors duration-150"
-      >
-        privacy
-      </a>
     </div>
 
     <div class="flex items-center gap-4">
@@ -51,7 +44,13 @@
           .toLowerCase() + " IST";
     };
     tick();
-    setInterval(tick, 1000);
+    const scheduleNext = () => {
+      setTimeout(() => {
+        tick();
+        scheduleNext();
+      }, 60000 - (Date.now() % 60000));
+    };
+    scheduleNext();
     document.getElementById("back-to-top").addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });

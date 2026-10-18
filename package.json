@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "dev:reset": "astro dev stop; rm -rf node_modules/.vite && astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",

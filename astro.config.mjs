@@ -11,6 +11,7 @@ export default defineConfig({
   output: "static",
   adapter: vercel(),
   trailingSlash: "never",
+  prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
   integrations: [react(), sitemap()],
   server: { host: true, port: 8080 },
   markdown: {

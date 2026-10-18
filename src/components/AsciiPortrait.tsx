@@ -221,6 +221,8 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
     <div ref={containerRef} className="flex justify-center w-full">
       <canvas
         ref={canvasRef}
+        width={480}
+        height={480}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onTouchMove={handleTouchMove}
