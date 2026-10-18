@@ -157,10 +157,10 @@ consequences:
 - **NOTE for P8:** static output now lives at `.vercel/output/static/` (not `dist/`) — run greps there
 
 ### P7 — adsense-ready — agent
-- [ ] `/privacy` page (terminal-styled, honest copy; contact = theamit.969@gmail.com unless user says otherwise)
-- [ ] `public/ads.txt` placeholder (user pastes `pub-XXXX` after account approval)
-- [ ] `AdSlot.astro` component: renders only when a blog post page passes `ads={true}`; 2 placements (after intro, end of article); single adsbygoogle script in Layout behind the same flag
-- [ ] manual ads only (no auto-ads) — protects recruiter pages
+- [x] `/privacy` page (terminal-styled, honest copy; contact = theamit.969@gmail.com unless user says otherwise)
+- [x] `public/ads.txt` placeholder (user pastes `pub-XXXX` after account approval)
+- [x] `AdSlot.astro` component: renders only when a blog post page passes `ads={true}`; 2 placements (after intro, end of article); single adsbygoogle script in Layout behind the same flag
+- [x] manual ads only (no auto-ads) — protects recruiter pages
 - **accept:** R3; ad markup absent from `/`, `/projects`, `/gears`, `/blog` built html
 
 ### P8 — verification + cleanup — agent
@@ -196,3 +196,4 @@ consequences:
 - 2026-10-17 · orchestrator · P3 done: index/projects/gears/404 ported (3 parallel agents, build centralized) · verify: check 0/0/7 hints, lint 0/0, build 4 pages green, R1 greps pass, no google-fonts refs
 - 2026-10-18 · opencode (deepseek-v4.1-flash-free) · P4 done: blog via content collections (glob+zod, all 5 posts parse), `/blog` pinned list + tag filter (vanilla), `/blog/[slug]` full static render via satteri hast plugin `src/lib/blogMarkdown.mjs` (astro 7 ignores `<Content components>` for `.md` — research §9 corrected), shiki dual themes `gruvbox-light-medium`/`gruvbox-dark-medium` with `--shiki-dark` override + card bg, TOC scroll-spy + 4-theme picker (`vyrx_blog_theme`) + vanilla lightbox + code copy/collapse (>40 lines), `/rss.xml` · dep: @astrojs/rss · verify: check 0/0, lint 0/0, build 10 pages, R1 phrase greps, TOC href↔id on 3 posts, post pages 0 external JS chunks (~4.1KB inline)
 - 2026-10-18 · orchestrator · P6 done: api endpoints + vercel adapter + hardening (finished/verified after the P6 agent was interrupted) · verify: check 0/0/7 hints, lint 0/0, build green (10 routes, 5 og PNGs, rss, llms.txt), endpoints return graceful 503 JSON, static output at `.vercel/output/static`
+- 2026-10-18 · opencode (deepseek-v4.1-flash-free) · P7 done: `/privacy` (lowercase, human copy: vercel analytics cookieless, blog-only adsense + google CMP, resend contact form, data rights) + footer link, `public/ads.txt` placeholder (real record commented), `src/lib/adsense.ts` single switch, `AdSlot.astro` gated (comment marker when off; labeled terminal container + ins/push when on), Layout `ads` prop loads adsbygoogle once, 2 slots in `/blog/[slug]` only; manual ads only, no deps added · verify: check 0 err/0 warn (7 lucide hints), lint 0/0, build green; 5 posts × exactly 2 `adslot: awaiting` markers, zero on `/` `/projects` `/gears` `/blog` `/privacy`; `adsbygoogle` absent from whole static output; temp fake-client build proved enabled path (1 loader + 2 ins/push on posts, none elsewhere) then reverted to empty; `/privacy` canonical + title + sitemap; ads.txt copied to `.vercel/output/static/ads.txt` · enable switch (2 lines): set `ADSENSE_CLIENT = "ca-pub-…"` in `src/lib/adsense.ts` + uncomment/paste the seller line in `public/ads.txt`

@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+import AdSlot from "../../components/AdSlot.astro";
 import { BLOG_THEMES } from "../../lib/blogTheme";
 import { formatDate, getExcerpt, getOgImagePath, sortPosts } from "../../lib/blogPosts";
 
@@ -50,6 +51,7 @@ const blogPostingJsonLd = post
   ogImageAlt={post ? post.data.title : undefined}
   articlePublishedTime={post ? date : undefined}
   readingTheme="dark"
+  ads
 >
   {blogPostingJsonLd && (
     <script slot="head" type="application/ld+json" set:html={JSON.stringify(blogPostingJsonLd)} />
@@ -88,10 +90,14 @@ const blogPostingJsonLd = post
             {post.data.title}
           </h1>
 
+          <AdSlot slot="0000000001" />
+
           <div class="blog-content mt-6">
             <Content />
           </div>
         </article>
+
+        <AdSlot slot="0000000002" />
       </main>
 
       {tocHeadings.length >= 2 && (

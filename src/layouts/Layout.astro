@@ -2,6 +2,7 @@
 import { Font } from "astro:assets";
 import NavBar from "../components/NavBar.astro";
 import Footer from "../components/Footer.astro";
+import { ADSENSE_CLIENT, adsEnabled } from "../lib/adsense";
 import "../styles/global.css";
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
   ogType?: string;
   articlePublishedTime?: string;
   readingTheme?: string;
+  ads?: boolean;
 }
 
 const {
@@ -26,6 +28,7 @@ const {
   ogType = "website",
   articlePublishedTime,
   readingTheme,
+  ads = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonical, Astro.site).href;
@@ -73,6 +76,17 @@ const twitterImageUrl = isSiteDefaultImage
     <Font cssVariable="--font-jetbrains-mono" preload />
 
     <meta name="theme-color" content="#0d0e0f" />
+
+    {
+      ads && adsEnabled() && (
+        <script
+          async
+          is:inline
+          crossorigin="anonymous"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+        />
+      )
+    }
 
     <slot name="head" />
   </head>
