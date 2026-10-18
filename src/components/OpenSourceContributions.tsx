@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, useCallback, useMemo } from "react";
+import { Fragment, useEffect, useState, useRef, useCallback, useMemo } from "react";
 import { ExternalLink, ChevronDown, Github } from "lucide-react";
 
 interface PR {
@@ -148,7 +148,7 @@ const OpenSourceContributions = () => {
         </p>
         <div className="flex items-center gap-3 sm:gap-2">
           {tabs.map((tab, i) => (
-            <>
+            <Fragment key={tab}>
               {i > 0 && <span key={`sep-${tab}`} className="text-border text-xs">/</span>}
               <button
                 key={tab}
@@ -166,7 +166,7 @@ const OpenSourceContributions = () => {
                 )}
                 */}
               </button>
-            </>
+            </Fragment>
           ))}
         </div>
       </div>

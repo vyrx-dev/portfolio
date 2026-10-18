@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { GitHubCalendar as ReactGitHubCalendar } from "react-github-calendar";
 
 const useWindowSize = () => {
@@ -26,8 +26,15 @@ const useWindowSize = () => {
   return windowSize;
 };
 
+const emptySubscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 const GitHubCalendar = () => {
   const { width } = useWindowSize();
+  const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
+
+  if (!mounted) return <div className="flex-shrink-0 min-h-[129px]" aria-hidden="true" />;
 
   return (
     <div className="flex-shrink-0">

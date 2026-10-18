@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import StarCounter from "./StarCounter";
 
 interface Project {
@@ -9,7 +11,7 @@ interface Project {
   color: string;
   url?: string;
   live?: string;
-  image?: string;
+  image?: ImageMetadata;
   video?: string;
   tags: string[];
   featured: boolean;
@@ -45,7 +47,7 @@ const starUrl =
     project.video || project.image ? (
       <div class="relative w-full aspect-video rounded-sm overflow-hidden bg-black/10">
         {project.image && (
-          <img
+          <Image
             src={project.image}
             alt={project.name}
             class="absolute inset-0 w-full h-full object-contain transition-opacity duration-500 ease-out opacity-100"

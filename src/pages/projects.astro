@@ -2,6 +2,21 @@
 import Layout from "../layouts/Layout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import ProjectsInteractive from "../components/ProjectsInteractive";
+import type { ImageMetadata } from "astro";
+import symphonyWebsite from "../assets/projects/symphony/symphony-website.png";
+import toofanImage from "../assets/projects/toofan/toofan-image.png";
+import kalamImage from "../assets/projects/kalam.png";
+import oolyImage from "../assets/projects/ooly.png";
+import sloatImage from "../assets/projects/sloat/sloat-image.png";
+import selfDrivingCarImage from "../assets/projects/self-driving-car/car.png";
+import lumixImage from "../assets/projects/lumix/lumix-website.png";
+import truthAndDareImage from "../assets/projects/truth-and-dare.png";
+import voidNvimImage from "../assets/projects/void-nvim.png";
+import tanujPortfolioImage from "../assets/projects/tanuj-bhaiya-portfolio/home.png";
+import rasoiImage from "../assets/projects/rasoi.png";
+import symphonyTuiImage from "../assets/projects/symphony-tui/symphony-tui-image.png";
+import voidThemeImage from "../assets/projects/void-theme.png";
+import aamisThemeImage from "../assets/projects/aamis-theme.png";
 
 interface Project {
   name: string;
@@ -11,7 +26,7 @@ interface Project {
   color: string;
   url?: string;
   live?: string;
-  image?: string;
+  image?: ImageMetadata;
   video?: string;
   tags: string[];
   featured: boolean;
@@ -28,7 +43,7 @@ const PROJECTS: Project[] = [
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/symphony",
     live: "https://symphony.heyamit.dev",
-    image: "/projects/symphony/symphony-website.png",
+    image: symphonyWebsite,
     video: "/projects/symphony/symphony-showcase-opt.mp4",
     tags: [],
     featured: true,
@@ -47,7 +62,7 @@ const PROJECTS: Project[] = [
     lang: "Go",
     color: "text-terminal-aqua",
     url: "https://github.com/vyrx-dev/toofan",
-    image: "/projects/toofan/toofan-image.png",
+    image: toofanImage,
     video: "/projects/toofan/toofan-video.mp4",
     tags: ["tui"],
     featured: true,
@@ -67,7 +82,7 @@ const PROJECTS: Project[] = [
     lang: "Dart · Flutter · Riverpod · SQLite",
     color: "text-terminal-purple",
     live: "https://x.com/kalamapp",
-    image: "/projects/kalam.png",
+    image: kalamImage,
     tags: ["apps"],
     featured: true,
     status: "building",
@@ -85,7 +100,7 @@ const PROJECTS: Project[] = [
     lang: "Dart · Flutter · Riverpod · Gemini AI · Cloud TTS",
     color: "text-terminal-purple",
     live: "https://x.com/amitwt/status/2055845331276009544?s=20",
-    image: "/projects/ooly.png",
+    image: oolyImage,
     tags: ["apps"],
     featured: true,
     status: "building",
@@ -103,7 +118,7 @@ const PROJECTS: Project[] = [
     lang: "Lua",
     color: "text-terminal-aqua",
     url: "https://github.com/vyrx-dev/sloat",
-    image: "/projects/sloat/sloat-image.png",
+    image: sloatImage,
     video: "/projects/sloat/sloat-video.mp4",
     tags: [],
     featured: false,
@@ -123,7 +138,7 @@ const PROJECTS: Project[] = [
     color: "text-terminal-yellow",
     url: "https://github.com/vyrx-dev/Self-Driving-Car",
     live: "https://self-driving-car-sooty.vercel.app",
-    image: "/projects/self-driving-car/car.png",
+    image: selfDrivingCarImage,
     video: "/projects/self-driving-car/car-video-opt.mp4",
     tags: [],
     featured: false,
@@ -143,7 +158,7 @@ const PROJECTS: Project[] = [
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/lumix.git",
     live: "https://lumix-website-delta.vercel.app/",
-    image: "/projects/lumix/lumix-website.png",
+    image: lumixImage,
     tags: ["apps"],
     featured: false,
     status: "completed",
@@ -160,7 +175,7 @@ const PROJECTS: Project[] = [
     longDesc: "casually built a truth and dare app to play with friends. every version on the playstore either has boring questions or puts the actually fun ones behind a paywall. this one doesn't hold back — the questions are spicy enough that the source code stays private.",
     lang: "Dart · Flutter",
     color: "text-terminal-purple",
-    image: "/projects/truth-and-dare.png",
+    image: truthAndDareImage,
     tags: ["apps"],
     featured: false,
     status: "completed",
@@ -173,7 +188,7 @@ const PROJECTS: Project[] = [
     color: "text-terminal-aqua",
     url: "https://github.com/vyrx-dev/void.nvim",
     live: "https://vimcolorschemes.com/vyrx-dev/void.nvim",
-    image: "/projects/void-nvim.png",
+    image: voidNvimImage,
     tags: [],
     featured: false,
     status: "pending",
@@ -190,7 +205,7 @@ const PROJECTS: Project[] = [
     lang: "React · TypeScript · Tailwind · Vite",
     color: "text-terminal-yellow",
     live: "https://tanuj-portfolio-silk.vercel.app/",
-    image: "/projects/tanuj-bhaiya-portfolio/home.png",
+    image: tanujPortfolioImage,
     tags: ["freelance"],
     featured: false,
     status: "completed",
@@ -207,7 +222,7 @@ const PROJECTS: Project[] = [
     color: "text-terminal-red",
     url: "https://github.com/vyrx-dev/rasoi",
     live: "https://rasoi-nine.vercel.app/",
-    image: "/projects/rasoi.png",
+    image: rasoiImage,
     tags: [],
     featured: false,
     status: "completed",
@@ -219,7 +234,7 @@ const PROJECTS: Project[] = [
     lang: "Bash",
     color: "text-terminal-orange",
     url: "https://github.com/vyrx-dev/symphony/blob/symphony-3.0/install/themes/symphony-tui",
-    image: "/projects/symphony-tui/symphony-tui-image.png",
+    image: symphonyTuiImage,
     video: "/projects/symphony-tui/symphony-tui-video-opt.mp4",
     tags: ["tui"],
     featured: false,
@@ -239,7 +254,7 @@ const PROJECTS: Project[] = [
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/omarchy-void-theme",
     live: "https://omarchytheme.com/themes/void",
-    image: "/projects/void-theme.png",
+    image: voidThemeImage,
     tags: [],
     featured: false,
     status: "completed",
@@ -252,7 +267,7 @@ const PROJECTS: Project[] = [
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/omarchy-aamis-theme",
     live: "https://omarchytheme.com/themes/aamis",
-    image: "/projects/aamis-theme.png",
+    image: aamisThemeImage,
     tags: [],
     featured: false,
     status: "completed",
@@ -281,7 +296,7 @@ const other = PROJECTS.map((project, index) => ({ project, index })).filter(({ p
   <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-16 pb-6 flex-1">
     <h1 class="sr-only">projects</h1>
     <div class="flex items-center justify-between gap-4 mb-8">
-      <ProjectsInteractive client:visible projects={PROJECTS} filters={FILTERS} />
+      <ProjectsInteractive client:visible projects={PROJECTS.map((p) => ({ ...p, image: p.image?.src }))} filters={FILTERS} />
       <a
         href="https://github.com/vyrx-dev"
         target="_blank"
