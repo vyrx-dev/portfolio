@@ -202,13 +202,11 @@ const keyProjectsJsonLd = [
           </p>
         </div>
 
-        <div class="mt-5 border border-border rounded-sm px-3.5 py-3">
-          <p class="text-[10px] text-terminal-dim mb-2">stack</p>
-          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
-            {STACK.map((t, i) => (
-              <span class="flex items-center gap-x-2 whitespace-nowrap">
-                {i > 0 && <span class="text-terminal-dim">·</span>}
-                <span class={t.color}>{t.name}</span>
+        <div class="mt-5">
+          <div class="flex flex-wrap gap-1.5">
+            {STACK.map((t) => (
+              <span class={`px-2 py-0.5 text-[11px] border border-border rounded-sm ${t.color} hover:border-current/20 transition-colors duration-150`}>
+                {t.name}
               </span>
             ))}
           </div>
@@ -229,21 +227,38 @@ const keyProjectsJsonLd = [
           ))}
         </div>
 
-        <div class="mt-2 px-2.5 flex items-center gap-2.5 text-xs">
+        <div class="mt-3 flex items-center gap-2.5 flex-wrap">
           <a
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-muted-foreground hover:text-terminal transition-colors duration-150"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-border rounded-sm text-muted-foreground hover:text-foreground hover:border-foreground/20 transition-colors duration-150"
           >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-file-text w-3 h-3"
+            >
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+              <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+              <path d="M10 9H8"></path>
+              <path d="M16 13H8"></path>
+              <path d="M16 17H8"></path>
+            </svg>
             resume
           </a>
-          <span class="text-terminal-dim">·</span>
           <a
             href="https://cal.com/amitwt"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-muted-foreground hover:text-terminal transition-colors duration-150"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-terminal-aqua/30 rounded-sm text-terminal-aqua hover:bg-terminal-aqua/10 transition-colors duration-150 cursor-pointer"
           >
             book a call
           </a>
