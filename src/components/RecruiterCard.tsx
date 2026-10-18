@@ -1,5 +1,6 @@
-import { useEffect } from "react";
-import { Github, FileText, Mail } from "lucide-react";
+import { useEffect, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+import { Github, FileText, Mail, Calendar } from "lucide-react";
 import StarCounter from "@/components/StarCounter";
 
 interface RecruiterCardProps {
@@ -7,7 +8,16 @@ interface RecruiterCardProps {
     onEmailClick?: () => void;
 }
 
+const emptySubscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
+    const mounted = useSyncExternalStore(
+        emptySubscribe,
+        getClientSnapshot,
+        getServerSnapshot,
+    );
 
     useEffect(() => {
         const handleKey = (e: KeyboardEvent) => {
@@ -17,7 +27,9 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
         return () => window.removeEventListener("keydown", handleKey);
     }, [onClose]);
 
-    return (
+    if (!mounted) return null;
+
+    return createPortal(
         <div
             className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm"
             onClick={onClose}
@@ -134,9 +146,19 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                         <Mail className="w-3 h-3" />
                         email
                     </a>
+                    <a
+                        href="https://cal.com/amitwt"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 px-3 py-1.5 text-xs border border-border rounded-sm text-muted-foreground hover:text-terminal hover:border-terminal/30 transition-colors duration-150"
+                    >
+                        <Calendar className="w-3 h-3" />
+                        book a call
+                    </a>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     );
 };
 
