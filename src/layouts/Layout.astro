@@ -41,7 +41,7 @@ const twitterImageUrl = isSiteDefaultImage
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette="black-metal">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -75,7 +75,7 @@ const twitterImageUrl = isSiteDefaultImage
 
     <Font cssVariable="--font-jetbrains-mono" preload={[{ subset: "latin", style: "normal" }]} />
 
-    <meta name="theme-color" content="#0d0e0f" />
+    <meta name="theme-color" content="#000000" />
 
     <script is:inline>
       (() => {
@@ -86,9 +86,9 @@ const twitterImageUrl = isSiteDefaultImage
             return null;
           }
         };
-        if (readPalette() === "black-metal") {
-          document.documentElement.dataset.palette = "black-metal";
-          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#000000");
+        if (readPalette() === "gruvbox") {
+          document.documentElement.dataset.palette = "gruvbox";
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0d0e0f");
         }
       })();
     </script>

@@ -41,9 +41,9 @@ const subscribePalette = (notify: () => void) => {
 };
 
 const getPaletteSnapshot = () =>
-  document.documentElement.dataset.palette === "black-metal" ? "black-metal" : "gruvbox";
+  document.documentElement.dataset.palette === "gruvbox" ? "gruvbox" : "black-metal";
 
-const getPaletteServerSnapshot = () => "gruvbox";
+const getPaletteServerSnapshot = () => "black-metal";
 
 const GitHubCalendar = () => {
   const { width } = useWindowSize();

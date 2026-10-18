@@ -37,7 +37,7 @@ const isActive = (to: string) =>
           class="text-xs text-terminal-dim hover:text-terminal transition-colors duration-150 whitespace-nowrap"
           title="switch palette"
         >
-          <span id="palette-label">gruvbox</span>
+          <span id="palette-label">black-metal</span>
         </button>
       )}
     </div>
@@ -51,7 +51,7 @@ const isActive = (to: string) =>
     const button = document.getElementById("palette-toggle");
     const label = document.getElementById("palette-label");
     if (!button || !label) return;
-    const current = () => (root.dataset.palette === "black-metal" ? "black-metal" : "gruvbox");
+    const current = () => (root.dataset.palette === "gruvbox" ? "gruvbox" : "black-metal");
     const persist = (value) => {
       try {
         localStorage.setItem(KEY, value);
@@ -63,11 +63,7 @@ const isActive = (to: string) =>
     label.textContent = current();
     button.addEventListener("click", () => {
       const next = current() === "black-metal" ? "gruvbox" : "black-metal";
-      if (next === "gruvbox") {
-        delete root.dataset.palette;
-      } else {
-        root.dataset.palette = next;
-      }
+      root.dataset.palette = next;
       label.textContent = next;
       persist(next);
       const meta = document.querySelector('meta[name="theme-color"]');
