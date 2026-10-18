@@ -21,36 +21,63 @@ const isActive = (to: string) =>
     >
       amit
     </a>
-    <div class="flex items-center gap-2.5 sm:gap-4 overflow-x-auto scrollbar-none">
-      {NAV.map((link) => (
-        <a
-          href={link.to}
-          class={`text-xs transition-colors duration-150 whitespace-nowrap ${isActive(link.to) ? "text-terminal terminal-glow" : "text-muted-foreground hover:text-foreground"}`}
-        >
-          {link.label}
-        </a>
-      ))}
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="flex items-center gap-2.5 sm:gap-4 overflow-x-auto scrollbar-none">
+        {NAV.map((link) => (
+          <a
+            href={link.to}
+            class={`text-xs transition-colors duration-150 whitespace-nowrap ${isActive(link.to) ? "text-terminal terminal-glow" : "text-muted-foreground hover:text-foreground"}`}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
       {!pathname.startsWith("/blog") && (
-        <button
-          type="button"
-          id="palette-toggle"
-          class="text-xs text-terminal-dim hover:text-terminal transition-colors duration-150 whitespace-nowrap"
-          title="switch palette"
-        >
-          <span id="palette-label">black-metal</span>
-        </button>
+        <div class="flex items-center gap-2 shrink-0 pl-3 border-l border-border/70">
+          <button
+            type="button"
+            data-palette-option="gruvbox"
+            aria-label="gruvbox palette"
+            aria-pressed="false"
+            title="gruvbox"
+            class="grid h-4 w-4 place-items-center rounded-full border border-border"
+            style="background: #0d0e0f"
+          >
+            <span class="h-1 w-1 rounded-full" style="background: #b8c572"></span>
+          </button>
+          <button
+            type="button"
+            data-palette-option="black-metal"
+            aria-label="black metal palette"
+            aria-pressed="true"
+            title="black metal"
+            class="grid h-4 w-4 place-items-center rounded-full border border-terminal ring-1 ring-terminal"
+            style="background: #0a0a0a"
+          >
+            <span class="h-1 w-1 rounded-full" style="background: #dd9999"></span>
+          </button>
+        </div>
       )}
     </div>
   </nav>
 </header>
 
+<style>
+  [data-palette-option] {
+    transition: border-color 150ms;
+  }
+
+  [data-palette-option]:not([aria-pressed="true"]):hover {
+    border-color: var(--color-muted-foreground);
+  }
+</style>
+
 <script is:inline>
   (() => {
     const KEY = "vyrx_palette";
     const root = document.documentElement;
-    const button = document.getElementById("palette-toggle");
-    const label = document.getElementById("palette-label");
-    if (!button || !label) return;
+    const buttons = Array.from(document.querySelectorAll("[data-palette-option]"));
+    if (!buttons.length) return;
     const current = () => (root.dataset.palette === "gruvbox" ? "gruvbox" : "black-metal");
     const persist = (value) => {
       try {
@@ -60,15 +87,29 @@ const isActive = (to: string) =>
         return false;
       }
     };
-    label.textContent = current();
-    button.addEventListener("click", () => {
-      const next = current() === "black-metal" ? "gruvbox" : "black-metal";
-      root.dataset.palette = next;
-      label.textContent = next;
-      persist(next);
+    const sync = () => {
+      const active = current();
+      buttons.forEach((b) => {
+        const on = b.dataset.paletteOption === active;
+        b.setAttribute("aria-pressed", String(on));
+        b.classList.toggle("border-terminal", on);
+        b.classList.toggle("ring-1", on);
+        b.classList.toggle("ring-terminal", on);
+        b.classList.toggle("border-border", !on);
+      });
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", next === "black-metal" ? "#000000" : "#0d0e0f");
-      window.dispatchEvent(new Event("palette-change"));
+      if (meta) meta.setAttribute("content", active === "black-metal" ? "#0a0a0a" : "#0d0e0f");
+    };
+    buttons.forEach((b) => {
+      b.addEventListener("click", () => {
+        const next = b.dataset.paletteOption;
+        if (!next || next === current()) return;
+        root.dataset.palette = next;
+        persist(next);
+        sync();
+        window.dispatchEvent(new Event("palette-change"));
+      });
     });
+    sync();
   })();
 </script>
