@@ -21,6 +21,7 @@ public/sitemap.xml
 
 # env files
 .env*
+!.env.example
 
 # Editor directories and files
 .vscode/*

@@ -1,6 +1,7 @@
 import { defineConfig, fontProviders } from "astro/config";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
+import vercel from "@astrojs/vercel";
 import tailwindcss from "@tailwindcss/vite";
 import { satteri } from "@astrojs/markdown-satteri";
 import { blogMarkdown } from "./src/lib/blogMarkdown.mjs";
@@ -8,6 +9,7 @@ import { blogMarkdown } from "./src/lib/blogMarkdown.mjs";
 export default defineConfig({
   site: "https://heyamit.dev",
   output: "static",
+  adapter: vercel(),
   trailingSlash: "never",
   integrations: [react(), sitemap()],
   server: { host: true, port: 8080 },

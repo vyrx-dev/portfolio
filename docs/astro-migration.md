@@ -149,11 +149,12 @@ consequences:
 - **accept:** R2 + R4 verified via grep on `dist/`
 
 ### P6 — api endpoints — agent
-- [ ] port `api/send.ts`, `api/github.ts`, `api/coding-status.ts` → `src/pages/api/*.ts` with `prerender = false`, same response shapes
-- [ ] add `@astrojs/vercel` adapter (config per research §4/§11)
-- [ ] `legacy/api/` archived, `dev/api-mock.ts` dropped; components' graceful fallbacks keep working without keys
-- [ ] `vercel.json` minimal (no rewrites needed for api)
-- **accept:** endpoints respond in `astro dev` (clear JSON error when key missing, no crash); build green
+- [x] port `api/send.ts`, `api/github.ts`, `api/coding-status.ts` → `src/pages/api/*.ts` with `prerender = false`, same response shapes — plus hardening: send HTML-escapes inputs + 5000-char cap; github now accepts `{filter, after}` and builds the GraphQL query server-side (`OpenSourceContributions.tsx` updated)
+- [x] add `@astrojs/vercel` adapter (config per research §4/§11)
+- [x] `legacy/api/` archived, `dev/api-mock.ts` dropped; components' graceful fallbacks keep working without keys; vercel analytics + speed insights restored via `inject()` in Layout; `.env.example` added
+- [x] `vercel.json` minimal (no rewrites needed for api)
+- **accept:** endpoints respond in `astro dev` (clear JSON error when key missing, no crash); build green — verified 2026-10-18: all 3 endpoints return 503 JSON without keys, bad `filter` handled; build 10 routes + 5 og PNGs; API bundled into `.vercel/output/functions/_render.func`
+- **NOTE for P8:** static output now lives at `.vercel/output/static/` (not `dist/`) — run greps there
 
 ### P7 — adsense-ready — agent
 - [ ] `/privacy` page (terminal-styled, honest copy; contact = theamit.969@gmail.com unless user says otherwise)
@@ -164,7 +165,7 @@ consequences:
 
 ### P8 — verification + cleanup — agent
 - [ ] full gate: check + lint + build
-- [ ] curl matrix on built output: R1, R2, R4 grep checks for every route
+- [ ] curl matrix on built output (`'.vercel/output/static/'` — NOT `dist/`): R1, R2, R4 grep checks for every route
 - [ ] 404 status check; link check; a11y basics (alt, labels, focus)
 - [ ] bundle report: content pages should be ~0 KB JS; note numbers in log
 - [ ] if `Breadcrumbs` unused → removed; unused deps pruned (`react-router-dom`, `react-helmet-async`, `react-markdown`, `remark-gfm` if unused)
@@ -189,7 +190,9 @@ consequences:
 
 - 2026-10-17 · orchestrator · P0 done: branch `feat/astro` + this checklist + AGENTS.md pointer · verify: n/a
 - 2026-10-17 · research agent · docs/astro-research.md added (13 sections: collections, fonts, endpoints+vercel, sitemap, rss, shiki gruvbox ids, satori OG, assets, 404, adsense) · no code change
-- 2026-10-17 · orchestrator · P3 done: index/projects/gears/404 ported (3 parallel agents, build centralized) · verify: check 0/0/7 hints, lint 0/0, build 4 pages green, R1 greps pass, no google-fonts refs
 - 2026-10-17 · opencode (deepseek-v4.1-flash-free) · P1 done: astro 7.4 scaffold (react islands, tailwind via @tailwindcss/vite, sitemap), strict tsconfig + flat eslint covering .astro, vite-era files git-moved to legacy/, dev smoke ok on :8080 · deps noted: eslint stack bumped (eslint 10, typescript-eslint 8.71, react-hooks 7, globals 17) because eslint-plugin-astro 3.2 requires eslint >=10; fixed StarCounter type-only ReactNode import + CodingStatus mounted flag (useSyncExternalStore) to satisfy astro strict + react-hooks recommended · verify: check/lint/build all pass
 - 2026-10-18 · opencode (deepseek-v4.1-flash-free) · P2 done: Layout shell (meta/og/twitter defaults, absolute urls, no-trailing-slash canonical, head slot) + static NavBar/Footer (inline IST clock + back-to-top) + self-hosted JetBrains Mono 300–700/italic-400 via astro fonts (3 woff2 in dist/_astro/fonts, zero google requests) · deviation: added `trailingSlash: "never"` to astro.config so `Astro.url.pathname`-based canonical matches legacy slash-free urls; no browser in env → look parity verified via class-token diff (nav 36/36 identical, footer 27/27 + lucide runtime classes) + raw dist html, not screenshot · breadcrumbs confirmed unused (self-reference only) → P8 delete · verify: check/lint/build all pass
 - 2026-10-18 · opencode (deepseek-v4.1-flash-free) · P5 done: per-post og:image (frontmatter → first body image → generated card, absolute; alt=title, width/height only on site default), satori+resvg build-time cards at `/og/<slug>.png` (1200×630, gruvbox material, boxSizing border-box gotcha), JSON-LD ProfilePage+WebSite+Key Projects on `/` + BlogPosting per post (parses), `ogDescription` prop (gears+projects legacy strings restored), robots→`sitemap-index.xml`, stale untracked `public/sitemap.xml` deleted, `vercel.json` catch-all removed → preview `/nope` = HTTP 404 with 404 page, `/llms.txt` endpoint · deps: satori@0.62.0, @resvg/resvg-js@2.6.2; og fonts = JetBrainsMono-2.304 release ttf (SIL OFL) vendored `src/assets/fonts/og/` (build-only, not in dist) · verify: check 0 err/0 warn + 7 lucide hints, lint 0/0, build 10 pages; all 5 og:image == first body image; 5 PNGs 1200×630 valid magic bytes; sitemap = 4 pages + 5 posts; JSON-LD parsed via node
+- 2026-10-17 · orchestrator · P3 done: index/projects/gears/404 ported (3 parallel agents, build centralized) · verify: check 0/0/7 hints, lint 0/0, build 4 pages green, R1 greps pass, no google-fonts refs
+- 2026-10-18 · opencode (deepseek-v4.1-flash-free) · P4 done: blog via content collections (glob+zod, all 5 posts parse), `/blog` pinned list + tag filter (vanilla), `/blog/[slug]` full static render via satteri hast plugin `src/lib/blogMarkdown.mjs` (astro 7 ignores `<Content components>` for `.md` — research §9 corrected), shiki dual themes `gruvbox-light-medium`/`gruvbox-dark-medium` with `--shiki-dark` override + card bg, TOC scroll-spy + 4-theme picker (`vyrx_blog_theme`) + vanilla lightbox + code copy/collapse (>40 lines), `/rss.xml` · dep: @astrojs/rss · verify: check 0/0, lint 0/0, build 10 pages, R1 phrase greps, TOC href↔id on 3 posts, post pages 0 external JS chunks (~4.1KB inline)
+- 2026-10-18 · orchestrator · P6 done: api endpoints + vercel adapter + hardening (finished/verified after the P6 agent was interrupted) · verify: check 0/0/7 hints, lint 0/0, build green (10 routes, 5 og PNGs, rss, llms.txt), endpoints return graceful 503 JSON, static output at `.vercel/output/static`

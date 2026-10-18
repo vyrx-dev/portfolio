@@ -25,39 +25,9 @@ type GitHubResponse = {
 
 type FilterType = "merged" | "open" | "closed";
 
-const GITHUB_USERNAME = "vyrx-dev";
 const INITIAL_COUNT = 4;
 const MAX_PRS = 100;
 const CACHE_VERSION = "v5";
-
-const SEARCH_QUERIES: Record<FilterType, string> = {
-  merged: `author:${GITHUB_USERNAME} type:pr is:merged`,
-  open: `author:${GITHUB_USERNAME} type:pr is:open`,
-  closed: `author:${GITHUB_USERNAME} type:pr is:closed is:unmerged`,
-};
-
-function buildQuery(search: string, after: string | null) {
-  const afterArg = after ? `, after: ${JSON.stringify(after)}` : "";
-  return `query {
-    search(query: "${search}", type: ISSUE, first: 100${afterArg}) {
-      edges {
-        node {
-          ... on PullRequest {
-            id
-            title
-            url
-            repository { nameWithOwner }
-            state
-            createdAt
-            mergedAt
-            closedAt
-          }
-        }
-      }
-      pageInfo { hasNextPage endCursor }
-    }
-  }`;
-}
 
 function cacheKey(type: FilterType) {
   return `pr_cache_${CACHE_VERSION}_${type}`;
@@ -113,7 +83,7 @@ const OpenSourceContributions = () => {
         const res = await fetch("/api/github", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query: buildQuery(SEARCH_QUERIES[type], after) }),
+          body: JSON.stringify({ filter: type, after }),
         });
 
         const data = (await res.json()) as GitHubResponse;
