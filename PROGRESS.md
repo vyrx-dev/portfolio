@@ -4,7 +4,7 @@
 
 ## What this is
 
-Astro migration of heyamit.dev (portfolio + blog). Branch `feat/astro`, `master` frozen until user approval. Goal: static HTML content, per-post og images, AdSense-ready blog, identical design. Phases P0–P8 complete + verified; P9 (preview/merge) waiting on user. AGENTS.md rewritten for Astro.
+Astro migration of heyamit.dev (portfolio + blog). Branch `feat/astro`, `master` frozen until user approval. Goal: static HTML content, per-post og images, AdSense-ready blog, identical design. Phases P0–P8 complete + verified; P9 (preview/merge) waiting on user. AGENTS.md split into focused files under `docs/agents/` (style, architecture, blog, api-endpoints, adsense, customization), auto-loaded via `opencode.json` `instructions` globs.
 
 ## Current status (2026-10-18, post-review session)
 
@@ -75,7 +75,7 @@ Result: server + first client render emit the same skeleton; the calendar render
 ## Next steps
 
 1. [x] Apply A1–A4 → gate → CDP smoke (`cdp-test.mjs` expects 0 hydration/jsxDEV exceptions; `cdp-errors.mjs` expects 0 errors on home/projects/post) → commit `fix: post-review — calendar hydration, key warning, footer privacy, project images`. Done 2026-10-18 — commit hash in Session log.
-2. AGENTS.md split into focused docs + link from PROGRESS.md (orchestrator).
+2. [x] AGENTS.md split into focused docs + opencode.json `instructions` sourcing (done 2026-10-18 — see Session log).
 3. User re-reviews dev (`:8080`); then preview deploy via `git push -u origin feat/astro` → smoke og images → delete `legacy/` → merge to `master`.
 4. User-side: AdSense account + `pub-` id (needs ~10–15 posts); Vercel env vars; optional local `.env`.
 
@@ -89,3 +89,5 @@ No code comments. Lowercase UI text. Tailwind only (scoped `<style>` allowed onl
 - 2026-10-18 · opencode · gate: `check` 0 errors/0 warnings (7 lucide hints) · `lint` 0/0 · `build` green (`.vercel/output/static`, 14 images → optimized webp).
 - 2026-10-18 · opencode · CDP (headless Brave): `cdp-test.mjs` 0 hydration/jsxDEV exceptions + 0 console errors; tl;dr modal, projects filters/card modal, gears lightbox, blog lightbox all pass · `cdp-errors.mjs` 0 console errors on home/projects/post.
 - 2026-10-18 · opencode · commit: `77fce1e` `fix: post-review — calendar hydration, contributions key, footer privacy, project images via astro:assets` (hash recorded in this follow-up docs commit; a commit cannot embed its own hash).
+- 2026-10-18 · opencode · docs split: AGENTS.md (148→32 lines) now a map over `docs/agents/*.md` (style, architecture, blog, api-endpoints, adsense, customization; star-counter rules folded into architecture); `opencode.json` added with `instructions: ["AGENTS.md", "docs/agents/*.md"]` (glob form confirmed in opencode rules docs); restart opencode for sessions to pick it up.
+- 2026-10-18 · opencode · post-docs gate re-run: `check` 0 errors/0 warnings (7 lucide hints) · `lint` clean · `build` green (14 images reused from cache).
