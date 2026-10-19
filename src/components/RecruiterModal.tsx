@@ -4,10 +4,6 @@ import RecruiterCard from "@/components/RecruiterCard";
 const RecruiterModal = () => {
   const [showRecruiterCard, setShowRecruiterCard] = useState(false);
 
-  const triggerHireHighlight = () => {
-    window.dispatchEvent(new Event("hire-highlight"));
-  };
-
   return (
     <>
       <button
@@ -19,10 +15,7 @@ const RecruiterModal = () => {
       </button>
 
       {showRecruiterCard && (
-        <RecruiterCard
-          onClose={() => setShowRecruiterCard(false)}
-          onEmailClick={triggerHireHighlight}
-        />
+        <RecruiterCard onClose={() => setShowRecruiterCard(false)} />
       )}
     </>
   );

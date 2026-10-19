@@ -1,18 +1,17 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { Github, FileText, Mail, Calendar } from "lucide-react";
+import { Github } from "lucide-react";
 import StarCounter from "@/components/StarCounter";
 
 interface RecruiterCardProps {
     onClose: () => void;
-    onEmailClick?: () => void;
 }
 
 const emptySubscribe = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
+const RecruiterCard = ({ onClose }: RecruiterCardProps) => {
     const mounted = useSyncExternalStore(
         emptySubscribe,
         getClientSnapshot,
@@ -122,39 +121,6 @@ const RecruiterCard = ({ onClose, onEmailClick }: RecruiterCardProps) => {
                             <span className="text-muted-foreground">martin kleppmann</span>
                         </p>
                     </div>
-                </div>
-
-                {/* action buttons */}
-                <div className="px-5 py-4 flex flex-wrap gap-2 border-t border-border">
-                    <a
-                        href="/resume.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 px-3 py-1.5 text-xs border border-border rounded-sm text-muted-foreground hover:text-terminal hover:border-terminal/30 transition-colors duration-150"
-                    >
-                        <FileText className="w-3 h-3" />
-                        resume
-                    </a>
-                    <a
-                        href="#hire"
-                        onClick={() => {
-                            onClose();
-                            if (onEmailClick) onEmailClick();
-                        }}
-                        className="flex items-center gap-1.5 px-3 py-1.5 text-xs border border-border rounded-sm text-muted-foreground hover:text-terminal hover:border-terminal/30 transition-colors duration-150"
-                    >
-                        <Mail className="w-3 h-3" />
-                        email
-                    </a>
-                    <a
-                        href="https://cal.com/amitwt"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 px-3 py-1.5 text-xs border border-border rounded-sm text-muted-foreground hover:text-terminal hover:border-terminal/30 transition-colors duration-150"
-                    >
-                        <Calendar className="w-3 h-3" />
-                        book a call
-                    </a>
                 </div>
             </div>
         </div>,

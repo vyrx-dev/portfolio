@@ -90,12 +90,12 @@
 }
 
 html[data-palette="black-metal"] {
-  --color-background: #0a0a0a;
+  --color-background: #000000;
   --color-foreground: #c1c1c1;
   --color-card: #141414;
   --color-card-foreground: #c1c1c1;
   --color-primary: #dd9999;
-  --color-primary-foreground: #0a0a0a;
+  --color-primary-foreground: #000000;
   --color-secondary: #141414;
   --color-secondary-foreground: #c1c1c1;
   --color-muted: #141414;
@@ -113,7 +113,7 @@ html[data-palette="black-metal"] {
 }
 
 html[data-palette="black-metal"] [data-reading-theme="dark"] {
-  --color-background: #0a0a0a;
+  --color-background: #000000;
   --color-foreground: #c1c1c1;
   --color-card: #141414;
   --color-muted-foreground: #999999;
@@ -160,7 +160,7 @@ html[data-palette="black-metal"] [data-reading-theme="dark"] .blog-code span[sty
 }
 
 html[data-palette="black-metal"] [data-theme="dark"] {
-  background: #0a0a0a !important;
+  background: #000000 !important;
 }
 
 html[data-palette="black-metal"] [data-theme="dark"] span {
@@ -173,7 +173,7 @@ html[data-palette="black-metal"] ::selection {
 }
 
 html[data-palette="black-metal"] ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #000000;
 }
 
 html[data-palette="black-metal"] ::-webkit-scrollbar-thumb {

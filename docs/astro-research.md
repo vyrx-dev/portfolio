@@ -323,19 +323,21 @@ import cover from "../assets/cover.png";
 <Image src={cover} alt="cover" widths={[400, 800]} sizes="(max-width: 800px) 100vw, 800px" />
 ```
 
-- gives width/height → CLS fix allowed by R5. markdown body images stay plain `<img>`? no — body images in posts are `/blog/*` public paths; they render as `<img>` and keep working untouched.
+- gives width/height → CLS fix allowed by R5. markdown body images: **updated 2026-10-19** — no longer public paths. images moved to `src/content/blog/**` and referenced relatively; satteri collects local paths and astro's vite-plugin-markdown emits optimized `/_astro/*.webp` with width/height/lazy. absolute public paths are NOT processed (dev-toolbar audit flags them).
 - lightbox wrap per P4: `<Content components={{ img: PostImage }} />` — **WRONG (verified 2026-10-18):** astro 7.4 ignores `components` for `.md` renders (static html string; only MDX applies overrides). use a satteri hast plugin instead: `markdown: { processor: satteri({ hastPlugins: [plugin] }) }` in `astro.config.mjs` — see `src/lib/blogMarkdown.mjs` (P4).
-- og:image must be absolute and in static html:
+- og:image must be absolute and in static html (updated 2026-10-19 — body images are no longer public paths, so resolve through astro:assets):
 
 ```astro
-const og = post.data.ogImage ?? firstImage(post.body ?? "") ?? `/og/${post.id}.png`;
-const ogUrl = new URL(og, Astro.site).href; // → https://heyamit.dev/...
+const LOCAL_IMAGES = import.meta.glob("/src/content/blog/**/*.{png,jpg,jpeg,webp,avif}", { eager: true });
+const local = LOCAL_IMAGES[`/src/content/blog/${firstImage(post.body ?? "").replace(/^\.\//, "")}`]?.default;
+const og = local ? (await getImage({ src: local })).src : post.data.ogImage ?? `/og/${post.id}.png`;
+const ogUrl = new URL(og, Astro.site).href; // → https://heyamit.dev...
 <meta property="og:image" content={ogUrl} />
 <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
 ```
 
 - per-post chain (R2): frontmatter `ogImage` → first body image → generated card. site pages keep `/og-image.png` + `/og-image-twitter.png`.
-- content collections can validate local images with the `image()` schema helper (`schema: ({ image }) => ...`) — not needed since body/og images are public paths.
+- content collections can validate local images with the `image()` schema helper (`schema: ({ image }) => ...`) — not needed here: body images are processed by the markdown pipeline, og:image uses the glob above.
 
 ## 10. 404 on vercel static
 

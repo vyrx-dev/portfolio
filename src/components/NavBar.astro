@@ -33,28 +33,16 @@ const isActive = (to: string) =>
         ))}
       </div>
       {!pathname.startsWith("/blog") && (
-        <div class="flex items-center gap-2 shrink-0 pl-3 border-l border-border/70">
+        <div class="flex items-center shrink-0 pl-3 border-l border-border/70">
           <button
             type="button"
-            data-palette-option="gruvbox"
-            aria-label="gruvbox palette"
-            aria-pressed="false"
-            title="gruvbox"
-            class="grid h-4 w-4 place-items-center rounded-full border border-border"
-            style="background: #0d0e0f"
+            data-palette-toggle
+            aria-label="switch palette"
+            title="switch to gruvbox"
+            class="grid h-4 w-4 place-items-center rounded-full border border-terminal ring-1 ring-terminal cursor-pointer"
+            style="background: #000000"
           >
-            <span class="h-1 w-1 rounded-full" style="background: #b8c572"></span>
-          </button>
-          <button
-            type="button"
-            data-palette-option="black-metal"
-            aria-label="black metal palette"
-            aria-pressed="true"
-            title="black metal"
-            class="grid h-4 w-4 place-items-center rounded-full border border-terminal ring-1 ring-terminal"
-            style="background: #0a0a0a"
-          >
-            <span class="h-1 w-1 rounded-full" style="background: #dd9999"></span>
+            <span data-palette-dot class="h-1 w-1 rounded-full" style="background: #dd9999"></span>
           </button>
         </div>
       )}
@@ -62,22 +50,17 @@ const isActive = (to: string) =>
   </nav>
 </header>
 
-<style>
-  [data-palette-option] {
-    transition: border-color 150ms;
-  }
-
-  [data-palette-option]:not([aria-pressed="true"]):hover {
-    border-color: var(--color-muted-foreground);
-  }
-</style>
-
 <script is:inline>
   (() => {
     const KEY = "vyrx_palette";
     const root = document.documentElement;
-    const buttons = Array.from(document.querySelectorAll("[data-palette-option]"));
-    if (!buttons.length) return;
+    const button = document.querySelector("[data-palette-toggle]");
+    if (!button) return;
+    const dot = button.querySelector("[data-palette-dot]");
+    const THEMES = {
+      "black-metal": { bg: "#000000", dot: "#dd9999", themeColor: "#000000" },
+      gruvbox: { bg: "#0d0e0f", dot: "#b8c572", themeColor: "#0d0e0f" },
+    };
     const current = () => (root.dataset.palette === "gruvbox" ? "gruvbox" : "black-metal");
     const persist = (value) => {
       try {
@@ -89,26 +72,19 @@ const isActive = (to: string) =>
     };
     const sync = () => {
       const active = current();
-      buttons.forEach((b) => {
-        const on = b.dataset.paletteOption === active;
-        b.setAttribute("aria-pressed", String(on));
-        b.classList.toggle("border-terminal", on);
-        b.classList.toggle("ring-1", on);
-        b.classList.toggle("ring-terminal", on);
-        b.classList.toggle("border-border", !on);
-      });
+      const theme = THEMES[active];
+      button.style.background = theme.bg;
+      if (dot) dot.style.background = theme.dot;
+      button.title = `switch to ${active === "gruvbox" ? "black-metal" : "gruvbox"}`;
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", active === "black-metal" ? "#0a0a0a" : "#0d0e0f");
+      if (meta) meta.setAttribute("content", theme.themeColor);
     };
-    buttons.forEach((b) => {
-      b.addEventListener("click", () => {
-        const next = b.dataset.paletteOption;
-        if (!next || next === current()) return;
-        root.dataset.palette = next;
-        persist(next);
-        sync();
-        window.dispatchEvent(new Event("palette-change"));
-      });
+    button.addEventListener("click", () => {
+      const next = current() === "gruvbox" ? "black-metal" : "gruvbox";
+      root.dataset.palette = next;
+      persist(next);
+      sync();
+      window.dispatchEvent(new Event("palette-change"));
     });
     sync();
   })();

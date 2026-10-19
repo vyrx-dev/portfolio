@@ -7,7 +7,7 @@ readTime: 4 min
 excerpt: since when did having the same tastes become a requirement to be seen as normal?
 ---
 
-![am i still normal?](/blog/am-i-still-normal.webp)
+![am i still normal?](./am-i-still-normal.webp)
 
 > **quick disclaimer before you read:** please put your judgments aside. it's easy to read this and think i'm just being a crybaby or making my friends look bad, but it's hard to relate unless you've been in the exact same situation. if you aren't interested, you can totally skip this one. but if you're willing to hear me out, let me tell you how it feels from my side.
 

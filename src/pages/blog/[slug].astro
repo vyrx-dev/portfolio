@@ -1,14 +1,21 @@
 ---
 import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import Layout from "../../layouts/Layout.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import { BLOG_THEMES } from "../../lib/blogTheme";
-import { formatDate, getExcerpt, getOgImagePath, sortPosts } from "../../lib/blogPosts";
+import { firstImage, formatDate, getExcerpt, getOgImagePath, sortPosts } from "../../lib/blogPosts";
 
 interface Props {
   post?: CollectionEntry<"blog">;
 }
+
+const LOCAL_IMAGES = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/content/blog/**/*.{png,jpg,jpeg,webp,avif}",
+  { eager: true },
+);
 
 export async function getStaticPaths() {
   const posts = sortPosts(await getCollection("blog"));
@@ -20,8 +27,15 @@ const rendered = post ? await render(post) : undefined;
 const Content = rendered?.Content;
 const tocHeadings = rendered?.headings.filter((h) => h.depth === 2 || h.depth === 3) ?? [];
 const excerpt = post ? getExcerpt(post) : "";
+const firstBodyImage = post ? firstImage(post.body ?? "") : undefined;
+const firstLocalImage =
+  firstBodyImage && !/^(https?:)?\/\//.test(firstBodyImage) && !firstBodyImage.startsWith("/")
+    ? LOCAL_IMAGES[`/src/content/blog/${firstBodyImage.replace(/^\.\//, "")}`]?.default
+    : undefined;
 const ogImage = post
-  ? new URL(getOgImagePath(post), Astro.site).href
+  ? firstLocalImage
+    ? new URL((await getImage({ src: firstLocalImage })).src, Astro.site).href
+    : new URL(getOgImagePath(post), Astro.site).href
   : new URL("/og-image.png", Astro.site).href;
 const date = post ? formatDate(post.data.date) : "";
 const postUrl = post ? `https://heyamit.dev/blog/${post.id}` : "";

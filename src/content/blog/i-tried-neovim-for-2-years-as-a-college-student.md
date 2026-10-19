@@ -6,7 +6,7 @@ readTime: 8 min
 excerpt: two years with neovim during college. here's what that actually looked like.
 ---
 
-![my neovim setup](/blog/neovim-1.webp)
+![my neovim setup](./neovim-1.webp)
 
 > **quick disclaimer before you read:** before you close this tab thinking it's another "i switched to neovim and now i'm 10x productive" post, relax. i'm just a college student who got bored of VSCode, tried neovim, and somehow ended up staying. also, yes, i know it's a text editor and not an IDE. i'm not going to fight you on that, i'm just going to talk about what happened when i actually used it.
 
@@ -30,7 +30,7 @@ Eventually, the awkwardness faded and the motions started feeling automatic. `ci
 
 I started with lazyvim because everyone recommends it as a starting point. And honestly, it is brilliant for beginners. You get LSP, completion, telescope, treesitter, a file explorer, and 50 other things working right out of the box. It felt like VSCode but faster and cooler.
 
-![my lazyvim setup](/blog/neovim-2.png)
+![my lazyvim setup](./neovim-2.png)
 
 I used it for a full year. For most of that time, it was perfect. But eventually, I started hitting walls. I wanted to change how a keybind worked, but I had absolutely no idea how to actually edit anything. When something broke after an update, I had no idea what changed because I didn't write most of the config. 
 
@@ -46,7 +46,7 @@ I'm not going to list out every single plugin I use. That defeats the purpose of
 
 First up: I don't use telescope. I know, everyone uses telescope. It's the default fuzzy finder in basically every neovim starter config. But I went with **fzf-lua** instead and haven't looked back.
 
-![fzf-lua in action](/blog/neovim-3.png)
+![fzf-lua in action](./neovim-3.png)
 
 Why? It's just faster. Telescope is great, but on big projects, fzf-lua feels noticeably snappier and has way fewer dependencies. It uses native fzf under the hood, which is a C program optimized for decades. 
 

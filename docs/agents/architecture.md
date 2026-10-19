@@ -57,16 +57,22 @@ Build output goes to `.vercel/output/static/` (NOT `dist/`, Vercel adapter).
 
 ## Palettes
 
-Default palette is gruvbox (token source of truth: the `@theme` block in `src/styles/global.css`). A Base16 Black Metal option can be toggled from the navbar (`#palette-toggle` in `NavBar.astro`; hidden on `/blog` pages):
+Default palette is Base16 Black Metal (shipped as `data-palette="black-metal"` on `<html>` in `Layout.astro`; background `#000000` (true base00), card `#141414`). Gruvbox is the alternative, picked via the single swatch toggle in the **navbar**, pinned right after the `gears` link (`[data-palette-toggle]` in `NavBar.astro`, sibling outside the scrollable links container, hidden on `/blog`, click toggles). Token source of truth: `@theme` (gruvbox) + the `html[data-palette="black-metal"]` override block in `src/styles/global.css`:
 
-- `html[data-palette="black-metal"]` overrides the tokens (plus selection, scrollbar, terminal glow, and a `[data-reading-theme="dark"]` scope so blog posts follow the palette — `paper`/`sepia`/`nord` reading themes stay independent).
-- Choice persists in `localStorage` `vyrx_palette`; a pre-paint `is:inline` script in `Layout.astro` applies it and syncs the `theme-color` meta.
+- Black-metal overrides cover tokens plus selection, scrollbar, terminal glow, and a `[data-reading-theme="dark"]` scope so blog posts follow the palette — `paper`/`sepia`/`nord` reading themes stay independent.
+- Choice persists in `localStorage` `vyrx_palette` (`"gruvbox"` restores gruvbox; anything else = black-metal default); a pre-paint `is:inline` script in `Layout.astro` applies it and syncs the `theme-color` meta.
 - `GitHubCalendar.tsx` recolors live via the `palette-change` event (`CALENDAR_THEMES`).
-- Shiki code blocks keep their build-time gruvbox colors under black-metal (known limitation).
+- The navbar swatch toggle syncs button bg/dot/title + `theme-color` and dispatches `palette-change` from NavBar's inline script. Keep it OUTSIDE the links `overflow-x-auto` container and avoid transform-based hover on it (the original two-dot picker was clipped there — "half cut at top"). `scrollbar-none` is still used by the navbar links and is a custom utility defined in `global.css` `@layer utilities` (Tailwind v4 does not ship it). History: footer placement was tried for one revision on 2026-10-19, reverted same day at user request.
+- Accents under black-metal must stay faithful to the official base16 values (`#5f8787` red slot, `#aaaaaa` orange/aqua, `#a06666` yellow, `#888888` blue, `#999999` purple, `#dd9999` terminal) — an invented "dusty" set was tried and reverted at user request.
+- Shiki output is build-time gruvbox; under black-metal the dark token colors are remapped with scoped CSS custom-property overrides (`--shiki-dark`, mapping table in `PROGRESS.md` → Critical knowledge).
 
 ## Blog Markdown Cache
 
 The content-collections store (`.astro/data-store.json` in dev; `node_modules/.astro/data-store.json` for builds) caches rendered markdown. After editing the render pipeline (`src/lib/blogMarkdown.mjs`), restart the daemon (`astro dev stop; astro dev`) or delete the store — otherwise posts keep rendering with the old pipeline.
+
+## Blog Images
+
+Post images live in `src/content/blog/**` (next to the markdown) and must be referenced with **relative** paths (`![alt](./neovim-1.webp)`) — the satteri pipeline only optimizes local relative images. Build output is `/_astro/*.webp` with width/height + lazy/async. The post `og:image` resolves the first body image through astro:assets (`LOCAL_IMAGES` glob + `getImage()` in `blog/[slug].astro`, absolute `/_astro/...` URL); posts without body images fall back to the generated `/og/<slug>.png` card.
 
 ## Local Env & Dev Mocks
 

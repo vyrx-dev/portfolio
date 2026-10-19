@@ -7,7 +7,7 @@ readTime: 5 min
 excerpt: my weekly MCP cost dropped 75%. one architectural decision made the difference.
 ---
 
-![context window](/blog/context-window.webp)
+![context window](./context-window.webp)
 
 > **tl;dr:** using lazy loading and semantic priority dropped my weekly MCP bill from 4000rs ($47) to around 1000rs ($12). same personal agent, same capabilities, just way fewer wasted tokens. if you're building agents for side projects and haven't done this, you're literally burning your student budget for no reason.
 
