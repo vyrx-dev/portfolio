@@ -60,7 +60,7 @@ Give the projects wheel stage/active card a visible `focus-visible` treatment an
 ## Experiments
 
 - **Hand-drawn hero underline (2026-10-25, rejected)**: a decorative terminal-green SVG stroke under `amit` in the hero, inspired by Tanuj's hand-made accents. Rejected and removed by the user; the SVG is reverted from `src/pages/index.astro`. Do not reintroduce it.
-- **Ascii nameplate (next)**: replace the penguin in the hero with an ascii nameplate.
+- **Ascii nameplate (2026-10-25, dropped)**: the nameplate/Tux replacement was dropped because the user wants a Tanuj-like minimal intro with a plain name, short intro, and few links — no portrait, stack chips, status card, or big prompt. Keep the terminal font/identity.
 
 ## Implementation checklist
 
