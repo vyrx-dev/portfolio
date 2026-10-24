@@ -57,6 +57,11 @@ Give the projects wheel stage/active card a visible `focus-visible` treatment an
 - Wheel/list toggle, sticky preview rail, phone mockup, image-led inner-page banners, footer redesign, profile card: not in this pass. More feature surface, not needed for the current hierarchy fix.
 - Replacing the wheel or the ASCII portrait: no.
 
+## Experiments
+
+- **Hand-drawn hero underline (2026-10-25, rejected)**: a decorative terminal-green SVG stroke under `amit` in the hero, inspired by Tanuj's hand-made accents. Rejected and removed by the user; the SVG is reverted from `src/pages/index.astro`. Do not reintroduce it.
+- **Ascii nameplate (next)**: replace the penguin in the hero with an ascii nameplate.
+
 ## Implementation checklist
 
 - [x] `src/pages/index.astro`: selected work section rejected/removed; hero name/intro sizes + section spacing retained.
