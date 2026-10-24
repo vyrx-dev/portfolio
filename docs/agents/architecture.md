@@ -24,7 +24,7 @@ src/pages/og/         → build-time generated og cards, [slug].png.ts
 src/pages/rss.xml.ts  → RSS feed
 src/pages/llms.txt.ts → llms.txt for AI/LLM fetchers
 src/layouts/          → Layout.astro (head/meta/og/canonical + NavBar/Footer shell)
-src/components/       → .astro statics + .tsx islands (AsciiPortrait, CodingStatus, OpenSourceContributions, StarCounter, ContactForm, RecruiterModal, ProjectsInteractive, GearInteractions, AdSlot, …)
+src/components/       → .astro statics + .tsx islands (CodingStatus, OpenSourceContributions, StarCounter, ContactForm, RecruiterModal, ProjectsInteractive, ProjectsWheel, GearInteractions, AdSlot, …)
 src/content/blog/     → markdown posts
 src/content.config.ts → blog collection schema (zod)
 src/lib/              → blogTheme, blogPosts, blogMarkdown, adsense, devMocks
@@ -55,16 +55,9 @@ Build output goes to `.vercel/output/static/` (NOT `dist/`, Vercel adapter).
 - Islands use `client:visible`, but the island host is `display: contents` — an island whose component renders `null` on the server has no layout box, its IntersectionObserver never fires, and it never hydrates (silent: no console error).
 - Components that can render empty must either emit a same-size placeholder on the server (`GitHubCalendar`, `CodingStatus`) or use `client:load`/`client:idle`.
 
-## Palettes
+## Palette
 
-Default palette is Base16 Black Metal (shipped as `data-palette="black-metal"` on `<html>` in `Layout.astro`; background `#000000` (true base00), card `#141414`). Gruvbox is the alternative, picked via the single swatch toggle in the **navbar**, pinned right after the `gears` link (`[data-palette-toggle]` in `NavBar.astro`, sibling outside the scrollable links container, hidden on `/blog`, click toggles). Token source of truth: `@theme` (gruvbox) + the `html[data-palette="black-metal"]` override block in `src/styles/global.css`:
-
-- Black-metal overrides cover tokens plus selection, scrollbar, terminal glow, and a `[data-reading-theme="dark"]` scope so blog posts follow the palette — `paper`/`sepia`/`nord` reading themes stay independent.
-- Choice persists in `localStorage` `vyrx_palette` (`"gruvbox"` restores gruvbox; anything else = black-metal default); a pre-paint `is:inline` script in `Layout.astro` applies it and syncs the `theme-color` meta.
-- `GitHubCalendar.tsx` recolors live via the `palette-change` event (`CALENDAR_THEMES`).
-- The navbar swatch toggle syncs button bg/dot/title + `theme-color` and dispatches `palette-change` from NavBar's inline script. Keep it OUTSIDE the links `overflow-x-auto` container and avoid transform-based hover on it (the original two-dot picker was clipped there — "half cut at top"). `scrollbar-none` is still used by the navbar links and is a custom utility defined in `global.css` `@layer utilities` (Tailwind v4 does not ship it). History: footer placement was tried for one revision on 2026-10-19, reverted same day at user request.
-- Accents under black-metal must stay faithful to the official base16 values (`#5f8787` red slot, `#aaaaaa` orange/aqua, `#a06666` yellow, `#888888` blue, `#999999` purple, `#dd9999` terminal) — an invented "dusty" set was tried and reverted at user request.
-- Shiki output is build-time gruvbox; under black-metal the dark token colors are remapped with scoped CSS custom-property overrides (`--shiki-dark`, mapping table in `PROGRESS.md` → Critical knowledge).
+Gruvbox only — single theme, no toggle, no localStorage, no override blocks. Token source of truth: the `@theme` gruvbox tokens in `src/styles/global.css`; `Layout.astro` ships a static `theme-color` (`#0d0e0f`) and `GitHubCalendar.tsx` uses a hardcoded gruvbox color set. Blog reading themes (`paper`/`sepia`/`nord`) are independent of the base palette. `scrollbar-none` is a custom utility in `global.css` `@layer utilities` (Tailwind v4 does not ship it), used by the navbar links.
 
 ## Blog Markdown Cache
 

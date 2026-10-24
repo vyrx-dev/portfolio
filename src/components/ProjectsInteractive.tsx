@@ -98,6 +98,20 @@ const ProjectsInteractive = ({ projects, filters }: ProjectsInteractiveProps) =>
   }, [projects]);
 
   useEffect(() => {
+    window.dispatchEvent(new CustomEvent<string>("vyrx:project-filter", { detail: activeFilter }));
+  }, [activeFilter]);
+
+  useEffect(() => {
+    const onWheelOpen = (event: Event) => {
+      const name = (event as CustomEvent<string>).detail;
+      const project = projects.find((candidate) => candidate.name === name);
+      if (project) setActiveProject(project);
+    };
+    window.addEventListener("vyrx:project-open", onWheelOpen);
+    return () => window.removeEventListener("vyrx:project-open", onWheelOpen);
+  }, [projects]);
+
+  useEffect(() => {
     const root = document.querySelector<HTMLElement>("[data-projects-root]");
     if (!root) return;
     const featuredGrid = root.querySelector<HTMLElement>('[data-grid="featured"]');
@@ -124,7 +138,7 @@ const ProjectsInteractive = ({ projects, filters }: ProjectsInteractiveProps) =>
   }, [activeFilter]);
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-3" data-project-filters data-filter={activeFilter}>
       {filters.map((f, i) => (
         <div key={f.id} className="flex items-center gap-3">
           {i > 0 && <span className="text-border">/</span>}

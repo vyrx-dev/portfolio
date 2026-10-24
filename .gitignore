@@ -23,6 +23,10 @@ public/sitemap.xml
 .env*
 !.env.example
 
+# local reference clone
+tanujnotes.github.io/
+public/avatar.png.bak
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

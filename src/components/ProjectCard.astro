@@ -22,9 +22,10 @@ interface Project {
 interface Props {
   project: Project;
   index: number;
+  eager?: boolean;
 }
 
-const { project, index } = Astro.props;
+const { project, index, eager = false } = Astro.props;
 
 const starUrl =
   project.url &&
@@ -50,6 +51,9 @@ const starUrl =
           <Image
             src={project.image}
             alt={project.name}
+            loading={eager ? "eager" : "lazy"}
+            fetchpriority={eager ? "high" : undefined}
+            decoding="async"
             class="absolute inset-0 w-full h-full object-contain transition-opacity duration-500 ease-out opacity-100"
           />
         )}

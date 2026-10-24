@@ -18,73 +18,79 @@ const isExternal = (href) =>
   typeof href === "string" && /^(https?:)?\/\//.test(href);
 
 export function blogMarkdown() {
-  return {
-    name: "blog-markdown",
-    element: [
-      {
-        filter: ["pre"],
-        visit(node, ctx) {
-          const code = node.children?.find(
-            (child) => child.type === "element" && child.tagName === "code",
-          );
-          if (!code) return;
-          const collapsible = lineCount(ctx, code) > COLLAPSE_AFTER_LINES;
-          const classes = ["blog-code"];
-          if (collapsible) classes.push("is-collapsible", "is-collapsed");
-
-          const shellChildren = [node];
-          const outerChildren = [];
-
-          if (collapsible) {
-            shellChildren.push(
-              element("button", { type: "button", className: ["code-expand-btn"] }, [
-                text("expand"),
-              ]),
+  return () => {
+    let imageIndex = 0;
+    return {
+      name: "blog-markdown",
+      element: [
+        {
+          filter: ["pre"],
+          visit(node, ctx) {
+            const code = node.children?.find(
+              (child) => child.type === "element" && child.tagName === "code",
             );
+            if (!code) return;
+            const collapsible = lineCount(ctx, code) > COLLAPSE_AFTER_LINES;
+            const classes = ["blog-code"];
+            if (collapsible) classes.push("is-collapsible", "is-collapsed");
+
+            const shellChildren = [node];
+            const outerChildren = [];
+
+            if (collapsible) {
+              shellChildren.push(
+                element("button", { type: "button", className: ["code-expand-btn"] }, [
+                  text("expand"),
+                ]),
+              );
+              outerChildren.push(
+                element("div", { className: ["code-collapse-row"] }, [
+                  element(
+                    "button",
+                    { type: "button", className: ["code-collapse-btn"] },
+                    [text("collapse")],
+                  ),
+                ]),
+              );
+            }
+
             outerChildren.push(
-              element("div", { className: ["code-collapse-row"] }, [
-                element(
-                  "button",
-                  { type: "button", className: ["code-collapse-btn"] },
-                  [text("collapse")],
-                ),
-              ]),
+              element(
+                "button",
+                {
+                  type: "button",
+                  className: ["code-copy-btn"],
+                  "aria-label": "copy code",
+                },
+                [text("copy")],
+              ),
             );
-          }
 
-          outerChildren.push(
-            element(
-              "button",
-              {
-                type: "button",
-                className: ["code-copy-btn"],
-                "aria-label": "copy code",
-              },
-              [text("copy")],
-            ),
-          );
-
-          return element("div", { className: classes }, [
-            element("div", { className: ["code-shell"] }, shellChildren),
-            ...outerChildren,
-          ]);
+            return element("div", { className: classes }, [
+              element("div", { className: ["code-shell"] }, shellChildren),
+              ...outerChildren,
+            ]);
+          },
         },
-      },
-      {
-        filter: ["img"],
-        visit(node, ctx) {
-          ctx.setProperty(node, "loading", "lazy");
-          ctx.setProperty(node, "decoding", "async");
+        {
+          filter: ["img"],
+          visit(node, ctx) {
+            const eager = imageIndex === 0;
+            imageIndex += 1;
+            ctx.setProperty(node, "loading", eager ? "eager" : "lazy");
+            ctx.setProperty(node, "decoding", "async");
+            if (eager) ctx.setProperty(node, "fetchpriority", "high");
+          },
         },
-      },
-      {
-        filter: ["a"],
-        visit(node, ctx) {
-          if (!isExternal(node.properties?.href)) return;
-          ctx.setProperty(node, "target", "_blank");
-          ctx.setProperty(node, "rel", "noopener noreferrer");
+        {
+          filter: ["a"],
+          visit(node, ctx) {
+            if (!isExternal(node.properties?.href)) return;
+            ctx.setProperty(node, "target", "_blank");
+            ctx.setProperty(node, "rel", "noopener noreferrer");
+          },
         },
-      },
-    ],
+      ],
+    };
   };
 }

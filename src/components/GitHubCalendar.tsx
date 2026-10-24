@@ -30,25 +30,9 @@ const emptySubscribe = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-const CALENDAR_THEMES: Record<string, string[]> = {
-  gruvbox: ["#1d2021", "#2d4a3e", "#4a7c59", "#7fb069", "#a9b665"],
-  "black-metal": ["#121212", "#3a2a2a", "#5f4242", "#8f6060", "#dd9999"],
-};
-
-const subscribePalette = (notify: () => void) => {
-  window.addEventListener("palette-change", notify);
-  return () => window.removeEventListener("palette-change", notify);
-};
-
-const getPaletteSnapshot = () =>
-  document.documentElement.dataset.palette === "gruvbox" ? "gruvbox" : "black-metal";
-
-const getPaletteServerSnapshot = () => "black-metal";
-
 const GitHubCalendar = () => {
   const { width } = useWindowSize();
   const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
-  const palette = useSyncExternalStore(subscribePalette, getPaletteSnapshot, getPaletteServerSnapshot);
 
   if (!mounted) return <div className="flex-shrink-0 min-h-[129px]" aria-hidden="true" />;
 
@@ -71,7 +55,7 @@ const GitHubCalendar = () => {
           });
         }}
         theme={{
-          dark: CALENDAR_THEMES[palette],
+          dark: ["#1d2021", "#2d4a3e", "#4a7c59", "#7fb069", "#a9b665"],
         }}
       />
     </div>

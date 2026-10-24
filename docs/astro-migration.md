@@ -56,7 +56,7 @@ consequences:
 3. don't port our own invented text — copy the real strings from `legacy/`.
 4. after any phase: `npm run check && npm run lint && npm run build` → **0 errors, 0 warnings** (AGENTS.md rule).
 5. no code comments (AGENTS.md), lowercase UI text, no `meta keywords`, `rel="noopener noreferrer"` on external links.
-6. don't modify `AsciiPortrait.tsx` logic (canvas + particle physics) — wrap only.
+6. don't modify `AsciiPortrait.tsx` logic (canvas + particle physics) — wrap only. **Superseded 2026-10-19 at user request:** the ascii portrait was removed entirely the same day — `AsciiPortrait.tsx` and `public/ascii-dp.svg` deleted, the hero now uses the original `/avatar.png` image directly. Instruction kept for history.
 7. keep the blog theme localStorage key `vyrx_blog_theme` and the 4 reading themes (dark/paper/sepia/nord).
 8. don't add new dependencies without noting them in the progress log.
 9. no `any` types.
@@ -81,7 +81,7 @@ consequences:
 
 | component | type | notes |
 |---|---|---|
-| `AsciiPortrait.tsx` | island `client:visible` | wrap only, don't touch logic |
+| ~~`AsciiPortrait.tsx`~~ | removed 2026-10-19 at user request | was: wrap only, don't touch logic — component and `public/ascii-dp.svg` deleted; hero uses `/avatar.png` directly |
 | `CodingStatus.tsx` | island `client:visible` | fetches `/api/coding-status` every 120s |
 | `OpenSourceContributions.tsx` | island `client:visible` | posts graphql to `/api/github` |
 | `StarCounter.tsx` | island `client:visible` | keep hardcoded fallbacks (AGENTS.md) |

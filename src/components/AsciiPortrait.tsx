@@ -10,8 +10,8 @@ interface Particle {
   color: string;
 }
 
-const MOBILE_RADIUS = 75;
-const DESKTOP_RADIUS = 55;
+const MOBILE_RADIUS = 94;
+const DESKTOP_RADIUS = 69;
 
 const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.png", fallbackColor = "#d4be98" }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -63,8 +63,9 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
           const y = parseFloat(el.getAttribute("y") || "0");
 
           // Sample color from image if available
-          let particleColor = fallbackColor;
-          if (colorCtx) {
+          const explicitFill = el.getAttribute("fill");
+          let particleColor = explicitFill ?? fallbackColor;
+          if (!explicitFill && colorCtx) {
             // Sample around the center of the character
             const pixelData = colorCtx.getImageData(Math.floor(x), Math.floor(y - 4), 1, 1).data;
             if (pixelData[3] > 10) {

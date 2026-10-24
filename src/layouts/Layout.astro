@@ -41,7 +41,7 @@ const twitterImageUrl = isSiteDefaultImage
 ---
 
 <!doctype html>
-<html lang="en" data-palette="black-metal">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -75,23 +75,7 @@ const twitterImageUrl = isSiteDefaultImage
 
     <Font cssVariable="--font-jetbrains-mono" preload={[{ subset: "latin", style: "normal" }]} />
 
-    <meta name="theme-color" content="#000000" />
-
-    <script is:inline>
-      (() => {
-        const readPalette = () => {
-          try {
-            return localStorage.getItem("vyrx_palette");
-          } catch {
-            return null;
-          }
-        };
-        if (readPalette() === "gruvbox") {
-          document.documentElement.dataset.palette = "gruvbox";
-          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0d0e0f");
-        }
-      })();
-    </script>
+    <meta name="theme-color" content="#0d0e0f" />
 
     {
       ads && adsEnabled() && (

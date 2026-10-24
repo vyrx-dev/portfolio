@@ -21,71 +21,15 @@ const isActive = (to: string) =>
     >
       amit
     </a>
-    <div class="flex items-center gap-3 min-w-0">
-      <div class="flex items-center gap-2.5 sm:gap-4 overflow-x-auto scrollbar-none">
-        {NAV.map((link) => (
-          <a
-            href={link.to}
-            class={`text-xs transition-colors duration-150 whitespace-nowrap ${isActive(link.to) ? "text-terminal terminal-glow" : "text-muted-foreground hover:text-foreground"}`}
-          >
-            {link.label}
-          </a>
-        ))}
-      </div>
-      {!pathname.startsWith("/blog") && (
-        <div class="flex items-center shrink-0 pl-3 border-l border-border/70">
-          <button
-            type="button"
-            data-palette-toggle
-            aria-label="switch palette"
-            title="switch to gruvbox"
-            class="grid h-4 w-4 place-items-center rounded-full border border-terminal ring-1 ring-terminal cursor-pointer"
-            style="background: #000000"
-          >
-            <span data-palette-dot class="h-1 w-1 rounded-full" style="background: #dd9999"></span>
-          </button>
-        </div>
-      )}
+    <div class="flex items-center gap-2.5 sm:gap-4 overflow-x-auto scrollbar-none">
+      {NAV.map((link) => (
+        <a
+          href={link.to}
+          class={`text-xs transition-colors duration-150 whitespace-nowrap ${isActive(link.to) ? "text-terminal terminal-glow" : "text-muted-foreground hover:text-foreground"}`}
+        >
+          {link.label}
+        </a>
+      ))}
     </div>
   </nav>
 </header>
-
-<script is:inline>
-  (() => {
-    const KEY = "vyrx_palette";
-    const root = document.documentElement;
-    const button = document.querySelector("[data-palette-toggle]");
-    if (!button) return;
-    const dot = button.querySelector("[data-palette-dot]");
-    const THEMES = {
-      "black-metal": { bg: "#000000", dot: "#dd9999", themeColor: "#000000" },
-      gruvbox: { bg: "#0d0e0f", dot: "#b8c572", themeColor: "#0d0e0f" },
-    };
-    const current = () => (root.dataset.palette === "gruvbox" ? "gruvbox" : "black-metal");
-    const persist = (value) => {
-      try {
-        localStorage.setItem(KEY, value);
-        return true;
-      } catch {
-        return false;
-      }
-    };
-    const sync = () => {
-      const active = current();
-      const theme = THEMES[active];
-      button.style.background = theme.bg;
-      if (dot) dot.style.background = theme.dot;
-      button.title = `switch to ${active === "gruvbox" ? "black-metal" : "gruvbox"}`;
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", theme.themeColor);
-    };
-    button.addEventListener("click", () => {
-      const next = current() === "gruvbox" ? "black-metal" : "gruvbox";
-      root.dataset.palette = next;
-      persist(next);
-      sync();
-      window.dispatchEvent(new Event("palette-change"));
-    });
-    sync();
-  })();
-</script>

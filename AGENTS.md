@@ -22,6 +22,7 @@ Every page is **pre-rendered HTML** — content and meta tags are fetchable with
 
 - Read `PROGRESS.md` at session start — it is the living state file.
 - Update `PROGRESS.md` after each completed checklist item.
+- Delegate all code edits, searches, verification, and documentation updates to subagents — the user's context window is 200k and delegation conserves it.
 - Before any commit: `npm run check && npm run lint && npm run build` → 0 errors, 0 warnings.
 
 ## Hard Rules

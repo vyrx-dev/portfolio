@@ -60,7 +60,7 @@ const RecruiterCard = ({ onClose }: RecruiterCardProps) => {
                                 rel="noopener noreferrer"
                                 className="text-foreground hover:text-terminal transition-colors cursor-pointer"
                             >
-                                tarang
+                                Tarang
                             </a>
                             <span className="text-muted-foreground/50"> (tui)</span>
                             <span className="text-muted-foreground/60"> — effects library for tui</span>
@@ -78,7 +78,7 @@ const RecruiterCard = ({ onClose }: RecruiterCardProps) => {
                                 className="flex items-center gap-2 group"
                             >
                                 <Github className="w-3 h-3 text-muted-foreground flex-shrink-0" />
-                                <span className="text-sm text-foreground group-hover:text-terminal transition-colors duration-150">symphony</span>
+                                <span className="text-sm text-foreground group-hover:text-terminal transition-colors duration-150">Symphony</span>
                                 <span className="text-xs text-muted-foreground">my linux setup (old)</span>
                                 <StarCounter 
                                     url="https://github.com/vyrx-dev/symphony" 
@@ -93,7 +93,7 @@ const RecruiterCard = ({ onClose }: RecruiterCardProps) => {
                                 className="flex items-center gap-2 group"
                             >
                                 <Github className="w-3 h-3 text-muted-foreground flex-shrink-0" />
-                                <span className="text-sm text-foreground group-hover:text-terminal transition-colors duration-150">toofan</span>
+                                <span className="text-sm text-foreground group-hover:text-terminal transition-colors duration-150">Toofan</span>
                                 <span className="text-xs text-muted-foreground">monkeytype for terminal</span>
                                 <StarCounter 
                                     url="https://github.com/vyrx-dev/toofan" 
