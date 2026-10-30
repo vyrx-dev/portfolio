@@ -16,39 +16,23 @@ export const GET: APIRoute = async () => {
     if (import.meta.env.DEV) {
       return Response.json({ status: codingStatusMock });
     }
-    return Response.json(
-      { status: null, error: "WAKATIME_API_KEY not configured" },
-      { status: 503 }
-    );
+    return Response.json({ status: null }, { status: 503 });
   }
 
   const authHeader = { Authorization: `Basic ${btoa(apiKey)}` };
 
   try {
-    // fetch both endpoints in parallel — no extra latency
     const [todayRes, weekRes] = await Promise.all([
       fetch("https://api.wakatime.com/api/v1/users/current/status_bar/today", {
         headers: authHeader,
       }),
       fetch("https://api.wakatime.com/api/v1/users/current/stats/last_7_days", {
         headers: authHeader,
-      }).catch(() => null), // week stats are optional — don't fail if this errors
+      }).catch(() => null),
     ]);
 
-    if (todayRes.status === 401) {
-      return Response.json({ status: null, error: "invalid API key" }, { status: 401 });
-    }
-    if (todayRes.status === 429) {
-      return Response.json(
-        { status: null, error: "rate limited — try again later" },
-        { status: 429 }
-      );
-    }
     if (!todayRes.ok) {
-      return Response.json(
-        { status: null, error: `wakatime returned ${todayRes.status}` },
-        { status: 502 }
-      );
+      return Response.json({ status: null }, { status: 502 });
     }
 
     const todayJson = await todayRes.json();
@@ -69,7 +53,6 @@ export const GET: APIRoute = async () => {
         text: l.text,
       }));
 
-    // today's project breakdown — filter minor noise
     const todayProjects = (
       (today?.projects ?? []) as { name: string; total_seconds: number; text: string; percent: number }[]
     )
@@ -102,9 +85,6 @@ export const GET: APIRoute = async () => {
       }
     );
   } catch {
-    return Response.json(
-      { status: null, error: "failed to reach wakatime" },
-      { status: 502 }
-    );
+    return Response.json({ status: null }, { status: 502 });
   }
 };

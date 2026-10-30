@@ -2,7 +2,19 @@ import type { APIRoute } from "astro";
 
 export const prerender = false;
 
+const MAX_BODY_BYTES = 10 * 1024;
+const MAX_EMAIL_LENGTH = 254;
+const MAX_SUBJECT_LENGTH = 200;
 const MAX_MESSAGE_LENGTH = 5000;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CONTACT_INBOX = "theamit.969@gmail.com";
+
+function json(body: unknown, status: number) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
 
 function escapeHtml(value: string) {
   return value
@@ -14,40 +26,69 @@ function escapeHtml(value: string) {
 }
 
 export const POST: APIRoute = async ({ request }) => {
+  const contentLength = request.headers.get("content-length");
+
+  if (contentLength !== null) {
+    const size = Number(contentLength);
+    if (!Number.isFinite(size) || size < 0) {
+      return json({ error: "invalid content length" }, 400);
+    }
+    if (size > MAX_BODY_BYTES) {
+      return json({ error: "request too large" }, 413);
+    }
+  }
+
+  let payload: unknown;
+
   try {
-    const body = (await request.json()) as {
-      subject?: unknown;
-      message?: unknown;
-      email?: unknown;
-    };
+    payload = await request.json();
+  } catch {
+    return json({ error: "invalid request body" }, 400);
+  }
 
-    const subject = typeof body.subject === "string" ? body.subject.replace(/[\r\n]+/g, " ").trim() : "";
-    const message = typeof body.message === "string" ? body.message : "";
-    const email = typeof body.email === "string" ? body.email.trim() : "";
+  if (typeof payload !== "object" || payload === null || Array.isArray(payload)) {
+    return json({ error: "invalid request body" }, 400);
+  }
 
-    if (!message.trim()) {
-      return new Response(JSON.stringify({ error: "message is required" }), {
-        status: 400,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
+  const body = payload as Record<string, unknown>;
 
-    if (message.length > MAX_MESSAGE_LENGTH) {
-      return new Response(
-        JSON.stringify({ error: `message too long (max ${MAX_MESSAGE_LENGTH} characters)` }),
-        { status: 400, headers: { "Content-Type": "application/json" } }
-      );
-    }
+  if (
+    (body.subject !== undefined && typeof body.subject !== "string") ||
+    (body.message !== undefined && typeof body.message !== "string") ||
+    (body.email !== undefined && typeof body.email !== "string")
+  ) {
+    return json({ error: "invalid request body" }, 400);
+  }
 
-    const apiKey = process.env.RESEND_API_KEY;
+  // strip CR/LF so a crafted subject cannot inject extra email headers
+  const subject = typeof body.subject === "string" ? body.subject.replace(/[\r\n]+/g, " ").trim() : "";
+  const message = typeof body.message === "string" ? body.message : "";
+  const email = typeof body.email === "string" ? body.email.trim() : "";
 
-    if (!apiKey) {
-      return new Response(JSON.stringify({ error: "RESEND_API_KEY not configured" }), {
-        status: 503,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
+  if (!message.trim()) {
+    return json({ error: "message is required" }, 400);
+  }
 
+  if (message.length > MAX_MESSAGE_LENGTH) {
+    return json({ error: `message too long (max ${MAX_MESSAGE_LENGTH} characters)` }, 400);
+  }
+
+  if (subject.length > MAX_SUBJECT_LENGTH) {
+    return json({ error: `subject too long (max ${MAX_SUBJECT_LENGTH} characters)` }, 400);
+  }
+
+  if (email.length > MAX_EMAIL_LENGTH || (email && !EMAIL_PATTERN.test(email))) {
+    return json({ error: "invalid email" }, 400);
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+
+  if (!apiKey) {
+    console.error("send: RESEND_API_KEY is not configured");
+    return json({ error: "email service unavailable" }, 503);
+  }
+
+  try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -56,31 +97,23 @@ export const POST: APIRoute = async ({ request }) => {
       },
       body: JSON.stringify({
         from: "Portfolio Contact <onboarding@resend.dev>",
-        to: "theamit.969@gmail.com",
-        reply_to: email || undefined,
+        to: CONTACT_INBOX,
+        ...(email ? { reply_to: email } : {}),
         subject: subject || "New connection from portfolio",
         html: `<p><strong>From:</strong> ${escapeHtml(email || "Anonymous")}</p><p><strong>Message:</strong><br/>${escapeHtml(message).replaceAll("\n", "<br/>")}</p>`,
       }),
     });
 
     if (!response.ok) {
-      const errorData = await response.json();
-      return new Response(JSON.stringify({ error: errorData }), {
-        status: response.status,
-        headers: { "Content-Type": "application/json" },
-      });
+      const detail = await response.text().catch(() => "");
+      console.error("send: resend request failed", response.status, detail.slice(0, 500));
+      return json({ error: "failed to send email" }, 502);
     }
 
-    const data = await response.json();
-    return new Response(JSON.stringify({ success: true, data }), {
-      status: 200,
-      headers: { "Content-Type": "application/json" },
-    });
+    return json({ success: true }, 200);
   } catch (error: unknown) {
-    return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : "internal error" }),
-      { status: 500, headers: { "Content-Type": "application/json" } }
-    );
+    console.error("send: request failed", error instanceof Error ? error.message : "unknown error");
+    return json({ error: "internal error" }, 500);
   }
 };
 
