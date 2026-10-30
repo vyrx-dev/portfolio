@@ -12,7 +12,7 @@ interface Particle {
   color: string;
 }
 
-const MOBILE_RADIUS = 50;
+const MOBILE_RADIUS = 70;
 const DESKTOP_RADIUS = 65;
 
 const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.png", fallbackColor = "#d4be98" }) => {
