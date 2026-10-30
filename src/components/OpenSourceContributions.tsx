@@ -1,5 +1,6 @@
-import { useEffect, useState, useRef, useCallback, useMemo } from "react";
-import { ExternalLink, ChevronDown, Github } from "lucide-react";
+import { Fragment, useEffect, useState, useRef, useCallback, useMemo } from "react";
+import { ExternalLink, ChevronDown } from "lucide-react";
+import GithubIcon from "./GithubIcon";
 
 interface PR {
   id: number;
@@ -25,39 +26,9 @@ type GitHubResponse = {
 
 type FilterType = "merged" | "open" | "closed";
 
-const GITHUB_USERNAME = "vyrx-dev";
 const INITIAL_COUNT = 4;
 const MAX_PRS = 100;
 const CACHE_VERSION = "v5";
-
-const SEARCH_QUERIES: Record<FilterType, string> = {
-  merged: `author:${GITHUB_USERNAME} type:pr is:merged`,
-  open: `author:${GITHUB_USERNAME} type:pr is:open`,
-  closed: `author:${GITHUB_USERNAME} type:pr is:closed is:unmerged`,
-};
-
-function buildQuery(search: string, after: string | null) {
-  const afterArg = after ? `, after: ${JSON.stringify(after)}` : "";
-  return `query {
-    search(query: "${search}", type: ISSUE, first: 100${afterArg}) {
-      edges {
-        node {
-          ... on PullRequest {
-            id
-            title
-            url
-            repository { nameWithOwner }
-            state
-            createdAt
-            mergedAt
-            closedAt
-          }
-        }
-      }
-      pageInfo { hasNextPage endCursor }
-    }
-  }`;
-}
 
 function cacheKey(type: FilterType) {
   return `pr_cache_${CACHE_VERSION}_${type}`;
@@ -76,7 +47,7 @@ function writeCache(type: FilterType, prs: PR[]) {
   try {
     localStorage.setItem(cacheKey(type), JSON.stringify(prs));
   } catch {
-    // storage quota exceeded or private browsing — fail silently
+    return;
   }
 }
 
@@ -113,7 +84,7 @@ const OpenSourceContributions = () => {
         const res = await fetch("/api/github", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query: buildQuery(SEARCH_QUERIES[type], after) }),
+          body: JSON.stringify({ filter: type, after }),
         });
 
         const data = (await res.json()) as GitHubResponse;
@@ -148,8 +119,6 @@ const OpenSourceContributions = () => {
     if (fetchedRef.current) return;
     fetchedRef.current = true;
     fetchPRs("merged");
-    fetchPRs("open");
-    fetchPRs("closed");
   }, [fetchPRs]);
 
   const currentPRs = prsByType[activeTab];
@@ -178,11 +147,16 @@ const OpenSourceContributions = () => {
         </p>
         <div className="flex items-center gap-3 sm:gap-2">
           {tabs.map((tab, i) => (
-            <>
+            <Fragment key={tab}>
               {i > 0 && <span key={`sep-${tab}`} className="text-border text-xs">/</span>}
               <button
                 key={tab}
-                onClick={() => { setActiveTab(tab); setExpanded(false); }}
+                onClick={() => {
+                  setActiveTab(tab);
+                  setExpanded(false);
+                  if (!loadedTypes.has(tab)) fetchPRs(tab);
+                }}
+                aria-pressed={activeTab === tab}
                 className={`text-[11px] transition-colors duration-150 cursor-pointer ${
                   activeTab === tab
                     ? "text-terminal"
@@ -190,13 +164,8 @@ const OpenSourceContributions = () => {
                 }`}
               >
                 {tab}
-                {/* 
-                {loadedTypes.has(tab) && prsByType[tab].length > 0 && (
-                  <span className="ml-1 text-terminal-dim">{prsByType[tab].length}</span>
-                )}
-                */}
               </button>
-            </>
+            </Fragment>
           ))}
         </div>
       </div>
@@ -229,9 +198,10 @@ const OpenSourceContributions = () => {
           {hasMore && (
             <button
               onClick={() => setExpanded(!expanded)}
+              aria-expanded={expanded}
               className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-150 cursor-pointer mx-auto"
             >
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} />
+              <ChevronDown className={`w-3.5 h-3.5 ${expanded ? "rotate-180" : ""}`} />
               {expanded ? "show less" : `${groupedRepos.length - INITIAL_COUNT} more repos`}
             </button>
           )}
@@ -252,6 +222,7 @@ const RepoGroup = ({ repoName, prs }: { repoName: string; prs: PR[] }) => {
     <div className="mb-4 last:mb-0">
       <button
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
         className="flex items-center gap-2 w-full text-left group cursor-pointer py-1.5"
       >
         <ChevronDown
@@ -259,7 +230,7 @@ const RepoGroup = ({ repoName, prs }: { repoName: string; prs: PR[] }) => {
             isOpen ? "" : "-rotate-90"
           }`}
         />
-        <Github className="w-4 h-4 text-muted-foreground group-hover:text-terminal transition-colors flex-shrink-0" />
+        <GithubIcon className="w-4 h-4 text-muted-foreground group-hover:text-terminal transition-colors flex-shrink-0" />
         <span className="text-sm font-medium text-foreground group-hover:text-terminal transition-colors truncate">
           {repoName}
         </span>
@@ -274,18 +245,14 @@ const RepoGroup = ({ repoName, prs }: { repoName: string; prs: PR[] }) => {
             const isLast = i === prs.length - 1;
             return (
               <div key={pr.id} className="relative flex gap-2 sm:gap-3 pb-2">
-                {/* vertical tree line */}
                 {!isLast && (
                   <div 
                     className="absolute left-[4px] sm:left-[5px] top-3 -bottom-[16px] w-px bg-terminal-dim/30"
                   />
                 )}
-                {/* node dot */}
                 <div 
                   className={`relative z-10 mt-[8px] sm:mt-[10px] w-[9px] h-[9px] sm:w-[11px] sm:h-[11px] rounded-full flex-shrink-0 border-[2px] border-background ${STATE_COLORS[pr.state]}`}
                 />
-                
-                {/* content card */}
                 <a
                   href={pr.url}
                   target="_blank"

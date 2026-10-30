@@ -6,7 +6,7 @@ readTime: 8 min
 excerpt: gnome boxes can't do tpm or secure boot for windows 11. here's the setup that actually worked.
 ---
 
-![windows 11 desktop running on nixos](/blog/windows/windows-final.png)
+![windows 11 desktop running on nixos](./windows/windows-final.png)
 
 > **tl;dr:** gnome boxes can't attach a TPM, so windows 11 setup will always reject the VMs it creates. you have to build the machine yourself, and this post has the full setup plus a script that does it in one command.
 
@@ -278,7 +278,7 @@ Everything lands where GNOME Boxes expects it, so Boxes picks the VM up like one
 4. Keep Boxes open during the install. The VM is set to power off on reboot and Boxes starts it again, which is how Windows setup survives its reboots. Close Boxes and the machine just sits there, powered off in the middle of the install.
 5. At the product key screen, a retail key works. If you were about to pull the OEM key out of your laptop's firmware, don't bother: Windows treats a VM as a new device, and activation will fail because the firmware tables aren't there. Skip that screen if you're not sure.
 
-![windows 11 installing inside gnome boxes](/blog/windows/windows-11-showing-vm-not-expanded.png)
+![windows 11 installing inside gnome boxes](./windows/windows-11-showing-vm-not-expanded.png)
 
 ## after install: one download fixes the screen
 
@@ -295,7 +295,7 @@ Both are simple, but power the VM off first.
 - CPUs and RAM: open the VM's preferences in Boxes and just edit them.
 - Disk: `qemu-img resize ~/.local/share/gnome-boxes/images/win11 +30G`, then extend the volume inside Windows' disk management.
 
-![gnome boxes preferences showing 12 cpus, 6 gib of memory and a 30 gib disk](/blog/windows/vm-preferences-settings.png)
+![gnome boxes preferences showing 12 cpus, 6 gib of memory and a 30 gib disk](./windows/vm-preferences-settings.png)
 
 ## the gotchas
 

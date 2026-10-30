@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 
-// Scaled to the viewport by height for portrait images and by width for
-// landscape ones, so it always opens large regardless of source resolution.
-// Closes on backdrop click or Escape.
 const Lightbox = ({
   src,
   alt = "",

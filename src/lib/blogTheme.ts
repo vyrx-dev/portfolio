@@ -1,7 +1,3 @@
-// Reading themes for the blog pages only. The chosen theme is applied by setting
-// data-reading-theme on the blog page wrapper (see index.css for the palettes)
-// and persisted in localStorage so it carries between the list and each post.
-
 export type BlogTheme = "dark" | "paper" | "sepia" | "nord";
 
 export const BLOG_THEMES: {
@@ -19,14 +15,28 @@ export const BLOG_THEMES: {
 const STORAGE_KEY = "vyrx_blog_theme";
 
 export const getBlogTheme = (): BlogTheme => {
+  let stored: string | null = null;
+
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored && BLOG_THEMES.some((t) => t.id === stored)) {
-      return stored as BlogTheme;
-    }
+    stored = localStorage.getItem(STORAGE_KEY);
   } catch {
-    // ignore storage failures
+    stored = null;
   }
+
+  const match = BLOG_THEMES.find((theme) => theme.id === stored);
+
+  if (match) {
+    return match.id;
+  }
+
+  if (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-color-scheme: light)").matches
+  ) {
+    return "paper";
+  }
+
   return "dark";
 };
 
@@ -34,6 +44,6 @@ export const setBlogTheme = (theme: BlogTheme) => {
   try {
     localStorage.setItem(STORAGE_KEY, theme);
   } catch {
-    // ignore storage failures
+    return;
   }
 };
