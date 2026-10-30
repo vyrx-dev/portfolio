@@ -6,12 +6,14 @@ interface Particle {
   y: number;
   baseX: number;
   baseY: number;
+  vx: number;
+  vy: number;
   density: number;
   color: string;
 }
 
-const MOBILE_RADIUS = 94;
-const DESKTOP_RADIUS = 69;
+const MOBILE_RADIUS = 50;
+const DESKTOP_RADIUS = 65;
 
 const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.png", fallbackColor = "#d4be98" }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -35,7 +37,6 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
           canvas.height = h;
         }
 
-        // Load the color source image to sample pixel colors
         let colorCtx: CanvasRenderingContext2D | null = null;
         try {
           const img = new Image();
@@ -53,8 +54,8 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
           if (colorCtx) {
             colorCtx.drawImage(img, 0, 0, w, h);
           }
-        } catch (e) {
-          console.warn("AsciiPortrait: could not load colorSrc, using fallback color", e);
+        } catch {
+          // fallback if colorSrc is absent
         }
 
         const particles: Particle[] = [];
@@ -62,18 +63,14 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
           const x = parseFloat(el.getAttribute("x") || "0");
           const y = parseFloat(el.getAttribute("y") || "0");
 
-          // Sample color from image if available
           const explicitFill = el.getAttribute("fill");
           let particleColor = explicitFill ?? fallbackColor;
           if (!explicitFill && colorCtx) {
-            // Sample around the center of the character
             const pixelData = colorCtx.getImageData(Math.floor(x), Math.floor(y - 4), 1, 1).data;
             if (pixelData[3] > 10) {
               const brightness = (pixelData[0] + pixelData[1] + pixelData[2]) / 3;
-
-              // 3-tone mapping: dark → dark grey, midtone → beige, highlight → cream
               if (brightness < 140) {
-                particleColor = "#504945"; // visible outline instead of invisible black
+                particleColor = "#504945";
               } else if (brightness > 220) {
                 particleColor = "#ebdbb2";
               } else {
@@ -82,15 +79,10 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
             }
           }
 
-          // orbital vortex effect on load
           const centerX = w / 2;
           const centerY = h / 2;
-
-          // calculate angle relative to center point
           const angle = Math.atan2(y - centerY, x - centerX);
           const distFromCenter = Math.sqrt((x - centerX) ** 2 + (y - centerY) ** 2);
-
-          // push them far out, twisting their angle like a galaxy
           const spawnDist = distFromCenter + (Math.random() * 350 + 150);
           const spawnAngle = angle + (Math.random() * 2);
 
@@ -100,7 +92,9 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
             y: centerY + Math.sin(spawnAngle) * spawnDist,
             baseX: x,
             baseY: y,
-            density: (Math.random() * 15) + 5, // smaller range for smoother movement
+            vx: 0,
+            vy: 0,
+            density: (Math.random() * 15) + 5,
             color: particleColor,
           });
         });
@@ -109,7 +103,6 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
       });
   }, [src, colorSrc, fallbackColor]);
 
-  // animation loop — HTML5 Canvas render
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -119,7 +112,8 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.font = "8px monospace";
-      ctx.textBaseline = "alphabetic";
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "center";
 
       const particles = particlesRef.current;
       const mx = mouseRef.current.x;
@@ -141,39 +135,48 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
           const forceDirectionY = dy / distance;
           const force = (radius - distance) / radius;
 
-          // Add a twisting vortex force perpendicular to the radial force
           const swirlX = forceDirectionY;
           const swirlY = -forceDirectionX;
 
-          // Combine outward push with swirling twist
           const directionX = (forceDirectionX + swirlX * 1.5) * force * p.density;
           const directionY = (forceDirectionY + swirlY * 1.5) * force * p.density;
 
           p.x -= directionX;
           p.y -= directionY;
+          p.vx = -directionX * 0.4;
+          p.vy = -directionY * 0.4;
         } else {
-          // unique deceleration based on particle density
-          const ease = p.density * 0.85;
-
           const dxBase = p.x - p.baseX;
-          if (Math.abs(dxBase) < 0.5) {
-            p.x = p.baseX;
-          } else {
-            p.x -= dxBase / ease;
-          }
-
           const dyBase = p.y - p.baseY;
-          if (Math.abs(dyBase) < 0.5) {
-            p.y = p.baseY;
-          } else {
+          const distBaseSq = dxBase * dxBase + dyBase * dyBase;
+
+          if (distBaseSq > 16) {
+            const ease = Math.max(3.5, p.density * 0.65);
+            p.x -= dxBase / ease;
             p.y -= dyBase / ease;
+            p.vx = 0;
+            p.vy = 0;
+          } else {
+            // Glitchy living jiggle/vibration around base position (like tux.rs NextParticle)
+            const noise = 2.4;
+            const targetX = p.baseX + (Math.random() - 0.5) * noise;
+            const targetY = p.baseY + (Math.random() - 0.5) * noise;
+            p.vx = (p.vx + (targetX - p.x) * 0.16) * 0.78;
+            p.vy = (p.vy + (targetY - p.y) * 0.16) * 0.78;
+
+            // Occasional micro-glitch twitch on random particles
+            if (Math.random() < 0.02) {
+              p.vx += (Math.random() - 0.5) * 1.8;
+              p.vy += (Math.random() - 0.5) * 1.8;
+            }
+
+            p.x += p.vx;
+            p.y += p.vy;
           }
         }
 
-        // displaced dark particles reveal themselves brighter so the
-        // repel effect is visible and dynamic
-        const displaced = (p.x - p.baseX) ** 2 + (p.y - p.baseY) ** 2 > 2;
-        ctx.fillStyle = displaced && p.color === "#504945" ? "#7a736a" : p.color;
+        const displaced = (p.x - p.baseX) ** 2 + (p.y - p.baseY) ** 2 > 16;
+        ctx.fillStyle = displaced ? "#ffffff" : p.color;
 
         ctx.fillText(p.char, p.x, p.y);
       }
@@ -187,7 +190,6 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
     };
   }, []);
 
-  // convert mouse/touch position to Canvas coordinate space
   const toCanvasCoords = useCallback((clientX: number, clientY: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -209,13 +211,24 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
   }, []);
 
   const handleTouchMove = useCallback((e: React.TouchEvent) => {
-    e.preventDefault(); // prevent page scroll while interacting
     const touch = e.touches[0];
-    toCanvasCoords(touch.clientX, touch.clientY);
+    if (touch) {
+      toCanvasCoords(touch.clientX, touch.clientY);
+    }
   }, [toCanvasCoords]);
 
   const handleTouchEnd = useCallback(() => {
     mouseRef.current = { x: -9999, y: -9999 };
+  }, []);
+
+  const handleClick = useCallback(() => {
+    for (const p of particlesRef.current) {
+      const angle = Math.random() * Math.PI * 2;
+      const dist = Math.random() * 260 + 80;
+      // eslint-disable-next-line react-hooks/immutability
+      p.x = p.baseX + Math.cos(angle) * dist;
+      p.y = p.baseY + Math.sin(angle) * dist;
+    }
   }, []);
 
   return (
@@ -224,12 +237,13 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
         ref={canvasRef}
         width={480}
         height={480}
+        onClick={handleClick}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
         onTouchCancel={handleTouchEnd}
-        className="w-full h-auto max-w-xs md:max-w-sm cursor-default touch-none"
+        className="w-full h-auto max-w-xs md:max-w-sm cursor-pointer touch-none"
       />
     </div>
   );
