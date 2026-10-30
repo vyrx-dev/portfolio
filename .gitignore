@@ -15,17 +15,11 @@ dist-ssr
 # astro
 .astro/
 .vercel/
-
-# generated at build time by scripts/generate-sitemap.mjs
-public/sitemap.xml
+*.tsbuildinfo
 
 # env files
 .env*
 !.env.example
-
-# local reference clone
-tanujnotes.github.io/
-public/avatar.png.bak
 
 # Editor directories and files
 .vscode/*

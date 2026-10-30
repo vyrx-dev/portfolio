@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import CodingStatus from "../components/CodingStatus";
 import ProjectCard from "../components/ProjectCard.astro";
 import ProjectsInteractive from "../components/ProjectsInteractive";
 import ProjectsWheel from "../components/ProjectsWheel";
@@ -41,7 +42,7 @@ const PROJECTS: Project[] = [
   {
     name: "Symphony",
     desc: "a setup i wish already existed",
-    longDesc: "my arch linux environment, refined over 8 years of daily driving linux. It's a carefully crafted ecosystem of applications, scripts, and custom themes designed for smooth performance and aesthetics. includes a plug-and-play installation script that automatically handles daemons, services, and global settings.",
+    longDesc: "my arch linux environment, refined over 8 years of daily driving linux. it's a collection of applications, scripts, and custom themes tuned for performance and looks. includes a plug-and-play installation script that automatically handles daemons, services, and global settings.",
     lang: "Shell · Lua · CSS",
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/symphony",
@@ -52,10 +53,10 @@ const PROJECTS: Project[] = [
     featured: true,
     status: "building",
     features: [
-      "seamlessly switches between beautiful aesthetics 'vibe mode' and distraction-free 'focus mode'",
-      "beautifully written and organized scripts for maintainability",
+      "switches between a themed 'vibe mode' and a distraction-free 'focus mode'",
+      "organized scripts that are easy to maintain",
       "custom CLI commands to control the entire environment from the terminal",
-      "bundled with symphony-tui to effortlessly install and manage external themes"
+      "bundled with symphony-tui to install and manage external themes"
     ]
   },
   {
@@ -93,7 +94,7 @@ const PROJECTS: Project[] = [
       "google gemini ai integration to generate smart session summaries",
       "native cloud tts for natural, human-like audio playback of summaries",
       "github-style activity streak calendar to motivate weekly reading consistency",
-      "secure local persistence with hive and a highly optimized minimal layout"
+      "local persistence with hive and a minimal layout"
     ]
   },
   {
@@ -117,8 +118,8 @@ const PROJECTS: Project[] = [
   },
   {
     name: "Kalam",
-    desc: "highly optimized note-to-self journal & task manager",
-    longDesc: "a performant, privacy-first journal and task manager built with flutter and riverpod. it features priority-based task sorting, a dedicated note-to-self workflow, and a pro tier unlocking custom categories and voice memos.",
+    desc: "fast note-to-self journal & task manager",
+    longDesc: "a fast, private journal and task manager built with flutter and riverpod. it features priority-based task sorting, a dedicated note-to-self workflow, and a pro tier unlocking custom categories and voice memos.",
     lang: "Dart · Flutter · Riverpod · SQLite",
     color: "text-terminal-purple",
     live: "https://x.com/kalamapp",
@@ -127,16 +128,16 @@ const PROJECTS: Project[] = [
     featured: false,
     status: "building",
     features: [
-      "note-to-self journal interface with seamless voice memo support",
+      "note-to-self journal interface with voice memo support",
       "priority-based task management and scheduling",
       "kalam pro integration handling in-app purchases for multiple custom categories",
-      "highly optimized flutter architecture with robust local sqlite storage"
+      "flutter architecture with local sqlite storage"
     ]
   },
   {
     name: "Self-Driving-Car",
     desc: "neural network car sim from scratch",
-    longDesc: "A 2D car simulation where a neural network learns to drive. Built entirely in vanilla JS without dropping in external ML or physics libraries, a challenge I took to genuinely understand how these systems work under the hood.",
+    longDesc: "a 2d car simulation where a neural network learns to drive. built entirely in vanilla js without dropping in external ml or physics libraries, a challenge i took to genuinely understand how these systems work under the hood.",
     lang: "JavaScript",
     color: "text-terminal-yellow",
     url: "https://github.com/vyrx-dev/Self-Driving-Car",
@@ -155,8 +156,8 @@ const PROJECTS: Project[] = [
   },
   {
     name: "Lumix",
-    desc: "Mobile flashlight intensity controller",
-    longDesc: "A minimalist flashlight app built with Flutter. The gesture-based interface was heavily inspired by the simplicity of Olauncher. I used Flutter's platform channels (MethodChannel) to communicate directly with native Android Kotlin code, something I hadn't explored before, to control the actual hardware flashlight intensity.",
+    desc: "mobile flashlight intensity controller",
+    longDesc: "a minimalist flashlight app built with Flutter. the gesture-based interface was heavily inspired by the simplicity of Olauncher. i used Flutter's platform channels (MethodChannel) to communicate directly with native Android Kotlin code, something i hadn't explored before, to control the actual hardware flashlight intensity.",
     lang: "Dart · Flutter · Platform Channels",
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/lumix.git",
@@ -175,7 +176,7 @@ const PROJECTS: Project[] = [
   {
     name: "Truth & dare",
     desc: "the party game that doesn't gatekeep the good questions",
-    longDesc: "casually built a truth and dare app to play with friends. every version on the playstore either has boring questions or puts the actually fun ones behind a paywall. this one doesn't hold back — the questions are spicy enough that the source code stays private.",
+    longDesc: "casually built a truth and dare app to play with friends. every version on the play store either has boring questions or puts the actually fun ones behind a paywall. this one doesn't hold back — the questions are spicy enough that the source code stays private.",
     lang: "Dart · Flutter",
     color: "text-terminal-purple",
     image: truthAndDareImage,
@@ -200,9 +201,9 @@ const PROJECTS: Project[] = [
     featured: false,
     status: "pending",
     features: [
-      "easy installation support explicitly out-of-the-box for the lazy.nvim plugin manager",
+      "works out of the box with lazy.nvim",
       "extended highlight support for many popular community plugins",
-      "fully supports the latest neovim 0.9.0+ API and features"
+      "supports the latest neovim 0.9.0+ API and features"
     ]
   },
   {
@@ -260,18 +261,18 @@ const PROJECTS: Project[] = [
   {
     name: "Omarchy-void-theme",
     desc: "void theme for omarchy",
-    longDesc: "a deep, vibrant dark theme with a touch of red, inspired by a dark void palette but distinct from typical dracula colors. currently the 5th most popular theme on omarchytheme.com and featured in the official manual.",
+    longDesc: "a deep, vibrant dark theme with a touch of red, inspired by a dark void palette but distinct from typical dracula colors. currently the 5th most popular theme on omarchythemes.com and featured in the official manual.",
     lang: "CSS",
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/omarchy-void-theme",
-    live: "https://omarchytheme.com/themes/void",
+    live: "https://omarchythemes.com/themes/void",
     image: voidThemeImage,
     video: "/projects/void/void-video.mp4",
     tags: [],
     featured: false,
     status: "completed",
     features: [
-      "5th most popular theme on omarchytheme.com",
+      "5th most popular theme on omarchythemes.com",
       "featured in the official omarchy manual",
       "deep, vibrant dark palette with red accents"
     ]
@@ -279,18 +280,18 @@ const PROJECTS: Project[] = [
   {
     name: "Omarchy-aamis-theme",
     desc: "aamis theme for omarchy",
-    longDesc: "a premium dark theme featuring a black gradient with yellow accents. currently the 3rd most popular omarchy theme. features comprehensive syntax highlighting support for neovim.",
+    longDesc: "a dark theme with a black gradient and yellow accents. currently the 3rd most popular omarchy theme. includes syntax highlighting for neovim.",
     lang: "CSS",
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/omarchy-aamis-theme",
-    live: "https://omarchytheme.com/themes/aamis",
+    live: "https://omarchythemes.com/themes/aamis",
     image: aamisThemeImage,
     tags: [],
     featured: false,
     status: "completed",
     features: [
-      "3rd most popular theme on omarchytheme.com",
-      "comprehensive neovim syntax highlighting support",
+      "3rd most popular theme on omarchythemes.com",
+      "neovim syntax highlighting support",
       "black gradient base with warm yellow accents"
     ]
   },
@@ -331,8 +332,12 @@ type WheelProject = Omit<Project, "image"> & {
   thumb?: string;
   thumbWidth?: number;
   thumbHeight?: number;
+  preview?: string;
+  previewWidth?: number;
+  previewHeight?: number;
 };
 
+// clamp to the source width so images are never upscaled
 const variantSize = (source: ImageMetadata, width: number) => {
   const target = Math.min(width, source.width);
   return { width: target, height: Math.round((target * source.height) / source.width) };
@@ -343,13 +348,18 @@ const wheelProjects: WheelProject[] = await Promise.all(
     const image = project.image;
     if (!image) return { ...project, image: undefined };
     const thumbSize = variantSize(image, 800);
+    const previewSize = variantSize(image, 1920);
     const thumb = await getImage({ src: image, width: thumbSize.width, format: "webp", quality: 85 });
+    const preview = await getImage({ src: image, width: previewSize.width, format: "webp", quality: 90 });
     return {
       ...project,
       image: image.src,
       thumb: thumb.src,
       thumbWidth: thumbSize.width,
       thumbHeight: thumbSize.height,
+      preview: preview.src,
+      previewWidth: previewSize.width,
+      previewHeight: previewSize.height,
     };
   }),
 );
@@ -365,30 +375,33 @@ const wheelProjects: WheelProject[] = await Promise.all(
   <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-16 pb-6 flex-1">
     <h1 class="sr-only">projects</h1>
     <div class="flex items-center justify-between gap-4 mb-8">
-      <ProjectsInteractive client:visible projects={PROJECTS.map((p) => ({ ...p, image: p.image?.src }))} filters={FILTERS} />
-      <a
-        href="https://github.com/vyrx-dev"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-75"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-github w-3.5 h-3.5"
+      <ProjectsInteractive client:visible projects={wheelProjects} filters={FILTERS} />
+      <div class="flex items-center gap-3">
+        <CodingStatus client:visible />
+        <a
+          href="https://github.com/vyrx-dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-75"
         >
-          <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
-          <path d="M9 18c-4.51 2-5-2-7-2"></path>
-        </svg>
-        all repos
-      </a>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-github w-3.5 h-3.5"
+          >
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+            <path d="M9 18c-4.51 2-5-2-7-2"></path>
+          </svg>
+          all repos
+        </a>
+      </div>
     </div>
 
     <div class="animate-in fade-in duration-300 lg:hidden" data-projects-root>

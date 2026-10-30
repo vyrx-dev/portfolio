@@ -116,13 +116,13 @@ const blogPostingJsonLd = post
 
       {tocHeadings.length >= 2 && (
         <nav
-          aria-label="On this page"
+          aria-label="on this page"
           data-toc
           class="fixed top-24 hidden w-44 xl:block"
           style="left: calc(50% + 29rem)"
         >
           <p class="mb-4 text-[10px] uppercase tracking-widest text-muted-foreground">
-            On this page
+            on this page
           </p>
           <div data-toc-container class="relative">
             <span
@@ -199,13 +199,18 @@ const blogPostingJsonLd = post
 
   {!post && (
     <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-16">
-      <p class="text-sm text-muted-foreground">That post doesn't exist.</p>
+      <p class="text-sm text-muted-foreground">that post doesn't exist.</p>
     </main>
   )}
 </Layout>
 
 <script>
-  const THEME_STORAGE_KEY = "vyrx_blog_theme";
+  import {
+    BLOG_THEMES,
+    getBlogTheme,
+    setBlogTheme,
+    type BlogTheme,
+  } from "../../lib/blogTheme";
 
   const themedRoot = document.querySelector<HTMLElement>("[data-reading-theme]");
   const picker = document.querySelector<HTMLElement>("[data-theme-picker]");
@@ -213,28 +218,27 @@ const blogPostingJsonLd = post
   if (themedRoot && picker) {
     const buttons = Array.from(picker.querySelectorAll<HTMLButtonElement>("[data-theme]"));
 
-    const persist = (theme: string) => {
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, theme);
-      } catch {
-        return;
-      }
+    const applyTheme = (theme: BlogTheme) => {
+      themedRoot.dataset.readingTheme = theme;
+      buttons.forEach((button) => {
+        const active = button.dataset.theme === theme;
+        button.setAttribute("aria-pressed", String(active));
+        button.classList.toggle("border-terminal", active);
+        button.classList.toggle("ring-1", active);
+        button.classList.toggle("ring-terminal", active);
+        button.classList.toggle("border-border", !active);
+        button.classList.toggle("hover:scale-110", !active);
+      });
     };
+
+    applyTheme(getBlogTheme());
 
     buttons.forEach((button) => {
       button.addEventListener("click", () => {
-        const theme = button.dataset.theme ?? "dark";
-        themedRoot.dataset.readingTheme = theme;
-        buttons.forEach((b) => {
-          const active = b === button;
-          b.setAttribute("aria-pressed", String(active));
-          b.classList.toggle("border-terminal", active);
-          b.classList.toggle("ring-1", active);
-          b.classList.toggle("ring-terminal", active);
-          b.classList.toggle("border-border", !active);
-          b.classList.toggle("hover:scale-110", !active);
-        });
-        persist(theme);
+        const theme = BLOG_THEMES.find((item) => item.id === button.dataset.theme)?.id;
+        if (!theme) return;
+        applyTheme(theme);
+        setBlogTheme(theme);
       });
     });
   }

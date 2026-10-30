@@ -33,11 +33,6 @@ const {
 
 const canonicalUrl = new URL(canonical, Astro.site).href;
 const ogImageUrl = new URL(ogImage, Astro.site).href;
-const siteDefaultImage = new URL("/og-image.png", Astro.site).href;
-const isSiteDefaultImage = ogImageUrl === siteDefaultImage;
-const twitterImageUrl = isSiteDefaultImage
-  ? new URL("/og-image-twitter.png", Astro.site).href
-  : ogImageUrl;
 ---
 
 <!doctype html>
@@ -46,8 +41,11 @@ const twitterImageUrl = isSiteDefaultImage
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://va.vercel-scripts.com" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title="amit's blog" href="/rss.xml" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
@@ -55,8 +53,8 @@ const twitterImageUrl = isSiteDefaultImage
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="heyamit.dev" />
     <meta property="og:image" content={ogImageUrl} />
-    {isSiteDefaultImage && <meta property="og:image:width" content="1200" />}
-    {isSiteDefaultImage && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content="en_US" />
     {articlePublishedTime && <meta property="article:published_time" content={articlePublishedTime} />}
@@ -66,7 +64,7 @@ const twitterImageUrl = isSiteDefaultImage
     <meta name="twitter:creator" content="@amitwt" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={ogDescription} />
-    <meta name="twitter:image" content={twitterImageUrl} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <link rel="icon" href="/icons/favicon.ico" />

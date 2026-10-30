@@ -1,10 +1,5 @@
 import type { CollectionEntry } from "astro:content";
 
-export const readingTime = (text: string): string => {
-  const words = text.trim().split(/\s+/).filter(Boolean).length;
-  return `${Math.max(1, Math.round(words / 200))} min`;
-};
-
 export const firstImage = (md: string): string | undefined => {
   const m = /!\[.*?\]\((.*?)\)/.exec(md);
   return m?.[1] || undefined;
@@ -28,9 +23,6 @@ export const firstSentence = (md: string): string => {
 
 export const getExcerpt = (post: CollectionEntry<"blog">): string =>
   post.data.excerpt ?? firstSentence(post.body ?? "");
-
-export const getOgImage = (post: CollectionEntry<"blog">): string | undefined =>
-  post.data.ogImage ?? firstImage(post.body ?? "");
 
 export const getOgImagePath = (post: CollectionEntry<"blog">): string =>
   post.data.ogImage ?? firstImage(post.body ?? "") ?? `/og/${post.id}.png`;

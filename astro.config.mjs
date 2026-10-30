@@ -13,7 +13,7 @@ export default defineConfig({
   trailingSlash: "never",
   prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
   integrations: [react(), sitemap()],
-  server: { host: true, port: 8080 },
+  server: { host: true },
   markdown: {
     processor: satteri({ hastPlugins: [blogMarkdown()] }),
     shikiConfig: {
@@ -26,16 +26,9 @@ export default defineConfig({
       cssVariable: "--font-jetbrains-mono",
       provider: fontProviders.google(),
       weights: [300, 400, 500, 600, 700],
-      styles: ["normal"],
+      styles: ["normal", "italic"],
       subsets: ["latin", "latin-ext"],
       fallbacks: ["ui-monospace", "monospace"],
-    },
-    {
-      name: "JetBrains Mono",
-      cssVariable: "--font-jetbrains-mono",
-      provider: fontProviders.google(),
-      weights: [400],
-      styles: ["italic"],
     },
   ],
   vite: { plugins: [tailwindcss()] },
