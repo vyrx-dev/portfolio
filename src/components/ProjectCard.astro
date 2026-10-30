@@ -45,32 +45,20 @@ const starUrl =
   class="block w-full text-left p-4 border border-border rounded-sm hover:border-terminal/40 transition-colors duration-75 group cursor-pointer"
 >
   {
-    project.video || project.image ? (
+    project.image ? (
       <div class="relative w-full aspect-video rounded-sm overflow-hidden bg-black/10">
-        {project.image && (
-          <Image
-            src={project.image}
-            alt={project.name}
-            loading={eager ? "eager" : "lazy"}
-            fetchpriority={eager ? "high" : undefined}
-            decoding="async"
-            class="absolute inset-0 w-full h-full object-contain transition-opacity duration-500 ease-out opacity-100"
-          />
-        )}
-        {project.video && (
-          <video
-            src={project.video}
-            muted
-            playsinline
-            loop
-            preload="none"
-            class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 opacity-0"
-          />
-        )}
+        <Image
+          src={project.image}
+          alt={project.name}
+          loading={eager ? "eager" : "lazy"}
+          fetchpriority={eager ? "high" : undefined}
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-contain transition-opacity duration-500 ease-out opacity-100"
+        />
       </div>
     ) : (
       <div class="w-full aspect-video rounded-sm border border-dashed border-border flex items-center justify-center">
-        <span class="text-xs text-terminal-dim">Error: no such image</span>
+        <span class="text-xs text-terminal-dim">no preview</span>
       </div>
     )
   }

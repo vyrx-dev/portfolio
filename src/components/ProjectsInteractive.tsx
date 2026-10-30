@@ -12,6 +12,7 @@ interface Project {
   url?: string;
   live?: string;
   image?: string;
+  preview?: string;
   video?: string;
   tags: string[];
   featured: boolean;
@@ -26,47 +27,40 @@ interface ProjectsInteractiveProps {
   filters: { id: FilterId; label: string }[];
 }
 
-const ProjectImage = ({ project, alwaysPlay = false }: { project: Project; alwaysPlay?: boolean }) => {
+const ProjectImage = ({ project }: { project: Project }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [imgLoaded, setImgLoaded] = useState(false);
 
-  const shouldPlay = alwaysPlay;
-
   useEffect(() => {
-    if (videoRef.current) {
-      if (shouldPlay) {
-        videoRef.current.play().catch(() => { });
-      } else {
-        videoRef.current.pause();
-        videoRef.current.currentTime = 0;
-      }
-    }
-  }, [shouldPlay]);
+    videoRef.current?.play().catch(() => { });
+  }, [project.video]);
 
   if (project.video || project.image) {
     return (
       <div className="relative w-full aspect-video rounded-sm overflow-hidden bg-black/10">
         {project.image && (
           <img
-            src={project.image}
+            src={project.preview ?? project.image}
             alt={project.name}
             onLoad={() => setImgLoaded(true)}
             className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-500 ease-out ${
-              !imgLoaded ? "opacity-0" : shouldPlay && project.video ? "opacity-0" : "opacity-100"
+              !imgLoaded || project.video ? "opacity-0" : "opacity-100"
             }`}
           />
         )}
         {project.video && (
           <video
-            ref={videoRef}
+            ref={(element) => {
+              videoRef.current = element;
+              // react sets muted as a property, not an attribute the audit sees
+              element?.setAttribute("muted", "");
+            }}
             src={project.video}
             muted
             playsInline
             loop
             preload="none"
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
-              shouldPlay ? "opacity-100" : "opacity-0"
-            }`}
+            className="absolute inset-0 w-full h-full object-cover"
           />
         )}
       </div>
@@ -75,7 +69,7 @@ const ProjectImage = ({ project, alwaysPlay = false }: { project: Project; alway
 
   return (
     <div className="w-full aspect-video rounded-sm border border-dashed border-border flex items-center justify-center">
-      <span className="text-xs text-terminal-dim">Error: no such image</span>
+      <span className="text-xs text-terminal-dim">no preview</span>
     </div>
   );
 };
@@ -100,16 +94,6 @@ const ProjectsInteractive = ({ projects, filters }: ProjectsInteractiveProps) =>
   useEffect(() => {
     window.dispatchEvent(new CustomEvent<string>("vyrx:project-filter", { detail: activeFilter }));
   }, [activeFilter]);
-
-  useEffect(() => {
-    const onWheelOpen = (event: Event) => {
-      const name = (event as CustomEvent<string>).detail;
-      const project = projects.find((candidate) => candidate.name === name);
-      if (project) setActiveProject(project);
-    };
-    window.addEventListener("vyrx:project-open", onWheelOpen);
-    return () => window.removeEventListener("vyrx:project-open", onWheelOpen);
-  }, [projects]);
 
   useEffect(() => {
     const root = document.querySelector<HTMLElement>("[data-projects-root]");
@@ -145,6 +129,7 @@ const ProjectsInteractive = ({ projects, filters }: ProjectsInteractiveProps) =>
           <button
             type="button"
             onClick={() => setActiveFilter(f.id)}
+            aria-pressed={activeFilter === f.id}
             className={`text-xs transition-colors duration-150 cursor-pointer ${
               activeFilter === f.id
                 ? "text-terminal"
@@ -159,7 +144,7 @@ const ProjectsInteractive = ({ projects, filters }: ProjectsInteractiveProps) =>
       {activeProject && (
         <Modal open={!!activeProject} onClose={() => setActiveProject(null)} label={activeProject.name}>
           <div className="p-5">
-            <ProjectImage project={activeProject} alwaysPlay={true} />
+            <ProjectImage key={activeProject.name} project={activeProject} />
 
             <div className="flex items-center gap-2 mt-4 mb-2">
               <h2 className="text-base font-medium text-foreground">

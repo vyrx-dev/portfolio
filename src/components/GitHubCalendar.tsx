@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { GitHubCalendar as ReactGitHubCalendar } from "react-github-calendar";
+import { emptySubscribe, getClientSnapshot, getServerSnapshot } from "../lib/hooks";
 
 const useWindowSize = () => {
   const [windowSize, setWindowSize] = useState({
@@ -26,9 +27,6 @@ const useWindowSize = () => {
   return windowSize;
 };
 
-const emptySubscribe = () => () => {};
-const getClientSnapshot = () => true;
-const getServerSnapshot = () => false;
 
 const GitHubCalendar = () => {
   const { width } = useWindowSize();

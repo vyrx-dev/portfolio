@@ -43,14 +43,16 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement).tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (showLaunchers || zoomed) return;
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable) return;
       if (e.key === "ArrowLeft") prevScreenshot();
       else if (e.key === "ArrowRight") nextScreenshot();
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [prevScreenshot, nextScreenshot]);
+  }, [prevScreenshot, nextScreenshot, showLaunchers, zoomed]);
 
   useEffect(() => {
     const trigger = document.querySelector<HTMLElement>("[data-launchers]");
@@ -82,7 +84,17 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
       <div className="mb-2 overflow-hidden rounded-sm border border-border">
         <div className="flex transition-transform duration-300 ease-out" style={{ transform: `translateX(-${screenshotIdx * 100}%)` }} onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
           {screenshots.map((s, i) => (
-            <img key={i} src={s.src} width={s.width} height={s.height} loading="lazy" decoding="async" alt={`setup screenshot ${i + 1}`} onClick={() => setZoomed(true)} className="w-full flex-shrink-0 object-contain max-h-[500px] cursor-zoom-in" />
+            <button
+              key={i}
+              type="button"
+              onClick={() => { setScreenshotIdx(i); setZoomed(true); }}
+              aria-label={`open setup screenshot ${i + 1}`}
+              aria-hidden={i === screenshotIdx ? undefined : true}
+              tabIndex={i === screenshotIdx ? 0 : -1}
+              className="block w-full flex-shrink-0 cursor-zoom-in border-0 bg-transparent p-0"
+            >
+              <img src={s.src} width={s.width} height={s.height} loading="lazy" decoding="async" alt="" className="block w-full object-contain max-h-[500px]" />
+            </button>
           ))}
         </div>
       </div>

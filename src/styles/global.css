@@ -113,9 +113,46 @@
   }
 }
 
+@keyframes eq-1 {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+
+  50% {
+    transform: scaleY(0.85);
+  }
+}
+
+@keyframes eq-2 {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  50% {
+    transform: scaleY(0.35);
+  }
+}
+
+@keyframes eq-3 {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+
+  50% {
+    transform: scaleY(0.9);
+  }
+}
+
 @layer base {
   * {
     @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
@@ -173,14 +210,31 @@
     animation: blink 1s step-end infinite;
   }
 
+  .animate-eq-1 {
+    animation: eq-1 1.1s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-eq-2 {
+    animation: eq-2 1.35s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-eq-3 {
+    animation: eq-3 0.95s ease-in-out infinite;
+    will-change: transform;
+  }
+
   .touch-manipulation {
     touch-action: manipulation;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .fade-in {
+    .fade-in,
+    .animate-eq-1,
+    .animate-eq-2,
+    .animate-eq-3 {
       animation: none;
-      opacity: 1;
     }
   }
 }

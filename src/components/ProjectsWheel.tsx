@@ -1,6 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import type { PointerEvent as ReactPointerEvent } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 interface Project {
   name: string;
@@ -10,6 +8,9 @@ interface Project {
   url?: string;
   live?: string;
   image?: string;
+  preview?: string;
+  previewWidth?: number;
+  previewHeight?: number;
   video?: string;
   thumb?: string;
   thumbWidth?: number;
@@ -35,6 +36,7 @@ const ARC_REACH = 1.0;
 const SPRING_RESPONSE = 0.34;
 const DRAG_STEP = 240;
 
+// shortest signed offset, so the arc wraps cleanly at the ends
 const offOf = (k: number, p: number, count: number) => {
   let off = (k - p) % count;
   if (off > count / 2) off -= count;
@@ -47,8 +49,9 @@ const wrap = (value: number, count: number) => ((Math.round(value) % count) + co
 const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
   const [filter, setFilter] = useState<FilterId>("all");
   const [index, setIndex] = useState(0);
-  const [zoom, setZoom] = useState<Project | null>(null);
+  const [preview, setPreview] = useState<Project | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const buttonsRef = useRef<Map<string, HTMLButtonElement>>(new Map());
   const shadesRef = useRef<Map<string, HTMLSpanElement>>(new Map());
   const posRef = useRef(0);
@@ -154,13 +157,14 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
   }, []);
 
   useEffect(() => {
-    if (!zoom) return;
-    const onEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setZoom(null);
-    };
-    window.addEventListener("keydown", onEscape);
-    return () => window.removeEventListener("keydown", onEscape);
-  }, [zoom]);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (preview) {
+      if (!dialog.open) dialog.showModal();
+      return;
+    }
+    if (dialog.open) dialog.close();
+  }, [preview]);
 
   const resetWheel = useCallback(() => {
     setIndex(0);
@@ -208,38 +212,6 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
   );
 
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (zoom || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-      const target = event.target as HTMLElement | null;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
-      const stage = stageRef.current;
-      if (!stage) return;
-      const rect = stage.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-      if (document.querySelector('[role="dialog"]')) return;
-      if (!selected) return;
-      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-        event.preventDefault();
-        move(1);
-      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-        event.preventDefault();
-        move(-1);
-      } else if (event.key === "Home") {
-        event.preventDefault();
-        jumpTo(0);
-      } else if (event.key === "End") {
-        event.preventDefault();
-        jumpTo(Math.max(0, visibleProjects.length - 1));
-      } else if (event.key === "Enter") {
-        event.preventDefault();
-        setZoom(selected);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [zoom, move, jumpTo, selected, visibleProjects.length]);
-
-  useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
     let accumulated = 0;
@@ -267,7 +239,7 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
     stageRef.current?.focus();
   };
 
-  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
     dragRef.current = {
       id: event.pointerId,
@@ -281,7 +253,7 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
     movedRef.current = false;
   };
 
-  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
     if (!drag || event.pointerId !== drag.id) return;
     const dx = event.clientX - drag.startX;
@@ -314,7 +286,7 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
     place();
   };
 
-  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+  const onPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
     if (!drag || event.pointerId !== drag.id) return;
     dragRef.current = null;
@@ -333,10 +305,32 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
       return;
     }
     if (projectIndex === activeIndex) {
-      setZoom(selected);
+      setPreview(selected);
       return;
     }
     selectProject(projectIndex);
+  };
+
+  const onStageKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget) return;
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (!selected) return;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      event.preventDefault();
+      move(1);
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      event.preventDefault();
+      move(-1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      jumpTo(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      jumpTo(Math.max(0, visibleProjects.length - 1));
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      setPreview(selected);
+    }
   };
 
   if (!selected) {
@@ -359,7 +353,8 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="relative h-[500px] overflow-hidden select-none touch-none cursor-grab active:cursor-grabbing outline-none"
+        onKeyDown={onStageKeyDown}
+        className="relative h-[500px] overflow-hidden select-none touch-none cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal"
       >
         {visibleProjects.map((project, projectIndex) => {
           const active = projectIndex === activeIndex;
@@ -429,7 +424,7 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
 
       <div className="relative -mt-32 pointer-events-none">
         <div className="mx-auto flex max-w-3xl items-center justify-center gap-3">
-          <h2 className="text-3xl font-medium tracking-tight text-foreground">{selected.name}</h2>
+          <h2 aria-live="polite" aria-atomic="true" className="text-3xl font-medium tracking-tight text-foreground">{selected.name}</h2>
           {(selected.url || selected.live) && (
             <span className="ml-1.5 flex items-center gap-2.5 text-terminal-dim">
               {selected.url && (
@@ -482,39 +477,57 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
         )}
       </div>
 
-      {zoom &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={zoom.name}
-            className="fixed inset-0 z-[300] flex items-center justify-center bg-background/90 p-6 backdrop-blur-sm cursor-zoom-out"
-            onClick={() => setZoom(null)}
-          >
-            {zoom.video ? (
+      <dialog
+        ref={dialogRef}
+        aria-label={preview?.name}
+        onClose={() => {
+          setPreview(null);
+          requestAnimationFrame(() => stageRef.current?.focus());
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setPreview(null);
+        }}
+        className="fixed inset-0 z-[300] m-0 h-full max-h-none w-full max-w-none cursor-zoom-out items-center justify-center overflow-hidden border-0 bg-transparent p-6 text-foreground open:flex backdrop:bg-background/90 backdrop:backdrop-blur-sm"
+      >
+        {preview && (
+          <>
+            <button
+              type="button"
+              onClick={() => setPreview(null)}
+              aria-label="close preview"
+              className="absolute right-4 top-4 z-10 cursor-pointer rounded-sm border border-border/60 bg-card/90 px-3 py-1.5 text-xs text-muted-foreground transition-colors duration-150 hover:border-border hover:text-foreground"
+            >
+              close
+            </button>
+            {preview.video ? (
               <video
-                src={zoom.video}
+                ref={(element) => {
+                  // react sets muted as a property, not an attribute the audit sees
+                  element?.setAttribute("muted", "");
+                }}
+                src={preview.video}
                 autoPlay
                 muted
                 loop
                 playsInline
                 controls
                 className="max-h-[90vh] max-w-[92vw] rounded-sm border border-border/60 bg-card"
-                onClick={(event) => event.stopPropagation()}
               />
-            ) : zoom.image ? (
+            ) : preview.image ? (
               <img
-                src={zoom.image}
-                alt={zoom.name}
+                src={preview.preview ?? preview.image}
+                width={preview.previewWidth}
+                height={preview.previewHeight}
+                alt={preview.name}
+                decoding="async"
                 className="max-h-[90vh] max-w-[92vw] rounded-sm border border-border/60 object-contain"
-                onClick={(event) => event.stopPropagation()}
               />
             ) : (
               <div className="text-sm text-terminal-dim">no preview available</div>
             )}
-          </div>,
-          document.body,
+          </>
         )}
+      </dialog>
     </div>
   );
 };
