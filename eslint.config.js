@@ -10,9 +10,7 @@ export default defineConfig(
   globalIgnores([
     "dist/**",
     ".astro/**",
-    "legacy/**",
     "node_modules/**",
-    "Portfolio-v2-*",
   ]),
   {
     files: ["**/*.{ts,tsx}"],
