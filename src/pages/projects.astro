@@ -1,6 +1,5 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import CodingStatus from "../components/CodingStatus";
 import ProjectCard from "../components/ProjectCard.astro";
 import ProjectsInteractive from "../components/ProjectsInteractive";
 import ProjectsWheel from "../components/ProjectsWheel";
@@ -376,8 +375,7 @@ const wheelProjects: WheelProject[] = await Promise.all(
     <h1 class="sr-only">projects</h1>
     <div class="flex items-center justify-between gap-4 mb-8">
       <ProjectsInteractive client:visible projects={wheelProjects} filters={FILTERS} />
-      <div class="flex items-center gap-3">
-        <CodingStatus client:visible />
+      <div>
         <a
           href="https://github.com/vyrx-dev"
           target="_blank"
