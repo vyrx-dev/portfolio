@@ -122,14 +122,17 @@ const OpenSourceContributions = () => {
   }, [fetchPRs]);
 
   const currentPRs = prsByType[activeTab];
-  
+
   const groupedRepos = useMemo(() => {
-    const grouped = currentPRs.reduce((acc, pr) => {
-      const repo = pr.repository.nameWithOwner;
-      if (!acc[repo]) acc[repo] = [];
-      acc[repo].push(pr);
-      return acc;
-    }, {} as Record<string, PR[]>);
+    const grouped = currentPRs.reduce(
+      (acc, pr) => {
+        const repo = pr.repository.nameWithOwner;
+        if (!acc[repo]) acc[repo] = [];
+        acc[repo].push(pr);
+        return acc;
+      },
+      {} as Record<string, PR[]>,
+    );
     return Object.entries(grouped);
   }, [currentPRs]);
 
@@ -140,15 +143,19 @@ const OpenSourceContributions = () => {
   const tabs: FilterType[] = ["merged", "open", "closed"];
 
   return (
-    <section className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-6">
-      <div className="flex items-center justify-between mb-5 gap-3">
+    <section className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6">
+      <div className="mb-5 flex items-center justify-between gap-3">
         <p className="text-xs text-muted-foreground">
           <span className="text-terminal">$</span> cat contributions.md
         </p>
         <div className="flex items-center gap-3 sm:gap-2">
           {tabs.map((tab, i) => (
             <Fragment key={tab}>
-              {i > 0 && <span key={`sep-${tab}`} className="text-border text-xs">/</span>}
+              {i > 0 && (
+                <span key={`sep-${tab}`} className="text-xs text-border">
+                  /
+                </span>
+              )}
               <button
                 key={tab}
                 onClick={() => {
@@ -157,7 +164,7 @@ const OpenSourceContributions = () => {
                   if (!loadedTypes.has(tab)) fetchPRs(tab);
                 }}
                 aria-pressed={activeTab === tab}
-                className={`text-[11px] transition-colors duration-150 cursor-pointer ${
+                className={`cursor-pointer text-[11px] transition-colors duration-150 ${
                   activeTab === tab
                     ? "text-terminal"
                     : "text-muted-foreground hover:text-foreground"
@@ -174,14 +181,14 @@ const OpenSourceContributions = () => {
         <div className="space-y-4">
           {Array.from({ length: 2 }).map((_, i) => (
             <div key={i}>
-              <div className="flex items-center gap-2 mb-3">
-                <div className="w-4 h-4 rounded-full bg-border animate-pulse" />
-                <div className="h-4 bg-border/60 rounded animate-pulse w-40" />
+              <div className="mb-3 flex items-center gap-2">
+                <div className="h-4 w-4 animate-pulse rounded-full bg-border" />
+                <div className="h-4 w-40 animate-pulse rounded bg-border/60" />
               </div>
-              <div className="relative ml-2 pl-4 border-l border-border/50 space-y-4 pb-2">
+              <div className="relative ml-2 space-y-4 border-l border-border/50 pb-2 pl-4">
                 <div className="flex flex-col gap-2">
-                  <div className="h-3.5 bg-border/60 rounded animate-pulse w-3/4" />
-                  <div className="h-3 bg-border/40 rounded animate-pulse w-1/4" />
+                  <div className="h-3.5 w-3/4 animate-pulse rounded bg-border/60" />
+                  <div className="h-3 w-1/4 animate-pulse rounded bg-border/40" />
                 </div>
               </div>
             </div>
@@ -199,17 +206,15 @@ const OpenSourceContributions = () => {
             <button
               onClick={() => setExpanded(!expanded)}
               aria-expanded={expanded}
-              className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-150 cursor-pointer mx-auto"
+              className="mx-auto mt-4 flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground transition-colors duration-150 hover:text-terminal"
             >
-              <ChevronDown className={`w-3.5 h-3.5 ${expanded ? "rotate-180" : ""}`} />
+              <ChevronDown className={`h-3.5 w-3.5 ${expanded ? "rotate-180" : ""}`} />
               {expanded ? "show less" : `${groupedRepos.length - INITIAL_COUNT} more repos`}
             </button>
           )}
         </>
       ) : (
-        <p className="text-xs text-muted-foreground py-4 text-center">
-          no pull requests found
-        </p>
+        <p className="py-4 text-center text-xs text-muted-foreground">no pull requests found</p>
       )}
     </section>
   );
@@ -223,46 +228,42 @@ const RepoGroup = ({ repoName, prs }: { repoName: string; prs: PR[] }) => {
       <button
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
-        className="flex items-center gap-2 w-full text-left group cursor-pointer py-1.5"
+        className="group flex w-full cursor-pointer items-center gap-2 py-1.5 text-left"
       >
         <ChevronDown
-          className={`w-4 h-4 text-muted-foreground transition-transform duration-200 ${
+          className={`h-4 w-4 text-muted-foreground transition-transform duration-200 ${
             isOpen ? "" : "-rotate-90"
           }`}
         />
-        <GithubIcon className="w-4 h-4 text-muted-foreground group-hover:text-terminal transition-colors flex-shrink-0" />
-        <span className="text-sm font-medium text-foreground group-hover:text-terminal transition-colors truncate">
+        <GithubIcon className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-terminal" />
+        <span className="truncate text-sm font-medium text-foreground transition-colors group-hover:text-terminal">
           {repoName}
         </span>
-        <span className="text-[10px] font-mono text-terminal-dim ml-auto">
-          {prs.length}
-        </span>
+        <span className="ml-auto font-mono text-[10px] text-terminal-dim">{prs.length}</span>
       </button>
 
       {isOpen && (
-        <div className="relative ml-6 sm:ml-[34px] mt-2">
+        <div className="relative mt-2 ml-6 sm:ml-[34px]">
           {prs.map((pr, i) => {
             const isLast = i === prs.length - 1;
             return (
-              <div key={pr.id} className="relative flex gap-2 sm:gap-3 pb-2">
+              <div key={pr.id} className="relative flex gap-2 pb-2 sm:gap-3">
                 {!isLast && (
-                  <div 
-                    className="absolute left-[4px] sm:left-[5px] top-3 -bottom-[16px] w-px bg-terminal-dim/30"
-                  />
+                  <div className="absolute top-3 -bottom-4 left-1 w-px bg-terminal-dim/30 sm:left-[5px]" />
                 )}
-                <div 
-                  className={`relative z-10 mt-[8px] sm:mt-[10px] w-[9px] h-[9px] sm:w-[11px] sm:h-[11px] rounded-full flex-shrink-0 border-[2px] border-background ${STATE_COLORS[pr.state]}`}
+                <div
+                  className={`relative z-10 mt-2 h-[9px] w-[9px] shrink-0 rounded-full border-2 border-background sm:mt-2.5 sm:h-[11px] sm:w-[11px] ${STATE_COLORS[pr.state]}`}
                 />
                 <a
                   href={pr.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 min-w-0 group/pr flex items-center gap-2 py-1 sm:py-1.5 sm:px-1.5"
+                  className="group/pr flex min-w-0 flex-1 items-center gap-2 py-1 sm:px-1.5 sm:py-1.5"
                 >
-                  <span className="text-xs sm:text-sm text-foreground group-hover/pr:text-terminal transition-colors duration-150 truncate">
+                  <span className="truncate text-xs text-foreground transition-colors duration-150 group-hover/pr:text-terminal sm:text-sm">
                     {pr.title}
                   </span>
-                  <ExternalLink className="w-3 h-3 text-muted-foreground opacity-0 group-hover/pr:opacity-100 transition-opacity duration-150 flex-shrink-0" />
+                  <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground opacity-0 transition-opacity duration-150 group-hover/pr:opacity-100" />
                 </a>
               </div>
             );

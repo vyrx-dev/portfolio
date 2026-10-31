@@ -1,0 +1,226 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site } from "../config/site";
+
+const LOCAL_STORAGE_KEYS = [
+  {
+    key: "vyrx_blog_theme",
+    purpose: "remembers your reading theme (dark, paper, sepia or nord) on blog posts.",
+  },
+  {
+    key: "pr_cache_v5_*",
+    purpose: "caches the open-source pull request list on the home page so it loads faster.",
+  },
+];
+---
+
+<Layout
+  title={`Privacy Policy | ${site.name}`}
+  description={`what ${site.seo.siteName} processes, the cookies and local storage it uses, the analytics in place, and how to ask for your data to be removed.`}
+  canonical="/privacy"
+>
+  <main class="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 pt-20 pb-12">
+    <p class="text-xs text-muted-foreground mb-6">
+      <span class="text-terminal">$</span> cat privacy.md
+    </p>
+
+    <h1 class="text-2xl sm:text-3xl font-bold text-foreground tracking-tight mb-3">
+      privacy policy
+    </h1>
+    <p class="text-xs text-terminal-dim mb-8">
+      last updated: <time datetime="2026-10-31">31 october 2026</time>
+    </p>
+
+    <article class="max-w-3xl space-y-8 text-sm text-muted-foreground leading-relaxed">
+      <p>
+        This is my personal portfolio and blog. This page explains, in plain language, what data is
+        processed when you visit, what is stored in your browser, and how to ask me to remove
+        something. It describes this site only, and only the services it actually uses today.
+      </p>
+
+      <section>
+        <h2 class="text-xs uppercase tracking-[0.2em] font-bold text-terminal mb-3">
+          what this site processes
+        </h2>
+        <div class="space-y-3">
+          <p>
+            {site.seo.siteName} is a static site hosted on Vercel. When you request a page, Vercel
+            processes standard request data such as your IP address, browser user agent, the URL you
+            asked for and the time of the request. That data is needed to serve the page, keep the
+            site secure and produce aggregated traffic numbers. Vercel handles it under its own
+            <a
+              href="https://vercel.com/legal/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-terminal hover:opacity-80 transition-opacity"
+            >
+              privacy policy
+            </a>
+            .
+          </p>
+          <p>
+            There is no account system, no comment section, no newsletter and no tracking pixels on
+            this site. Fonts are self-hosted, so loading a page does not contact Google Fonts.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-xs uppercase tracking-[0.2em] font-bold text-terminal mb-3">
+          cookies and local storage
+        </h2>
+        <div class="space-y-3">
+          <p>This site does not set cookies of its own.</p>
+          <p>It does keep a few pieces of data in your browser's local storage:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            {LOCAL_STORAGE_KEYS.map((item) => (
+              <li>
+                <code class="text-xs text-foreground">{item.key}</code> — {item.purpose}
+              </li>
+            ))}
+          </ul>
+          <p>
+            These stay in your browser and are not sent to me as identifiers. Clearing site data in
+            your browser removes them.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-xs uppercase tracking-[0.2em] font-bold text-terminal mb-3">
+          other services the page loads
+        </h2>
+        <div class="space-y-3">
+          <p>
+            The GitHub contributions calendar on the home page fetches its public data directly from
+            github-contributions-api.jogruber.de in your browser, so your IP address reaches that
+            service. The pull request list uses this site's own
+            <code class="text-xs text-foreground">/api/github</code> endpoint, so GitHub sees the
+            server's request rather than yours.
+          </p>
+          <p>
+            The coding status widget asks this site's
+            <code class="text-xs text-foreground">/api/coding-status</code> endpoint, which reads my
+            own WakaTime statistics. It does not receive data about you.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-xs uppercase tracking-[0.2em] font-bold text-terminal mb-3">analytics</h2>
+        <div class="space-y-3">
+          <p>
+            This site uses two analytics tools from Vercel, the host:
+            <strong class="font-medium text-foreground">Vercel Web Analytics</strong> and
+            <strong class="font-medium text-foreground">Vercel Speed Insights</strong>. They are the
+            only analytics on the site.
+          </p>
+          <p>
+            Web Analytics records anonymous page views: the URL, referrer, approximate location such
+            as country or city, browser, operating system, device type and time. It does not use
+            third-party cookies. Vercel identifies a visitor with a hash derived from the request
+            and says that session identifier is discarded after 24 hours. I only see aggregated
+            numbers.
+          </p>
+          <p>
+            Speed Insights records performance measurements, mainly Core Web Vitals, for each route,
+            along with browser, device, operating system, country and network speed. Vercel says
+            this data is not tied to an individual visitor or IP address.
+          </p>
+          <p>
+            You can block both scripts with an ad blocker or privacy extension. The site still works
+            without them.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-xs uppercase tracking-[0.2em] font-bold text-terminal mb-3">
+          the contact form
+        </h2>
+        <div class="space-y-3">
+          <p>
+            The contact form asks for your email address, an optional subject and a message. It
+            sends them to this site's
+            <code class="text-xs text-foreground">/api/send</code> endpoint, which forwards them
+            through{" "}
+            <a
+              href="https://resend.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-terminal hover:opacity-80 transition-opacity"
+            >
+              Resend
+            </a>{" "}
+            to my inbox at
+            <a
+              href={`mailto:${site.email}`}
+              class="text-terminal hover:opacity-80 transition-opacity"
+            >
+              {site.email}
+            </a>
+            .
+          </p>
+          <p>
+            The site does not store the message in a database. Resend processes it so it can be
+            delivered, and the message stays in my email inbox until I delete it. I use it only to
+            reply. Please don't send sensitive personal information through the form.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-xs uppercase tracking-[0.2em] font-bold text-terminal mb-3">
+          data requests
+        </h2>
+        <div class="space-y-3">
+          <p>
+            Email
+            <a
+              href={`mailto:${site.email}`}
+              class="text-terminal hover:opacity-80 transition-opacity"
+            >
+              {site.email}
+            </a>
+            to ask what data related to you is held, to correct it, or to have it deleted. If you
+            have emailed me, that message is the only thing I would hold, and I will delete it when
+            you ask. Analytics reports are aggregated, so I cannot use them to find an individual
+            visitor.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-xs uppercase tracking-[0.2em] font-bold text-terminal mb-3">ads</h2>
+        <div class="space-y-3">
+          <p>
+            There are no ad networks on this site today. No ad scripts load, no advertising cookies
+            are set, and there is no consent banner because there is nothing to consent to.
+          </p>
+          <p>
+            If ads are enabled later, this page will be updated first. Google AdSense would then
+            load on blog posts, Google and its partners could set cookies or use identifiers to
+            select and measure ads, and visitors in the EEA, UK and Switzerland would see a consent
+            prompt before personalised ads or non-essential cookies. A real seller line would be
+            added to
+            <code class="text-xs text-foreground">ads.txt</code> only after the account is approved.
+            Nothing is active now.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-xs uppercase tracking-[0.2em] font-bold text-terminal mb-3">changes</h2>
+        <p>
+          If the site starts using a new service or the way data is handled changes, I will update
+          this page and the date at the top.
+        </p>
+      </section>
+
+      <p class="border border-border/60 rounded-sm px-4 py-3 text-xs text-terminal-dim">
+        This page describes the site as it works today. It is not legal advice, and the site owner
+        should review it before relying on it.
+      </p>
+    </article>
+  </main>
+</Layout>

@@ -2,7 +2,7 @@
 import { Font } from "astro:assets";
 import NavBar from "../components/NavBar.astro";
 import Footer from "../components/Footer.astro";
-import { ADSENSE_CLIENT, adsEnabled } from "../lib/adsense";
+import { site } from "../config/site";
 import "../styles/global.css";
 
 interface Props {
@@ -19,20 +19,26 @@ interface Props {
 }
 
 const {
-  title = "amit",
-  description = "backend engineer · terminal tools · mobile apps · oss lover",
+  title = site.seo.title,
+  description = site.seo.description,
   ogDescription = description,
-  canonical = new URL(Astro.url.pathname, Astro.site).href,
-  ogImage = "/og-image.png",
-  ogImageAlt = "vyrx — Amit's developer portfolio",
+  canonical = Astro.url.pathname,
+  ogImage = site.seo.ogImage,
+  ogImageAlt = site.seo.ogImageAlt,
   ogType = "website",
   articlePublishedTime,
   readingTheme,
   ads = false,
 } = Astro.props;
 
-const canonicalUrl = new URL(canonical, Astro.site).href;
-const ogImageUrl = new URL(ogImage, Astro.site).href;
+const baseUrl = Astro.site ?? new URL(site.domain);
+const canonicalUrl = new URL(canonical, baseUrl).href;
+const ogImageUrl = new URL(ogImage, baseUrl).href;
+
+const adsenseReady =
+  site.monetization.enabled && site.monetization.adsenseClient.startsWith("ca-pub-");
+const showAds = ads && adsenseReady;
+const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
 ---
 
 <!doctype html>
@@ -41,33 +47,40 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://va.vercel-scripts.com" />
+    {showAnalytics && <link rel="preconnect" href="https://va.vercel-scripts.com" />}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" type="application/rss+xml" title="amit's blog" href="/rss.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${site.name}'s blog`}
+      href="/rss.xml"
+    />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={ogDescription} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content="heyamit.dev" />
+    <meta property="og:site_name" content={site.seo.siteName} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogImageAlt} />
-    <meta property="og:locale" content="en_US" />
-    {articlePublishedTime && <meta property="article:published_time" content={articlePublishedTime} />}
+    <meta property="og:locale" content={site.seo.locale} />
+    {articlePublishedTime && (
+      <meta property="article:published_time" content={articlePublishedTime} />
+    )}
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@amitwt" />
-    <meta name="twitter:creator" content="@amitwt" />
+    <meta name="twitter:site" content={site.seo.twitter} />
+    <meta name="twitter:creator" content={site.seo.twitter} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <link rel="icon" href="/icons/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+    <link rel="icon" href="/icons/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
 
@@ -75,16 +88,14 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
 
     <meta name="theme-color" content="#0d0e0f" />
 
-    {
-      ads && adsEnabled() && (
-        <script
-          async
-          is:inline
-          crossorigin="anonymous"
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-        />
-      )
-    }
+    {showAds && (
+      <script
+        async
+        is:inline
+        crossorigin="anonymous"
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.monetization.adsenseClient}`}
+      />
+    )}
 
     <slot name="head" />
   </head>
@@ -94,12 +105,15 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
       <slot />
       <Footer />
     </div>
-    <script>
+    {site.analytics.vercel && <script>
       import { inject } from "@vercel/analytics";
-      import { injectSpeedInsights } from "@vercel/speed-insights";
 
       inject();
+    </script>}
+    {site.analytics.speedInsights && <script>
+      import { injectSpeedInsights } from "@vercel/speed-insights";
+
       injectSpeedInsights();
-    </script>
+    </script>}
   </body>
 </html>

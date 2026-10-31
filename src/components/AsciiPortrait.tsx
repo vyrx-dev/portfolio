@@ -4,6 +4,8 @@ interface Particle {
   char: string;
   x: number;
   y: number;
+  spawnX: number;
+  spawnY: number;
   baseX: number;
   baseY: number;
   vx: number;
@@ -15,8 +17,11 @@ interface Particle {
 const MOBILE_RADIUS = 70;
 const DESKTOP_RADIUS = 65;
 
-const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.png", fallbackColor = "#d4be98" }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
+const AsciiPortrait = ({
+  src = "/ascii-dp.svg",
+  colorSrc = "/avatar.png",
+  fallbackColor = "#d4be98",
+}) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particlesRef = useRef<Particle[]>([]);
   const mouseRef = useRef({ x: -9999, y: -9999 });
@@ -55,7 +60,7 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
             colorCtx.drawImage(img, 0, 0, w, h);
           }
         } catch {
-          // fallback if colorSrc is absent
+          // colour sampling needs a same-origin image; without it every glyph keeps the SVG fill
         }
 
         const particles: Particle[] = [];
@@ -84,17 +89,22 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
           const angle = Math.atan2(y - centerY, x - centerX);
           const distFromCenter = Math.sqrt((x - centerX) ** 2 + (y - centerY) ** 2);
           const spawnDist = distFromCenter + (Math.random() * 350 + 150);
-          const spawnAngle = angle + (Math.random() * 2);
+          const spawnAngle = angle + Math.random() * 2;
+
+          const spawnX = centerX + Math.cos(spawnAngle) * spawnDist;
+          const spawnY = centerY + Math.sin(spawnAngle) * spawnDist;
 
           particles.push({
             char: el.textContent || "",
-            x: centerX + Math.cos(spawnAngle) * spawnDist,
-            y: centerY + Math.sin(spawnAngle) * spawnDist,
+            x: spawnX,
+            y: spawnY,
+            spawnX,
+            spawnY,
             baseX: x,
             baseY: y,
             vx: 0,
             vy: 0,
-            density: (Math.random() * 15) + 5,
+            density: Math.random() * 15 + 5,
             color: particleColor,
           });
         });
@@ -164,7 +174,6 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
             p.vx = (p.vx + (targetX - p.x) * 0.16) * 0.78;
             p.vy = (p.vy + (targetY - p.y) * 0.16) * 0.78;
 
-            // Occasional micro-glitch twitch on random particles
             if (Math.random() < 0.02) {
               p.vx += (Math.random() - 0.5) * 1.8;
               p.vy += (Math.random() - 0.5) * 1.8;
@@ -202,37 +211,44 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
     };
   }, []);
 
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    toCanvasCoords(e.clientX, e.clientY);
-  }, [toCanvasCoords]);
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent) => {
+      toCanvasCoords(e.clientX, e.clientY);
+    },
+    [toCanvasCoords],
+  );
 
   const handleMouseLeave = useCallback(() => {
     mouseRef.current = { x: -9999, y: -9999 };
   }, []);
 
-  const handleTouchMove = useCallback((e: React.TouchEvent) => {
-    const touch = e.touches[0];
-    if (touch) {
-      toCanvasCoords(touch.clientX, touch.clientY);
-    }
-  }, [toCanvasCoords]);
+  const handleTouchMove = useCallback(
+    (e: React.TouchEvent) => {
+      const touch = e.touches[0];
+      if (touch) {
+        toCanvasCoords(touch.clientX, touch.clientY);
+      }
+    },
+    [toCanvasCoords],
+  );
 
   const handleTouchEnd = useCallback(() => {
     mouseRef.current = { x: -9999, y: -9999 };
   }, []);
 
   const handleClick = useCallback(() => {
-    for (const p of particlesRef.current) {
-      const angle = Math.random() * Math.PI * 2;
-      const dist = Math.random() * 260 + 80;
-      // eslint-disable-next-line react-hooks/immutability
-      p.x = p.baseX + Math.cos(angle) * dist;
-      p.y = p.baseY + Math.sin(angle) * dist;
-    }
+    mouseRef.current = { x: -9999, y: -9999 };
+    particlesRef.current = particlesRef.current.map((particle) => ({
+      ...particle,
+      x: particle.spawnX,
+      y: particle.spawnY,
+      vx: 0,
+      vy: 0,
+    }));
   }, []);
 
   return (
-    <div ref={containerRef} className="flex justify-center w-full">
+    <div className="flex w-full justify-center">
       <canvas
         ref={canvasRef}
         width={480}
@@ -243,7 +259,7 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
         onTouchCancel={handleTouchEnd}
-        className="w-full h-auto max-w-xs md:max-w-sm cursor-pointer touch-none"
+        className="h-auto w-full max-w-xs cursor-pointer touch-none md:max-w-sm"
       />
     </div>
   );

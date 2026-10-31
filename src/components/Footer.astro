@@ -5,6 +5,12 @@
     </div>
 
     <div class="flex items-center gap-4">
+      <a
+        href="/privacy"
+        class="text-muted-foreground hover:text-terminal transition-colors duration-150"
+      >
+        privacy
+      </a>
       <button
         type="button"
         id="back-to-top"
@@ -33,6 +39,7 @@
   <script is:inline>
     const clock = document.getElementById("ist-clock");
     const tick = () => {
+      if (!clock) return;
       clock.textContent =
         new Date()
           .toLocaleString("en-IN", {
@@ -45,14 +52,18 @@
     };
     tick();
     const scheduleNext = () => {
-      setTimeout(() => {
-        tick();
-        scheduleNext();
-      }, 60000 - (Date.now() % 60000));
+      setTimeout(
+        () => {
+          tick();
+          scheduleNext();
+        },
+        60000 - (Date.now() % 60000),
+      );
     };
     scheduleNext();
-    document.getElementById("back-to-top").addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    document.getElementById("back-to-top")?.addEventListener("click", () => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     });
   </script>
 </footer>

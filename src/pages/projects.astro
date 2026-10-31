@@ -5,335 +5,34 @@ import ProjectsInteractive from "../components/ProjectsInteractive";
 import ProjectsWheel from "../components/ProjectsWheel";
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import symphonyWebsite from "../assets/projects/symphony/symphony-website.png";
-import toofanImage from "../assets/projects/toofan/toofan-image.png";
-import kalamImage from "../assets/projects/kalam.png";
-import oolyImage from "../assets/projects/ooly.png";
-import sloatImage from "../assets/projects/sloat/sloat-image.png";
-import selfDrivingCarImage from "../assets/projects/self-driving-car/car.png";
-import lumixImage from "../assets/projects/lumix/lumix-website.png";
-import truthAndDareImage from "../assets/projects/truth-and-dare.png";
-import voidNvimImage from "../assets/projects/void-nvim.png";
-import tanujPortfolioImage from "../assets/projects/tanuj-bhaiya-portfolio/home.png";
-import rasoiImage from "../assets/projects/rasoi.png";
-import symphonyTuiImage from "../assets/projects/symphony-tui/symphony-tui-image.png";
-import voidThemeImage from "../assets/projects/void/void-theme.png";
-import aamisThemeImage from "../assets/projects/aamis-theme.png";
-import tezImage from "../assets/projects/tez/tez.png";
+import { getProjects } from "../lib/projects";
+import { getRepoStars, githubRepoSlug } from "../lib/githubStars";
+import { site } from "../config/site";
+import type { FilterId, ProjectView } from "../components/ProjectsInteractive";
 
-interface Project {
-  name: string;
-  desc: string;
-  longDesc: string;
-  lang: string;
-  color: string;
-  url?: string;
-  live?: string;
-  image?: ImageMetadata;
-  video?: string;
-  tags: string[];
-  featured: boolean;
-  status?: "completed" | "building" | "pending";
-  features?: string[];
-}
+type CardImage = {
+  src: string;
+  srcSet: string;
+  width: number;
+  height: number;
+  alt: string;
+};
 
-const PROJECTS: Project[] = [
-  {
-    name: "Symphony",
-    desc: "a setup i wish already existed",
-    longDesc: "my arch linux environment, refined over 8 years of daily driving linux. it's a collection of applications, scripts, and custom themes tuned for performance and looks. includes a plug-and-play installation script that automatically handles daemons, services, and global settings.",
-    lang: "Shell · Lua · CSS",
-    color: "text-terminal-purple",
-    url: "https://github.com/vyrx-dev/symphony",
-    live: "https://symphony.heyamit.dev",
-    image: symphonyWebsite,
-    video: "/projects/symphony/symphony-showcase-opt.mp4",
-    tags: [],
-    featured: true,
-    status: "building",
-    features: [
-      "switches between a themed 'vibe mode' and a distraction-free 'focus mode'",
-      "organized scripts that are easy to maintain",
-      "custom CLI commands to control the entire environment from the terminal",
-      "bundled with symphony-tui to install and manage external themes"
-    ]
-  },
-  {
-    name: "Toofan",
-    desc: "monkeytype for the terminal",
-    longDesc: "a beautiful terminal typing practice tool built with Go. designed to look good enough to share screenshots on reddit or anywhere. you can switch between normal english words and code mode, which lets you practice typing actual code snippets across go, javascript, dart, lua, shell, and more.",
-    lang: "Go",
-    color: "text-terminal-aqua",
-    url: "https://github.com/vyrx-dev/toofan",
-    image: toofanImage,
-    video: "/projects/toofan/toofan-video.mp4",
-    tags: ["tui"],
-    featured: true,
-    status: "completed",
-    features: [
-      "per-language lessons to practice typing specific syntax patterns",
-      "various time modes from quick 15s sprints to infinite sessions",
-      "detailed stats with last 10 results, personal bests, and a github-style activity heatmap to track consistency",
-      "11 color themes and easy backup/restore with simple keybindings",
-      "race against your own last 10 tests"
-    ]
-  },
-  {
-    name: "Ooly journal",
-    desc: "track what you learned, not just what you read",
-    longDesc: "a clean, minimal reading journal built with flutter. it focuses on tracking what you learned instead of just what you read. users can log session notes, use google's gemini ai for smart summaries, and track reading habits through a github-style activity graph.",
-    lang: "Dart · Flutter · Riverpod · Gemini AI · Cloud TTS",
-    color: "text-terminal-purple",
-    live: "https://x.com/amitwt/status/2055845331276009544?s=20",
-    image: oolyImage,
-    tags: ["apps"],
-    featured: true,
-    status: "building",
-    features: [
-      "google gemini ai integration to generate smart session summaries",
-      "native cloud tts for natural, human-like audio playback of summaries",
-      "github-style activity streak calendar to motivate weekly reading consistency",
-      "local persistence with hive and a minimal layout"
-    ]
-  },
-  {
-    name: "Sloat",
-    desc: "minimal float/bottom terminal plugin for neovim",
-    longDesc: "minimal neovim plugin for toggleable float and bottom terminals. persists across buffers so you never lose your session.",
-    lang: "Lua",
-    color: "text-terminal-aqua",
-    url: "https://github.com/vyrx-dev/sloat",
-    image: sloatImage,
-    video: "/projects/sloat/sloat-video.mp4",
-    tags: [],
-    featured: false,
-    status: "completed",
-    features: [
-      "works with lazy.nvim, packer, or any plugin manager",
-      "configurable width and height for the floating terminal",
-      "adjustable height for the bottom split terminal",
-      "auto-detects project root from .git, Makefile, or package.json"
-    ]
-  },
-  {
-    name: "Kalam",
-    desc: "fast note-to-self journal & task manager",
-    longDesc: "a fast, private journal and task manager built with flutter and riverpod. it features priority-based task sorting, a dedicated note-to-self workflow, and a pro tier unlocking custom categories and voice memos.",
-    lang: "Dart · Flutter · Riverpod · SQLite",
-    color: "text-terminal-purple",
-    live: "https://x.com/kalamapp",
-    image: kalamImage,
-    tags: ["apps"],
-    featured: false,
-    status: "building",
-    features: [
-      "note-to-self journal interface with voice memo support",
-      "priority-based task management and scheduling",
-      "kalam pro integration handling in-app purchases for multiple custom categories",
-      "flutter architecture with local sqlite storage"
-    ]
-  },
-  {
-    name: "Self-Driving-Car",
-    desc: "neural network car sim from scratch",
-    longDesc: "a 2d car simulation where a neural network learns to drive. built entirely in vanilla js without dropping in external ml or physics libraries, a challenge i took to genuinely understand how these systems work under the hood.",
-    lang: "JavaScript",
-    color: "text-terminal-yellow",
-    url: "https://github.com/vyrx-dev/Self-Driving-Car",
-    live: "https://self-driving-car-sooty.vercel.app",
-    image: selfDrivingCarImage,
-    video: "/projects/self-driving-car/car-video-opt.mp4",
-    tags: [],
-    featured: false,
-    status: "completed",
-    features: [
-      "artificial ray-cast sensors to detect track boundaries and obstacles",
-      "genetic algorithm iteratively evolves driving behavior over generations",
-      "feed-forward network and 2D spatial collision detection written from scratch",
-      "custom canvas rendering and game loop without relying on a game engine"
-    ]
-  },
-  {
-    name: "Lumix",
-    desc: "mobile flashlight intensity controller",
-    longDesc: "a minimalist flashlight app built with Flutter. the gesture-based interface was heavily inspired by the simplicity of Olauncher. i used Flutter's platform channels (MethodChannel) to communicate directly with native Android Kotlin code, something i hadn't explored before, to control the actual hardware flashlight intensity.",
-    lang: "Dart · Flutter · Platform Channels",
-    color: "text-terminal-purple",
-    url: "https://github.com/vyrx-dev/lumix.git",
-    live: "https://lumix-website-delta.vercel.app/",
-    image: lumixImage,
-    tags: ["apps"],
-    featured: false,
-    status: "completed",
-    features: [
-      "horizontal swipe for straightforward flashlight on/off toggling",
-      "vertical drag gesture for precise brightness intensity control",
-      "screen light mode (double tap) to illuminate your face in the dark",
-      "warm/white toggle specifically designed to look better during late night video calls"
-    ]
-  },
-  {
-    name: "Truth & dare",
-    desc: "the party game that doesn't gatekeep the good questions",
-    longDesc: "casually built a truth and dare app to play with friends. every version on the play store either has boring questions or puts the actually fun ones behind a paywall. this one doesn't hold back — the questions are spicy enough that the source code stays private.",
-    lang: "Dart · Flutter",
-    color: "text-terminal-purple",
-    image: truthAndDareImage,
-    tags: ["apps"],
-    featured: false,
-    status: "completed",
-    features: [
-      "no paywalls — the full question set is unlocked from the start",
-      "curated to actually be fun to play with friends"
-    ]
-  },
-  {
-    name: "Void.nvim",
-    desc: "neovim colorscheme — void palette for late-night coding",
-    longDesc: "a neovim colorscheme plugin built around the void color palette. dark, minimal, and explicitly designed to be easy on the eyes during late night coding sessions. listed officially on vimcolorschemes.com.",
-    lang: "Lua",
-    color: "text-terminal-aqua",
-    url: "https://github.com/vyrx-dev/void.nvim",
-    live: "https://vimcolorschemes.com/vyrx-dev/void.nvim",
-    image: voidNvimImage,
-    tags: [],
-    featured: false,
-    status: "pending",
-    features: [
-      "works out of the box with lazy.nvim",
-      "extended highlight support for many popular community plugins",
-      "supports the latest neovim 0.9.0+ API and features"
-    ]
-  },
-  {
-    name: "Indie dev portfolio",
-    desc: "minimal portfolio for the creator of olauncher",
-    longDesc: "a minimal portfolio prototype for tanuj bhaiya, the indie dev behind olauncher and other digital minimalism apps. i've used his products for a long time, so building this for him was a lot of fun. note: he later customized the assets and text for the final live version.",
-    lang: "React · TypeScript · Tailwind · Vite",
-    color: "text-terminal-yellow",
-    live: "https://tanuj-portfolio-silk.vercel.app/",
-    image: tanujPortfolioImage,
-    tags: ["freelance"],
-    featured: false,
-    status: "completed",
-    features: [
-      "minimalist terminal-themed design inspired by my own portfolio",
-      "dedicated landing page section for his apps"
-    ]
-  },
-  {
-    name: "Rasoi",
-    desc: "food delivery website",
-    longDesc: "a fully responsive food-themed delivery website built purely with HTML, CSS, and vanilla JS. 'rasoi' means kitchen in hindi.",
-    lang: "HTML · CSS",
-    color: "text-terminal-red",
-    url: "https://github.com/vyrx-dev/rasoi",
-    live: "https://rasoi-nine.vercel.app/",
-    image: rasoiImage,
-    tags: [],
-    featured: false,
-    status: "completed",
-    features: [
-      "fully responsive layout for phone and desktop",
-      "built with vanilla html, css and js — no frameworks"
-    ]
-  },
-  {
-    name: "Symphony-tui",
-    desc: "TUI manager for symphony & omarchy themes",
-    longDesc: "a bash-based terminal UI designed for Symphony. it fetches the latest themes from omarchythemes.com and dynamically converts color schemes to support all symphony applications interactively.",
-    lang: "Bash",
-    color: "text-terminal-orange",
-    url: "https://github.com/vyrx-dev/symphony/blob/symphony-3.0/install/themes/symphony-tui",
-    image: symphonyTuiImage,
-    video: "/projects/symphony-tui/symphony-tui-video-opt.mp4",
-    tags: ["tui"],
-    featured: false,
-    status: "completed",
-    features: [
-      "browse community themes directly in the terminal with image previews",
-      "interactively choose and set your preferred shell",
-      "install, switch, or delete themes and web apps directly from the TUI",
-      "built with gum and fzf for a fluid, mouse-free terminal experience and chafa for image rendering"
-    ]
-  },
-  {
-    name: "Omarchy-void-theme",
-    desc: "void theme for omarchy",
-    longDesc: "a deep, vibrant dark theme with a touch of red, inspired by a dark void palette but distinct from typical dracula colors. currently the 5th most popular theme on omarchythemes.com and featured in the official manual.",
-    lang: "CSS",
-    color: "text-terminal-purple",
-    url: "https://github.com/vyrx-dev/omarchy-void-theme",
-    live: "https://omarchythemes.com/themes/void",
-    image: voidThemeImage,
-    video: "/projects/void/void-video.mp4",
-    tags: [],
-    featured: false,
-    status: "completed",
-    features: [
-      "5th most popular theme on omarchythemes.com",
-      "featured in the official omarchy manual",
-      "deep, vibrant dark palette with red accents"
-    ]
-  },
-  {
-    name: "Omarchy-aamis-theme",
-    desc: "aamis theme for omarchy",
-    longDesc: "a dark theme with a black gradient and yellow accents. currently the 3rd most popular omarchy theme. includes syntax highlighting for neovim.",
-    lang: "CSS",
-    color: "text-terminal-purple",
-    url: "https://github.com/vyrx-dev/omarchy-aamis-theme",
-    live: "https://omarchythemes.com/themes/aamis",
-    image: aamisThemeImage,
-    tags: [],
-    featured: false,
-    status: "completed",
-    features: [
-      "3rd most popular theme on omarchythemes.com",
-      "neovim syntax highlighting support",
-      "black gradient base with warm yellow accents"
-    ]
-  },
-  {
-    name: "Tez",
-    desc: "a typing game with a stretchy blob",
-    longDesc: "a level-based typing game built in go with raylib. two dots do the work: a head that races toward the word you're typing and a tail that chases the head, so the gap between them stretches into a fat liquid dome. the easing is framerate-independent so it feels identical on every monitor, the blob maths is tested without opening a window, and the sound effects are embedded in the binary. shipped with prebuilt binaries, an aur package, and a nix flake.",
-    lang: "Go · Raylib",
-    color: "text-terminal-yellow",
-    url: "https://github.com/vyrx-dev/tez",
-    image: tezImage,
-    video: "/projects/tez/tez-video.mp4",
-    tags: ["games"],
-    featured: true,
-    status: "completed",
-    features: [
-      "stretchy two-point blob that pulls apart as you race through words",
-      "framerate-independent exponential easing so it feels the same on every monitor",
-      "blob maths unit-tested without raylib or a window",
-      "audio embedded in the binary, plus prebuilt binaries, an aur package and a nix flake"
-    ]
-  }
-];
+// preview.mp4 has no native asset pipeline, so let Vite resolve each one to a hashed URL
+const projectVideos = import.meta.glob("../content/projects/*/preview.mp4", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
 
-type FilterId = "all" | "apps" | "tui";
+const projects = await getProjects();
 
-const FILTERS: { id: FilterId; label: string }[] = [
-  { id: "all", label: "all" },
-  { id: "apps", label: "apps" },
-  { id: "tui", label: "tui" },
-];
+// stars come from one build-time batch; repos GitHub refuses stay undefined
+const starsByRepo = await getRepoStars(projects.map((project) => project.data.repo));
 
-const featured = PROJECTS.map((project, index) => ({ project, index })).filter(({ project }) => project.featured);
-const other = PROJECTS.map((project, index) => ({ project, index })).filter(({ project }) => !project.featured);
-
-type WheelProject = Omit<Project, "image"> & {
-  image?: string;
-  thumb?: string;
-  thumbWidth?: number;
-  thumbHeight?: number;
-  preview?: string;
-  previewWidth?: number;
-  previewHeight?: number;
+const starsFor = (repo?: string) => {
+  const slug = githubRepoSlug(repo);
+  return slug ? starsByRepo.get(slug) : undefined;
 };
 
 // clamp to the source width so images are never upscaled
@@ -342,92 +41,249 @@ const variantSize = (source: ImageMetadata, width: number) => {
   return { width: target, height: Math.round((target * source.height) / source.width) };
 };
 
-const wheelProjects: WheelProject[] = await Promise.all(
-  PROJECTS.map(async (project): Promise<WheelProject> => {
-    const image = project.image;
-    if (!image) return { ...project, image: undefined };
-    const thumbSize = variantSize(image, 800);
-    const previewSize = variantSize(image, 1920);
-    const thumb = await getImage({ src: image, width: thumbSize.width, format: "webp", quality: 85 });
-    const preview = await getImage({ src: image, width: previewSize.width, format: "webp", quality: 90 });
-    return {
-      ...project,
-      image: image.src,
-      thumb: thumb.src,
-      thumbWidth: thumbSize.width,
-      thumbHeight: thumbSize.height,
-      preview: preview.src,
-      previewWidth: previewSize.width,
-      previewHeight: previewSize.height,
-    };
-  }),
-);
+const cardImage = async (source: ImageMetadata, alt: string): Promise<CardImage> => {
+  const widths = [...new Set([400, 800].map((width) => variantSize(source, width).width))];
+  const variants = await Promise.all(
+    widths.map(async (width) => {
+      const generated = await getImage({
+        src: source,
+        width,
+        format: "webp",
+        quality: 82,
+      });
+      return { src: generated.src, width };
+    }),
+  );
+  return {
+    src: variants[variants.length - 1].src,
+    srcSet: variants.map((variant) => `${variant.src} ${variant.width}w`).join(", "),
+    ...variantSize(source, 800),
+    alt,
+  };
+};
+
+const wheelImage = async (source: ImageMetadata) => {
+  const thumbSize = variantSize(source, 800);
+  const previewSize = variantSize(source, 1920);
+  const thumb = await getImage({
+    src: source,
+    width: thumbSize.width,
+    format: "webp",
+    quality: 85,
+  });
+  const preview = await getImage({
+    src: source,
+    width: previewSize.width,
+    format: "webp",
+    quality: 90,
+  });
+  return {
+    image: source.src,
+    thumb: thumb.src,
+    thumbWidth: thumbSize.width,
+    thumbHeight: thumbSize.height,
+    preview: preview.src,
+    previewWidth: previewSize.width,
+    previewHeight: previewSize.height,
+  };
+};
+
+const [cardImages, wheelProjects] = await Promise.all([
+  Promise.all(
+    projects.map((project) =>
+      cardImage(project.data.image, project.data.imageAlt ?? project.data.title),
+    ),
+  ),
+  Promise.all(
+    projects.map(async (project): Promise<ProjectView> => {
+      const { data } = project;
+      const video = projectVideos[`../content/projects/${project.id}/preview.mp4`];
+      return {
+        name: data.title,
+        tagline: data.tagline,
+        tech: data.tech,
+        accent: data.accent ?? "text-terminal-purple",
+        repo: data.repo,
+        live: data.live,
+        stars: starsFor(data.repo),
+        video: data.video ? video : undefined,
+        tags: data.tags,
+        status: data.status,
+        highlights: data.highlights,
+        ...(await wheelImage(data.image)),
+      };
+    }),
+  ),
+]);
+
+type Filter = { id: FilterId; label: string };
+
+const FILTERS: Filter[] = [
+  { id: "all", label: "all" },
+  { id: "apps", label: "apps" },
+  { id: "tui", label: "tui" },
+];
+
+const featured = projects
+  .map((project, index) => ({ project, index }))
+  .filter(({ project }) => project.data.featured);
+const other = projects
+  .map((project, index) => ({ project, index }))
+  .filter(({ project }) => !project.data.featured);
 ---
 
 <Layout
-  title="Projects | amit"
-  description="projects by Amit — flutter apps, TUI tools, neovim plugins, omarchy themes."
+  title={`Projects | ${site.name}`}
+  description={`projects by ${site.fullName} — flutter apps, TUI tools, neovim plugins, omarchy themes.`}
   ogDescription="flutter apps, TUI tools, neovim plugins, omarchy themes."
   canonical="/projects"
   ogImage="/og-image.png"
 >
+  <script slot="head" is:inline>
+    try {
+      const saved = localStorage.getItem("projects_layout");
+      if (saved === "grid" || saved === "wheel") {
+        document.documentElement.dataset.projectsLayout = saved;
+      }
+    } catch {
+      // private mode can block storage; the wheel stays the default
+    }
+  </script>
+
   <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-16 pb-6 flex-1">
     <h1 class="sr-only">projects</h1>
     <div class="flex items-center justify-between gap-4 mb-8">
       <ProjectsInteractive client:visible projects={wheelProjects} filters={FILTERS} />
       <div>
-        <a
-          href="https://github.com/vyrx-dev"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-75"
+        <button
+          type="button"
+          id="layout-toggle"
+          aria-label="switch to grid view"
+          aria-pressed="false"
+          class="hidden lg:inline-flex items-center p-1 -m-1 text-muted-foreground hover:text-terminal transition-colors duration-75 cursor-pointer"
         >
           <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
+            class="layout-icon layout-icon-grid h-4 w-4"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="1.5"
             stroke-linecap="round"
-            stroke-linejoin="round"
-            class="lucide lucide-github w-3.5 h-3.5"
+            aria-hidden="true"
           >
-            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
-            <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
           </svg>
-          all repos
-        </a>
+          <svg
+            class="layout-icon layout-icon-wheel h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <rect x="2" y="7" width="5" height="10" rx="1"></rect>
+            <rect x="9.5" y="4" width="5" height="16" rx="1"></rect>
+            <rect x="17" y="7" width="5" height="10" rx="1"></rect>
+          </svg>
+        </button>
       </div>
     </div>
 
-    <div class="animate-in fade-in duration-300 lg:hidden" data-projects-root>
-      <div class="flex items-center gap-3 mb-4" data-section-header>
-        <span class="text-xs font-medium text-terminal tracking-widest uppercase">
-          featured
-        </span>
-        <div class="flex-1 h-px bg-border"></div>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10" data-grid="featured">
-        {featured.map(({ project, index }, slot) => <ProjectCard project={project} index={index} eager={slot < 3} />)}
+    <div class="projects-shell" data-projects-shell>
+      <div class="projects-grid lg:hidden" data-projects-root>
+        <div class="flex items-center gap-3 mb-4" data-section-header>
+          <span class="text-xs font-medium text-terminal tracking-widest uppercase">featured</span>
+          <div class="flex-1 h-px bg-border"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10" data-grid="featured">
+          {featured.map(({ project, index }) => (
+            <ProjectCard
+              project={project}
+              image={cardImages[index]}
+              index={index}
+              stars={starsFor(project.data.repo)}
+            />
+          ))}
+        </div>
+
+        <div class="flex items-center gap-3 mb-4" data-section-header>
+          <span class="text-xs font-medium text-terminal tracking-widest uppercase">other</span>
+          <div class="flex-1 h-px bg-border"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10" data-grid="other">
+          {other.map(({ project, index }) => (
+            <ProjectCard
+              project={project}
+              image={cardImages[index]}
+              index={index}
+              stars={starsFor(project.data.repo)}
+            />
+          ))}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10" data-grid="flat" hidden></div>
       </div>
 
-      <div class="flex items-center gap-3 mb-4" data-section-header>
-        <span class="text-xs font-medium text-terminal tracking-widest uppercase">
-          other
-        </span>
-        <div class="flex-1 h-px bg-border"></div>
+      <div class="projects-wheel lg:relative lg:left-1/2 lg:w-[calc(100vw-1rem)] lg:max-w-[1280px] lg:-translate-x-1/2">
+        <ProjectsWheel client:media="(min-width: 1024px)" projects={wheelProjects} />
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10" data-grid="other">
-        {other.map(({ project, index }) => <ProjectCard project={project} index={index} />)}
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10" data-grid="flat" hidden></div>
-    </div>
-
-    <div class="lg:relative lg:left-1/2 lg:w-[calc(100vw-1rem)] lg:max-w-[1280px] lg:-translate-x-1/2">
-      <ProjectsWheel client:media="(min-width: 1024px)" projects={wheelProjects} />
     </div>
   </main>
+
+  <script is:inline>
+    (() => {
+      const toggle = document.getElementById("layout-toggle");
+      if (!toggle) return;
+
+      const apply = (layout) => {
+        document.documentElement.dataset.projectsLayout = layout;
+        const onWheel = layout === "wheel";
+        toggle.setAttribute("aria-label", onWheel ? "switch to grid view" : "switch to wheel view");
+        toggle.setAttribute("aria-pressed", String(!onWheel));
+      };
+
+      const saved = document.documentElement.dataset.projectsLayout;
+      if (saved === "grid" || saved === "wheel") apply(saved);
+
+      toggle.addEventListener("click", () => {
+        const next = document.documentElement.dataset.projectsLayout === "grid" ? "wheel" : "grid";
+        apply(next);
+        try {
+          localStorage.setItem("projects_layout", next);
+        } catch {
+          // private mode can block storage; the choice still applies for this page
+        }
+      });
+    })();
+  </script>
+
+  <script is:inline>
+    // loading depends on the viewport, so it cannot be decided at build time:
+    // promote only images measured above the fold and keep the rest lazy.
+    const promoteAboveFoldImages = () => {
+      const viewportHeight = window.innerHeight;
+      document.querySelectorAll("[data-projects-root] img").forEach((img) => {
+        let position = 0;
+        let node = img;
+        while (node) {
+          position += node.offsetTop;
+          node = node.offsetParent;
+        }
+        const aboveFold = position <= viewportHeight;
+        img.setAttribute("loading", aboveFold ? "eager" : "lazy");
+        if (aboveFold) img.setAttribute("fetchpriority", "high");
+      });
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", promoteAboveFoldImages);
+    } else {
+      promoteAboveFoldImages();
+    }
+    window.addEventListener("resize", promoteAboveFoldImages);
+    document.getElementById("layout-toggle")?.addEventListener("click", promoteAboveFoldImages);
+  </script>
 </Layout>

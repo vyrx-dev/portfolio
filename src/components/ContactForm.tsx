@@ -1,10 +1,13 @@
 import { useState } from "react";
 import type { SubmitEvent } from "react";
 
-const HIRE_EMAIL = "theamit.969@gmail.com";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const ContactForm = () => {
+interface ContactFormProps {
+  email: string;
+}
+
+const ContactForm = ({ email }: ContactFormProps) => {
   const [hireEmail, setHireEmail] = useState({
     subject: "",
     body: "",
@@ -76,23 +79,23 @@ const ContactForm = () => {
   return (
     <section
       id="hire"
-      className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-6 scroll-mt-24 [&:target>form]:border-terminal [&:target>form]:shadow-[0_0_15px_rgba(184,197,114,0.12)]"
+      className="mx-auto w-full max-w-4xl scroll-mt-24 px-4 py-6 sm:px-6 [&:target>form]:border-terminal [&:target>form]:shadow-[0_0_15px_rgba(184,197,114,0.12)]"
     >
-      <p className="text-xs text-muted-foreground mb-6">
+      <p className="mb-6 text-xs text-muted-foreground">
         <span className="text-terminal">$</span> cat hire.me
       </p>
       <form
         onSubmit={handleSubmit}
-        className="border rounded-sm border-border transition-colors duration-500"
+        className="rounded-sm border border-border transition-colors duration-500"
       >
-        <div className="px-4 py-2 border-b border-border flex items-center gap-2 text-sm min-w-0">
-          <span className="text-terminal-aqua w-16 flex-shrink-0">to:</span>
-          <span className="text-foreground break-all text-xs sm:text-sm">{HIRE_EMAIL}</span>
+        <div className="flex min-w-0 items-center gap-2 border-b border-border px-4 py-2 text-sm">
+          <span className="w-16 shrink-0 text-terminal-aqua">to:</span>
+          <span className="text-xs break-all text-foreground sm:text-sm">{email}</span>
         </div>
-        <div className="px-4 py-2 border-b border-border flex items-center gap-2 text-sm">
+        <div className="flex items-center gap-2 border-b border-border px-4 py-2 text-sm">
           <label
             htmlFor="contact-email"
-            className="text-terminal-aqua w-16 flex-shrink-0 text-xs sm:text-sm"
+            className="w-16 shrink-0 text-xs text-terminal-aqua sm:text-sm"
           >
             from:
           </label>
@@ -111,13 +114,13 @@ const ContactForm = () => {
             aria-invalid={emailError ? true : undefined}
             aria-describedby="contact-status"
             placeholder="you@example.com"
-            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/50 placeholder:italic outline-none focus:outline-none focus-visible:outline-none"
+            className="flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground/50 placeholder:italic md:text-sm"
           />
         </div>
-        <div className="px-4 py-2 border-b border-border flex items-center gap-2 text-sm">
+        <div className="flex items-center gap-2 border-b border-border px-4 py-2 text-sm">
           <label
             htmlFor="contact-subject"
-            className="text-terminal-aqua w-16 flex-shrink-0 text-xs sm:text-sm"
+            className="w-16 shrink-0 text-xs text-terminal-aqua sm:text-sm"
           >
             subject:
           </label>
@@ -133,10 +136,10 @@ const ContactForm = () => {
               resetStatus();
             }}
             placeholder="What's this about?"
-            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/50 placeholder:italic outline-none focus:outline-none focus-visible:outline-none"
+            className="flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground/50 placeholder:italic md:text-sm"
           />
         </div>
-        <div className="px-4 py-3 flex flex-col gap-3">
+        <div className="flex flex-col gap-3 px-4 py-3">
           <label htmlFor="contact-message" className="sr-only">
             message
           </label>
@@ -154,15 +157,15 @@ const ContactForm = () => {
             aria-describedby="contact-status"
             placeholder="We found your profile and have an opportunity that matches your stack..."
             rows={4}
-            className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground/50 placeholder:italic resize-none leading-relaxed outline-none focus:outline-none focus-visible:outline-none"
+            className="w-full resize-none bg-transparent text-base leading-relaxed text-foreground placeholder:text-muted-foreground/50 placeholder:italic md:text-sm"
           />
-          <div className="flex items-center justify-between mt-1">
+          <div className="mt-1 flex items-center justify-between">
             <p
               id="contact-status"
               role="status"
               aria-live="polite"
               aria-atomic="true"
-              className={`text-xs min-h-4 ${
+              className={`min-h-4 text-xs ${
                 emailStatus === "success"
                   ? "text-terminal"
                   : emailStatus === "error" || emailError
@@ -175,7 +178,7 @@ const ContactForm = () => {
             <button
               type="submit"
               disabled={sendingEmail || !hireEmail.body.trim()}
-              className="text-xs text-muted-foreground hover:text-terminal transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="cursor-pointer text-xs text-muted-foreground transition-colors duration-150 hover:text-terminal disabled:cursor-not-allowed disabled:opacity-40"
             >
               {sendingEmail ? "sending..." : "send"}
             </button>

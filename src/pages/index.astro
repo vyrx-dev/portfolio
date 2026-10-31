@@ -5,6 +5,7 @@ import GitHubCalendar from "../components/GitHubCalendar";
 import OpenSourceContributions from "../components/OpenSourceContributions";
 import ContactForm from "../components/ContactForm";
 import AsciiPortrait from "../components/AsciiPortrait";
+import { absoluteUrl, site } from "../config/site";
 
 const GITHUB_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github w-[18px] h-[18px]"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>`;
 
@@ -60,14 +61,19 @@ const STACK_GROUPS = [
 
 const STACK_FLAT = STACK_GROUPS.flatMap((group) => group.items);
 
-const SOCIALS = [
-  { icon: GITHUB_ICON, href: "https://github.com/vyrx-dev", label: "github" },
-  { icon: X_ICON, href: "https://x.com/amitwt", label: "x" },
-  { icon: LINKEDIN_ICON, href: "https://linkedin.com/in/vyrx", label: "linkedin" },
-  { icon: MAIL_ICON, href: "#hire", label: "email" },
-  { icon: MEDIUM_ICON, href: "https://medium.com/@amitwt", label: "medium" },
-  { icon: REDDIT_ICON, href: "https://reddit.com/user/Amit7985", label: "reddit" },
-];
+const SOCIAL_ICONS: Record<(typeof site.socials)[number]["label"], string> = {
+  github: GITHUB_ICON,
+  x: X_ICON,
+  linkedin: LINKEDIN_ICON,
+  email: MAIL_ICON,
+  medium: MEDIUM_ICON,
+  reddit: REDDIT_ICON,
+};
+
+const SOCIALS = site.socials.map((social) => ({
+  ...social,
+  icon: SOCIAL_ICONS[social.label],
+}));
 
 const EXPERIENCE = [
   {
@@ -101,6 +107,10 @@ const EXP_TEXT_CLASSES: Record<string, string> = {
   "terminal-orange": "text-terminal-orange",
 };
 
+const sameAs = site.socials
+  .filter((social) => ["github", "x", "linkedin"].includes(social.label))
+  .map((social) => social.url);
+
 const profilePageJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -108,19 +118,33 @@ const profilePageJsonLd = {
   dateModified: new Date().toISOString().slice(0, 10),
   mainEntity: {
     "@type": "Person",
-    "@id": "https://heyamit.dev/#amit",
-    name: "Amit",
-    alternateName: ["vyrx", "amitwt", "vyrx-dev"],
-    url: "https://heyamit.dev",
-    image: "https://heyamit.dev/avatar.png",
+    "@id": absoluteUrl("/#amit"),
+    name: site.fullName,
+    alternateName: site.aliases,
+    url: site.domain,
+    image: absoluteUrl("/avatar.png"),
     jobTitle: "Backend Engineer",
     description: "backend engineer. terminal tools and mobile apps. oss lover.",
-    sameAs: ["https://github.com/vyrx-dev", "https://x.com/amitwt", "https://linkedin.com/in/vyrx"],
+    sameAs,
     knowsAbout: [
-      "Flutter", "Dart", "Go", "Node.js", "TypeScript", "JavaScript",
-      "React", "Bash", "Linux", "NixOS", "Docker", "Neovim",
-      "Mobile App Development", "TUI Development", "CLI Tools",
-      "Open Source", "Dotfiles", "Shell Scripting",
+      "Flutter",
+      "Dart",
+      "Go",
+      "Node.js",
+      "TypeScript",
+      "JavaScript",
+      "React",
+      "Bash",
+      "Linux",
+      "NixOS",
+      "Docker",
+      "Neovim",
+      "Mobile App Development",
+      "TUI Development",
+      "CLI Tools",
+      "Open Source",
+      "Dotfiles",
+      "Shell Scripting",
     ],
   },
 };
@@ -128,10 +152,10 @@ const profilePageJsonLd = {
 const webSiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  url: "https://heyamit.dev",
-  name: "heyamit.dev",
+  url: site.domain,
+  name: site.seo.siteName,
   description: "Amit — flutter apps, TUI tools, neovim plugins, and open source.",
-  author: { "@id": "https://heyamit.dev/#amit" },
+  author: { "@id": absoluteUrl("/#amit") },
 };
 
 const keyProjectsJsonLd = [
@@ -139,174 +163,196 @@ const keyProjectsJsonLd = [
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     name: "Symphony",
-    description: "a linux desktop environment built on omarchy with custom themes, a TUI manager, and integrated web apps.",
-    url: "https://symphony.heyamit.dev",
+    description:
+      "a linux desktop environment built on omarchy with custom themes, a TUI manager, and integrated web apps.",
+    url: `https://symphony.${site.seo.siteName}`,
     codeRepository: "https://github.com/vyrx-dev/symphony",
     programmingLanguage: ["Bash", "Go"],
-    creator: { "@id": "https://heyamit.dev/#amit" },
+    creator: { "@id": absoluteUrl("/#amit") },
     operatingSystem: "Linux",
   },
   {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     name: "Lumix",
-    description: "a minimalist flashlight app with gesture-based brightness control, built with Flutter and native Android platform channels.",
+    description:
+      "a minimalist flashlight app with gesture-based brightness control, built with Flutter and native Android platform channels.",
     codeRepository: "https://github.com/vyrx-dev/lumix.git",
     programmingLanguage: ["Dart", "Kotlin"],
-    creator: { "@id": "https://heyamit.dev/#amit" },
+    creator: { "@id": absoluteUrl("/#amit") },
   },
   {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     name: "Void.nvim",
-    description: "a neovim colorscheme plugin built around the void color palette. listed on vimcolorschemes.com.",
+    description:
+      "a neovim colorscheme plugin built around the void color palette. listed on vimcolorschemes.com.",
     url: "https://vimcolorschemes.com/vyrx-dev/void.nvim",
     codeRepository: "https://github.com/vyrx-dev/void.nvim",
     programmingLanguage: "Lua",
-    creator: { "@id": "https://heyamit.dev/#amit" },
+    creator: { "@id": absoluteUrl("/#amit") },
   },
 ];
 ---
 
-<Layout ogType="profile">
+<Layout
+  title="Amit — backend engineer"
+  description="Amit — backend engineer who also builds terminal tools and mobile apps. Open-source projects, experience and contact."
+  canonical="/"
+  ogType="profile"
+>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(profilePageJsonLd)} />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(webSiteJsonLd)} />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(keyProjectsJsonLd)} />
-  <section class="min-h-[100dvh] md:min-h-0 w-full flex flex-col justify-center md:block px-4 sm:px-6 pt-20 md:pt-24 pb-16 relative">
-    <div
-      data-mobile-badge
-      class="md:hidden absolute top-24 right-8 -rotate-[16deg] transition-transform duration-300 px-1 py-0.5 border border-terminal/50 rounded-sm bg-background z-20 select-none cursor-pointer"
-    >
-      <div class="border border-terminal/30 px-1.5 py-px whitespace-nowrap">
-        <span class="text-terminal font-bold text-[9px] tracking-widest">open to work</span>
-      </div>
-    </div>
-
-    <div class="max-w-4xl mx-auto w-full grid grid-cols-1 md:grid-cols-[auto_1fr] gap-10 md:gap-14 items-center mt-[-40px] md:mt-0">
-      <div class="flex flex-col items-center gap-4 fade-in">
-        <div class="relative w-[220px] sm:w-[260px] md:w-[300px]">
-          <AsciiPortrait client:visible />
+  <main class="flex flex-1 flex-col">
+    <section class="min-h-[100dvh] md:min-h-0 w-full flex flex-col justify-center md:block px-4 sm:px-6 pt-20 md:pt-24 pb-16 relative">
+      <div
+        data-mobile-badge
+        class="md:hidden absolute top-24 right-8 -rotate-[16deg] transition-transform duration-300 px-1 py-0.5 border border-terminal/50 rounded-sm bg-background z-20 select-none cursor-pointer"
+      >
+        <div class="border border-terminal/30 px-1.5 py-px whitespace-nowrap">
+          <span class="text-terminal font-bold text-[9px] tracking-widest">open to work</span>
         </div>
       </div>
 
-      <div class="fade-in min-w-0 relative" style="animation-delay: 0.12s">
-        <div class="hidden md:block absolute top-0 right-12 -rotate-[16deg] hover:rotate-0 transition-transform duration-300 px-1 py-0.5 border border-terminal/50 rounded-sm bg-background z-20 select-none cursor-default">
-          <div class="border border-terminal/30 px-1.5 py-px whitespace-nowrap">
-            <span class="text-terminal font-bold text-[10px] tracking-widest">open to work</span>
+      <div class="max-w-4xl mx-auto w-full grid grid-cols-1 md:grid-cols-[auto_1fr] gap-10 md:gap-14 items-center -mt-10 md:mt-0">
+        <div class="flex flex-col items-center gap-4 fade-in">
+          <div class="relative w-55 sm:w-65 md:w-75">
+            <AsciiPortrait client:visible />
           </div>
         </div>
 
-        <div class="flex items-start justify-between sm:items-center">
-          <p class="text-muted-foreground text-xs mb-1.5 tracking-wide pt-1 sm:pt-0 flex items-center">
-            <span class="text-terminal mr-2">~</span> whoami
-          </p>
-        </div>
+        <div class="fade-in min-w-0 relative" style="animation-delay: 0.12s">
+          <div class="hidden md:block absolute top-0 right-12 -rotate-[16deg] hover:rotate-0 transition-transform duration-300 px-1 py-0.5 border border-terminal/50 rounded-sm bg-background z-20 select-none cursor-default">
+            <div class="border border-terminal/30 px-1.5 py-px whitespace-nowrap">
+              <span class="text-terminal font-bold text-[10px] tracking-widest">open to work</span>
+            </div>
+          </div>
 
-        <h1 class="text-3xl md:text-5xl font-bold text-foreground tracking-tight leading-none flex items-center">
-          amit
-        </h1>
-
-        <p class="text-muted-foreground text-[15px] md:text-base mt-4 leading-relaxed max-w-lg">
-          I'm a backend engineer who also loves building terminal tools and mobile apps.
-        </p>
-
-        <div class="mt-5 flex flex-wrap gap-1.5">
-          {STACK_FLAT.map((t) => (
-            <span class={`px-2 py-0.5 text-[11px] border border-border rounded-sm ${t.color} hover:border-current/20 transition-colors duration-150`}>
-              {t.name}
-            </span>
-          ))}
-        </div>
-
-        <div class="mt-5 flex items-center gap-1">
-          {SOCIALS.map((s) => (
-            <a
-              href={s.href}
-              target={s.href.startsWith("http") ? "_blank" : undefined}
-              rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              class="p-2.5 text-muted-foreground hover:text-terminal transition-colors duration-150"
-              title={s.label}
-              aria-label={s.label}
-              data-social-email={s.label === "email" ? true : undefined}
-              set:html={s.icon}
-            />
-          ))}
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="p-2.5 text-muted-foreground hover:text-terminal transition-colors duration-150"
-            title="resume"
-            aria-label="resume"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
-              <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
-              <path d="M10 9H8"></path>
-              <path d="M16 13H8"></path>
-              <path d="M16 17H8"></path>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 md:py-12">
-    <div class="border border-border rounded-sm p-4 w-full flex justify-center overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-      <GitHubCalendar client:visible />
-    </div>
-  </section>
-
-  <section class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 md:py-12">
-    <div class="flex items-center justify-between mb-6">
-      <div class="flex items-center gap-2 text-xs text-muted-foreground">
-        <span class="text-terminal">$</span> cat experience.log
-      </div>
-      <CodingStatus client:visible />
-    </div>
-    <div class="relative ml-3">
-      {EXPERIENCE.map((exp, i) => (
-        <div class="relative flex gap-4 pb-6">
-          {i !== EXPERIENCE.length - 1 && (
-            <div class="absolute left-[5px] top-3 -bottom-[9px] w-px bg-border" />
-          )}
-          <div
-            class={`relative z-10 mt-1 w-[11px] h-[11px] rounded-full flex-shrink-0 border-2 border-background ${EXP_DOT_CLASSES[exp.color]}`}
-          />
-          <div class="flex-1 min-w-0">
-            <span class={`text-xs font-medium ${EXP_TEXT_CLASSES[exp.color]}`}>
-              {exp.role}
-            </span>
-            <p class="text-sm text-foreground leading-relaxed mt-0.5">
-              {exp.desc}
+          <div class="flex items-start justify-between sm:items-center">
+            <p class="text-muted-foreground text-xs mb-1.5 tracking-wide pt-1 sm:pt-0 flex items-center">
+              <span class="text-terminal mr-2">~</span> whoami
             </p>
           </div>
+
+          <h1 class="text-3xl md:text-5xl font-bold text-foreground tracking-tight leading-none flex items-center">
+            {site.name}
+          </h1>
+
+          <p class="text-muted-foreground text-[15px] md:text-base mt-4 leading-relaxed max-w-lg">
+            I'm a {site.bio}.
+          </p>
+
+          <div class="mt-5 flex flex-wrap gap-1.5">
+            {STACK_FLAT.map((t) => (
+              <span
+                class={`px-2 py-0.5 text-[11px] border border-border rounded-sm ${t.color} hover:border-current/20 transition-colors duration-150`}
+              >
+                {t.name}
+              </span>
+            ))}
+          </div>
+
+          <div class="mt-5 flex items-center gap-1">
+            {SOCIALS.map((s) => (
+              <a
+                href={s.url}
+                target={s.url.startsWith("http") ? "_blank" : undefined}
+                rel={s.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                class="p-2.5 text-muted-foreground hover:text-terminal transition-colors duration-150"
+                title={s.label}
+                aria-label={s.label}
+                data-social-email={s.label === "email" ? true : undefined}
+                data-email={s.label === "email" ? site.email : undefined}
+                set:html={s.icon}
+              />
+            ))}
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="p-2.5 text-muted-foreground hover:text-terminal transition-colors duration-150"
+              title="resume"
+              aria-label="resume"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                <path d="M10 9H8"></path>
+                <path d="M16 13H8"></path>
+                <path d="M16 17H8"></path>
+              </svg>
+            </a>
+          </div>
         </div>
-      ))}
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <OpenSourceContributions client:visible />
+    <section class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 md:py-12">
+      <div class="border border-border rounded-sm p-4 w-full flex justify-center overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        <GitHubCalendar username={site.github} client:visible />
+      </div>
+    </section>
 
-  <section class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 md:py-12">
-    <p class="text-xs text-muted-foreground mb-4">
-      <span class="text-terminal">$</span> cat why-hire-me.md
-    </p>
-    <div class="p-6 border border-terminal-dim/20 rounded-sm space-y-4">
-      <p class="text-sm font-mono text-muted-foreground leading-relaxed">
-        I'm a self-taught developer. I just enjoy writing code and building things. I'm naturally curious about new tech, so I spend a lot of time learning and keeping myself updated.
-      </p>
-      <p class="text-sm font-mono text-muted-foreground leading-relaxed">
-        I definitely don't know everything, but I catch on fast. If I'm stuck, I ask for help. Honestly, I just want to show up, do good work, and keep getting better.
-      </p>
-      <p class="text-sm font-mono text-muted-foreground leading-relaxed">
-        And I'm fun to be around (at least that's what she said).
-      </p>
-    </div>
-  </section>
+    <section class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 md:py-12">
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-2 text-xs text-muted-foreground">
+          <span class="text-terminal">$</span> cat experience.log
+        </div>
+        <CodingStatus client:visible />
+      </div>
+      <div class="relative ml-3">
+        {EXPERIENCE.map((exp, i) => (
+          <div class="relative flex gap-4 pb-6">
+            {i !== EXPERIENCE.length - 1 && (
+              <div class="absolute left-[5px] top-3 -bottom-[9px] w-px bg-border" />
+            )}
+            <div
+              class={`relative z-10 mt-1 w-[11px] h-[11px] rounded-full shrink-0 border-2 border-background ${EXP_DOT_CLASSES[exp.color]}`}
+            />
+            <div class="flex-1 min-w-0">
+              <span class={`text-xs font-medium ${EXP_TEXT_CLASSES[exp.color]}`}>{exp.role}</span>
+              <p class="text-sm text-foreground leading-relaxed mt-0.5">{exp.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
 
-  <ContactForm client:visible />
+    <OpenSourceContributions client:visible />
+
+    <section class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 md:py-12">
+      <p class="text-xs text-muted-foreground mb-4">
+        <span class="text-terminal">$</span> cat why-hire-me.md
+      </p>
+      <div class="p-6 border border-terminal-dim/20 rounded-sm space-y-4">
+        <p class="text-sm font-mono text-muted-foreground leading-relaxed">
+          I'm a self-taught developer. I just enjoy writing code and building things. I'm naturally
+          curious about new tech, so I spend a lot of time learning and keeping myself updated.
+        </p>
+        <p class="text-sm font-mono text-muted-foreground leading-relaxed">
+          I definitely don't know everything, but I catch on fast. If I'm stuck, I ask for help.
+          Honestly, I just want to show up, do good work, and keep getting better.
+        </p>
+        <p class="text-sm font-mono text-muted-foreground leading-relaxed">
+          And I'm fun to be around (at least that's what she said).
+        </p>
+      </div>
+    </section>
+
+    <ContactForm email={site.email} client:visible />
+  </main>
 </Layout>
 
 <script>
@@ -319,7 +365,8 @@ const keyProjectsJsonLd = [
 
   if ("ontouchstart" in window || navigator.maxTouchPoints > 0) {
     document.querySelectorAll("a[data-social-email]").forEach((link) => {
-      link.setAttribute("href", "mailto:theamit.969@gmail.com");
+      const email = link.getAttribute("data-email");
+      if (email) link.setAttribute("href", `mailto:${email}`);
     });
   } else {
     document.querySelectorAll("a[data-social-email]").forEach((link) => {

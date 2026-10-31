@@ -1,24 +1,26 @@
 import type { APIRoute } from "astro";
-import { githubMock } from "../../lib/devMocks";
+import { site } from "../../config/site";
+import { createRateLimit } from "../../lib/rateLimit";
 
 export const prerender = false;
 
 type FilterType = "merged" | "open" | "closed";
 
-const GITHUB_USERNAME = "vyrx-dev";
 const MAX_BODY_BYTES = 2 * 1024;
 const MAX_AFTER_LENGTH = 512;
 
+const rateLimit = createRateLimit({ windowMs: 60_000, limit: 30 });
+
 const SEARCH_QUERIES: Record<FilterType, string> = {
-  merged: `author:${GITHUB_USERNAME} type:pr is:merged`,
-  open: `author:${GITHUB_USERNAME} type:pr is:open`,
-  closed: `author:${GITHUB_USERNAME} type:pr is:closed is:unmerged`,
+  merged: `author:${site.github} type:pr is:merged`,
+  open: `author:${site.github} type:pr is:open`,
+  closed: `author:${site.github} type:pr is:closed is:unmerged`,
 };
 
-function json(body: unknown, status: number) {
+function json(body: unknown, status: number, headers: Record<string, string> = {}) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...headers },
   });
 }
 
@@ -50,6 +52,14 @@ function isFilterType(value: unknown): value is FilterType {
 }
 
 export const POST: APIRoute = async ({ request }) => {
+  const limit = rateLimit.check(request);
+
+  if (!limit.allowed) {
+    return json({ error: "too many requests" }, 429, {
+      "Retry-After": String(limit.retryAfterSeconds),
+    });
+  }
+
   const contentLength = request.headers.get("content-length");
 
   if (contentLength !== null) {
@@ -94,12 +104,8 @@ export const POST: APIRoute = async ({ request }) => {
 
   const token = process.env.GITHUB_TOKEN;
 
-  if (!token && !import.meta.env.DEV) {
-    return json({ error: "GITHUB_TOKEN not configured" }, 503);
-  }
-
   if (!token) {
-    return json(githubMock(filter), 200);
+    return json({ error: "GITHUB_TOKEN not configured" }, 503);
   }
 
   try {
@@ -134,5 +140,9 @@ export const POST: APIRoute = async ({ request }) => {
 export const ALL: APIRoute = async () =>
   new Response(JSON.stringify({ error: "Method Not Allowed" }), {
     status: 405,
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      Allow: "POST",
+    },
   });

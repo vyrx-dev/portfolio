@@ -1,5 +1,0 @@
-# placeholder — the adsense account isn't approved yet, so there is no seller record.
-#
-# after approval, visit adsense → sites → ads.txt and paste your line below
-# (remove the leading "#"). it looks like this:
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

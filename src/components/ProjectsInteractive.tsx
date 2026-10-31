@@ -1,49 +1,68 @@
 import { useEffect, useRef, useState } from "react";
-import { Code, ExternalLink } from "lucide-react";
+import { Code, ExternalLink, Star } from "lucide-react";
 import Modal from "./Modal";
-import StarCounter from "./StarCounter";
 
-interface Project {
+export type FilterId = "all" | "apps" | "tui";
+
+export interface ProjectView {
   name: string;
-  desc: string;
-  longDesc: string;
-  lang: string;
-  color: string;
-  url?: string;
+  tagline: string;
+  tech: string[];
+  accent: string;
+  repo?: string;
   live?: string;
-  image?: string;
-  preview?: string;
+  stars?: number;
   video?: string;
   tags: string[];
-  featured: boolean;
   status?: "completed" | "building" | "pending";
-  features?: string[];
+  highlights: string[];
+  image: string;
+  thumb: string;
+  thumbWidth: number;
+  thumbHeight: number;
+  preview: string;
+  previewWidth: number;
+  previewHeight: number;
 }
 
-type FilterId = "all" | "apps" | "tui";
-
 interface ProjectsInteractiveProps {
-  projects: Project[];
+  projects: ProjectView[];
   filters: { id: FilterId; label: string }[];
 }
 
-const ProjectImage = ({ project }: { project: Project }) => {
+const ProjectImage = ({ project }: { project: ProjectView }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
   const [imgLoaded, setImgLoaded] = useState(false);
 
   useEffect(() => {
-    videoRef.current?.play().catch(() => { });
+    videoRef.current?.play().catch(() => {});
   }, [project.video]);
+
+  useEffect(() => {
+    const image = imageRef.current;
+    if (!image) return;
+    // a cached image is already complete before the listener attaches
+    if (image.complete) {
+      if (image.naturalWidth > 0) setImgLoaded(true);
+      return;
+    }
+    const markLoaded = () => setImgLoaded(true);
+    image.addEventListener("load", markLoaded, { once: true });
+    return () => image.removeEventListener("load", markLoaded);
+  }, [project.preview]);
 
   if (project.video || project.image) {
     return (
-      <div className="relative w-full aspect-video rounded-sm overflow-hidden bg-black/10">
+      <div className="relative aspect-video w-full overflow-hidden rounded-sm bg-black/10">
         {project.image && (
           <img
-            src={project.preview ?? project.image}
+            ref={imageRef}
+            src={project.preview}
             alt={project.name}
-            onLoad={() => setImgLoaded(true)}
-            className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-500 ease-out ${
+            width={project.previewWidth}
+            height={project.previewHeight}
+            className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ease-out ${
               !imgLoaded || project.video ? "opacity-0" : "opacity-100"
             }`}
           />
@@ -60,7 +79,7 @@ const ProjectImage = ({ project }: { project: Project }) => {
             playsInline
             loop
             preload="none"
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
           />
         )}
       </div>
@@ -68,7 +87,7 @@ const ProjectImage = ({ project }: { project: Project }) => {
   }
 
   return (
-    <div className="w-full aspect-video rounded-sm border border-dashed border-border flex items-center justify-center">
+    <div className="flex aspect-video w-full items-center justify-center rounded-sm border border-dashed border-border">
       <span className="text-xs text-terminal-dim">no preview</span>
     </div>
   );
@@ -76,7 +95,8 @@ const ProjectImage = ({ project }: { project: Project }) => {
 
 const ProjectsInteractive = ({ projects, filters }: ProjectsInteractiveProps) => {
   const [activeFilter, setActiveFilter] = useState<FilterId>("all");
-  const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const [activeProject, setActiveProject] = useState<ProjectView | null>(null);
+  const appliedFilterRef = useRef<FilterId | null>(null);
 
   useEffect(() => {
     const onCardClick = (event: Event) => {
@@ -96,6 +116,11 @@ const ProjectsInteractive = ({ projects, filters }: ProjectsInteractiveProps) =>
   }, [activeFilter]);
 
   useEffect(() => {
+    // the server markup already has every card in its home grid; moving them
+    // on mount repaints the LCP image after hydration
+    if (activeFilter === "all" && appliedFilterRef.current === null) return;
+    appliedFilterRef.current = activeFilter;
+
     const root = document.querySelector<HTMLElement>("[data-projects-root]");
     if (!root) return;
     const featuredGrid = root.querySelector<HTMLElement>('[data-grid="featured"]');
@@ -130,7 +155,7 @@ const ProjectsInteractive = ({ projects, filters }: ProjectsInteractiveProps) =>
             type="button"
             onClick={() => setActiveFilter(f.id)}
             aria-pressed={activeFilter === f.id}
-            className={`text-xs transition-colors duration-150 cursor-pointer ${
+            className={`cursor-pointer text-xs transition-colors duration-150 ${
               activeFilter === f.id
                 ? "text-terminal"
                 : "text-muted-foreground hover:text-foreground"
@@ -142,65 +167,67 @@ const ProjectsInteractive = ({ projects, filters }: ProjectsInteractiveProps) =>
       ))}
 
       {activeProject && (
-        <Modal open={!!activeProject} onClose={() => setActiveProject(null)} label={activeProject.name}>
+        <Modal
+          open={!!activeProject}
+          onClose={() => setActiveProject(null)}
+          label={activeProject.name}
+        >
           <div className="p-5">
             <ProjectImage key={activeProject.name} project={activeProject} />
 
-            <div className="flex items-center gap-2 mt-4 mb-2">
-              <h2 className="text-base font-medium text-foreground">
-                {activeProject.name}
-              </h2>
+            <div className="mt-4 mb-2 flex items-center gap-2">
+              <h2 className="text-base font-medium text-foreground">{activeProject.name}</h2>
               {activeProject.status && (
-                <span className={`text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded-sm border ${
-                  activeProject.status === "completed" ? "text-terminal border-terminal/30 bg-terminal/5" :
-                    activeProject.status === "building" ? "text-terminal-yellow border-terminal-yellow/30 bg-terminal-yellow/5" :
-                      "text-terminal-dim border-terminal-dim/30 bg-terminal-dim/5"
-                }`}>
+                <span
+                  className={`rounded-sm border px-1.5 py-0.5 text-[9px] tracking-widest uppercase ${
+                    activeProject.status === "completed"
+                      ? "border-terminal/30 bg-terminal/5 text-terminal"
+                      : activeProject.status === "building"
+                        ? "border-terminal-yellow/30 bg-terminal-yellow/5 text-terminal-yellow"
+                        : "border-terminal-dim/30 bg-terminal-dim/5 text-terminal-dim"
+                  }`}
+                >
                   {activeProject.status}
                 </span>
               )}
             </div>
 
-            <div className="space-y-4 mb-4 mt-2">
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                {activeProject.longDesc}
-              </p>
-              {activeProject.features && activeProject.features.length > 0 && (
-                <ul className="text-xs text-muted-foreground space-y-2 ml-4 list-none">
-                  {activeProject.features.map((f, i) => (
-                    <li key={i} className="flex items-start gap-2 leading-relaxed">
-                      <span className={`${activeProject.color} shrink-0`}>▸</span>
-                      <span>{f}</span>
+            <div className="mt-2 mb-4 space-y-4">
+              <p className="text-sm leading-relaxed text-foreground/75">{activeProject.tagline}</p>
+              {activeProject.highlights.length > 0 && (
+                <ul className="ml-4 list-none space-y-2 text-xs text-muted-foreground">
+                  {activeProject.highlights.map((highlight) => (
+                    <li key={highlight} className="flex items-start gap-2 leading-relaxed">
+                      <span className={`${activeProject.accent} shrink-0`}>▸</span>
+                      <span>{highlight}</span>
                     </li>
                   ))}
                 </ul>
               )}
             </div>
 
-            <div className="flex items-center gap-3 text-xs mb-4">
+            <div className="mb-4 flex items-center gap-3 text-xs">
               <span
-                className={`${activeProject.color} border border-border rounded-sm px-2 py-0.5`}
+                className={`${activeProject.accent} rounded-sm border border-border px-2 py-0.5`}
               >
-                {activeProject.lang}
+                {activeProject.tech.join(" · ")}
               </span>
-              {activeProject.url && activeProject.url.includes("github.com") &&
-                !activeProject.url.includes("/blob/") && !activeProject.url.includes("/tree/") && (
-                  <StarCounter
-                    url={activeProject.url}
-                    className="opacity-80 whitespace-nowrap text-[11px]"
-                  />
-                )}
+              {typeof activeProject.stars === "number" && (
+                <span className="flex items-center gap-1 text-[11px] whitespace-nowrap opacity-80">
+                  <Star className="h-3 w-3" /> {activeProject.stars}
+                </span>
+              )}
             </div>
 
             <div className="flex items-center gap-3">
-              {activeProject.url && (
+              {activeProject.repo && (
                 <a
-                  href={activeProject.url}
+                  href={activeProject.repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs text-foreground border border-border rounded-sm px-3 py-1.5 hover:border-terminal/50 hover:bg-muted hover:text-terminal transition-colors duration-75"
+                  className="flex items-center gap-1.5 rounded-sm border border-border px-3 py-1.5 text-xs text-foreground transition-colors duration-75 hover:border-terminal/50 hover:bg-muted hover:text-terminal"
                 >
-                  <Code className="w-3.5 h-3.5" />
+                  <Code className="h-3.5 w-3.5" />
                   source
                 </a>
               )}
@@ -209,9 +236,9 @@ const ProjectsInteractive = ({ projects, filters }: ProjectsInteractiveProps) =>
                   href={activeProject.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs text-foreground border border-border rounded-sm px-3 py-1.5 hover:border-terminal/50 hover:bg-muted hover:text-terminal transition-colors duration-75"
+                  className="flex items-center gap-1.5 rounded-sm border border-border px-3 py-1.5 text-xs text-foreground transition-colors duration-75 hover:border-terminal/50 hover:bg-muted hover:text-terminal"
                 >
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <ExternalLink className="h-3.5 w-3.5" />
                   live
                 </a>
               )}

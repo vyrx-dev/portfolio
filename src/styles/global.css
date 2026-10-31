@@ -90,7 +90,6 @@
 }
 
 @keyframes blink {
-
   0%,
   100% {
     opacity: 1;
@@ -151,12 +150,8 @@
     @apply border-border;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
-    @apply bg-background text-foreground font-mono antialiased;
+    @apply bg-background font-mono text-foreground antialiased;
     font-size: 14px;
     line-height: 1.6;
   }
@@ -207,7 +202,7 @@
   }
 
   .blink {
-    animation: blink 1s step-end infinite;
+    animation: blink 900ms step-end infinite;
   }
 
   .animate-eq-1 {
@@ -225,16 +220,42 @@
     will-change: transform;
   }
 
-  .touch-manipulation {
-    touch-action: manipulation;
-  }
-
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
     .fade-in,
+    .blink,
+    .animate-pulse,
     .animate-eq-1,
     .animate-eq-2,
     .animate-eq-3 {
       animation: none;
     }
   }
+}
+
+/* desktop projects: wheel by default, grid on request */
+@media (min-width: 1024px) {
+  html[data-projects-layout="grid"] .projects-grid {
+    display: block;
+  }
+
+  html[data-projects-layout="grid"] .projects-wheel {
+    display: none;
+  }
+}
+
+/* layout switcher icons */
+#layout-toggle .layout-icon-wheel {
+  display: none;
+}
+
+html[data-projects-layout="grid"] #layout-toggle .layout-icon-grid {
+  display: none;
+}
+
+html[data-projects-layout="grid"] #layout-toggle .layout-icon-wheel {
+  display: block;
 }

@@ -1,31 +1,28 @@
 ---
-import { ADSENSE_CLIENT, adsEnabled } from "../lib/adsense";
+import { site } from "../config/site";
 
 interface Props {
-  slot?: string;
+  slot: string;
 }
 
-const { slot = "0000000000" } = Astro.props;
-const enabled = adsEnabled();
+const { slot } = Astro.props;
+const client = site.monetization.adsenseClient;
+const showAd = site.monetization.enabled && client.startsWith("ca-pub-") && slot.length > 0;
 ---
 
-{
-  enabled ? (
-    <aside class="my-8 rounded-md border border-border/60 bg-card/30 p-4">
-      <p class="mb-3 text-[10px] uppercase tracking-widest text-terminal-dim">sponsored</p>
-      <ins
-        class="adsbygoogle"
-        style="display:block"
-        data-ad-client={ADSENSE_CLIENT}
-        data-ad-slot={slot}
-        data-ad-format="auto"
-        data-full-width-responsive="true"
-      />
-      <script is:inline>
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </aside>
-  ) : (
-    <Fragment set:html="<!-- adslot: awaiting adsense client id -->" />
-  )
-}
+{showAd && (
+  <aside class="my-8 rounded-md border border-border/60 bg-card/30 p-4">
+    <p class="mb-3 text-[10px] uppercase tracking-widest text-terminal-dim">sponsored</p>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={client}
+      data-ad-slot={slot}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    />
+    <script is:inline>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </aside>
+)}

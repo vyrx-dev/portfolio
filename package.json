@@ -1,15 +1,35 @@
 {
-  "name": "terminal-portfolio",
+  "name": "heyamit-portfolio",
   "private": true,
   "version": "0.0.0",
+  "description": "A personal portfolio and blog built with Astro, React and Tailwind CSS.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vyrx-dev/Portfolio"
+  },
+  "keywords": [
+    "astro",
+    "react",
+    "tailwindcss",
+    "typescript",
+    "portfolio",
+    "blog",
+    "static-site"
+  ],
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "dev:reset": "astro dev stop; rm -rf node_modules/.vite && astro dev",
     "build": "astro build",
+    "preview": "node scripts/serve-dist.mjs",
     "check": "astro check",
     "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "sync": "astro sync"
+  },
+  "engines": {
+    "node": ">=22.22.0 <25"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.0",
@@ -29,17 +49,22 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@astrojs/markdown-satteri": "^0.4.4",
+    "@axe-core/playwright": "^4.14.0",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.2.1",
     "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "astro-eslint-parser": "^3.2.0",
     "eslint": "^10.13.0",
     "eslint-plugin-astro": "^3.2.1",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.13.0",
+    "lighthouse": "^13.6.0",
+    "playwright": "^1.64.1",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.2.1",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.71.2"

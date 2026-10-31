@@ -14,8 +14,7 @@ const lineCount = (ctx, code) => {
   return content ? content.split("\n").length : 0;
 };
 
-const isExternal = (href) =>
-  typeof href === "string" && /^(https?:)?\/\//.test(href);
+const isExternal = (href) => typeof href === "string" && /^(https?:)?\/\//.test(href);
 
 export function blogMarkdown() {
   return () => {
@@ -45,11 +44,9 @@ export function blogMarkdown() {
               );
               outerChildren.push(
                 element("div", { className: ["code-collapse-row"] }, [
-                  element(
-                    "button",
-                    { type: "button", className: ["code-collapse-btn"] },
-                    [text("collapse")],
-                  ),
+                  element("button", { type: "button", className: ["code-collapse-btn"] }, [
+                    text("collapse"),
+                  ]),
                 ]),
               );
             }
@@ -79,6 +76,8 @@ export function blogMarkdown() {
             imageIndex += 1;
             ctx.setProperty(node, "loading", eager ? "eager" : "lazy");
             ctx.setProperty(node, "decoding", "async");
+            ctx.setProperty(node, "widths", [400, 800, 1200]);
+            ctx.setProperty(node, "sizes", "(min-width: 768px) 800px, calc(100vw - 2rem)");
             if (eager) ctx.setProperty(node, "fetchpriority", "high");
           },
         },
