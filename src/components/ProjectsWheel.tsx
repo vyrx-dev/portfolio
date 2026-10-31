@@ -1,30 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-
-interface Project {
-  name: string;
-  desc: string;
-  lang: string;
-  color: string;
-  url?: string;
-  live?: string;
-  image?: string;
-  preview?: string;
-  previewWidth?: number;
-  previewHeight?: number;
-  video?: string;
-  thumb?: string;
-  thumbWidth?: number;
-  thumbHeight?: number;
-  tags: string[];
-  status?: "completed" | "building" | "pending";
-  features?: string[];
-}
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import type { FilterId, ProjectView } from "./ProjectsInteractive";
 
 interface ProjectsWheelProps {
-  projects: Project[];
+  projects: ProjectView[];
 }
-
-type FilterId = "all" | "apps" | "tui";
 
 const CARD_W = 460;
 const CARD_H = 259;
@@ -35,6 +15,30 @@ const ARC_SMALL = 0.64;
 const ARC_REACH = 1.0;
 const SPRING_RESPONSE = 0.34;
 const DRAG_STEP = 240;
+
+interface WheelArrowProps {
+  direction: -1 | 1;
+  onMove: (direction: number) => void;
+}
+
+const WheelArrow = ({ direction, onMove }: WheelArrowProps) => {
+  const previous = direction < 0;
+  return (
+    <button
+      type="button"
+      aria-label={previous ? "previous project" : "next project"}
+      onClick={() => onMove(direction)}
+      onPointerDown={(event) => event.stopPropagation()}
+      className={`absolute top-1/2 z-[220] flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-sm border border-border/60 bg-card/80 text-muted-foreground transition-colors duration-150 hover:text-terminal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal ${previous ? "left-2" : "right-2"}`}
+    >
+      {previous ? (
+        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+      ) : (
+        <ChevronRight className="h-4 w-4" aria-hidden="true" />
+      )}
+    </button>
+  );
+};
 
 // shortest signed offset, so the arc wraps cleanly at the ends
 const offOf = (k: number, p: number, count: number) => {
@@ -49,7 +53,7 @@ const wrap = (value: number, count: number) => ((Math.round(value) % count) + co
 const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
   const [filter, setFilter] = useState<FilterId>("all");
   const [index, setIndex] = useState(0);
-  const [preview, setPreview] = useState<Project | null>(null);
+  const [preview, setPreview] = useState<ProjectView | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const buttonsRef = useRef<Map<string, HTMLButtonElement>>(new Map());
@@ -357,100 +361,104 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
 
   return (
     <div className="animate-in fade-in hidden duration-300 lg:block">
-      <div
-        ref={stageRef}
-        role="listbox"
-        aria-label="project index"
-        aria-activedescendant={`project-option-${activeIndex}`}
-        tabIndex={0}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-        onKeyDown={onStageKeyDown}
-        className="relative h-[500px] cursor-grab touch-none overflow-hidden select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal active:cursor-grabbing"
-      >
-        {visibleProjects.map((project, projectIndex) => {
-          const active = projectIndex === activeIndex;
-          const distance = Math.min(
-            Math.abs(projectIndex - activeIndex),
-            count - Math.abs(projectIndex - activeIndex),
-          );
-          const showImage = (project.thumb || project.image) && distance <= 4;
-          return (
-            <button
-              key={project.name}
-              ref={(element) => {
-                if (element) buttonsRef.current.set(project.name, element);
-                else buttonsRef.current.delete(project.name);
-              }}
-              type="button"
-              id={`project-option-${projectIndex}`}
-              role="option"
-              aria-selected={active}
-              tabIndex={-1}
-              onClick={() => onCardClick(projectIndex)}
-              style={{ width: CARD_W, height: CARD_H, visibility: "hidden" }}
-              className={`absolute top-0 left-0 cursor-pointer overflow-hidden rounded-sm border bg-card text-left will-change-transform ${
-                active
-                  ? "border-foreground/25 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.9)]"
-                  : "border-border/60 hover:border-border"
-              }`}
-            >
-              {showImage ? (
-                <img
-                  src={project.thumb ?? project.image}
-                  alt={project.name}
-                  width={project.thumbWidth ?? CARD_W}
-                  height={project.thumbHeight ?? CARD_H}
-                  loading="eager"
-                  fetchPriority={active ? "high" : undefined}
-                  decoding="async"
-                  draggable={false}
-                  className="absolute inset-0 h-full w-full object-contain"
-                />
-              ) : (
-                <span className="absolute inset-0 flex items-center justify-center text-[11px] text-terminal-dim">
-                  {project.lang}
-                </span>
-              )}
-              <span
-                className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3 pt-6 pb-2 text-[10px] font-medium tracking-wide text-white/90 transition-opacity duration-300 ${
-                  active ? "opacity-0" : "opacity-100"
+      <div className="relative">
+        <div
+          ref={stageRef}
+          role="listbox"
+          aria-label="project index"
+          aria-activedescendant={`project-option-${activeIndex}`}
+          tabIndex={0}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+          onKeyDown={onStageKeyDown}
+          className="relative h-[500px] cursor-grab touch-none overflow-hidden select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal active:cursor-grabbing"
+        >
+          {visibleProjects.map((project, projectIndex) => {
+            const active = projectIndex === activeIndex;
+            const distance = Math.min(
+              Math.abs(projectIndex - activeIndex),
+              count - Math.abs(projectIndex - activeIndex),
+            );
+            const showImage = (project.thumb || project.image) && distance <= 4;
+            return (
+              <button
+                key={project.name}
+                ref={(element) => {
+                  if (element) buttonsRef.current.set(project.name, element);
+                  else buttonsRef.current.delete(project.name);
+                }}
+                type="button"
+                id={`project-option-${projectIndex}`}
+                role="option"
+                aria-selected={active}
+                tabIndex={-1}
+                onClick={() => onCardClick(projectIndex)}
+                style={{ width: CARD_W, height: CARD_H, visibility: "hidden" }}
+                className={`absolute top-0 left-0 cursor-pointer overflow-hidden rounded-sm border bg-card text-left will-change-transform ${
+                  active
+                    ? "border-foreground/25 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.9)]"
+                    : "border-border/60 hover:border-border"
                 }`}
               >
-                {project.name}
-              </span>
-              <span
-                ref={(element) => {
-                  if (element) shadesRef.current.set(project.name, element);
-                  else shadesRef.current.delete(project.name);
-                }}
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-background"
-                style={{ opacity: active ? 0 : 1 }}
-              />
-            </button>
-          );
-        })}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-4 right-5 z-[210] text-[11px] font-medium tracking-[0.2em] text-terminal-dim tabular-nums"
-        >
-          {String(activeIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
-        </span>
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-[200] w-20 bg-gradient-to-r from-background to-transparent"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-[200] w-20 bg-gradient-to-l from-background to-transparent"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[200] h-24 bg-gradient-to-t from-background to-transparent"
-        />
+                {showImage ? (
+                  <img
+                    src={project.thumb ?? project.image}
+                    alt={project.name}
+                    width={project.thumbWidth ?? CARD_W}
+                    height={project.thumbHeight ?? CARD_H}
+                    loading="lazy"
+                    fetchPriority={active ? "high" : undefined}
+                    decoding="async"
+                    draggable={false}
+                    className="absolute inset-0 h-full w-full object-contain"
+                  />
+                ) : (
+                  <span className="absolute inset-0 flex items-center justify-center text-[11px] text-terminal-dim">
+                    {project.tech.join(" · ")}
+                  </span>
+                )}
+                <span
+                  className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3 pt-6 pb-2 text-[10px] font-medium tracking-wide text-white/90 transition-opacity duration-300 ${
+                    active ? "opacity-0" : "opacity-100"
+                  }`}
+                >
+                  {project.name}
+                </span>
+                <span
+                  ref={(element) => {
+                    if (element) shadesRef.current.set(project.name, element);
+                    else shadesRef.current.delete(project.name);
+                  }}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-background"
+                  style={{ opacity: active ? 0 : 1 }}
+                />
+              </button>
+            );
+          })}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-4 right-5 z-[210] text-[11px] font-medium tracking-[0.2em] text-terminal-dim tabular-nums"
+          >
+            {String(activeIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+          </span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-[200] w-20 bg-gradient-to-r from-background to-transparent"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-[200] w-20 bg-gradient-to-l from-background to-transparent"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-[200] h-24 bg-gradient-to-t from-background to-transparent"
+          />
+        </div>
+        <WheelArrow direction={-1} onMove={move} />
+        <WheelArrow direction={1} onMove={move} />
       </div>
 
       <div className="pointer-events-none relative -mt-32">
@@ -462,11 +470,11 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
           >
             {selected.name}
           </h2>
-          {(selected.url || selected.live) && (
+          {(selected.repo || selected.live) && (
             <span className="ml-1.5 flex items-center gap-2.5 text-terminal-dim">
-              {selected.url && (
+              {selected.repo && (
                 <a
-                  href={selected.url}
+                  href={selected.repo}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="github"
@@ -522,12 +530,12 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
         </div>
 
         <p className="mx-auto mt-2 max-w-xl text-center text-[15px] leading-relaxed text-foreground/75">
-          {selected.desc}
+          {selected.description}
         </p>
 
         <div className="mt-3 flex flex-wrap items-center justify-center text-[13px] font-medium tracking-[0.12em]">
           <span className="flex flex-wrap items-center justify-center">
-            {selected.lang.split(" · ").map((item, i) => (
+            {selected.tech.map((item, i) => (
               <span key={item} className="flex items-center">
                 {i > 0 && (
                   <span aria-hidden="true" className="mx-2 text-terminal-dim">
@@ -540,10 +548,10 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
           </span>
         </div>
 
-        {selected.features && selected.features.length > 0 && (
+        {selected.highlights.length > 0 && (
           <div className="pointer-events-auto mx-auto mt-8 max-w-2xl rounded-sm border border-border bg-card px-5 py-4 text-left transition-transform duration-300 ease-out hover:scale-105">
             <ul className="space-y-2.5">
-              {selected.features.map((feature) => (
+              {selected.highlights.map((feature) => (
                 <li
                   key={feature}
                   className="flex gap-2.5 text-xs leading-relaxed text-muted-foreground"
