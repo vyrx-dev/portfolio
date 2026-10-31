@@ -52,7 +52,7 @@ const Lightbox = ({
       <button
         type="button"
         tabIndex={-1}
-        aria-hidden="true"
+        aria-label="close"
         onClick={onClose}
         className="absolute inset-0 cursor-zoom-out"
       />

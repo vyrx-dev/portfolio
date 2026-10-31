@@ -90,7 +90,7 @@ const CodingStatus = () => {
             <button
               type="button"
               tabIndex={-1}
-              aria-hidden="true"
+              aria-label="close"
               onClick={() => setOpen(false)}
               className="absolute inset-0 cursor-default"
             />

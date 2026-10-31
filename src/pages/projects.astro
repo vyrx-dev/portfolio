@@ -200,13 +200,12 @@ const other = projects
           <div class="flex-1 h-px bg-border"></div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10" data-grid="featured">
-          {featured.map(({ project, index }, slot) => (
+          {featured.map(({ project, index }) => (
             <ProjectCard
               project={project}
               image={cardImages[index]}
               index={index}
               stars={starsFor(project.data.repo)}
-              eager={slot < 4}
             />
           ))}
         </div>
@@ -216,13 +215,12 @@ const other = projects
           <div class="flex-1 h-px bg-border"></div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10" data-grid="other">
-          {other.map(({ project, index }, slot) => (
+          {other.map(({ project, index }) => (
             <ProjectCard
               project={project}
               image={cardImages[index]}
               index={index}
               stars={starsFor(project.data.repo)}
-              eager={slot < 2}
             />
           ))}
         </div>
@@ -261,5 +259,31 @@ const other = projects
         }
       });
     })();
+  </script>
+
+  <script is:inline>
+    // loading depends on the viewport, so it cannot be decided at build time:
+    // promote only images measured above the fold and keep the rest lazy.
+    const promoteAboveFoldImages = () => {
+      const viewportHeight = window.innerHeight;
+      document.querySelectorAll("[data-projects-root] img").forEach((img) => {
+        let position = 0;
+        let node = img;
+        while (node) {
+          position += node.offsetTop;
+          node = node.offsetParent;
+        }
+        const aboveFold = position <= viewportHeight;
+        img.setAttribute("loading", aboveFold ? "eager" : "lazy");
+        if (aboveFold) img.setAttribute("fetchpriority", "high");
+      });
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", promoteAboveFoldImages);
+    } else {
+      promoteAboveFoldImages();
+    }
+    window.addEventListener("resize", promoteAboveFoldImages);
+    document.getElementById("layout-toggle")?.addEventListener("click", promoteAboveFoldImages);
   </script>
 </Layout>

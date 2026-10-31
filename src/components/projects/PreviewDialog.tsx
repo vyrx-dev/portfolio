@@ -32,7 +32,7 @@ const PreviewDialog = ({ preview, onDismiss, onDialogClose }: PreviewDialogProps
           <button
             type="button"
             tabIndex={-1}
-            aria-hidden="true"
+            aria-label="close"
             onClick={onDismiss}
             className="absolute inset-0 cursor-zoom-out"
           />

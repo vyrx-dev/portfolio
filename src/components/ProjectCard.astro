@@ -16,10 +16,9 @@ interface Props {
   image: CardImage;
   index: number;
   stars?: number;
-  eager?: boolean;
 }
 
-const { project, image, index, stars, eager = false } = Astro.props;
+const { project, image, index, stars } = Astro.props;
 const { title, tagline, tech, accent, live, tags, featured } = project.data;
 
 const cardWidths = [
@@ -44,8 +43,7 @@ const cardWidths = [
       width={image.width}
       height={image.height}
       quality={82}
-      loading={eager ? "eager" : "lazy"}
-      fetchpriority={eager ? "high" : undefined}
+      loading="lazy"
       decoding="async"
       class="absolute inset-0 w-full h-full object-contain transition-opacity duration-500 ease-out opacity-100"
     />
