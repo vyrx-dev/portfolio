@@ -1,6 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { GitHubCalendar as ReactGitHubCalendar } from "react-github-calendar";
-import { site } from "../config/site";
 import { emptySubscribe, getClientSnapshot, getServerSnapshot } from "../lib/hooks";
 
 const useWindowSize = () => {
@@ -28,7 +27,11 @@ const useWindowSize = () => {
   return windowSize;
 };
 
-const GitHubCalendar = () => {
+interface GitHubCalendarProps {
+  username: string;
+}
+
+const GitHubCalendar = ({ username }: GitHubCalendarProps) => {
   const { width } = useWindowSize();
   const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
 
@@ -37,7 +40,7 @@ const GitHubCalendar = () => {
   return (
     <div className="flex-shrink-0">
       <ReactGitHubCalendar
-        username={site.github}
+        username={username}
         colorScheme="dark"
         blockSize={width < 640 ? 6 : width < 1024 ? 11 : 13}
         blockMargin={width < 640 ? 1 : width < 1024 ? 2 : 3}

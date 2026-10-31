@@ -1,10 +1,13 @@
 import { useState } from "react";
 import type { SubmitEvent } from "react";
-import { site } from "../config/site";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const ContactForm = () => {
+interface ContactFormProps {
+  email: string;
+}
+
+const ContactForm = ({ email }: ContactFormProps) => {
   const [hireEmail, setHireEmail] = useState({
     subject: "",
     body: "",
@@ -87,7 +90,7 @@ const ContactForm = () => {
       >
         <div className="flex min-w-0 items-center gap-2 border-b border-border px-4 py-2 text-sm">
           <span className="w-16 flex-shrink-0 text-terminal-aqua">to:</span>
-          <span className="text-xs break-all text-foreground sm:text-sm">{site.email}</span>
+          <span className="text-xs break-all text-foreground sm:text-sm">{email}</span>
         </div>
         <div className="flex items-center gap-2 border-b border-border px-4 py-2 text-sm">
           <label

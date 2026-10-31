@@ -301,7 +301,7 @@ const keyProjectsJsonLd = [
 
     <section class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 md:py-12">
       <div class="border border-border rounded-sm p-4 w-full flex justify-center overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-        <GitHubCalendar client:visible />
+        <GitHubCalendar username={site.github} client:visible />
       </div>
     </section>
 
@@ -351,7 +351,7 @@ const keyProjectsJsonLd = [
       </div>
     </section>
 
-    <ContactForm client:visible />
+    <ContactForm email={site.email} client:visible />
   </main>
 </Layout>
 
