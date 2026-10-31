@@ -206,6 +206,42 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
+
+    // Let arrow keys drive the wheel without requiring a focus click first.
+    const onWindowKeyDown = (event: KeyboardEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.shiftKey
+      )
+        return;
+      if (preview || !window.matchMedia("(min-width: 1024px)").matches) return;
+      if (stage.contains(event.target as Node)) return;
+
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+
+      const rect = stage.getBoundingClientRect();
+      if (rect.bottom < 120 || rect.top > window.innerHeight - 120) return;
+
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        move(1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        move(-1);
+      }
+    };
+
+    window.addEventListener("keydown", onWindowKeyDown);
+    return () => window.removeEventListener("keydown", onWindowKeyDown);
+  }, [move, preview]);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
     let accumulated = 0;
     let lastTime = 0;
 
