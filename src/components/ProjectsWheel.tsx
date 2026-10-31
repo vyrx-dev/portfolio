@@ -7,11 +7,11 @@ interface ProjectsWheelProps {
 
 const CARD_W = 460;
 const CARD_H = 259;
-const ARC_RADIUS = 800;
-const ARC_STEP = 0.32;
-const ARC_TILT = 0.6;
-const ARC_SMALL = 0.6;
-const ARC_REACH = 1.6;
+const ARC_RADIUS = 1000;
+const ARC_STEP = 0.3;
+const ARC_TILT = 0.5;
+const ARC_SMALL = 0.64;
+const ARC_REACH = 1.0;
 const SPRING_RESPONSE = 0.34;
 const DRAG_STEP = 240;
 
@@ -80,7 +80,7 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
       const a = off * ARC_STEP;
       const x = cx + ARC_RADIUS * Math.sin(a);
       const y = cy + ARC_RADIUS * (1 - Math.cos(a));
-      const near = Math.max(0, Math.min(1, 1 - Math.abs(off) / 4));
+      const near = Math.max(0, Math.min(1, 1 - Math.abs(off)));
       const scale = ARC_SMALL + (1.2 - ARC_SMALL) * near;
 
       button.style.visibility = "visible";

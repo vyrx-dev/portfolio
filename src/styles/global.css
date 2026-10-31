@@ -239,3 +239,14 @@
     }
   }
 }
+
+/* desktop projects: wheel by default, grid on request */
+@media (min-width: 1024px) {
+  html[data-projects-layout="grid"] .projects-grid {
+    display: block;
+  }
+
+  html[data-projects-layout="grid"] .projects-wheel {
+    display: none;
+  }
+}

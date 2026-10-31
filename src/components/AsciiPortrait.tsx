@@ -4,6 +4,8 @@ interface Particle {
   char: string;
   x: number;
   y: number;
+  spawnX: number;
+  spawnY: number;
   baseX: number;
   baseY: number;
   vx: number;
@@ -89,10 +91,15 @@ const AsciiPortrait = ({
           const spawnDist = distFromCenter + (Math.random() * 350 + 150);
           const spawnAngle = angle + Math.random() * 2;
 
+          const spawnX = centerX + Math.cos(spawnAngle) * spawnDist;
+          const spawnY = centerY + Math.sin(spawnAngle) * spawnDist;
+
           particles.push({
             char: el.textContent || "",
-            x: centerX + Math.cos(spawnAngle) * spawnDist,
-            y: centerY + Math.sin(spawnAngle) * spawnDist,
+            x: spawnX,
+            y: spawnY,
+            spawnX,
+            spawnY,
             baseX: x,
             baseY: y,
             vx: 0,
@@ -230,15 +237,14 @@ const AsciiPortrait = ({
   }, []);
 
   const handleClick = useCallback(() => {
-    particlesRef.current = particlesRef.current.map((particle) => {
-      const angle = Math.random() * Math.PI * 2;
-      const dist = Math.random() * 260 + 80;
-      return {
-        ...particle,
-        x: particle.baseX + Math.cos(angle) * dist,
-        y: particle.baseY + Math.sin(angle) * dist,
-      };
-    });
+    mouseRef.current = { x: -9999, y: -9999 };
+    particlesRef.current = particlesRef.current.map((particle) => ({
+      ...particle,
+      x: particle.spawnX,
+      y: particle.spawnY,
+      vx: 0,
+      vy: 0,
+    }));
   }, []);
 
   return (
