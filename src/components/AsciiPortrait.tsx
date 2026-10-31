@@ -19,7 +19,7 @@ const DESKTOP_RADIUS = 65;
 
 const AsciiPortrait = ({
   src = "/ascii-dp.svg",
-  colorSrc = "/icons/icon-512x512.png",
+  colorSrc = "/avatar.png",
   fallbackColor = "#d4be98",
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);

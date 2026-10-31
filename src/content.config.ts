@@ -25,7 +25,11 @@ const blog = defineCollection({
 });
 
 const projects = defineCollection({
-  loader: glob({ base: "./src/content/projects", pattern: "**/*.md" }),
+  loader: glob({
+    base: "./src/content/projects",
+    pattern: "**/*.md",
+    generateId: ({ entry }) => entry.replace(/\/index\.md$/, ""),
+  }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -35,7 +39,7 @@ const projects = defineCollection({
       imageAlt: z.string().optional(),
       repo: z.url().optional(),
       live: z.url().optional(),
-      video: z.string().optional(),
+      video: z.boolean().default(false),
       tags: z.array(z.string()).default([]),
       highlights: z.array(z.string()).default([]),
       order: z.number(),

@@ -4,7 +4,7 @@ tagline: "monkeytype for the terminal"
 tech: [Go]
 image: ./image.png
 repo: https://github.com/vyrx-dev/toofan
-video: /projects/toofan/preview.mp4
+video: true
 tags: [tui]
 highlights:
   - "per-language lessons to practice typing specific syntax patterns"

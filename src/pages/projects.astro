@@ -17,6 +17,13 @@ type CardImage = {
   alt: string;
 };
 
+// preview.mp4 has no native asset pipeline, so let Vite resolve each one to a hashed URL
+const projectVideos = import.meta.glob("../content/projects/*/preview.mp4", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+
 const projects = await getProjects();
 
 // clamp to the source width so images are never upscaled
@@ -81,6 +88,7 @@ const [cardImages, wheelProjects] = await Promise.all([
   Promise.all(
     projects.map(async (project): Promise<ProjectView> => {
       const { data } = project;
+      const video = projectVideos[`../content/projects/${project.id}/preview.mp4`];
       return {
         name: data.title,
         tagline: data.tagline,
@@ -88,7 +96,7 @@ const [cardImages, wheelProjects] = await Promise.all([
         accent: data.accent ?? "text-terminal-purple",
         repo: data.repo,
         live: data.live,
-        video: data.video,
+        video: data.video ? video : undefined,
         tags: data.tags,
         status: data.status,
         highlights: data.highlights,

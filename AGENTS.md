@@ -36,12 +36,12 @@ src/
   config/       site.ts: identity, SEO, navigation, analytics, monetization
   content/
     blog/       one folder per post: <slug>/index.md plus its images, and _template.md
-    projects/   one folder per project: <slug>/index.md plus its image
+    projects/   one folder per project: <slug>/index.md, image and optional preview.mp4
   layouts/      Layout.astro: head, SEO tags, navigation, footer
   lib/          content helpers, markdown plugin, theme storage
   pages/        routes, API routes, RSS, llms.txt, OG image endpoint
   styles/       global.css with Tailwind @theme tokens
-public/         files copied as-is: icons, images, videos, robots.txt, manifest
+public/         files copied as-is: icons, images, robots.txt, manifest
 scripts/        local static preview server
 ```
 
@@ -79,24 +79,24 @@ scripts/        local static preview server
 
 Create one folder at `src/content/projects/<slug>/` containing `index.md` and the project image. Put the image next to the Markdown file and reference it as `./image.png`; do not create a shared or nested image folder. The collection is validated by the Zod schema in `src/content.config.ts`, and `src/pages/projects.astro` reads it through `src/lib/projects.ts`. Nothing else needs editing. The folder name is the project slug; keep it stable.
 
-| Field        | Required | Notes                                                                                     |
-| ------------ | -------- | ----------------------------------------------------------------------------------------- |
-| `title`      | yes      | Project name.                                                                             |
-| `tagline`    | yes      | Short line shown in cards.                                                                |
-| `tech`       | yes      | List of technologies.                                                                     |
-| `image`      | yes      | Path relative to `index.md`, normally `./image.png`. Processed by `astro:assets`.          |
-| `imageAlt`   | no       | Description for screen readers. Add it when the image carries information.                |
-| `repo`       | no       | Repository URL.                                                                           |
-| `live`       | no       | Live demo URL.                                                                            |
-| `video`      | no       | Video path under `public/projects/<slug>/`, for example `/projects/<slug>/preview.mp4`.   |
-| `tags`       | no       | Filter tags. Defaults to an empty list.                                                   |
-| `highlights` | no       | List of short outcome or feature lines.                                                   |
-| `order`      | yes      | Number controlling the display order.                                                     |
-| `featured`   | no       | `true` includes the project in featured lists. Defaults to `false`.                       |
-| `status`     | no       | `completed`, `building` or `pending`.                                                     |
-| `accent`     | no       | One of the terminal colour tokens defined in `src/styles/global.css`.                     |
+| Field        | Required | Notes                                                                             |
+| ------------ | -------- | --------------------------------------------------------------------------------- |
+| `title`      | yes      | Project name.                                                                     |
+| `tagline`    | yes      | Short line shown in cards.                                                        |
+| `tech`       | yes      | List of technologies.                                                             |
+| `image`      | yes      | Path relative to `index.md`, normally `./image.png`. Processed by `astro:assets`. |
+| `imageAlt`   | no       | Description for screen readers. Add it when the image carries information.        |
+| `repo`       | no       | Repository URL.                                                                   |
+| `live`       | no       | Live demo URL.                                                                    |
+| `video`      | no       | `true` when the folder also holds a `preview.mp4`; add the file, nothing else.    |
+| `tags`       | no       | Filter tags. Defaults to an empty list.                                           |
+| `highlights` | no       | List of short outcome or feature lines.                                           |
+| `order`      | yes      | Number controlling the display order.                                             |
+| `featured`   | no       | `true` includes the project in featured lists. Defaults to `false`.               |
+| `status`     | no       | `completed`, `building` or `pending`.                                             |
+| `accent`     | no       | One of the terminal colour tokens defined in `src/styles/global.css`.             |
 
-Copy an existing folder in `src/content/projects/` as the starting point, then replace the values and the image. If the project has a preview video, put it at `public/projects/<slug>/preview.mp4` and point the `video` field at that path. `public/projects/` holds videos only.
+Copy an existing folder in `src/content/projects/` as the starting point, then replace the values and the image. A project folder holds `index.md`, its image and, if the project has a preview, `preview.mp4`. Put the video next to the Markdown file as `preview.mp4` and set `video: true`; `src/pages/projects.astro` resolves the file to a hashed asset URL at build time, so the path never appears in the front matter.
 
 ## Write and publish a blog post
 
@@ -145,7 +145,6 @@ Verified with `grep` for `heyamit`, `vyrx`, `Amit`, `amit`, the contact email an
 - `public/manifest.json` (app name and description)
 - `public/robots.txt` (sitemap URL)
 - `LICENSE` (copyright holder)
-- `CLEANUP_PIPELINE.md` (internal cleanup notes; remove it from the delivered repository)
 
 **Layout and pages**
 
@@ -182,6 +181,5 @@ Verified with `grep` for `heyamit`, `vyrx`, `Amit`, `amit`, the contact email an
 - `public/avatar.png`, `public/ascii-dp.svg`, `public/resume.pdf`
 - `public/icons/*` and `public/og-image.png`
 - `src/assets/desktop/**`
-- `public/projects/<slug>/preview.mp4` (project videos)
 
 The privacy page at `/privacy` is linked from the footer. If analytics or ads change, update that page in the same change.

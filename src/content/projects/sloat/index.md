@@ -4,7 +4,7 @@ tagline: "minimal float/bottom terminal plugin for neovim"
 tech: [Lua]
 image: ./image.png
 repo: https://github.com/vyrx-dev/sloat
-video: /projects/sloat/preview.mp4
+video: true
 tags: []
 highlights:
   - "works with lazy.nvim, packer, or any plugin manager"

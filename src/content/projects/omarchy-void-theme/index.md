@@ -5,7 +5,7 @@ tech: [CSS]
 image: ./image.png
 repo: https://github.com/vyrx-dev/omarchy-void-theme
 live: https://omarchythemes.com/themes/void
-video: /projects/omarchy-void-theme/preview.mp4
+video: true
 tags: []
 highlights:
   - "5th most popular theme on omarchythemes.com"

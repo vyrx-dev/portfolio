@@ -30,7 +30,7 @@ Create one folder at `src/content/projects/<slug>/` containing `index.md` and th
 
 Required fields: `title`, `tagline`, `tech`, `image` and `order`. Optional: `imageAlt`, `repo`, `live`, `video`, `tags`, `highlights`, `featured`, `status` and `accent`.
 
-`image` is a path relative to `index.md`, normally `./image.png`. Copy an existing project folder as the starting point. If the project has a preview video, put it at `public/projects/<slug>/preview.mp4` and set `video: /projects/<slug>/preview.mp4`; `public/projects/` holds videos only. See `AGENTS.md` for the full field table.
+`image` is a path relative to `index.md`, normally `./image.png`. A project folder holds `index.md`, its image and optionally `preview.mp4`. Copy an existing project folder as the starting point. If the project has a preview video, put it next to `index.md` as `preview.mp4` and set `video: true`; the build turns it into a hashed asset URL. See `AGENTS.md` for the full field table.
 
 ## Write and publish a post
 

@@ -5,7 +5,7 @@ tech: [Shell, Lua, CSS]
 image: ./image.png
 repo: https://github.com/vyrx-dev/symphony
 live: https://symphony.heyamit.dev
-video: /projects/symphony/preview.mp4
+video: true
 tags: []
 highlights:
   - "switches between a themed 'vibe mode' and a distraction-free 'focus mode'"

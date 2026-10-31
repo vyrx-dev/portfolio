@@ -5,7 +5,7 @@ tech: [JavaScript]
 image: ./image.png
 repo: https://github.com/vyrx-dev/Self-Driving-Car
 live: https://self-driving-car-sooty.vercel.app
-video: /projects/self-driving-car/preview.mp4
+video: true
 tags: []
 highlights:
   - "artificial ray-cast sensors to detect track boundaries and obstacles"
