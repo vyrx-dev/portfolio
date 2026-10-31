@@ -2,7 +2,7 @@
 title: "Lumix"
 tagline: "mobile flashlight intensity controller"
 tech: [Dart, Flutter, Platform Channels]
-image: ../../assets/projects/lumix/lumix-website.png
+image: ./image.png
 repo: https://github.com/vyrx-dev/lumix.git
 live: https://lumix-website-delta.vercel.app/
 tags: [apps]

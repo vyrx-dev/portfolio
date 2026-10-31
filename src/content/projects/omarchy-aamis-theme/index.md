@@ -2,7 +2,7 @@
 title: "Omarchy-aamis-theme"
 tagline: "aamis theme for omarchy"
 tech: [CSS]
-image: ../../assets/projects/aamis-theme.png
+image: ./image.png
 repo: https://github.com/vyrx-dev/omarchy-aamis-theme
 live: https://omarchythemes.com/themes/aamis
 tags: []

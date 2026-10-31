@@ -2,7 +2,7 @@
 title: "Void.nvim"
 tagline: "neovim colorscheme — void palette for late-night coding"
 tech: [Lua]
-image: ../../assets/projects/void-nvim.png
+image: ./image.png
 repo: https://github.com/vyrx-dev/void.nvim
 live: https://vimcolorschemes.com/vyrx-dev/void.nvim
 tags: []

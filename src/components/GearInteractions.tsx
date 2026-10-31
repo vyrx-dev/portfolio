@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback, useRef, type TouchEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Modal from "./Modal";
 import Lightbox from "./Lightbox";
 
 interface GearScreenshot {
@@ -9,22 +8,12 @@ interface GearScreenshot {
   height: number;
 }
 
-const LAUNCHERS = [
-  { name: "Nothing Launcher", image: "/launchers/nothing.png" },
-  { name: "Olauncher", image: "/launchers/olauncher.png" },
-  { name: "Niagara Launcher", image: "/launchers/niagara.png" },
-];
-
 const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) => {
   const [screenshotIdx, setScreenshotIdx] = useState(0);
   const [zoomed, setZoomed] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
-  const [showLaunchers, setShowLaunchers] = useState(false);
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
-  const [launcherIdx, setLauncherIdx] = useState(0);
-  const touchStartLauncherX = useRef(0);
-  const touchEndLauncherX = useRef(0);
 
   const changeScreenshot = useCallback(
     (newIdx: number) => {
@@ -46,7 +35,7 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if (showLaunchers || zoomed) return;
+      if (zoomed) return;
       const target = e.target as HTMLElement | null;
       if (!target) return;
       if (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)
@@ -56,15 +45,7 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [prevScreenshot, nextScreenshot, showLaunchers, zoomed]);
-
-  useEffect(() => {
-    const trigger = document.querySelector<HTMLElement>("[data-launchers]");
-    if (!trigger) return;
-    const open = () => setShowLaunchers(true);
-    trigger.addEventListener("click", open);
-    return () => trigger.removeEventListener("click", open);
-  }, []);
+  }, [prevScreenshot, nextScreenshot, zoomed]);
 
   const handleTouchStart = (e: TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -77,20 +58,6 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
     if (Math.abs(diff) > 50) {
       if (diff > 0) nextScreenshot();
       else prevScreenshot();
-    }
-  };
-
-  const handleLauncherTouchStart = (e: TouchEvent) => {
-    touchStartLauncherX.current = e.touches[0].clientX;
-  };
-  const handleLauncherTouchMove = (e: TouchEvent) => {
-    touchEndLauncherX.current = e.touches[0].clientX;
-  };
-  const handleLauncherTouchEnd = () => {
-    const diff = touchStartLauncherX.current - touchEndLauncherX.current;
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) setLauncherIdx((p) => (p + 1) % LAUNCHERS.length);
-      else setLauncherIdx((p) => (p - 1 + LAUNCHERS.length) % LAUNCHERS.length);
     }
   };
 
@@ -158,57 +125,6 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
           />
         ))}
       </div>
-
-      <Modal open={showLaunchers} onClose={() => setShowLaunchers(false)} label="launchers">
-        <div className="p-4 sm:p-6">
-          <p className="mb-4 text-xs text-terminal">launchers i use</p>
-          <div className="hidden gap-4 sm:grid sm:grid-cols-3">
-            {LAUNCHERS.map((l) => (
-              <div key={l.name} className="text-center">
-                <img
-                  src={l.image}
-                  alt={l.name}
-                  className="mb-2 max-h-[70vh] w-full rounded-sm border border-border object-contain"
-                />
-                <p className="text-[10px] text-muted-foreground">{l.name}</p>
-              </div>
-            ))}
-          </div>
-          <div className="flex w-full flex-col items-center sm:hidden">
-            <div className="mb-3 w-full overflow-hidden">
-              <div
-                className="flex transition-transform duration-300 ease-out"
-                style={{ transform: `translateX(-${launcherIdx * 100}%)` }}
-                onTouchStart={handleLauncherTouchStart}
-                onTouchMove={handleLauncherTouchMove}
-                onTouchEnd={handleLauncherTouchEnd}
-              >
-                {LAUNCHERS.map((l) => (
-                  <img
-                    key={l.name}
-                    src={l.image}
-                    alt={l.name}
-                    className="max-h-[65vh] w-full flex-shrink-0 object-contain"
-                  />
-                ))}
-              </div>
-            </div>
-            <p className="mb-3 text-center text-[10px] text-muted-foreground">
-              {LAUNCHERS[launcherIdx].name}
-            </p>
-            <div className="flex items-center justify-center gap-2">
-              {LAUNCHERS.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setLauncherIdx(i)}
-                  aria-label={`launcher ${i + 1}`}
-                  className={`relative h-2 w-2 rounded-full transition-colors duration-150 before:absolute before:-inset-2 before:content-[''] ${i === launcherIdx ? "bg-terminal" : "bg-border hover:bg-muted-foreground"}`}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </Modal>
 
       {zoomed && (
         <Lightbox

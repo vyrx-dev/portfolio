@@ -2,9 +2,9 @@
 title: "Toofan"
 tagline: "monkeytype for the terminal"
 tech: [Go]
-image: ../../assets/projects/toofan/toofan-image.png
+image: ./image.png
 repo: https://github.com/vyrx-dev/toofan
-video: /projects/toofan/toofan-video.mp4
+video: /projects/toofan/preview.mp4
 tags: [tui]
 highlights:
   - "per-language lessons to practice typing specific syntax patterns"

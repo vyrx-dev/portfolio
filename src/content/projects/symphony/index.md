@@ -2,10 +2,10 @@
 title: "Symphony"
 tagline: "a setup i wish already existed"
 tech: [Shell, Lua, CSS]
-image: ../../assets/projects/symphony/symphony-website.png
+image: ./image.png
 repo: https://github.com/vyrx-dev/symphony
 live: https://symphony.heyamit.dev
-video: /projects/symphony/symphony-showcase-opt.mp4
+video: /projects/symphony/preview.mp4
 tags: []
 highlights:
   - "switches between a themed 'vibe mode' and a distraction-free 'focus mode'"

@@ -2,7 +2,7 @@
 title: "Kalam"
 tagline: "fast note-to-self journal & task manager"
 tech: [Dart, Flutter, Riverpod, SQLite]
-image: ../../assets/projects/kalam.png
+image: ./image.png
 live: https://x.com/kalamapp
 tags: [apps]
 highlights:

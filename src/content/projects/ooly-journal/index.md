@@ -2,7 +2,7 @@
 title: "Ooly journal"
 tagline: "track what you learned, not just what you read"
 tech: [Dart, Flutter, Riverpod, Gemini AI, Cloud TTS]
-image: ../../assets/projects/ooly.png
+image: ./image.png
 live: https://x.com/amitwt/status/2055845331276009544?s=20
 tags: [apps]
 highlights:

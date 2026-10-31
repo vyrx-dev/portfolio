@@ -2,10 +2,10 @@
 title: "Self-Driving-Car"
 tagline: "neural network car sim from scratch"
 tech: [JavaScript]
-image: ../../assets/projects/self-driving-car/car.png
+image: ./image.png
 repo: https://github.com/vyrx-dev/Self-Driving-Car
 live: https://self-driving-car-sooty.vercel.app
-video: /projects/self-driving-car/car-video-opt.mp4
+video: /projects/self-driving-car/preview.mp4
 tags: []
 highlights:
   - "artificial ray-cast sensors to detect track boundaries and obstacles"

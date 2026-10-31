@@ -26,11 +26,11 @@ Keep the rendered output the same while moving values into `site.ts`.
 
 ## Add a project
 
-Create one Markdown file at `src/content/projects/<slug>.md`. The file name becomes the project slug, and the projects page picks it up automatically.
+Create one folder at `src/content/projects/<slug>/` containing `index.md` and the project image. The folder name is the project slug, and the projects page picks it up automatically.
 
 Required fields: `title`, `tagline`, `tech`, `image` and `order`. Optional: `imageAlt`, `repo`, `live`, `video`, `tags`, `highlights`, `featured`, `status` and `accent`.
 
-`image` is a path relative to the Markdown file, usually `../../assets/projects/<name>.png`. Copy an existing project file as the starting point. See `AGENTS.md` for the full field table.
+`image` is a path relative to `index.md`, normally `./image.png`. Copy an existing project folder as the starting point. If the project has a preview video, put it at `public/projects/<slug>/preview.mp4` and set `video: /projects/<slug>/preview.mp4`; `public/projects/` holds videos only. See `AGENTS.md` for the full field table.
 
 ## Write and publish a post
 

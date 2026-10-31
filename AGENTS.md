@@ -36,7 +36,7 @@ src/
   config/       site.ts: identity, SEO, navigation, analytics, monetization
   content/
     blog/       one folder per post: <slug>/index.md plus its images, and _template.md
-    projects/   one Markdown file per project
+    projects/   one folder per project: <slug>/index.md plus its image
   layouts/      Layout.astro: head, SEO tags, navigation, footer
   lib/          content helpers, markdown plugin, theme storage
   pages/        routes, API routes, RSS, llms.txt, OG image endpoint
@@ -77,26 +77,26 @@ scripts/        local static preview server
 
 ## Add a project
 
-Create one file at `src/content/projects/<slug>.md`. The collection is validated by the Zod schema in `src/content.config.ts`, and `src/pages/projects.astro` reads it through `src/lib/projects.ts`. Nothing else needs editing.
+Create one folder at `src/content/projects/<slug>/` containing `index.md` and the project image. Put the image next to the Markdown file and reference it as `./image.png`; do not create a shared or nested image folder. The collection is validated by the Zod schema in `src/content.config.ts`, and `src/pages/projects.astro` reads it through `src/lib/projects.ts`. Nothing else needs editing. The folder name is the project slug; keep it stable.
 
-| Field        | Required | Notes                                                                                                          |
-| ------------ | -------- | -------------------------------------------------------------------------------------------------------------- |
-| `title`      | yes      | Project name.                                                                                                  |
-| `tagline`    | yes      | Short line shown in cards.                                                                                     |
-| `tech`       | yes      | List of technologies.                                                                                          |
-| `image`      | yes      | Path relative to the Markdown file, for example `../../assets/projects/name.png`. Processed by `astro:assets`. |
-| `imageAlt`   | no       | Description for screen readers. Add it when the image carries information.                                     |
-| `repo`       | no       | Repository URL.                                                                                                |
-| `live`       | no       | Live demo URL.                                                                                                 |
-| `video`      | no       | Video path.                                                                                                    |
-| `tags`       | no       | Filter tags. Defaults to an empty list.                                                                        |
-| `highlights` | no       | List of short outcome or feature lines.                                                                        |
-| `order`      | yes      | Number controlling the display order.                                                                          |
-| `featured`   | no       | `true` includes the project in featured lists. Defaults to `false`.                                            |
-| `status`     | no       | `completed`, `building` or `pending`.                                                                          |
-| `accent`     | no       | One of the terminal colour tokens defined in `src/styles/global.css`.                                          |
+| Field        | Required | Notes                                                                                     |
+| ------------ | -------- | ----------------------------------------------------------------------------------------- |
+| `title`      | yes      | Project name.                                                                             |
+| `tagline`    | yes      | Short line shown in cards.                                                                |
+| `tech`       | yes      | List of technologies.                                                                     |
+| `image`      | yes      | Path relative to `index.md`, normally `./image.png`. Processed by `astro:assets`.          |
+| `imageAlt`   | no       | Description for screen readers. Add it when the image carries information.                |
+| `repo`       | no       | Repository URL.                                                                           |
+| `live`       | no       | Live demo URL.                                                                            |
+| `video`      | no       | Video path under `public/projects/<slug>/`, for example `/projects/<slug>/preview.mp4`.   |
+| `tags`       | no       | Filter tags. Defaults to an empty list.                                                   |
+| `highlights` | no       | List of short outcome or feature lines.                                                   |
+| `order`      | yes      | Number controlling the display order.                                                     |
+| `featured`   | no       | `true` includes the project in featured lists. Defaults to `false`.                       |
+| `status`     | no       | `completed`, `building` or `pending`.                                                     |
+| `accent`     | no       | One of the terminal colour tokens defined in `src/styles/global.css`.                     |
 
-Copy an existing file in `src/content/projects/` as the starting point, then replace the values.
+Copy an existing folder in `src/content/projects/` as the starting point, then replace the values and the image. If the project has a preview video, put it at `public/projects/<slug>/preview.mp4` and point the `video` field at that path. `public/projects/` holds videos only.
 
 ## Write and publish a blog post
 
@@ -173,15 +173,15 @@ Verified with `grep` for `heyamit`, `vyrx`, `Amit`, `amit`, the contact email an
 
 **Content**
 
-- `src/content/projects/*.md` (all project facts and repository or live links)
+- `src/content/projects/*/index.md` (all project facts and repository or live links)
 - `src/content/blog/**/index.md` (all posts)
 - `src/content/blog/**` and `src/content/projects/**` images and videos
 
 **Assets**
 
 - `public/avatar.png`, `public/ascii-dp.svg`, `public/resume.pdf`
-- `public/icons/*`, `public/og-image.png` and `public/launchers/*`
-- `src/assets/projects/**` and `src/assets/desktop/**`
-- `public/projects/**` (project videos)
+- `public/icons/*` and `public/og-image.png`
+- `src/assets/desktop/**`
+- `public/projects/<slug>/preview.mp4` (project videos)
 
 The privacy page at `/privacy` is linked from the footer. If analytics or ads change, update that page in the same change.

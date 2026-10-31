@@ -35,7 +35,6 @@ interface GearItem {
   key: string;
   value: string;
   url?: string;
-  action?: "launchers";
 }
 interface GearCategory {
   name: string;
@@ -52,7 +51,7 @@ const CATEGORIES: GearCategory[] = [
         url: "https://www.flipkart.com/asus-vivobook-pro-15-creator-ryzen-5-hexa-core-5600h-8-gb-512-gb-ssd-windows-11-home-4-graphics-nvidia-geforce-rtx-2050-144-hz-m6500qf-hn522ws-gaming-laptop/p/itmb3fa5f59acd8a",
       },
       { key: "specs", value: "ryzen 5 5600h · 16gb · rtx 2050" },
-      { key: "phone", value: "cmf phone 1", action: "launchers" },
+      { key: "phone", value: "cmf phone 1" },
       {
         key: "testing phone",
         value: "redmi 9 prime (lineageos)",
@@ -238,7 +237,7 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
               {category.items.map((item) => {
                 const content = (
                   <span
-                    class={`py-3 flex items-center border-b border-border/5 last:border-0 group/item ${item.action || item.url ? "cursor-pointer" : ""}`}
+                    class={`py-3 flex items-center border-b border-border/5 last:border-0 group/item ${item.url ? "cursor-pointer" : ""}`}
                   >
                     <span class="flex items-center gap-6 sm:gap-12 w-full overflow-hidden">
                       <span class="text-[10px] uppercase font-medium text-muted-foreground w-[100px] sm:w-[160px] flex-shrink-0 tracking-wider group-hover/item:text-terminal-dim transition-colors">
@@ -248,7 +247,7 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
                         <span class="text-xs sm:text-[13px] text-foreground font-light group-hover/item:text-terminal transition-colors truncate">
                           {item.value}
                         </span>
-                        {(item.action || item.url) && (
+                        {item.url && (
                           <ExternalLink className="w-3 h-3 text-muted-foreground flex-shrink-0" />
                         )}
                       </span>
@@ -256,19 +255,6 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
                   </span>
                 );
 
-                if (item.action === "launchers") {
-                  return (
-                    <button
-                      type="button"
-                      data-launchers
-                      aria-haspopup="dialog"
-                      aria-label={`open launchers for ${item.value}`}
-                      class="block w-full p-0 text-left"
-                    >
-                      {content}
-                    </button>
-                  );
-                }
                 if (item.url) {
                   return (
                     <a href={item.url} target="_blank" rel="noopener noreferrer" class="block">

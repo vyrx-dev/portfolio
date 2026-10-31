@@ -2,7 +2,7 @@
 title: "Rasoi"
 tagline: "food delivery website"
 tech: [HTML, CSS]
-image: ../../assets/projects/rasoi.png
+image: ./image.png
 repo: https://github.com/vyrx-dev/rasoi
 live: https://rasoi-nine.vercel.app/
 tags: []

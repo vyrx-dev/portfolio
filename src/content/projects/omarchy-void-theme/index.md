@@ -2,10 +2,10 @@
 title: "Omarchy-void-theme"
 tagline: "void theme for omarchy"
 tech: [CSS]
-image: ../../assets/projects/void/void-theme.png
+image: ./image.png
 repo: https://github.com/vyrx-dev/omarchy-void-theme
 live: https://omarchythemes.com/themes/void
-video: /projects/void/void-video.mp4
+video: /projects/omarchy-void-theme/preview.mp4
 tags: []
 highlights:
   - "5th most popular theme on omarchythemes.com"
