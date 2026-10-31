@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import StarCounter from "./StarCounter";
 import type { Project } from "../lib/projects";
 
@@ -20,6 +21,10 @@ interface Props {
 const { project, image, index, eager = false } = Astro.props;
 const { title, tagline, tech, accent, repo, live, tags, featured } = project.data;
 
+const cardWidths = [
+  ...new Set([400, 800].map((width) => Math.min(width, project.data.image.width))),
+];
+
 const starUrl =
   repo && repo.includes("github.com") && !repo.includes("/blob/") && !repo.includes("/tree/")
     ? repo
@@ -35,13 +40,14 @@ const starUrl =
   class="block w-full text-left p-4 border border-border rounded-sm hover:border-terminal/40 transition-colors duration-75 group cursor-pointer"
 >
   <div class="relative w-full aspect-video rounded-sm overflow-hidden bg-black/10">
-    <img
-      src={image.src}
-      srcset={image.srcSet}
-      sizes="(min-width: 640px) 50vw, 100vw"
+    <Image
+      src={project.data.image}
+      widths={cardWidths}
+      sizes="(min-width: 896px) 418px, (min-width: 640px) 50vw, 100vw"
       alt={image.alt}
       width={image.width}
       height={image.height}
+      quality={82}
       loading={eager ? "eager" : "lazy"}
       fetchpriority={eager ? "high" : undefined}
       decoding="async"

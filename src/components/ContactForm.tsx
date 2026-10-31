@@ -111,7 +111,7 @@ const ContactForm = () => {
             aria-invalid={emailError ? true : undefined}
             aria-describedby="contact-status"
             placeholder="you@example.com"
-            className="flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground/50 placeholder:italic focus:outline-none focus-visible:outline-none"
+            className="flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground/50 placeholder:italic md:text-sm"
           />
         </div>
         <div className="flex items-center gap-2 border-b border-border px-4 py-2 text-sm">
@@ -133,7 +133,7 @@ const ContactForm = () => {
               resetStatus();
             }}
             placeholder="What's this about?"
-            className="flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground/50 placeholder:italic focus:outline-none focus-visible:outline-none"
+            className="flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground/50 placeholder:italic md:text-sm"
           />
         </div>
         <div className="flex flex-col gap-3 px-4 py-3">
@@ -154,7 +154,7 @@ const ContactForm = () => {
             aria-describedby="contact-status"
             placeholder="We found your profile and have an opportunity that matches your stack..."
             rows={4}
-            className="w-full resize-none bg-transparent text-sm leading-relaxed text-foreground outline-none placeholder:text-muted-foreground/50 placeholder:italic focus:outline-none focus-visible:outline-none"
+            className="w-full resize-none bg-transparent text-base leading-relaxed text-foreground placeholder:text-muted-foreground/50 placeholder:italic md:text-sm"
           />
           <div className="mt-1 flex items-center justify-between">
             <p

@@ -1,10 +1,10 @@
 import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
-import { getExcerpt, sortPosts } from "../lib/blogPosts";
+import { getExcerpt, isPublished, sortPosts } from "../lib/blogPosts";
 
 export const GET: APIRoute = async (context) => {
   const site = context.site ?? new URL("https://heyamit.dev");
-  const posts = sortPosts(await getCollection("blog"));
+  const posts = sortPosts((await getCollection("blog")).filter(isPublished));
   const url = (path: string): string => new URL(path, site).href;
 
   const lines = [

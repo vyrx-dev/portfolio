@@ -185,156 +185,163 @@ const keyProjectsJsonLd = [
 ];
 ---
 
-<Layout ogType="profile">
+<Layout
+  title="Amit — backend engineer"
+  description="Amit — backend engineer who also builds terminal tools and mobile apps. Open-source projects, experience and contact."
+  canonical="/"
+  ogType="profile"
+>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(profilePageJsonLd)} />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(webSiteJsonLd)} />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(keyProjectsJsonLd)} />
-  <section class="min-h-[100dvh] md:min-h-0 w-full flex flex-col justify-center md:block px-4 sm:px-6 pt-20 md:pt-24 pb-16 relative">
-    <div
-      data-mobile-badge
-      class="md:hidden absolute top-24 right-8 -rotate-[16deg] transition-transform duration-300 px-1 py-0.5 border border-terminal/50 rounded-sm bg-background z-20 select-none cursor-pointer"
-    >
-      <div class="border border-terminal/30 px-1.5 py-px whitespace-nowrap">
-        <span class="text-terminal font-bold text-[9px] tracking-widest">open to work</span>
-      </div>
-    </div>
-
-    <div class="max-w-4xl mx-auto w-full grid grid-cols-1 md:grid-cols-[auto_1fr] gap-10 md:gap-14 items-center mt-[-40px] md:mt-0">
-      <div class="flex flex-col items-center gap-4 fade-in">
-        <div class="relative w-[220px] sm:w-[260px] md:w-[300px]">
-          <AsciiPortrait client:visible />
+  <main class="flex flex-1 flex-col">
+    <section class="min-h-[100dvh] md:min-h-0 w-full flex flex-col justify-center md:block px-4 sm:px-6 pt-20 md:pt-24 pb-16 relative">
+      <div
+        data-mobile-badge
+        class="md:hidden absolute top-24 right-8 -rotate-[16deg] transition-transform duration-300 px-1 py-0.5 border border-terminal/50 rounded-sm bg-background z-20 select-none cursor-pointer"
+      >
+        <div class="border border-terminal/30 px-1.5 py-px whitespace-nowrap">
+          <span class="text-terminal font-bold text-[9px] tracking-widest">open to work</span>
         </div>
       </div>
 
-      <div class="fade-in min-w-0 relative" style="animation-delay: 0.12s">
-        <div class="hidden md:block absolute top-0 right-12 -rotate-[16deg] hover:rotate-0 transition-transform duration-300 px-1 py-0.5 border border-terminal/50 rounded-sm bg-background z-20 select-none cursor-default">
-          <div class="border border-terminal/30 px-1.5 py-px whitespace-nowrap">
-            <span class="text-terminal font-bold text-[10px] tracking-widest">open to work</span>
+      <div class="max-w-4xl mx-auto w-full grid grid-cols-1 md:grid-cols-[auto_1fr] gap-10 md:gap-14 items-center mt-[-40px] md:mt-0">
+        <div class="flex flex-col items-center gap-4 fade-in">
+          <div class="relative w-[220px] sm:w-[260px] md:w-[300px]">
+            <AsciiPortrait client:visible />
           </div>
         </div>
 
-        <div class="flex items-start justify-between sm:items-center">
-          <p class="text-muted-foreground text-xs mb-1.5 tracking-wide pt-1 sm:pt-0 flex items-center">
-            <span class="text-terminal mr-2">~</span> whoami
+        <div class="fade-in min-w-0 relative" style="animation-delay: 0.12s">
+          <div class="hidden md:block absolute top-0 right-12 -rotate-[16deg] hover:rotate-0 transition-transform duration-300 px-1 py-0.5 border border-terminal/50 rounded-sm bg-background z-20 select-none cursor-default">
+            <div class="border border-terminal/30 px-1.5 py-px whitespace-nowrap">
+              <span class="text-terminal font-bold text-[10px] tracking-widest">open to work</span>
+            </div>
+          </div>
+
+          <div class="flex items-start justify-between sm:items-center">
+            <p class="text-muted-foreground text-xs mb-1.5 tracking-wide pt-1 sm:pt-0 flex items-center">
+              <span class="text-terminal mr-2">~</span> whoami
+            </p>
+          </div>
+
+          <h1 class="text-3xl md:text-5xl font-bold text-foreground tracking-tight leading-none flex items-center">
+            amit
+          </h1>
+
+          <p class="text-muted-foreground text-[15px] md:text-base mt-4 leading-relaxed max-w-lg">
+            I'm a backend engineer who also loves building terminal tools and mobile apps.
           </p>
-        </div>
 
-        <h1 class="text-3xl md:text-5xl font-bold text-foreground tracking-tight leading-none flex items-center">
-          amit
-        </h1>
+          <div class="mt-5 flex flex-wrap gap-1.5">
+            {STACK_FLAT.map((t) => (
+              <span
+                class={`px-2 py-0.5 text-[11px] border border-border rounded-sm ${t.color} hover:border-current/20 transition-colors duration-150`}
+              >
+                {t.name}
+              </span>
+            ))}
+          </div>
 
-        <p class="text-muted-foreground text-[15px] md:text-base mt-4 leading-relaxed max-w-lg">
-          I'm a backend engineer who also loves building terminal tools and mobile apps.
-        </p>
-
-        <div class="mt-5 flex flex-wrap gap-1.5">
-          {STACK_FLAT.map((t) => (
-            <span
-              class={`px-2 py-0.5 text-[11px] border border-border rounded-sm ${t.color} hover:border-current/20 transition-colors duration-150`}
-            >
-              {t.name}
-            </span>
-          ))}
-        </div>
-
-        <div class="mt-5 flex items-center gap-1">
-          {SOCIALS.map((s) => (
+          <div class="mt-5 flex items-center gap-1">
+            {SOCIALS.map((s) => (
+              <a
+                href={s.href}
+                target={s.href.startsWith("http") ? "_blank" : undefined}
+                rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                class="p-2.5 text-muted-foreground hover:text-terminal transition-colors duration-150"
+                title={s.label}
+                aria-label={s.label}
+                data-social-email={s.label === "email" ? true : undefined}
+                set:html={s.icon}
+              />
+            ))}
             <a
-              href={s.href}
-              target={s.href.startsWith("http") ? "_blank" : undefined}
-              rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               class="p-2.5 text-muted-foreground hover:text-terminal transition-colors duration-150"
-              title={s.label}
-              aria-label={s.label}
-              data-social-email={s.label === "email" ? true : undefined}
-              set:html={s.icon}
-            />
-          ))}
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="p-2.5 text-muted-foreground hover:text-terminal transition-colors duration-150"
-            title="resume"
-            aria-label="resume"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+              title="resume"
+              aria-label="resume"
             >
-              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
-              <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
-              <path d="M10 9H8"></path>
-              <path d="M16 13H8"></path>
-              <path d="M16 17H8"></path>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 md:py-12">
-    <div class="border border-border rounded-sm p-4 w-full flex justify-center overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-      <GitHubCalendar client:visible />
-    </div>
-  </section>
-
-  <section class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 md:py-12">
-    <div class="flex items-center justify-between mb-6">
-      <div class="flex items-center gap-2 text-xs text-muted-foreground">
-        <span class="text-terminal">$</span> cat experience.log
-      </div>
-      <CodingStatus client:visible />
-    </div>
-    <div class="relative ml-3">
-      {EXPERIENCE.map((exp, i) => (
-        <div class="relative flex gap-4 pb-6">
-          {i !== EXPERIENCE.length - 1 && (
-            <div class="absolute left-[5px] top-3 -bottom-[9px] w-px bg-border" />
-          )}
-          <div
-            class={`relative z-10 mt-1 w-[11px] h-[11px] rounded-full flex-shrink-0 border-2 border-background ${EXP_DOT_CLASSES[exp.color]}`}
-          />
-          <div class="flex-1 min-w-0">
-            <span class={`text-xs font-medium ${EXP_TEXT_CLASSES[exp.color]}`}>{exp.role}</span>
-            <p class="text-sm text-foreground leading-relaxed mt-0.5">{exp.desc}</p>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                <path d="M10 9H8"></path>
+                <path d="M16 13H8"></path>
+                <path d="M16 17H8"></path>
+              </svg>
+            </a>
           </div>
         </div>
-      ))}
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <OpenSourceContributions client:visible />
+    <section class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 md:py-12">
+      <div class="border border-border rounded-sm p-4 w-full flex justify-center overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        <GitHubCalendar client:visible />
+      </div>
+    </section>
 
-  <section class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 md:py-12">
-    <p class="text-xs text-muted-foreground mb-4">
-      <span class="text-terminal">$</span> cat why-hire-me.md
-    </p>
-    <div class="p-6 border border-terminal-dim/20 rounded-sm space-y-4">
-      <p class="text-sm font-mono text-muted-foreground leading-relaxed">
-        I'm a self-taught developer. I just enjoy writing code and building things. I'm naturally
-        curious about new tech, so I spend a lot of time learning and keeping myself updated.
-      </p>
-      <p class="text-sm font-mono text-muted-foreground leading-relaxed">
-        I definitely don't know everything, but I catch on fast. If I'm stuck, I ask for help.
-        Honestly, I just want to show up, do good work, and keep getting better.
-      </p>
-      <p class="text-sm font-mono text-muted-foreground leading-relaxed">
-        And I'm fun to be around (at least that's what she said).
-      </p>
-    </div>
-  </section>
+    <section class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 md:py-12">
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-2 text-xs text-muted-foreground">
+          <span class="text-terminal">$</span> cat experience.log
+        </div>
+        <CodingStatus client:visible />
+      </div>
+      <div class="relative ml-3">
+        {EXPERIENCE.map((exp, i) => (
+          <div class="relative flex gap-4 pb-6">
+            {i !== EXPERIENCE.length - 1 && (
+              <div class="absolute left-[5px] top-3 -bottom-[9px] w-px bg-border" />
+            )}
+            <div
+              class={`relative z-10 mt-1 w-[11px] h-[11px] rounded-full flex-shrink-0 border-2 border-background ${EXP_DOT_CLASSES[exp.color]}`}
+            />
+            <div class="flex-1 min-w-0">
+              <span class={`text-xs font-medium ${EXP_TEXT_CLASSES[exp.color]}`}>{exp.role}</span>
+              <p class="text-sm text-foreground leading-relaxed mt-0.5">{exp.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
 
-  <ContactForm client:visible />
+    <OpenSourceContributions client:visible />
+
+    <section class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 md:py-12">
+      <p class="text-xs text-muted-foreground mb-4">
+        <span class="text-terminal">$</span> cat why-hire-me.md
+      </p>
+      <div class="p-6 border border-terminal-dim/20 rounded-sm space-y-4">
+        <p class="text-sm font-mono text-muted-foreground leading-relaxed">
+          I'm a self-taught developer. I just enjoy writing code and building things. I'm naturally
+          curious about new tech, so I spend a lot of time learning and keeping myself updated.
+        </p>
+        <p class="text-sm font-mono text-muted-foreground leading-relaxed">
+          I definitely don't know everything, but I catch on fast. If I'm stuck, I ask for help.
+          Honestly, I just want to show up, do good work, and keep getting better.
+        </p>
+        <p class="text-sm font-mono text-muted-foreground leading-relaxed">
+          And I'm fun to be around (at least that's what she said).
+        </p>
+      </div>
+    </section>
+
+    <ContactForm client:visible />
+  </main>
 </Layout>
 
 <script>

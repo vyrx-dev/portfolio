@@ -76,6 +76,8 @@ export function blogMarkdown() {
             imageIndex += 1;
             ctx.setProperty(node, "loading", eager ? "eager" : "lazy");
             ctx.setProperty(node, "decoding", "async");
+            ctx.setProperty(node, "widths", [400, 800, 1200]);
+            ctx.setProperty(node, "sizes", "(min-width: 768px) 800px, calc(100vw - 2rem)");
             if (eager) ctx.setProperty(node, "fetchpriority", "high");
           },
         },

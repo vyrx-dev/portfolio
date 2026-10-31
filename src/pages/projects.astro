@@ -82,6 +82,7 @@ const [cardImages, wheelProjects] = await Promise.all([
       const { data } = project;
       return {
         name: data.title,
+        tagline: data.tagline,
         description: data.description,
         tech: data.tech,
         accent: data.accent ?? "text-terminal-purple",

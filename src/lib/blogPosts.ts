@@ -1,10 +1,5 @@
 import type { CollectionEntry } from "astro:content";
 
-export const firstImage = (md: string): string | undefined => {
-  const m = /!\[.*?\]\((.*?)\)/.exec(md);
-  return m?.[1] || undefined;
-};
-
 export const firstSentence = (md: string): string => {
   const plain = md
     .replace(/^#{1,6}\s+/gm, "")
@@ -24,8 +19,7 @@ export const firstSentence = (md: string): string => {
 export const getExcerpt = (post: CollectionEntry<"blog">): string =>
   post.data.excerpt ?? firstSentence(post.body ?? "");
 
-export const getOgImagePath = (post: CollectionEntry<"blog">): string =>
-  post.data.ogImage ?? firstImage(post.body ?? "") ?? `/og/${post.id}.png`;
+export const getOgImagePath = (post: CollectionEntry<"blog">): string => `/og/${post.id}.png`;
 
 export const formatDate = (date: Date): string => date.toISOString().slice(0, 10);
 
@@ -36,3 +30,6 @@ export const sortPosts = (posts: CollectionEntry<"blog">[]): CollectionEntry<"bl
     if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
     return a.data.date < b.data.date ? 1 : -1;
   });
+
+export const sortPostsByDate = (posts: CollectionEntry<"blog">[]): CollectionEntry<"blog">[] =>
+  [...posts].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());

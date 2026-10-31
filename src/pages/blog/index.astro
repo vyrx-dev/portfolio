@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
-import { formatDate, sortPosts } from "../../lib/blogPosts";
+import { formatDate, isPublished, sortPosts } from "../../lib/blogPosts";
 
 type FilterId = "all" | "tech" | "off-topic";
 
@@ -11,7 +11,7 @@ const FILTERS: { id: FilterId; label: string }[] = [
   { id: "off-topic", label: "off-topic" },
 ];
 
-const posts = sortPosts(await getCollection("blog"));
+const posts = sortPosts((await getCollection("blog")).filter(isPublished));
 ---
 
 <Layout

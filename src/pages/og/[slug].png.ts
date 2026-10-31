@@ -4,6 +4,7 @@ import { Resvg } from "@resvg/resvg-js";
 import { readFileSync } from "node:fs";
 import type { ReactElement } from "react";
 import type { APIRoute } from "astro";
+import { isPublished } from "../../lib/blogPosts";
 
 const FONT_DIR = "src/assets/fonts/og";
 const regular = readFileSync(`${FONT_DIR}/JetBrainsMono-Regular.ttf`);
@@ -23,7 +24,7 @@ const titleSize = (title: string): number => {
 };
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
+  const posts = (await getCollection("blog")).filter(isPublished);
   return posts.map((post) => ({
     params: { slug: post.id },
     props: {

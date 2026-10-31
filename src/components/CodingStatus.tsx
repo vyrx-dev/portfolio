@@ -1,6 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { emptySubscribe, getClientSnapshot, getServerSnapshot } from "../lib/hooks";
+import { useDialog } from "./Modal";
 
 type Project = { name: string; text: string; percent: number };
 type Lang = { name: string; percent: number; text: string };
@@ -43,6 +44,7 @@ const CodingStatus = () => {
   const [status, setStatus] = useState<CodingStatusData | null>(null);
   const [open, setOpen] = useState(false);
   const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
+  const panelRef = useDialog(open, () => setOpen(false));
 
   useEffect(() => {
     const fetchStatus = async () => {
@@ -62,15 +64,6 @@ const CodingStatus = () => {
     const interval = setInterval(fetchStatus, 120_000);
     return () => clearInterval(interval);
   }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [open]);
 
   const hasWeekLangs = (status?.week_languages.length ?? 0) > 0;
   const hasLines = status?.week_additions != null && status?.week_deletions != null;
@@ -93,10 +86,15 @@ const CodingStatus = () => {
         createPortal(
           <div
             className="fixed inset-0 z-[200] flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label="coding stats"
             onClick={() => setOpen(false)}
           >
             <div
-              className="w-full max-w-sm rounded-sm border border-border bg-card shadow-lg"
+              ref={panelRef}
+              tabIndex={-1}
+              className="max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto overscroll-contain rounded-sm border border-border bg-card shadow-lg focus:outline-none"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="space-y-5 p-5">

@@ -503,7 +503,7 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
         </div>
 
         <p className="mx-auto mt-2 max-w-xl text-center text-[15px] leading-relaxed text-foreground/75">
-          {selected.description}
+          {selected.tagline}
         </p>
 
         <div className="mt-3 flex flex-wrap items-center justify-center text-[13px] font-medium tracking-[0.12em]">
