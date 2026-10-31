@@ -1,7 +1,6 @@
 ---
 title: "Sloat"
 tagline: "minimal float/bottom terminal plugin for neovim"
-description: "minimal neovim plugin for toggleable float and bottom terminals. persists across buffers so you never lose your session."
 tech: [Lua]
 image: ../../assets/projects/sloat/sloat-image.png
 repo: https://github.com/vyrx-dev/sloat

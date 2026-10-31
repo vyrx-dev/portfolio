@@ -28,7 +28,7 @@ Keep the rendered output the same while moving values into `site.ts`.
 
 Create one Markdown file at `src/content/projects/<slug>.md`. The file name becomes the project slug, and the projects page picks it up automatically.
 
-Required fields: `title`, `tagline`, `description`, `tech`, `image` and `order`. Optional: `imageAlt`, `repo`, `live`, `video`, `tags`, `highlights`, `featured`, `status` and `accent`.
+Required fields: `title`, `tagline`, `tech`, `image` and `order`. Optional: `imageAlt`, `repo`, `live`, `video`, `tags`, `highlights`, `featured`, `status` and `accent`.
 
 `image` is a path relative to the Markdown file, usually `../../assets/projects/<name>.png`. Copy an existing project file as the starting point. See `AGENTS.md` for the full field table.
 

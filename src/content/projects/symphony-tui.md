@@ -1,7 +1,6 @@
 ---
 title: "Symphony-tui"
 tagline: "TUI manager for symphony & omarchy themes"
-description: "a bash-based terminal UI designed for Symphony. it fetches the latest themes from omarchythemes.com and dynamically converts color schemes to support all symphony applications interactively."
 tech: [Bash]
 image: ../../assets/projects/symphony-tui/symphony-tui-image.png
 repo: https://github.com/vyrx-dev/symphony/blob/symphony-3.0/install/themes/symphony-tui

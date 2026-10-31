@@ -78,23 +78,22 @@ scripts/        local static preview server
 
 Create one file at `src/content/projects/<slug>.md`. The collection is validated by the Zod schema in `src/content.config.ts`, and `src/pages/projects.astro` reads it through `src/lib/projects.ts`. Nothing else needs editing.
 
-| Field         | Required | Notes                                                                                                          |
-| ------------- | -------- | -------------------------------------------------------------------------------------------------------------- |
-| `title`       | yes      | Project name.                                                                                                  |
-| `tagline`     | yes      | Short line shown in cards.                                                                                     |
-| `description` | yes      | Two or three sentences: what it is, what it does, the stack.                                                   |
-| `tech`        | yes      | List of technologies.                                                                                          |
-| `image`       | yes      | Path relative to the Markdown file, for example `../../assets/projects/name.png`. Processed by `astro:assets`. |
-| `imageAlt`    | no       | Description for screen readers. Add it when the image carries information.                                     |
-| `repo`        | no       | Repository URL.                                                                                                |
-| `live`        | no       | Live demo URL.                                                                                                 |
-| `video`       | no       | Video path.                                                                                                    |
-| `tags`        | no       | Filter tags. Defaults to an empty list.                                                                        |
-| `highlights`  | no       | List of short outcome or feature lines.                                                                        |
-| `order`       | yes      | Number controlling the display order.                                                                          |
-| `featured`    | no       | `true` includes the project in featured lists. Defaults to `false`.                                            |
-| `status`      | no       | `completed`, `building` or `pending`.                                                                          |
-| `accent`      | no       | One of the terminal colour tokens defined in `src/styles/global.css`.                                          |
+| Field        | Required | Notes                                                                                                          |
+| ------------ | -------- | -------------------------------------------------------------------------------------------------------------- |
+| `title`      | yes      | Project name.                                                                                                  |
+| `tagline`    | yes      | Short line shown in cards.                                                                                     |
+| `tech`       | yes      | List of technologies.                                                                                          |
+| `image`      | yes      | Path relative to the Markdown file, for example `../../assets/projects/name.png`. Processed by `astro:assets`. |
+| `imageAlt`   | no       | Description for screen readers. Add it when the image carries information.                                     |
+| `repo`       | no       | Repository URL.                                                                                                |
+| `live`       | no       | Live demo URL.                                                                                                 |
+| `video`      | no       | Video path.                                                                                                    |
+| `tags`       | no       | Filter tags. Defaults to an empty list.                                                                        |
+| `highlights` | no       | List of short outcome or feature lines.                                                                        |
+| `order`      | yes      | Number controlling the display order.                                                                          |
+| `featured`   | no       | `true` includes the project in featured lists. Defaults to `false`.                                            |
+| `status`     | no       | `completed`, `building` or `pending`.                                                                          |
+| `accent`     | no       | One of the terminal colour tokens defined in `src/styles/global.css`.                                          |
 
 Copy an existing file in `src/content/projects/` as the starting point, then replace the values.
 
@@ -117,7 +116,7 @@ When the buyer says "run AGENTS.md" or asks to make the site theirs, follow this
 3. **Socials:** the links to show on the home page.
 4. **Brand:** accent colours and font choices. Colours map to the `@theme` tokens in `src/styles/global.css`; fonts are configured in `astro.config.mjs`.
 5. **Hero image:** replace the portrait and avatar assets.
-6. **Projects:** title, tagline, description, stack, repository and live URL, and a screenshot for each project.
+6. **Projects:** title, tagline, stack, repository and live URL, and a screenshot for each project.
 7. **Blog:** keep, delete or replace the existing posts, and choose future topics.
 8. **Analytics:** keep Vercel Analytics, switch to the host's analytics, or turn analytics off.
 9. **Ads:** leave ads off unless the owner has an approved AdSense account. The default is `monetization.enabled: false`.

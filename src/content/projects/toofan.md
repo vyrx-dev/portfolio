@@ -1,7 +1,6 @@
 ---
 title: "Toofan"
 tagline: "monkeytype for the terminal"
-description: "a beautiful terminal typing practice tool built with Go. designed to look good enough to share screenshots on reddit or anywhere. you can switch between normal english words and code mode, which lets you practice typing actual code snippets across go, javascript, dart, lua, shell, and more."
 tech: [Go]
 image: ../../assets/projects/toofan/toofan-image.png
 repo: https://github.com/vyrx-dev/toofan

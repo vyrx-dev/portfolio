@@ -1,7 +1,6 @@
 ---
 title: "Kalam"
 tagline: "fast note-to-self journal & task manager"
-description: "a fast, private journal and task manager built with flutter and riverpod. it features priority-based task sorting, a dedicated note-to-self workflow, and a pro tier unlocking custom categories and voice memos."
 tech: [Dart, Flutter, Riverpod, SQLite]
 image: ../../assets/projects/kalam.png
 live: https://x.com/kalamapp

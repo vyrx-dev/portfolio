@@ -1,7 +1,6 @@
 ---
 title: "Self-Driving-Car"
 tagline: "neural network car sim from scratch"
-description: "a 2d car simulation where a neural network learns to drive. built entirely in vanilla js without dropping in external ml or physics libraries, a challenge i took to genuinely understand how these systems work under the hood."
 tech: [JavaScript]
 image: ../../assets/projects/self-driving-car/car.png
 repo: https://github.com/vyrx-dev/Self-Driving-Car

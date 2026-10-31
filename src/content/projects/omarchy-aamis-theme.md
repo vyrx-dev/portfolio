@@ -1,7 +1,6 @@
 ---
 title: "Omarchy-aamis-theme"
 tagline: "aamis theme for omarchy"
-description: "a dark theme with a black gradient and yellow accents. currently the 3rd most popular omarchy theme. includes syntax highlighting for neovim."
 tech: [CSS]
 image: ../../assets/projects/aamis-theme.png
 repo: https://github.com/vyrx-dev/omarchy-aamis-theme

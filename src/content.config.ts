@@ -29,7 +29,6 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       tagline: z.string(),
-      description: z.string(),
       tech: z.array(z.string()),
       image: image(),
       imageAlt: z.string().optional(),

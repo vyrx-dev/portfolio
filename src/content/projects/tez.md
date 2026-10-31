@@ -1,7 +1,6 @@
 ---
 title: "Tez"
 tagline: "a typing game with a stretchy blob"
-description: "a level-based typing game built in go with raylib. two dots do the work: a head that races toward the word you're typing and a tail that chases the head, so the gap between them stretches into a fat liquid dome. the easing is framerate-independent so it feels identical on every monitor, the blob maths is tested without opening a window, and the sound effects are embedded in the binary. shipped with prebuilt binaries, an aur package, and a nix flake."
 tech: [Go, Raylib]
 image: ../../assets/projects/tez/tez.png
 repo: https://github.com/vyrx-dev/tez

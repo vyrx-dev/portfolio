@@ -1,7 +1,6 @@
 ---
 title: "Symphony"
 tagline: "a setup i wish already existed"
-description: "my arch linux environment, refined over 8 years of daily driving linux. it's a collection of applications, scripts, and custom themes tuned for performance and looks. includes a plug-and-play installation script that automatically handles daemons, services, and global settings."
 tech: [Shell, Lua, CSS]
 image: ../../assets/projects/symphony/symphony-website.png
 repo: https://github.com/vyrx-dev/symphony

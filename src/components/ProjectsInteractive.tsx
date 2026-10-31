@@ -8,7 +8,6 @@ export type FilterId = "all" | "apps" | "tui";
 export interface ProjectView {
   name: string;
   tagline: string;
-  description: string;
   tech: string[];
   accent: string;
   repo?: string;
