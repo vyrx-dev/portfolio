@@ -45,10 +45,13 @@
     };
     tick();
     const scheduleNext = () => {
-      setTimeout(() => {
-        tick();
-        scheduleNext();
-      }, 60000 - (Date.now() % 60000));
+      setTimeout(
+        () => {
+          tick();
+          scheduleNext();
+        },
+        60000 - (Date.now() % 60000),
+      );
     };
     scheduleNext();
     document.getElementById("back-to-top").addEventListener("click", () => {

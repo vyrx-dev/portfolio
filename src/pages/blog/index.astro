@@ -24,23 +24,21 @@ const posts = sortPosts(await getCollection("blog"));
 
     <div class="flex items-center justify-between gap-4 mb-8">
       <div class="flex items-center gap-3">
-        {
-          FILTERS.map((f, i) => (
-            <div class="flex items-center gap-3">
-              {i > 0 && <span class="text-border">/</span>}
-              <button
-                type="button"
-                data-filter={f.id}
-                aria-pressed={i === 0 ? "true" : "false"}
-                class={`text-xs transition-colors duration-150 cursor-pointer ${
-                  i === 0 ? "text-terminal" : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {f.label}
-              </button>
-            </div>
-          ))
-        }
+        {FILTERS.map((f, i) => (
+          <div class="flex items-center gap-3">
+            {i > 0 && <span class="text-border">/</span>}
+            <button
+              type="button"
+              data-filter={f.id}
+              aria-pressed={i === 0 ? "true" : "false"}
+              class={`text-xs transition-colors duration-150 cursor-pointer ${
+                i === 0 ? "text-terminal" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {f.label}
+            </button>
+          </div>
+        ))}
       </div>
       <a
         href="https://medium.com/@amitwt"
@@ -49,32 +47,28 @@ const posts = sortPosts(await getCollection("blog"));
         class="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-75"
       >
         <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor">
-          <path
-            d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"
-          ></path>
+          <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"></path>
         </svg>
         medium
       </a>
     </div>
 
     <ul class="flex flex-col divide-y divide-border/60">
-      {
-        posts.map((post) => (
-          <li data-post-item data-tags={post.data.tags.join(",")}>
-            <a href={`/blog/${post.id}`} class="group flex items-baseline gap-3 py-4">
-              <time
-                datetime={formatDate(post.data.date)}
-                class="text-xs text-terminal-dim tabular-nums shrink-0"
-              >
-                {formatDate(post.data.date)}
-              </time>
-              <span class="text-sm font-medium text-foreground group-hover:text-terminal transition-colors duration-150 truncate">
-                {post.data.title}
-              </span>
-            </a>
-          </li>
-        ))
-      }
+      {posts.map((post) => (
+        <li data-post-item data-tags={post.data.tags.join(",")}>
+          <a href={`/blog/${post.id}`} class="group flex items-baseline gap-3 py-4">
+            <time
+              datetime={formatDate(post.data.date)}
+              class="text-xs text-terminal-dim tabular-nums shrink-0"
+            >
+              {formatDate(post.data.date)}
+            </time>
+            <span class="text-sm font-medium text-foreground group-hover:text-terminal transition-colors duration-150 truncate">
+              {post.data.title}
+            </span>
+          </a>
+        </li>
+      ))}
     </ul>
   </main>
 
@@ -92,12 +86,8 @@ const posts = sortPosts(await getCollection("blog"));
 
     const isTech = (tags: string[]) => tags.some((t) => TECH_TAGS.has(t));
 
-    const buttons = Array.from(
-      document.querySelectorAll<HTMLButtonElement>("[data-filter]"),
-    );
-    const items = Array.from(
-      document.querySelectorAll<HTMLLIElement>("[data-post-item]"),
-    );
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
+    const items = Array.from(document.querySelectorAll<HTMLLIElement>("[data-post-item]"));
 
     buttons.forEach((button) => {
       button.addEventListener("click", () => {
@@ -111,9 +101,7 @@ const posts = sortPosts(await getCollection("blog"));
         });
         items.forEach((item) => {
           const tags = (item.dataset.tags ?? "").split(",").filter(Boolean);
-          const show =
-            filter === "all" ||
-            (filter === "tech" ? isTech(tags) : !isTech(tags));
+          const show = filter === "all" || (filter === "tech" ? isTech(tags) : !isTech(tags));
           item.hidden = !show;
         });
       });

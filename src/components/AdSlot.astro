@@ -9,23 +9,21 @@ const { slot = "0000000000" } = Astro.props;
 const enabled = adsEnabled();
 ---
 
-{
-  enabled ? (
-    <aside class="my-8 rounded-md border border-border/60 bg-card/30 p-4">
-      <p class="mb-3 text-[10px] uppercase tracking-widest text-terminal-dim">sponsored</p>
-      <ins
-        class="adsbygoogle"
-        style="display:block"
-        data-ad-client={ADSENSE_CLIENT}
-        data-ad-slot={slot}
-        data-ad-format="auto"
-        data-full-width-responsive="true"
-      />
-      <script is:inline>
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </aside>
-  ) : (
-    <Fragment set:html="<!-- adslot: awaiting adsense client id -->" />
-  )
-}
+{enabled ? (
+  <aside class="my-8 rounded-md border border-border/60 bg-card/30 p-4">
+    <p class="mb-3 text-[10px] uppercase tracking-widest text-terminal-dim">sponsored</p>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={ADSENSE_CLIENT}
+      data-ad-slot={slot}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    />
+    <script is:inline>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </aside>
+) : (
+  <Fragment set:html="<!-- adslot: awaiting adsense client id -->" />
+)}

@@ -45,16 +45,19 @@ export const GET: APIRoute = async () => {
     const cachedAt = todayJson.cached_at ? new Date(todayJson.cached_at).getTime() : 0;
     const isLive = totalSeconds > 0 && Date.now() - cachedAt < 15 * 60 * 1000;
 
-    const weekLanguages = ((week?.languages ?? []) as WakaLang[])
-      .slice(0, 3)
-      .map((l) => ({
-        name: l.name,
-        percent: Math.round(l.percent),
-        text: l.text,
-      }));
+    const weekLanguages = ((week?.languages ?? []) as WakaLang[]).slice(0, 3).map((l) => ({
+      name: l.name,
+      percent: Math.round(l.percent),
+      text: l.text,
+    }));
 
     const todayProjects = (
-      (today?.projects ?? []) as { name: string; total_seconds: number; text: string; percent: number }[]
+      (today?.projects ?? []) as {
+        name: string;
+        total_seconds: number;
+        text: string;
+        percent: number;
+      }[]
     )
       .filter((p) => p.total_seconds >= 60)
       .slice(0, 5)
@@ -82,7 +85,7 @@ export const GET: APIRoute = async () => {
         headers: {
           "Cache-Control": "s-maxage=120, stale-while-revalidate=60",
         },
-      }
+      },
     );
   } catch {
     return Response.json({ status: null }, { status: 502 });

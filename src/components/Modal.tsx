@@ -27,13 +27,13 @@ export default function Modal({ open, onClose, children, label }: ModalProps) {
       onClick={(e) => {
         if (e.target === backdropRef.current) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={label}
     >
       <div
-        className="w-full max-w-lg border border-border rounded-sm bg-card max-h-[90vh] overflow-y-auto"
+        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-sm border border-border bg-card"
         onClick={(e) => e.stopPropagation()}
       >
         {children}

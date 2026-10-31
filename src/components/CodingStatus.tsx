@@ -26,15 +26,15 @@ const BAR_COLORS = [
 ];
 
 const ActivityBars = ({ live = true }: { live?: boolean }) => (
-  <span className="flex items-end gap-[2px] h-2.5 w-2.5 shrink-0" aria-hidden="true">
+  <span className="flex h-2.5 w-2.5 shrink-0 items-end gap-[2px]" aria-hidden="true">
     <span
-      className={`w-[1.5px] h-full origin-bottom rounded-full bg-terminal animate-eq-1 ${live ? "" : "opacity-75"}`}
+      className={`animate-eq-1 h-full w-[1.5px] origin-bottom rounded-full bg-terminal ${live ? "" : "opacity-75"}`}
     />
     <span
-      className={`w-[1.5px] h-full origin-bottom rounded-full bg-terminal animate-eq-2 ${live ? "" : "opacity-75"}`}
+      className={`animate-eq-2 h-full w-[1.5px] origin-bottom rounded-full bg-terminal ${live ? "" : "opacity-75"}`}
     />
     <span
-      className={`w-[1.5px] h-full origin-bottom rounded-full bg-terminal animate-eq-3 ${live ? "" : "opacity-75"}`}
+      className={`animate-eq-3 h-full w-[1.5px] origin-bottom rounded-full bg-terminal ${live ? "" : "opacity-75"}`}
     />
   </span>
 );
@@ -42,11 +42,7 @@ const ActivityBars = ({ live = true }: { live?: boolean }) => (
 const CodingStatus = () => {
   const [status, setStatus] = useState<CodingStatusData | null>(null);
   const [open, setOpen] = useState(false);
-  const mounted = useSyncExternalStore(
-    emptySubscribe,
-    getClientSnapshot,
-    getServerSnapshot,
-  );
+  const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
 
   useEffect(() => {
     const fetchStatus = async () => {
@@ -84,7 +80,7 @@ const CodingStatus = () => {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="group inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-150 cursor-pointer"
+        className="group inline-flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground transition-colors duration-150 hover:text-terminal"
         aria-label="coding stats"
         title="view coding stats"
       >
@@ -92,89 +88,100 @@ const CodingStatus = () => {
         <span>stats</span>
       </button>
 
-      {mounted && open && createPortal(
-        <div
-          className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm"
-          onClick={() => setOpen(false)}
-        >
+      {mounted &&
+        open &&
+        createPortal(
           <div
-            className="w-full max-w-sm border border-border rounded-sm bg-card shadow-lg"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
+            onClick={() => setOpen(false)}
           >
-            <div className="p-5 space-y-5">
-              {status ? (
-                <>
-                  <div className="flex items-start gap-8">
-                    <div>
-                      <p className="text-[10px] text-terminal-dim">today</p>
-                      <p className="text-sm text-foreground mt-0.5">{status.total_today || "0 mins"}</p>
-                    </div>
-                    {status.week_total && (
+            <div
+              className="w-full max-w-sm rounded-sm border border-border bg-card shadow-lg"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="space-y-5 p-5">
+                {status ? (
+                  <>
+                    <div className="flex items-start gap-8">
                       <div>
-                        <p className="text-[10px] text-terminal-dim">this week</p>
-                        <p className="text-sm text-foreground mt-0.5">{status.week_total}</p>
+                        <p className="text-[10px] text-terminal-dim">today</p>
+                        <p className="mt-0.5 text-sm text-foreground">
+                          {status.total_today || "0 mins"}
+                        </p>
+                      </div>
+                      {status.week_total && (
+                        <div>
+                          <p className="text-[10px] text-terminal-dim">this week</p>
+                          <p className="mt-0.5 text-sm text-foreground">{status.week_total}</p>
+                        </div>
+                      )}
+                    </div>
+
+                    {hasWeekLangs && (
+                      <div className="space-y-2">
+                        {status.week_languages.map((lang, i) => (
+                          <div key={lang.name} className="flex items-center gap-2">
+                            <span className="w-[72px] shrink-0 truncate text-[11px] text-muted-foreground">
+                              {lang.name}
+                            </span>
+                            <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-border">
+                              <div
+                                className="h-full rounded-full transition-all duration-700"
+                                style={{
+                                  width: `${lang.percent}%`,
+                                  backgroundColor: BAR_COLORS[i],
+                                }}
+                              />
+                            </div>
+                            <span className="w-7 shrink-0 text-right text-[10px] text-terminal-dim">
+                              {lang.percent}%
+                            </span>
+                          </div>
+                        ))}
                       </div>
                     )}
+
+                    {hasLines && (
+                      <div className="space-y-1 font-mono text-xs">
+                        <div className="flex">
+                          <span className="flex-1 text-terminal-dim">human</span>
+                          {hasAiLines && (
+                            <span className="flex-1 text-terminal-dim">ai-assisted</span>
+                          )}
+                        </div>
+                        <div className="flex">
+                          <div className="flex flex-1 gap-2.5">
+                            <span className="text-terminal">+{status.week_additions}</span>
+                            <span className="text-terminal-red">−{status.week_deletions}</span>
+                          </div>
+                          {hasAiLines && (
+                            <div className="flex flex-1 gap-2.5">
+                              <span className="text-terminal">+{status.ai_additions ?? 0}</span>
+                              <span className="text-terminal-red">−{status.ai_deletions ?? 0}</span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                    <p className="flex items-center gap-1.5 border-t border-border/20 pt-1 text-[10px] text-terminal-dim/70">
+                      <span>↻</span>
+                      <span>based on rolling 7-day activity</span>
+                    </p>
+                  </>
+                ) : (
+                  <div className="space-y-2 py-6 text-center text-xs text-muted-foreground">
+                    <p>live wakatime stats connecting...</p>
+                    <p className="text-[10px] text-terminal-dim">
+                      configure WAKATIME_API_KEY in vercel dashboard
+                    </p>
                   </div>
-
-                  {hasWeekLangs && (
-                    <div className="space-y-2">
-                      {status.week_languages.map((lang, i) => (
-                        <div key={lang.name} className="flex items-center gap-2">
-                          <span className="text-[11px] text-muted-foreground w-[72px] shrink-0 truncate">
-                            {lang.name}
-                          </span>
-                          <div className="flex-1 h-[2px] bg-border rounded-full overflow-hidden">
-                            <div
-                              className="h-full rounded-full transition-all duration-700"
-                              style={{ width: `${lang.percent}%`, backgroundColor: BAR_COLORS[i] }}
-                            />
-                          </div>
-                          <span className="text-[10px] text-terminal-dim w-7 text-right shrink-0">
-                            {lang.percent}%
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {hasLines && (
-                    <div className="font-mono text-xs space-y-1">
-                      <div className="flex">
-                        <span className="text-terminal-dim flex-1">human</span>
-                        {hasAiLines && <span className="text-terminal-dim flex-1">ai-assisted</span>}
-                      </div>
-                      <div className="flex">
-                        <div className="flex gap-2.5 flex-1">
-                          <span className="text-terminal">+{status.week_additions}</span>
-                          <span className="text-terminal-red">−{status.week_deletions}</span>
-                        </div>
-                        {hasAiLines && (
-                          <div className="flex gap-2.5 flex-1">
-                            <span className="text-terminal">+{status.ai_additions ?? 0}</span>
-                            <span className="text-terminal-red">−{status.ai_deletions ?? 0}</span>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-
-                  <p className="text-[10px] text-terminal-dim/70 flex items-center gap-1.5 pt-1 border-t border-border/20">
-                    <span>↻</span>
-                    <span>based on rolling 7-day activity</span>
-                  </p>
-                </>
-              ) : (
-                <div className="py-6 text-center text-xs text-muted-foreground space-y-2">
-                  <p>live wakatime stats connecting...</p>
-                  <p className="text-[10px] text-terminal-dim">configure WAKATIME_API_KEY in vercel dashboard</p>
-                </div>
-              )}
+                )}
+              </div>
             </div>
-          </div>
-        </div>,
-        document.body
-      )}
+          </div>,
+          document.body,
+        )}
     </>
   );
 };

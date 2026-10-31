@@ -151,9 +151,7 @@ const blogPostingJsonLd = post
                     href={`#${h.slug}`}
                     data-toc-link
                     class={`text-xs leading-snug transition-colors duration-200 ${
-                      i === 0
-                        ? "text-terminal"
-                        : "text-muted-foreground hover:text-foreground"
+                      i === 0 ? "text-terminal" : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {h.text}
@@ -205,12 +203,7 @@ const blogPostingJsonLd = post
 </Layout>
 
 <script>
-  import {
-    BLOG_THEMES,
-    getBlogTheme,
-    setBlogTheme,
-    type BlogTheme,
-  } from "../../lib/blogTheme";
+  import { BLOG_THEMES, getBlogTheme, setBlogTheme, type BlogTheme } from "../../lib/blogTheme";
 
   const themedRoot = document.querySelector<HTMLElement>("[data-reading-theme]");
   const picker = document.querySelector<HTMLElement>("[data-theme-picker]");

@@ -21,7 +21,9 @@ export const GET: APIRoute = async (context) => {
     "",
     "## blog posts",
     "",
-    ...posts.map((post) => `- [${post.data.title}](${url(`/blog/${post.id}`)}): ${getExcerpt(post)}`),
+    ...posts.map(
+      (post) => `- [${post.data.title}](${url(`/blog/${post.id}`)}): ${getExcerpt(post)}`,
+    ),
     "",
   ];
 

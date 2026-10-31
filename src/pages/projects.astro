@@ -41,7 +41,8 @@ const PROJECTS: Project[] = [
   {
     name: "Symphony",
     desc: "a setup i wish already existed",
-    longDesc: "my arch linux environment, refined over 8 years of daily driving linux. it's a collection of applications, scripts, and custom themes tuned for performance and looks. includes a plug-and-play installation script that automatically handles daemons, services, and global settings.",
+    longDesc:
+      "my arch linux environment, refined over 8 years of daily driving linux. it's a collection of applications, scripts, and custom themes tuned for performance and looks. includes a plug-and-play installation script that automatically handles daemons, services, and global settings.",
     lang: "Shell · Lua · CSS",
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/symphony",
@@ -55,13 +56,14 @@ const PROJECTS: Project[] = [
       "switches between a themed 'vibe mode' and a distraction-free 'focus mode'",
       "organized scripts that are easy to maintain",
       "custom CLI commands to control the entire environment from the terminal",
-      "bundled with symphony-tui to install and manage external themes"
-    ]
+      "bundled with symphony-tui to install and manage external themes",
+    ],
   },
   {
     name: "Toofan",
     desc: "monkeytype for the terminal",
-    longDesc: "a beautiful terminal typing practice tool built with Go. designed to look good enough to share screenshots on reddit or anywhere. you can switch between normal english words and code mode, which lets you practice typing actual code snippets across go, javascript, dart, lua, shell, and more.",
+    longDesc:
+      "a beautiful terminal typing practice tool built with Go. designed to look good enough to share screenshots on reddit or anywhere. you can switch between normal english words and code mode, which lets you practice typing actual code snippets across go, javascript, dart, lua, shell, and more.",
     lang: "Go",
     color: "text-terminal-aqua",
     url: "https://github.com/vyrx-dev/toofan",
@@ -75,13 +77,14 @@ const PROJECTS: Project[] = [
       "various time modes from quick 15s sprints to infinite sessions",
       "detailed stats with last 10 results, personal bests, and a github-style activity heatmap to track consistency",
       "11 color themes and easy backup/restore with simple keybindings",
-      "race against your own last 10 tests"
-    ]
+      "race against your own last 10 tests",
+    ],
   },
   {
     name: "Ooly journal",
     desc: "track what you learned, not just what you read",
-    longDesc: "a clean, minimal reading journal built with flutter. it focuses on tracking what you learned instead of just what you read. users can log session notes, use google's gemini ai for smart summaries, and track reading habits through a github-style activity graph.",
+    longDesc:
+      "a clean, minimal reading journal built with flutter. it focuses on tracking what you learned instead of just what you read. users can log session notes, use google's gemini ai for smart summaries, and track reading habits through a github-style activity graph.",
     lang: "Dart · Flutter · Riverpod · Gemini AI · Cloud TTS",
     color: "text-terminal-purple",
     live: "https://x.com/amitwt/status/2055845331276009544?s=20",
@@ -93,13 +96,14 @@ const PROJECTS: Project[] = [
       "google gemini ai integration to generate smart session summaries",
       "native cloud tts for natural, human-like audio playback of summaries",
       "github-style activity streak calendar to motivate weekly reading consistency",
-      "local persistence with hive and a minimal layout"
-    ]
+      "local persistence with hive and a minimal layout",
+    ],
   },
   {
     name: "Sloat",
     desc: "minimal float/bottom terminal plugin for neovim",
-    longDesc: "minimal neovim plugin for toggleable float and bottom terminals. persists across buffers so you never lose your session.",
+    longDesc:
+      "minimal neovim plugin for toggleable float and bottom terminals. persists across buffers so you never lose your session.",
     lang: "Lua",
     color: "text-terminal-aqua",
     url: "https://github.com/vyrx-dev/sloat",
@@ -112,13 +116,14 @@ const PROJECTS: Project[] = [
       "works with lazy.nvim, packer, or any plugin manager",
       "configurable width and height for the floating terminal",
       "adjustable height for the bottom split terminal",
-      "auto-detects project root from .git, Makefile, or package.json"
-    ]
+      "auto-detects project root from .git, Makefile, or package.json",
+    ],
   },
   {
     name: "Kalam",
     desc: "fast note-to-self journal & task manager",
-    longDesc: "a fast, private journal and task manager built with flutter and riverpod. it features priority-based task sorting, a dedicated note-to-self workflow, and a pro tier unlocking custom categories and voice memos.",
+    longDesc:
+      "a fast, private journal and task manager built with flutter and riverpod. it features priority-based task sorting, a dedicated note-to-self workflow, and a pro tier unlocking custom categories and voice memos.",
     lang: "Dart · Flutter · Riverpod · SQLite",
     color: "text-terminal-purple",
     live: "https://x.com/kalamapp",
@@ -130,13 +135,14 @@ const PROJECTS: Project[] = [
       "note-to-self journal interface with voice memo support",
       "priority-based task management and scheduling",
       "kalam pro integration handling in-app purchases for multiple custom categories",
-      "flutter architecture with local sqlite storage"
-    ]
+      "flutter architecture with local sqlite storage",
+    ],
   },
   {
     name: "Self-Driving-Car",
     desc: "neural network car sim from scratch",
-    longDesc: "a 2d car simulation where a neural network learns to drive. built entirely in vanilla js without dropping in external ml or physics libraries, a challenge i took to genuinely understand how these systems work under the hood.",
+    longDesc:
+      "a 2d car simulation where a neural network learns to drive. built entirely in vanilla js without dropping in external ml or physics libraries, a challenge i took to genuinely understand how these systems work under the hood.",
     lang: "JavaScript",
     color: "text-terminal-yellow",
     url: "https://github.com/vyrx-dev/Self-Driving-Car",
@@ -150,13 +156,14 @@ const PROJECTS: Project[] = [
       "artificial ray-cast sensors to detect track boundaries and obstacles",
       "genetic algorithm iteratively evolves driving behavior over generations",
       "feed-forward network and 2D spatial collision detection written from scratch",
-      "custom canvas rendering and game loop without relying on a game engine"
-    ]
+      "custom canvas rendering and game loop without relying on a game engine",
+    ],
   },
   {
     name: "Lumix",
     desc: "mobile flashlight intensity controller",
-    longDesc: "a minimalist flashlight app built with Flutter. the gesture-based interface was heavily inspired by the simplicity of Olauncher. i used Flutter's platform channels (MethodChannel) to communicate directly with native Android Kotlin code, something i hadn't explored before, to control the actual hardware flashlight intensity.",
+    longDesc:
+      "a minimalist flashlight app built with Flutter. the gesture-based interface was heavily inspired by the simplicity of Olauncher. i used Flutter's platform channels (MethodChannel) to communicate directly with native Android Kotlin code, something i hadn't explored before, to control the actual hardware flashlight intensity.",
     lang: "Dart · Flutter · Platform Channels",
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/lumix.git",
@@ -169,13 +176,14 @@ const PROJECTS: Project[] = [
       "horizontal swipe for straightforward flashlight on/off toggling",
       "vertical drag gesture for precise brightness intensity control",
       "screen light mode (double tap) to illuminate your face in the dark",
-      "warm/white toggle specifically designed to look better during late night video calls"
-    ]
+      "warm/white toggle specifically designed to look better during late night video calls",
+    ],
   },
   {
     name: "Truth & dare",
     desc: "the party game that doesn't gatekeep the good questions",
-    longDesc: "casually built a truth and dare app to play with friends. every version on the play store either has boring questions or puts the actually fun ones behind a paywall. this one doesn't hold back — the questions are spicy enough that the source code stays private.",
+    longDesc:
+      "casually built a truth and dare app to play with friends. every version on the play store either has boring questions or puts the actually fun ones behind a paywall. this one doesn't hold back — the questions are spicy enough that the source code stays private.",
     lang: "Dart · Flutter",
     color: "text-terminal-purple",
     image: truthAndDareImage,
@@ -184,13 +192,14 @@ const PROJECTS: Project[] = [
     status: "completed",
     features: [
       "no paywalls — the full question set is unlocked from the start",
-      "curated to actually be fun to play with friends"
-    ]
+      "curated to actually be fun to play with friends",
+    ],
   },
   {
     name: "Void.nvim",
     desc: "neovim colorscheme — void palette for late-night coding",
-    longDesc: "a neovim colorscheme plugin built around the void color palette. dark, minimal, and explicitly designed to be easy on the eyes during late night coding sessions. listed officially on vimcolorschemes.com.",
+    longDesc:
+      "a neovim colorscheme plugin built around the void color palette. dark, minimal, and explicitly designed to be easy on the eyes during late night coding sessions. listed officially on vimcolorschemes.com.",
     lang: "Lua",
     color: "text-terminal-aqua",
     url: "https://github.com/vyrx-dev/void.nvim",
@@ -202,13 +211,14 @@ const PROJECTS: Project[] = [
     features: [
       "works out of the box with lazy.nvim",
       "extended highlight support for many popular community plugins",
-      "supports the latest neovim 0.9.0+ API and features"
-    ]
+      "supports the latest neovim 0.9.0+ API and features",
+    ],
   },
   {
     name: "Indie dev portfolio",
     desc: "minimal portfolio for the creator of olauncher",
-    longDesc: "a minimal portfolio prototype for tanuj bhaiya, the indie dev behind olauncher and other digital minimalism apps. i've used his products for a long time, so building this for him was a lot of fun. note: he later customized the assets and text for the final live version.",
+    longDesc:
+      "a minimal portfolio prototype for tanuj bhaiya, the indie dev behind olauncher and other digital minimalism apps. i've used his products for a long time, so building this for him was a lot of fun. note: he later customized the assets and text for the final live version.",
     lang: "React · TypeScript · Tailwind · Vite",
     color: "text-terminal-yellow",
     live: "https://tanuj-portfolio-silk.vercel.app/",
@@ -218,13 +228,14 @@ const PROJECTS: Project[] = [
     status: "completed",
     features: [
       "minimalist terminal-themed design inspired by my own portfolio",
-      "dedicated landing page section for his apps"
-    ]
+      "dedicated landing page section for his apps",
+    ],
   },
   {
     name: "Rasoi",
     desc: "food delivery website",
-    longDesc: "a fully responsive food-themed delivery website built purely with HTML, CSS, and vanilla JS. 'rasoi' means kitchen in hindi.",
+    longDesc:
+      "a fully responsive food-themed delivery website built purely with HTML, CSS, and vanilla JS. 'rasoi' means kitchen in hindi.",
     lang: "HTML · CSS",
     color: "text-terminal-red",
     url: "https://github.com/vyrx-dev/rasoi",
@@ -235,13 +246,14 @@ const PROJECTS: Project[] = [
     status: "completed",
     features: [
       "fully responsive layout for phone and desktop",
-      "built with vanilla html, css and js — no frameworks"
-    ]
+      "built with vanilla html, css and js — no frameworks",
+    ],
   },
   {
     name: "Symphony-tui",
     desc: "TUI manager for symphony & omarchy themes",
-    longDesc: "a bash-based terminal UI designed for Symphony. it fetches the latest themes from omarchythemes.com and dynamically converts color schemes to support all symphony applications interactively.",
+    longDesc:
+      "a bash-based terminal UI designed for Symphony. it fetches the latest themes from omarchythemes.com and dynamically converts color schemes to support all symphony applications interactively.",
     lang: "Bash",
     color: "text-terminal-orange",
     url: "https://github.com/vyrx-dev/symphony/blob/symphony-3.0/install/themes/symphony-tui",
@@ -254,13 +266,14 @@ const PROJECTS: Project[] = [
       "browse community themes directly in the terminal with image previews",
       "interactively choose and set your preferred shell",
       "install, switch, or delete themes and web apps directly from the TUI",
-      "built with gum and fzf for a fluid, mouse-free terminal experience and chafa for image rendering"
-    ]
+      "built with gum and fzf for a fluid, mouse-free terminal experience and chafa for image rendering",
+    ],
   },
   {
     name: "Omarchy-void-theme",
     desc: "void theme for omarchy",
-    longDesc: "a deep, vibrant dark theme with a touch of red, inspired by a dark void palette but distinct from typical dracula colors. currently the 5th most popular theme on omarchythemes.com and featured in the official manual.",
+    longDesc:
+      "a deep, vibrant dark theme with a touch of red, inspired by a dark void palette but distinct from typical dracula colors. currently the 5th most popular theme on omarchythemes.com and featured in the official manual.",
     lang: "CSS",
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/omarchy-void-theme",
@@ -273,13 +286,14 @@ const PROJECTS: Project[] = [
     features: [
       "5th most popular theme on omarchythemes.com",
       "featured in the official omarchy manual",
-      "deep, vibrant dark palette with red accents"
-    ]
+      "deep, vibrant dark palette with red accents",
+    ],
   },
   {
     name: "Omarchy-aamis-theme",
     desc: "aamis theme for omarchy",
-    longDesc: "a dark theme with a black gradient and yellow accents. currently the 3rd most popular omarchy theme. includes syntax highlighting for neovim.",
+    longDesc:
+      "a dark theme with a black gradient and yellow accents. currently the 3rd most popular omarchy theme. includes syntax highlighting for neovim.",
     lang: "CSS",
     color: "text-terminal-purple",
     url: "https://github.com/vyrx-dev/omarchy-aamis-theme",
@@ -291,13 +305,14 @@ const PROJECTS: Project[] = [
     features: [
       "3rd most popular theme on omarchythemes.com",
       "neovim syntax highlighting support",
-      "black gradient base with warm yellow accents"
-    ]
+      "black gradient base with warm yellow accents",
+    ],
   },
   {
     name: "Tez",
     desc: "a typing game with a stretchy blob",
-    longDesc: "a level-based typing game built in go with raylib. two dots do the work: a head that races toward the word you're typing and a tail that chases the head, so the gap between them stretches into a fat liquid dome. the easing is framerate-independent so it feels identical on every monitor, the blob maths is tested without opening a window, and the sound effects are embedded in the binary. shipped with prebuilt binaries, an aur package, and a nix flake.",
+    longDesc:
+      "a level-based typing game built in go with raylib. two dots do the work: a head that races toward the word you're typing and a tail that chases the head, so the gap between them stretches into a fat liquid dome. the easing is framerate-independent so it feels identical on every monitor, the blob maths is tested without opening a window, and the sound effects are embedded in the binary. shipped with prebuilt binaries, an aur package, and a nix flake.",
     lang: "Go · Raylib",
     color: "text-terminal-yellow",
     url: "https://github.com/vyrx-dev/tez",
@@ -310,9 +325,9 @@ const PROJECTS: Project[] = [
       "stretchy two-point blob that pulls apart as you race through words",
       "framerate-independent exponential easing so it feels the same on every monitor",
       "blob maths unit-tested without raylib or a window",
-      "audio embedded in the binary, plus prebuilt binaries, an aur package and a nix flake"
-    ]
-  }
+      "audio embedded in the binary, plus prebuilt binaries, an aur package and a nix flake",
+    ],
+  },
 ];
 
 type FilterId = "all" | "apps" | "tui";
@@ -323,8 +338,12 @@ const FILTERS: { id: FilterId; label: string }[] = [
   { id: "tui", label: "tui" },
 ];
 
-const featured = PROJECTS.map((project, index) => ({ project, index })).filter(({ project }) => project.featured);
-const other = PROJECTS.map((project, index) => ({ project, index })).filter(({ project }) => !project.featured);
+const featured = PROJECTS.map((project, index) => ({ project, index })).filter(
+  ({ project }) => project.featured,
+);
+const other = PROJECTS.map((project, index) => ({ project, index })).filter(
+  ({ project }) => !project.featured,
+);
 
 type WheelProject = Omit<Project, "image"> & {
   image?: string;
@@ -348,8 +367,18 @@ const wheelProjects: WheelProject[] = await Promise.all(
     if (!image) return { ...project, image: undefined };
     const thumbSize = variantSize(image, 800);
     const previewSize = variantSize(image, 1920);
-    const thumb = await getImage({ src: image, width: thumbSize.width, format: "webp", quality: 85 });
-    const preview = await getImage({ src: image, width: previewSize.width, format: "webp", quality: 90 });
+    const thumb = await getImage({
+      src: image,
+      width: thumbSize.width,
+      format: "webp",
+      quality: 85,
+    });
+    const preview = await getImage({
+      src: image,
+      width: previewSize.width,
+      format: "webp",
+      quality: 90,
+    });
     return {
       ...project,
       image: image.src,
@@ -404,23 +433,23 @@ const wheelProjects: WheelProject[] = await Promise.all(
 
     <div class="animate-in fade-in duration-300 lg:hidden" data-projects-root>
       <div class="flex items-center gap-3 mb-4" data-section-header>
-        <span class="text-xs font-medium text-terminal tracking-widest uppercase">
-          featured
-        </span>
+        <span class="text-xs font-medium text-terminal tracking-widest uppercase">featured</span>
         <div class="flex-1 h-px bg-border"></div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10" data-grid="featured">
-        {featured.map(({ project, index }, slot) => <ProjectCard project={project} index={index} eager={slot < 3} />)}
+        {featured.map(({ project, index }, slot) => (
+          <ProjectCard project={project} index={index} eager={slot < 3} />
+        ))}
       </div>
 
       <div class="flex items-center gap-3 mb-4" data-section-header>
-        <span class="text-xs font-medium text-terminal tracking-widest uppercase">
-          other
-        </span>
+        <span class="text-xs font-medium text-terminal tracking-widest uppercase">other</span>
         <div class="flex-1 h-px bg-border"></div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10" data-grid="other">
-        {other.map(({ project, index }) => <ProjectCard project={project} index={index} />)}
+        {other.map(({ project, index }) => (
+          <ProjectCard project={project} index={index} />
+        ))}
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10" data-grid="flat" hidden></div>

@@ -10,7 +10,12 @@ interface StarCounterProps {
   fallback?: number;
 }
 
-const StarCounter = ({ url, className = "", icon = <Star className="w-3 h-3" />, fallback }: StarCounterProps) => {
+const StarCounter = ({
+  url,
+  className = "",
+  icon = <Star className="h-3 w-3" />,
+  fallback,
+}: StarCounterProps) => {
   const [stars, setStars] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
   const repoMatch = GITHUB_REPO_URL.exec(url);
@@ -33,12 +38,13 @@ const StarCounter = ({ url, className = "", icon = <Star className="w-3 h-3" />,
   return (
     <span className={`flex items-center gap-1 ${className}`}>
       {icon}{" "}
-      {stars !== null
-        ? stars
-        : failed
-          ? fallback
-          : <span className="animate-pulse tracking-widest opacity-60">...</span>
-      }
+      {stars !== null ? (
+        stars
+      ) : failed ? (
+        fallback
+      ) : (
+        <span className="animate-pulse tracking-widest opacity-60">...</span>
+      )}
     </span>
   );
 };

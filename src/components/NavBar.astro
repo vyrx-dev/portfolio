@@ -8,9 +8,7 @@ const NAV = [
 const { pathname } = Astro.url;
 
 const isActive = (to: string) =>
-  to === "/blog"
-    ? pathname === "/blog" || pathname.startsWith("/blog/")
-    : pathname === to;
+  to === "/blog" ? pathname === "/blog" || pathname.startsWith("/blog/") : pathname === to;
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
@@ -30,7 +28,18 @@ const isActive = (to: string) =>
         aria-label="support on ko-fi"
         class="p-1.5 text-terminal-yellow hover:opacity-80 transition-opacity duration-150"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
           <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
           <line x1="6" x2="6" y1="2" y2="4"></line>

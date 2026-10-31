@@ -58,11 +58,20 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
   const targetRef = useRef(0);
   const velRef = useRef(0);
   const rafRef = useRef<number | undefined>(undefined);
-  const dragRef = useRef<{ id: number; startX: number; from: number; moved: boolean; lastX: number; lastAt: number; v: number } | null>(null);
+  const dragRef = useRef<{
+    id: number;
+    startX: number;
+    from: number;
+    moved: boolean;
+    lastX: number;
+    lastAt: number;
+    v: number;
+  } | null>(null);
   const movedRef = useRef(false);
 
   const visibleProjects = useMemo(
-    () => (filter === "all" ? projects : projects.filter((project) => project.tags.includes(filter))),
+    () =>
+      filter === "all" ? projects : projects.filter((project) => project.tags.includes(filter)),
     [projects, filter],
   );
 
@@ -98,7 +107,10 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
       button.style.visibility = "visible";
       button.style.transform = `translate(${(x - CARD_W / 2).toFixed(1)}px, ${(y - CARD_H / 2).toFixed(1)}px) rotate(${(a * ARC_TILT).toFixed(4)}rad) scale(${scale.toFixed(4)})`;
       button.style.zIndex = String(100 - Math.round(Math.abs(off) * 8));
-      shade.style.opacity = Math.max(0, 1 - (0.32 + 0.42 * (1 - far / ARC_REACH) + 0.26 * near)).toFixed(3);
+      shade.style.opacity = Math.max(
+        0,
+        1 - (0.32 + 0.42 * (1 - far / ARC_REACH) + 0.26 * near),
+      ).toFixed(3);
       const dof = Math.min(2.5, far * far * 3);
       const blur = dof + smear;
       button.style.filter = blur < 0.05 ? "" : `blur(${blur.toFixed(2)}px)`;
@@ -204,7 +216,8 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
     (k: number) => {
       const length = visibleProjects.length;
       if (!length) return;
-      targetRef.current = Math.round(targetRef.current) + offOf(k, Math.round(targetRef.current), length);
+      targetRef.current =
+        Math.round(targetRef.current) + offOf(k, Math.round(targetRef.current), length);
       setIndex(k);
       kick();
     },
@@ -220,7 +233,8 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
     const onWheel = (event: WheelEvent) => {
       event.preventDefault();
       const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? 400 : 1;
-      const delta = (Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX) * unit;
+      const delta =
+        (Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX) * unit;
       if (event.timeStamp - lastTime > 200) accumulated = 0;
       lastTime = event.timeStamp;
       accumulated += delta;
@@ -335,14 +349,14 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
 
   if (!selected) {
     return (
-      <div className="hidden lg:flex h-[500px] items-center justify-center text-xs text-terminal-dim">
+      <div className="hidden h-[500px] items-center justify-center text-xs text-terminal-dim lg:flex">
         no projects in this filter
       </div>
     );
   }
 
   return (
-    <div className="hidden lg:block animate-in fade-in duration-300">
+    <div className="animate-in fade-in hidden duration-300 lg:block">
       <div
         ref={stageRef}
         role="listbox"
@@ -354,11 +368,14 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         onKeyDown={onStageKeyDown}
-        className="relative h-[500px] overflow-hidden select-none touch-none cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal"
+        className="relative h-[500px] cursor-grab touch-none overflow-hidden select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal active:cursor-grabbing"
       >
         {visibleProjects.map((project, projectIndex) => {
           const active = projectIndex === activeIndex;
-          const distance = Math.min(Math.abs(projectIndex - activeIndex), count - Math.abs(projectIndex - activeIndex));
+          const distance = Math.min(
+            Math.abs(projectIndex - activeIndex),
+            count - Math.abs(projectIndex - activeIndex),
+          );
           const showImage = (project.thumb || project.image) && distance <= 4;
           return (
             <button
@@ -374,8 +391,10 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
               tabIndex={-1}
               onClick={() => onCardClick(projectIndex)}
               style={{ width: CARD_W, height: CARD_H, visibility: "hidden" }}
-              className={`absolute left-0 top-0 overflow-hidden rounded-sm border bg-card text-left cursor-pointer will-change-transform ${
-                active ? "border-foreground/25 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.9)]" : "border-border/60 hover:border-border"
+              className={`absolute top-0 left-0 cursor-pointer overflow-hidden rounded-sm border bg-card text-left will-change-transform ${
+                active
+                  ? "border-foreground/25 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.9)]"
+                  : "border-border/60 hover:border-border"
               }`}
             >
               {showImage ? (
@@ -396,7 +415,7 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
                 </span>
               )}
               <span
-                className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3 pb-2 pt-6 text-[10px] font-medium tracking-wide text-white/90 transition-opacity duration-300 ${
+                className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3 pt-6 pb-2 text-[10px] font-medium tracking-wide text-white/90 transition-opacity duration-300 ${
                   active ? "opacity-0" : "opacity-100"
                 }`}
               >
@@ -414,30 +433,84 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
             </button>
           );
         })}
-        <span aria-hidden="true" className="pointer-events-none absolute right-5 top-4 z-[210] text-[11px] font-medium tracking-[0.2em] text-terminal-dim tabular-nums">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-4 right-5 z-[210] text-[11px] font-medium tracking-[0.2em] text-terminal-dim tabular-nums"
+        >
           {String(activeIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
         </span>
-        <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-[200] w-20 bg-gradient-to-r from-background to-transparent" />
-        <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-[200] w-20 bg-gradient-to-l from-background to-transparent" />
-        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[200] h-24 bg-gradient-to-t from-background to-transparent" />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-[200] w-20 bg-gradient-to-r from-background to-transparent"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-[200] w-20 bg-gradient-to-l from-background to-transparent"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[200] h-24 bg-gradient-to-t from-background to-transparent"
+        />
       </div>
 
-      <div className="relative -mt-32 pointer-events-none">
+      <div className="pointer-events-none relative -mt-32">
         <div className="mx-auto flex max-w-3xl items-center justify-center gap-3">
-          <h2 aria-live="polite" aria-atomic="true" className="text-3xl font-medium tracking-tight text-foreground">{selected.name}</h2>
+          <h2
+            aria-live="polite"
+            aria-atomic="true"
+            className="text-3xl font-medium tracking-tight text-foreground"
+          >
+            {selected.name}
+          </h2>
           {(selected.url || selected.live) && (
             <span className="ml-1.5 flex items-center gap-2.5 text-terminal-dim">
               {selected.url && (
-                <a href={selected.url} target="_blank" rel="noopener noreferrer" aria-label="github" className="pointer-events-auto transition-colors duration-150 hover:text-foreground">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-github h-3.5 w-3.5" aria-hidden="true">
+                <a
+                  href={selected.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="github"
+                  className="pointer-events-auto transition-colors duration-150 hover:text-foreground"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="lucide lucide-github h-3.5 w-3.5"
+                    aria-hidden="true"
+                  >
                     <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
                     <path d="M9 18c-4.51 2-5-2-7-2" />
                   </svg>
                 </a>
               )}
               {selected.live && (
-                <a href={selected.live} target="_blank" rel="noopener noreferrer" aria-label="live" className="pointer-events-auto transition-colors duration-150 hover:text-foreground">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-external-link h-3.5 w-3.5" aria-hidden="true">
+                <a
+                  href={selected.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="live"
+                  className="pointer-events-auto transition-colors duration-150 hover:text-foreground"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="lucide lucide-external-link h-3.5 w-3.5"
+                    aria-hidden="true"
+                  >
                     <path d="M15 3h6v6" />
                     <path d="M10 14 21 3" />
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
@@ -448,13 +521,19 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
           )}
         </div>
 
-        <p className="mx-auto mt-2 max-w-xl text-center text-[15px] leading-relaxed text-foreground/75">{selected.desc}</p>
+        <p className="mx-auto mt-2 max-w-xl text-center text-[15px] leading-relaxed text-foreground/75">
+          {selected.desc}
+        </p>
 
         <div className="mt-3 flex flex-wrap items-center justify-center text-[13px] font-medium tracking-[0.12em]">
           <span className="flex flex-wrap items-center justify-center">
             {selected.lang.split(" · ").map((item, i) => (
               <span key={item} className="flex items-center">
-                {i > 0 && <span aria-hidden="true" className="mx-2 text-terminal-dim">·</span>}
+                {i > 0 && (
+                  <span aria-hidden="true" className="mx-2 text-terminal-dim">
+                    ·
+                  </span>
+                )}
                 <span className="text-foreground/90">{item.toLowerCase()}</span>
               </span>
             ))}
@@ -462,13 +541,16 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
         </div>
 
         {selected.features && selected.features.length > 0 && (
-          <div
-            className="pointer-events-auto mx-auto mt-8 max-w-2xl rounded-sm border border-border bg-card px-5 py-4 text-left transition-transform duration-300 ease-out hover:scale-105"
-          >
+          <div className="pointer-events-auto mx-auto mt-8 max-w-2xl rounded-sm border border-border bg-card px-5 py-4 text-left transition-transform duration-300 ease-out hover:scale-105">
             <ul className="space-y-2.5">
               {selected.features.map((feature) => (
-                <li key={feature} className="flex gap-2.5 text-xs leading-relaxed text-muted-foreground">
-                  <span aria-hidden="true" className="shrink-0 text-terminal">▸</span>
+                <li
+                  key={feature}
+                  className="flex gap-2.5 text-xs leading-relaxed text-muted-foreground"
+                >
+                  <span aria-hidden="true" className="shrink-0 text-terminal">
+                    ▸
+                  </span>
                   <span>{feature}</span>
                 </li>
               ))}
@@ -487,7 +569,7 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
         onClick={(event) => {
           if (event.target === event.currentTarget) setPreview(null);
         }}
-        className="fixed inset-0 z-[300] m-0 h-full max-h-none w-full max-w-none cursor-zoom-out items-center justify-center overflow-hidden border-0 bg-transparent p-6 text-foreground open:flex backdrop:bg-background/90 backdrop:backdrop-blur-sm"
+        className="fixed inset-0 z-[300] m-0 h-full max-h-none w-full max-w-none cursor-zoom-out items-center justify-center overflow-hidden border-0 bg-transparent p-6 text-foreground backdrop:bg-background/90 backdrop:backdrop-blur-sm open:flex"
       >
         {preview && (
           <>
@@ -495,7 +577,7 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
               type="button"
               onClick={() => setPreview(null)}
               aria-label="close preview"
-              className="absolute right-4 top-4 z-10 cursor-pointer rounded-sm border border-border/60 bg-card/90 px-3 py-1.5 text-xs text-muted-foreground transition-colors duration-150 hover:border-border hover:text-foreground"
+              className="absolute top-4 right-4 z-10 cursor-pointer rounded-sm border border-border/60 bg-card/90 px-3 py-1.5 text-xs text-muted-foreground transition-colors duration-150 hover:border-border hover:text-foreground"
             >
               close
             </button>

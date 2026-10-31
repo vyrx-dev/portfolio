@@ -15,7 +15,11 @@ interface Particle {
 const MOBILE_RADIUS = 70;
 const DESKTOP_RADIUS = 65;
 
-const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.png", fallbackColor = "#d4be98" }) => {
+const AsciiPortrait = ({
+  src = "/ascii-dp.svg",
+  colorSrc = "/icons/icon-512x512.png",
+  fallbackColor = "#d4be98",
+}) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particlesRef = useRef<Particle[]>([]);
@@ -84,7 +88,7 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
           const angle = Math.atan2(y - centerY, x - centerX);
           const distFromCenter = Math.sqrt((x - centerX) ** 2 + (y - centerY) ** 2);
           const spawnDist = distFromCenter + (Math.random() * 350 + 150);
-          const spawnAngle = angle + (Math.random() * 2);
+          const spawnAngle = angle + Math.random() * 2;
 
           particles.push({
             char: el.textContent || "",
@@ -94,7 +98,7 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
             baseY: y,
             vx: 0,
             vy: 0,
-            density: (Math.random() * 15) + 5,
+            density: Math.random() * 15 + 5,
             color: particleColor,
           });
         });
@@ -202,20 +206,26 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
     };
   }, []);
 
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    toCanvasCoords(e.clientX, e.clientY);
-  }, [toCanvasCoords]);
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent) => {
+      toCanvasCoords(e.clientX, e.clientY);
+    },
+    [toCanvasCoords],
+  );
 
   const handleMouseLeave = useCallback(() => {
     mouseRef.current = { x: -9999, y: -9999 };
   }, []);
 
-  const handleTouchMove = useCallback((e: React.TouchEvent) => {
-    const touch = e.touches[0];
-    if (touch) {
-      toCanvasCoords(touch.clientX, touch.clientY);
-    }
-  }, [toCanvasCoords]);
+  const handleTouchMove = useCallback(
+    (e: React.TouchEvent) => {
+      const touch = e.touches[0];
+      if (touch) {
+        toCanvasCoords(touch.clientX, touch.clientY);
+      }
+    },
+    [toCanvasCoords],
+  );
 
   const handleTouchEnd = useCallback(() => {
     mouseRef.current = { x: -9999, y: -9999 };
@@ -232,7 +242,7 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
   }, []);
 
   return (
-    <div ref={containerRef} className="flex justify-center w-full">
+    <div ref={containerRef} className="flex w-full justify-center">
       <canvas
         ref={canvasRef}
         width={480}
@@ -243,7 +253,7 @@ const AsciiPortrait = ({ src = "/ascii-dp.svg", colorSrc = "/icons/icon-512x512.
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
         onTouchCancel={handleTouchEnd}
-        className="w-full h-auto max-w-xs md:max-w-sm cursor-pointer touch-none"
+        className="h-auto w-full max-w-xs cursor-pointer touch-none md:max-w-sm"
       />
     </div>
   );

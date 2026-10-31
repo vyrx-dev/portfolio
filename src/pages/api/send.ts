@@ -61,7 +61,8 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   // strip CR/LF so a crafted subject cannot inject extra email headers
-  const subject = typeof body.subject === "string" ? body.subject.replace(/[\r\n]+/g, " ").trim() : "";
+  const subject =
+    typeof body.subject === "string" ? body.subject.replace(/[\r\n]+/g, " ").trim() : "";
   const message = typeof body.message === "string" ? body.message : "";
   const email = typeof body.email === "string" ? body.email.trim() : "";
 

@@ -7,8 +7,14 @@ import desktop1 from "../assets/desktop/desktop-1.png";
 import desktop2 from "../assets/desktop/desktop-2.png";
 import desktop3 from "../assets/desktop/desktop-3.png";
 import {
-  Monitor, Headphones, Terminal, SquareTerminal,
-  AppWindow, Wrench, Globe, ExternalLink
+  Monitor,
+  Headphones,
+  Terminal,
+  SquareTerminal,
+  AppWindow,
+  Wrench,
+  Globe,
+  ExternalLink,
 } from "lucide-react";
 
 const SCREENSHOT_WIDTH = 1400;
@@ -24,68 +30,154 @@ const screenshots = await Promise.all(
   }),
 );
 
-interface GearItem { key: string; value: string; url?: string; action?: "launchers"; }
-interface GearCategory { name: string; items: GearItem[]; }
+interface GearItem {
+  key: string;
+  value: string;
+  url?: string;
+  action?: "launchers";
+}
+interface GearCategory {
+  name: string;
+  items: GearItem[];
+}
 
 const CATEGORIES: GearCategory[] = [
-  { name: "hardware", items: [
-    { key: "laptop", value: "asus vivobook pro 15", url: "https://www.flipkart.com/asus-vivobook-pro-15-creator-ryzen-5-hexa-core-5600h-8-gb-512-gb-ssd-windows-11-home-4-graphics-nvidia-geforce-rtx-2050-144-hz-m6500qf-hn522ws-gaming-laptop/p/itmb3fa5f59acd8a" },
-    { key: "specs", value: "ryzen 5 5600h · 16gb · rtx 2050" },
-    { key: "phone", value: "cmf phone 1", action: "launchers" },
-    { key: "testing phone", value: "redmi 9 prime (lineageos)", url: "https://www.flipkart.com/redmi-9-prime-matte-black-64-gb/p/itmeeb1764ec0fcf" },
-    { key: "keyboard", value: "aula f75 (black)", url: "https://hardwarecorpus.in/products/aula-f75-75-wireless-gasket-mechanical-keyboard?_pos=1&_psq=aula+&_ss=e&_v=1.0&variant=50285314670895" },
-    { key: "mouse", value: "amkette xs series flow", url: "https://dl.flipkart.com/s/Q9xBAxNNNN" },
-    { key: "monitor", value: "acer EK220Q", url: "https://www.flipkart.com/acer-21-5-inch-full-hd-led-backlit-va-panel-monitor-ek220q/p/itm53fe18f0d4eaa" },
-  ]},
-  { name: "audio", items: [
-    { key: "iems", value: "7hz x crinacle zero:2", url: "https://www.headphonezone.in/products/7hz-x-crinacle-zero-2?variant=43146099622076" },
-    { key: "tws", value: "oneplus buds 4", url: "https://www.amazon.in/OnePlus-Real-time-Adaptive-Dual-Device-connectivity/dp/B0FCMPJQ1J" },
-    { key: "dac", value: "audiocular spark", url: "https://conceptkart.com/products/audiocular-spark-hi-res-dac-dongle-cx31993-max-amp" },
-    { key: "cable", value: "audiocular co3 8 core upgrade cable", url: "https://conceptkart.com/products/audiocular-c03-8-core-upgrade-cable-for-iem?variant=41739129126986" },
-    { key: "music daemon", value: "mpd", url: "https://github.com/MusicPlayerDaemon/MPD" },
-    { key: "music client", value: "rmpc", url: "https://rmpc.mierak.dev/" },
-    { key: "equalizer", value: "easyeffects", url: "https://github.com/wwmm/easyeffects.git" },
-    { key: "streaming (desktop)", value: "spotify (spicetify)", url: "https://open.spotify.com/user/r7n7kb5goi0nwnfhhwtr3j8sg" },
-    { key: "streaming (mobile)", value: "apple music", url: "https://music.apple.com/" },
-  ]},
-  { name: "core", items: [
-    { key: "operating system", value: "nixos", url: "https://nixos.org/" },
-    { key: "window manager", value: "sway | niri" },
-    { key: "terminal", value: "foot", url: "https://codeberg.org/dnkl/foot" },
-    { key: "shell", value: "fish | starship" },
-    { key: "font", value: "jetbrains mono nerd font" },
-    { key: "editor", value: "neovim", url: "https://neovim.io/" },
-  ]},
-  { name: "cli", items: [
-    { key: "multiplexer", value: "tmux", url: "https://github.com/tmux/tmux" },
-    { key: "fuzzy finder", value: "fzf", url: "https://github.com/junegunn/fzf" },
-    { key: "git", value: "lazygit", url: "https://github.com/jesseduffield/lazygit" },
-    { key: "system monitor", value: "btop", url: "https://github.com/aristocratos/btop" },
-    { key: "ai coding", value: "opencode", url:"https://opencode.ai/" },
-    { key: "docker", value: "lazydocker", url: "https://github.com/jesseduffield/lazydocker" },
-    { key: "phone mirror", value: "scrcpy", url: "https://scrcpy.org/" },
-  ]},
-  { name: "gui", items: [
-    { key: "browser", value: "brave", url: "https://brave.com/" },
-    { key: "messaging", value: "vesktop (vencord)", url: "https://vesktop.dev/" },
-    { key: "games", value: "steam", url: "https://store.steampowered.com/" },
-    { key: "app launcher", value: "fuzzel", url: "https://codeberg.org/dnkl/fuzzel" },
-    { key: "notifications", value: "mako", url:"https://github.com/emersion/mako.git"},
-    { key: "notes", value: "obsidian", url: "https://obsidian.md/" },
-    { key: "file manager", value: "thunar", url:"https://gitlab.xfce.org/xfce/thunar" },
-    { key: "flash cards", value: "anki", url: "https://ankiweb.net/" },
-    { key: "file sharing", value: "localsend", url: "https://localsend.org/" },
-    { key: "screen recording", value: "obs", url: "https://obsproject.com/" },
-    { key: "login manager", value: "tuigreetd", url: "https://github.com/apognu/tuigreet" },
-    { key: "bar", value: "waybar", url:"https://github.com/Alexays/Waybar.git" },
-  ]},
-  { name: "browser extensions", items: [
-    { key: "password manager", value: "bitwarden", url: "https://chromewebstore.google.com/detail/bitwarden-password-manage/nngceckbapebfimnlniiiahkandclblb" },
-    { key: "reader", value: "dark reader", url: "https://chromewebstore.google.com/detail/dark-reader/eimadpbcbfnmbkopoojfekhnkhdbieeh" },
-    { key: "clipper", value: "obsidian web clipper", url: "https://chromewebstore.google.com/detail/obsidian-web-clipper/cnjifjpddelmedmihgijeibhnjfabmlf" },
-    { key: "navigation", value: "vimium", url: "https://chromewebstore.google.com/detail/vimium/dbepggeogbaibhgnhhndojpepiihcmeb" },
-    { key: "vpn", value: "windscribe", url: "https://chromewebstore.google.com/detail/windscribe-free-proxy-and/hnmpcagpplmpfojmgmnngilcnanddlhb" },
-  ]},
+  {
+    name: "hardware",
+    items: [
+      {
+        key: "laptop",
+        value: "asus vivobook pro 15",
+        url: "https://www.flipkart.com/asus-vivobook-pro-15-creator-ryzen-5-hexa-core-5600h-8-gb-512-gb-ssd-windows-11-home-4-graphics-nvidia-geforce-rtx-2050-144-hz-m6500qf-hn522ws-gaming-laptop/p/itmb3fa5f59acd8a",
+      },
+      { key: "specs", value: "ryzen 5 5600h · 16gb · rtx 2050" },
+      { key: "phone", value: "cmf phone 1", action: "launchers" },
+      {
+        key: "testing phone",
+        value: "redmi 9 prime (lineageos)",
+        url: "https://www.flipkart.com/redmi-9-prime-matte-black-64-gb/p/itmeeb1764ec0fcf",
+      },
+      {
+        key: "keyboard",
+        value: "aula f75 (black)",
+        url: "https://hardwarecorpus.in/products/aula-f75-75-wireless-gasket-mechanical-keyboard?_pos=1&_psq=aula+&_ss=e&_v=1.0&variant=50285314670895",
+      },
+      {
+        key: "mouse",
+        value: "amkette xs series flow",
+        url: "https://dl.flipkart.com/s/Q9xBAxNNNN",
+      },
+      {
+        key: "monitor",
+        value: "acer EK220Q",
+        url: "https://www.flipkart.com/acer-21-5-inch-full-hd-led-backlit-va-panel-monitor-ek220q/p/itm53fe18f0d4eaa",
+      },
+    ],
+  },
+  {
+    name: "audio",
+    items: [
+      {
+        key: "iems",
+        value: "7hz x crinacle zero:2",
+        url: "https://www.headphonezone.in/products/7hz-x-crinacle-zero-2?variant=43146099622076",
+      },
+      {
+        key: "tws",
+        value: "oneplus buds 4",
+        url: "https://www.amazon.in/OnePlus-Real-time-Adaptive-Dual-Device-connectivity/dp/B0FCMPJQ1J",
+      },
+      {
+        key: "dac",
+        value: "audiocular spark",
+        url: "https://conceptkart.com/products/audiocular-spark-hi-res-dac-dongle-cx31993-max-amp",
+      },
+      {
+        key: "cable",
+        value: "audiocular co3 8 core upgrade cable",
+        url: "https://conceptkart.com/products/audiocular-c03-8-core-upgrade-cable-for-iem?variant=41739129126986",
+      },
+      { key: "music daemon", value: "mpd", url: "https://github.com/MusicPlayerDaemon/MPD" },
+      { key: "music client", value: "rmpc", url: "https://rmpc.mierak.dev/" },
+      { key: "equalizer", value: "easyeffects", url: "https://github.com/wwmm/easyeffects.git" },
+      {
+        key: "streaming (desktop)",
+        value: "spotify (spicetify)",
+        url: "https://open.spotify.com/user/r7n7kb5goi0nwnfhhwtr3j8sg",
+      },
+      { key: "streaming (mobile)", value: "apple music", url: "https://music.apple.com/" },
+    ],
+  },
+  {
+    name: "core",
+    items: [
+      { key: "operating system", value: "nixos", url: "https://nixos.org/" },
+      { key: "window manager", value: "sway | niri" },
+      { key: "terminal", value: "foot", url: "https://codeberg.org/dnkl/foot" },
+      { key: "shell", value: "fish | starship" },
+      { key: "font", value: "jetbrains mono nerd font" },
+      { key: "editor", value: "neovim", url: "https://neovim.io/" },
+    ],
+  },
+  {
+    name: "cli",
+    items: [
+      { key: "multiplexer", value: "tmux", url: "https://github.com/tmux/tmux" },
+      { key: "fuzzy finder", value: "fzf", url: "https://github.com/junegunn/fzf" },
+      { key: "git", value: "lazygit", url: "https://github.com/jesseduffield/lazygit" },
+      { key: "system monitor", value: "btop", url: "https://github.com/aristocratos/btop" },
+      { key: "ai coding", value: "opencode", url: "https://opencode.ai/" },
+      { key: "docker", value: "lazydocker", url: "https://github.com/jesseduffield/lazydocker" },
+      { key: "phone mirror", value: "scrcpy", url: "https://scrcpy.org/" },
+    ],
+  },
+  {
+    name: "gui",
+    items: [
+      { key: "browser", value: "brave", url: "https://brave.com/" },
+      { key: "messaging", value: "vesktop (vencord)", url: "https://vesktop.dev/" },
+      { key: "games", value: "steam", url: "https://store.steampowered.com/" },
+      { key: "app launcher", value: "fuzzel", url: "https://codeberg.org/dnkl/fuzzel" },
+      { key: "notifications", value: "mako", url: "https://github.com/emersion/mako.git" },
+      { key: "notes", value: "obsidian", url: "https://obsidian.md/" },
+      { key: "file manager", value: "thunar", url: "https://gitlab.xfce.org/xfce/thunar" },
+      { key: "flash cards", value: "anki", url: "https://ankiweb.net/" },
+      { key: "file sharing", value: "localsend", url: "https://localsend.org/" },
+      { key: "screen recording", value: "obs", url: "https://obsproject.com/" },
+      { key: "login manager", value: "tuigreetd", url: "https://github.com/apognu/tuigreet" },
+      { key: "bar", value: "waybar", url: "https://github.com/Alexays/Waybar.git" },
+    ],
+  },
+  {
+    name: "browser extensions",
+    items: [
+      {
+        key: "password manager",
+        value: "bitwarden",
+        url: "https://chromewebstore.google.com/detail/bitwarden-password-manage/nngceckbapebfimnlniiiahkandclblb",
+      },
+      {
+        key: "reader",
+        value: "dark reader",
+        url: "https://chromewebstore.google.com/detail/dark-reader/eimadpbcbfnmbkopoojfekhnkhdbieeh",
+      },
+      {
+        key: "clipper",
+        value: "obsidian web clipper",
+        url: "https://chromewebstore.google.com/detail/obsidian-web-clipper/cnjifjpddelmedmihgijeibhnjfabmlf",
+      },
+      {
+        key: "navigation",
+        value: "vimium",
+        url: "https://chromewebstore.google.com/detail/vimium/dbepggeogbaibhgnhhndojpepiihcmeb",
+      },
+      {
+        key: "vpn",
+        value: "windscribe",
+        url: "https://chromewebstore.google.com/detail/windscribe-free-proxy-and/hnmpcagpplmpfojmgmnngilcnanddlhb",
+      },
+    ],
+  },
 ];
 
 const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> = {
@@ -109,8 +201,15 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
   <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-20 pb-6 flex-1">
     <h1 class="sr-only">gears</h1>
     <div class="flex items-center justify-between flex-wrap gap-y-2 mb-8">
-      <p class="text-xs text-muted-foreground"><span class="text-terminal">$</span> cat setup.yml</p>
-      <a href="https://github.com/vyrx-dev/nix-config.git" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-foreground transition-colors group">
+      <p class="text-xs text-muted-foreground">
+        <span class="text-terminal">$</span> cat setup.yml
+      </p>
+      <a
+        href="https://github.com/vyrx-dev/nix-config.git"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-foreground transition-colors group"
+      >
         <GithubIcon className="w-3.5 h-3.5 group-hover:text-terminal transition-colors" />
         <span>nix-config</span>
       </a>
@@ -130,16 +229,24 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
           <section class="animate-in fade-in duration-700">
             <div class="flex items-center gap-2 mb-4 border-b border-border/30 pb-2">
               <Icon className={`w-3.5 h-3.5 ${colorClass} opacity-90`} />
-              <h2 class={`text-[11px] uppercase tracking-[0.2em] font-bold ${colorClass}`}>{category.name}</h2>
+              <h2 class={`text-[11px] uppercase tracking-[0.2em] font-bold ${colorClass}`}>
+                {category.name}
+              </h2>
             </div>
             <div class="flex flex-col space-y-0 text-[13px]">
               {category.items.map((item) => {
                 const content = (
-                  <span class={`py-3 flex items-center border-b border-border/5 last:border-0 group/item ${item.action || item.url ? "cursor-pointer" : ""}`}>
+                  <span
+                    class={`py-3 flex items-center border-b border-border/5 last:border-0 group/item ${item.action || item.url ? "cursor-pointer" : ""}`}
+                  >
                     <span class="flex items-center gap-6 sm:gap-12 w-full overflow-hidden">
-                      <span class="text-[10px] uppercase font-medium text-muted-foreground w-[100px] sm:w-[160px] flex-shrink-0 tracking-wider group-hover/item:text-terminal-dim transition-colors">{item.key}</span>
+                      <span class="text-[10px] uppercase font-medium text-muted-foreground w-[100px] sm:w-[160px] flex-shrink-0 tracking-wider group-hover/item:text-terminal-dim transition-colors">
+                        {item.key}
+                      </span>
                       <span class="flex items-center gap-2 overflow-hidden">
-                        <span class="text-xs sm:text-[13px] text-foreground font-light group-hover/item:text-terminal transition-colors truncate">{item.value}</span>
+                        <span class="text-xs sm:text-[13px] text-foreground font-light group-hover/item:text-terminal transition-colors truncate">
+                          {item.value}
+                        </span>
                         {(item.action || item.url) && (
                           <ExternalLink className="w-3 h-3 text-muted-foreground flex-shrink-0" />
                         )}
@@ -149,10 +256,24 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
                 );
 
                 if (item.action === "launchers") {
-                  return <button type="button" data-launchers aria-haspopup="dialog" aria-label={`open launchers for ${item.value}`} class="block w-full p-0 text-left">{content}</button>;
+                  return (
+                    <button
+                      type="button"
+                      data-launchers
+                      aria-haspopup="dialog"
+                      aria-label={`open launchers for ${item.value}`}
+                      class="block w-full p-0 text-left"
+                    >
+                      {content}
+                    </button>
+                  );
                 }
                 if (item.url) {
-                  return <a href={item.url} target="_blank" rel="noopener noreferrer" class="block">{content}</a>;
+                  return (
+                    <a href={item.url} target="_blank" rel="noopener noreferrer" class="block">
+                      {content}
+                    </a>
+                  );
                 }
                 return <div class="group/none cursor-default block">{content}</div>;
               })}
@@ -164,7 +285,10 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
     <p class="text-xs text-terminal-dim mt-6">this page is updated as my setup evolves.</p>
 
     <p class="text-xs text-terminal-dim mt-8">
-      <span class="text-terminal" style="animation: blink 900ms steps(1) infinite;">▊</span> end of file
+      <span class="text-terminal" style="animation: blink 900ms steps(1) infinite;">
+        ▊
+      </span>{" "}
+      end of file
     </p>
   </main>
 </Layout>

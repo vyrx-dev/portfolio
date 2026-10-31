@@ -27,12 +27,11 @@ const useWindowSize = () => {
   return windowSize;
 };
 
-
 const GitHubCalendar = () => {
   const { width } = useWindowSize();
   const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
 
-  if (!mounted) return <div className="flex-shrink-0 min-h-[129px]" aria-hidden="true" />;
+  if (!mounted) return <div className="min-h-[129px] flex-shrink-0" aria-hidden="true" />;
 
   return (
     <div className="flex-shrink-0">
