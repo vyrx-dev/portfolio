@@ -1,6 +1,6 @@
 import type { CollectionEntry } from "astro:content";
 
-export const firstSentence = (md: string): string => {
+const firstSentence = (md: string): string => {
   const plain = md
     .replace(/^#{1,6}\s+/gm, "")
     .replace(/!\[.*?\]\(.*?\)/g, "")

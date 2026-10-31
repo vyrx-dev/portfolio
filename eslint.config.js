@@ -33,7 +33,7 @@ export default defineConfig(
       globals: globals.browser,
     },
     rules: {
-      // Backdrop click-to-close is keyboard-accessible via Escape; overlay focus handling is fixed in Phase 3.
+      // Backdrop click-to-close is a pointer shortcut; every overlay also closes on Escape.
       "jsx-a11y/click-events-have-key-events": "warn",
       "jsx-a11y/no-static-element-interactions": "warn",
       "jsx-a11y/no-noninteractive-element-interactions": "warn",

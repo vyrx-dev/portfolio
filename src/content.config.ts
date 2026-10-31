@@ -5,7 +5,8 @@ import { z } from "astro/zod";
 const blog = defineCollection({
   loader: glob({
     base: "./src/content/blog",
-    pattern: ["**/*.md", "!**/_*.md"],
+    pattern: ["**/index.md", "!**/_*/**"],
+    generateId: ({ entry }) => entry.replace(/\/index\.md$/, ""),
   }),
   schema: ({ image }) =>
     z.object({

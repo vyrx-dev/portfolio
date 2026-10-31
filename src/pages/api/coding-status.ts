@@ -1,6 +1,13 @@
 import type { APIRoute } from "astro";
+import { createRateLimit } from "../../lib/rateLimit";
 
 export const prerender = false;
+
+const rateLimit = createRateLimit({ windowMs: 60_000, limit: 60 });
+
+// Global WakaTime totals, identical for every visitor, so a short shared cache is safe.
+const CACHE_OK = { "Cache-Control": "public, max-age=30, s-maxage=120, stale-while-revalidate=60" };
+const CACHE_NONE = { "Cache-Control": "no-store" };
 
 interface WakaLang {
   name: string;
@@ -8,11 +15,23 @@ interface WakaLang {
   text: string;
 }
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ request }) => {
+  const limit = rateLimit.check(request);
+
+  if (!limit.allowed) {
+    return Response.json(
+      { status: null },
+      {
+        status: 429,
+        headers: { ...CACHE_NONE, "Retry-After": String(limit.retryAfterSeconds) },
+      },
+    );
+  }
+
   const apiKey = process.env.WAKATIME_API_KEY;
 
   if (!apiKey) {
-    return Response.json({ status: null }, { status: 503 });
+    return Response.json({ status: null }, { status: 503, headers: CACHE_NONE });
   }
 
   const authHeader = { Authorization: `Basic ${btoa(apiKey)}` };
@@ -28,7 +47,7 @@ export const GET: APIRoute = async () => {
     ]);
 
     if (!todayRes.ok) {
-      return Response.json({ status: null }, { status: 502 });
+      return Response.json({ status: null }, { status: 502, headers: CACHE_NONE });
     }
 
     const todayJson = await todayRes.json();
@@ -78,12 +97,10 @@ export const GET: APIRoute = async () => {
         },
       },
       {
-        headers: {
-          "Cache-Control": "s-maxage=120, stale-while-revalidate=60",
-        },
+        headers: CACHE_OK,
       },
     );
   } catch {
-    return Response.json({ status: null }, { status: 502 });
+    return Response.json({ status: null }, { status: 502, headers: CACHE_NONE });
   }
 };

@@ -1,5 +1,13 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import type { FilterId, ProjectView } from "./ProjectsInteractive";
+import { emptySubscribe, getClientSnapshot, getServerSnapshot } from "../lib/hooks";
 
 interface ProjectsWheelProps {
   projects: ProjectView[];
@@ -26,6 +34,7 @@ const offOf = (k: number, p: number, count: number) => {
 const wrap = (value: number, count: number) => ((Math.round(value) % count) + count) % count;
 
 const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
+  const hydrated = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
   const [filter, setFilter] = useState<FilterId>("all");
   const [index, setIndex] = useState(0);
   const [preview, setPreview] = useState<ProjectView | null>(null);
@@ -393,6 +402,7 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
               count - Math.abs(projectIndex - activeIndex),
             );
             const showImage = (project.thumb || project.image) && distance <= 4;
+            const renderImage = showImage && (hydrated || distance === 0);
             return (
               <button
                 key={project.name}
@@ -413,13 +423,13 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
                     : "border-border/60 hover:border-border"
                 }`}
               >
-                {showImage ? (
+                {renderImage ? (
                   <img
                     src={project.thumb ?? project.image}
                     alt={project.name}
                     width={project.thumbWidth ?? CARD_W}
                     height={project.thumbHeight ?? CARD_H}
-                    loading={active ? "eager" : "lazy"}
+                    loading="eager"
                     fetchPriority={active ? "high" : undefined}
                     decoding="async"
                     draggable={false}

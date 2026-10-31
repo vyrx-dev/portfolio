@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { site } from "../../config/site";
+import { createRateLimit } from "../../lib/rateLimit";
 
 export const prerender = false;
 
@@ -9,11 +10,22 @@ const MAX_SUBJECT_LENGTH = 200;
 const MAX_MESSAGE_LENGTH = 5000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function json(body: unknown, status: number) {
+const rateLimit = createRateLimit({ windowMs: 60_000, limit: 5 });
+
+const { protocol, host } = new URL(site.domain);
+const ALLOWED_ORIGINS = new Set([site.domain, `${protocol}//www.${host}`, "http://localhost:4321"]);
+
+function json(body: unknown, status: number, headers: Record<string, string> = {}) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...headers },
   });
+}
+
+function isAllowedOrigin(request: Request) {
+  // Absent Origin means a direct server-side or curl call, which cannot be forged by a browser.
+  const origin = request.headers.get("origin");
+  return origin === null || ALLOWED_ORIGINS.has(origin);
 }
 
 function escapeHtml(value: string) {
@@ -26,6 +38,18 @@ function escapeHtml(value: string) {
 }
 
 export const POST: APIRoute = async ({ request }) => {
+  if (!isAllowedOrigin(request)) {
+    return json({ error: "forbidden origin" }, 403);
+  }
+
+  const limit = rateLimit.check(request);
+
+  if (!limit.allowed) {
+    return json({ error: "too many requests" }, 429, {
+      "Retry-After": String(limit.retryAfterSeconds),
+    });
+  }
+
   const contentLength = request.headers.get("content-length");
 
   if (contentLength !== null) {
@@ -121,5 +145,9 @@ export const POST: APIRoute = async ({ request }) => {
 export const ALL: APIRoute = async () =>
   new Response(JSON.stringify({ error: "Method Not Allowed" }), {
     status: 405,
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      Allow: "POST",
+    },
   });

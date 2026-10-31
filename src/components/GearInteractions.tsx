@@ -121,7 +121,7 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
                 src={s.src}
                 width={s.width}
                 height={s.height}
-                loading={i === screenshotIdx ? "eager" : "lazy"}
+                loading={i <= 1 ? "eager" : "lazy"}
                 fetchPriority={i === screenshotIdx ? "high" : undefined}
                 decoding="async"
                 alt=""

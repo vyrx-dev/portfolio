@@ -18,13 +18,13 @@ const frontMatterDate = (source, key) => {
 
 // The sitemap integration cannot import astro:content, so read the date fields from the files.
 const postLastmod = new Map(
-  readdirSync(BLOG_DIR)
-    .filter((file) => file.endsWith(".md") && !file.startsWith("_"))
-    .flatMap((file) => {
-      const source = readFileSync(new URL(file, BLOG_DIR), "utf8");
+  readdirSync(BLOG_DIR, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith("_"))
+    .flatMap((entry) => {
+      const source = readFileSync(new URL(`${entry.name}/index.md`, BLOG_DIR), "utf8");
       const lastmod = frontMatterDate(source, "updated") ?? frontMatterDate(source, "date");
       if (!lastmod || Number.isNaN(lastmod.getTime())) return [];
-      return [[`${SITE_URL}/blog/${file.slice(0, -3)}`, lastmod.toISOString()]];
+      return [[`${SITE_URL}/blog/${entry.name}`, lastmod.toISOString()]];
     }),
 );
 

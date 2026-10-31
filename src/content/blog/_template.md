@@ -8,12 +8,12 @@ readTime: "5 min"
 ogImage: "/og/post-slug.png"
 pinned: false
 draft: true
-cover: ./am-i-still-normal.webp
+cover: ./cover.webp
 coverAlt: "Describe what the cover image shows."
 ---
 
 <!--
-Copy this file to <slug>.md, replace the example values and set draft: false to publish.
+Copy this file to <slug>/index.md, put the post images in that same folder, and set draft: false to publish. Reference images as ./image.webp.
 
 - title and date are required. Every other field is optional.
 - date and updated accept YYYY-MM-DD.
@@ -23,7 +23,7 @@ Copy this file to <slug>.md, replace the example values and set draft: false to 
 - ogImage is the social preview path; it falls back to the first body image or /og/<slug>.png.
 - pinned moves the post to the top of the blog index.
 - draft: true keeps the post out of the build, sitemap and RSS.
-- cover is an image path relative to the post file; coverAlt describes it for screen readers.
-- Files whose name starts with an underscore are ignored by the blog collection, so this template is never built.
+- cover is an image path relative to index.md; coverAlt describes it for screen readers.
+- Only <slug>/index.md files are collected, and folders starting with an underscore are ignored, so this template is never built.
 - Delete this comment block and add the post body below it.
 -->

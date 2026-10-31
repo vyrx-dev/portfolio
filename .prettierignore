@@ -6,3 +6,4 @@ public
 src/content/blog
 .cleanup
 CLEANUP_PIPELINE.md
+.env.example

@@ -35,7 +35,7 @@ src/
   components/   Astro and React UI
   config/       site.ts: identity, SEO, navigation, analytics, monetization
   content/
-    blog/       one Markdown file per post, plus _template.md
+    blog/       one folder per post: <slug>/index.md plus its images, and _template.md
     projects/   one Markdown file per project
   layouts/      Layout.astro: head, SEO tags, navigation, footer
   lib/          content helpers, markdown plugin, theme storage
@@ -56,6 +56,7 @@ scripts/        local static preview server
 | `domain`       | Production URL without a trailing slash. Keep `site` in `astro.config.mjs` in sync.                                                 |
 | `email`        | Public contact address used by the contact form and privacy page.                                                                   |
 | `github`       | GitHub username used by the contributions API and calendar.                                                                         |
+| `handle`       | Short handle printed on the gear page and in structured data.                                                                       |
 | `aliases`      | Alternate handles used in structured data.                                                                                          |
 | `supportUrl`   | Support or donation link shown in the navigation.                                                                                   |
 | `socials`      | List of `{ label, url }` links shown on the home page.                                                                              |
@@ -71,7 +72,7 @@ scripts/        local static preview server
 - **Comments.** Explain why, not what. No banner comments and no commented-out code.
 - **Content.** Components and pages render content; they do not own it. Blog posts and projects live in `src/content/**`. Identity, SEO defaults, navigation, analytics and monetization live in `src/config/site.ts`.
 - **Styling.** Use the existing `@theme` tokens from `src/styles/global.css`. Do not use an arbitrary value when a token already exists.
-- **Blog URLs.** Every published post URL is `/blog/<slug>` and must never change. A rename needs a redirect and a note in the change log.
+- **Blog URLs.** Every published post URL is `/blog/<slug>` and must never change. A rename needs a redirect plus a note in the pull request.
 - **Secrets.** Never commit real keys. `.env*` files are ignored; `.env.example` lists the variables.
 
 ## Add a project
@@ -99,13 +100,14 @@ Copy an existing file in `src/content/projects/` as the starting point, then rep
 
 ## Write and publish a blog post
 
-1. Copy `src/content/blog/_template.md` to `src/content/blog/<slug>.md`. The file name becomes the URL: `/blog/<slug>`.
-2. Fill in the front matter. Only `title` and `date` are required. `tags`, `excerpt`, `readTime`, `ogImage`, `pinned`, `updated`, `cover` and `coverAlt` are optional.
-3. Leave `draft: true` while writing. Drafts are excluded from the build, the sitemap and the RSS feed.
-4. Set `draft: false` to publish. Write the body below the front matter and delete the template comment.
-5. Run `npm run check` and `npm run build`, then confirm `/blog/<slug>` appears in the output.
+1. Copy `src/content/blog/_template.md` to `src/content/blog/<slug>/index.md`. The folder name becomes the URL: `/blog/<slug>`.
+2. Keep that post's images in the same folder and reference them as `./image.webp`. Do not create a shared or nested image folder.
+3. Fill in the front matter. Only `title` and `date` are required. `tags`, `excerpt`, `readTime`, `ogImage`, `pinned`, `updated`, `cover` and `coverAlt` are optional.
+4. Leave `draft: true` while writing. Drafts are excluded from the build, the sitemap and the RSS feed.
+5. Set `draft: false` to publish. Write the body below the front matter and delete the template comment.
+6. Run `npm run check` and `npm run build`, then confirm `/blog/<slug>` appears in the output.
 
-Rules: never change a published slug, never rewrite an existing post's body to satisfy a schema change, and never invent an `excerpt`, cover image or alt text that the author did not provide. Files whose names start with an underscore, such as `_template.md`, are ignored by the collection.
+Rules: never change a published slug (the folder name is the slug), never rewrite an existing post's body to satisfy a schema change, and never invent an `excerpt`, cover image or alt text that the author did not provide. Only `<slug>/index.md` files are collected; `_template.md` and any folder whose name starts with an underscore are ignored.
 
 ## Make it yours
 
@@ -172,13 +174,13 @@ Verified with `grep` for `heyamit`, `vyrx`, `Amit`, `amit`, the contact email an
 **Content**
 
 - `src/content/projects/*.md` (all project facts and repository or live links)
-- `src/content/blog/*.md` (all posts)
+- `src/content/blog/**/index.md` (all posts)
 - `src/content/blog/**` and `src/content/projects/**` images and videos
 
 **Assets**
 
 - `public/avatar.png`, `public/ascii-dp.svg`, `public/resume.pdf`
-- `public/icons/*` and `public/og-image.png`
+- `public/icons/*`, `public/og-image.png` and `public/launchers/*`
 - `src/assets/projects/**` and `src/assets/desktop/**`
 - `public/projects/**` (project videos)
 

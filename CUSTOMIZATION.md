@@ -13,7 +13,7 @@ Coding agents should follow `AGENTS.md`. It has the full field tables, conventio
 
 ## Identity and site settings
 
-All personal settings live in `src/config/site.ts`, in the exported `site` object: name, fullName, role, bio, domain, email, github, aliases, supportUrl, socials, nav, seo, analytics and monetization. Import that object instead of hardcoding values.
+All personal settings live in `src/config/site.ts`, in the exported `site` object: name, fullName, role, bio, domain, email, github, handle, aliases, supportUrl, socials, nav, seo, analytics and monetization. Import that object instead of hardcoding values.
 
 Also update:
 
@@ -34,13 +34,14 @@ Required fields: `title`, `tagline`, `tech`, `image` and `order`. Optional: `ima
 
 ## Write and publish a post
 
-1. Copy `src/content/blog/_template.md` to `src/content/blog/<slug>.md`.
-2. Fill in `title`, `date` and any optional fields you need.
-3. Keep `draft: true` while writing. Drafts do not appear in the build, sitemap or RSS.
-4. Set `draft: false` when the post is ready. The URL is `/blog/<slug>`.
-5. Run `npm run check` and `npm run build` to confirm the page is generated.
+1. Copy `src/content/blog/_template.md` to `src/content/blog/<slug>/index.md`.
+2. Put the post's images in the same folder and reference them as `./image.webp`.
+3. Fill in `title`, `date` and any optional fields you need.
+4. Keep `draft: true` while writing. Drafts do not appear in the build, sitemap or RSS.
+5. Set `draft: false` when the post is ready. The URL is `/blog/<slug>`.
+6. Run `npm run check` and `npm run build` to confirm the page is generated.
 
-Never rename a published file: that changes its URL. Files starting with an underscore are ignored, which is why the template is never built. Existing posts are the author's work; do not rewrite them just to fit a new field.
+Never rename a published folder: it is the post slug, so renaming changes the URL. Only `<slug>/index.md` files are collected, and folders starting with an underscore are ignored, which is why the template is never built. Existing posts are the author's work; do not rewrite them just to fit a new field.
 
 ## Replace the favicon and social image
 
@@ -103,15 +104,9 @@ Keep `vercel.json` for Vercel and add `_headers` under `public/`. Each host read
 
 Free hosting plans often restrict commercial use. Before you add ads, affiliate links or sponsored content, read the current terms for your host and plan. Vercel, Cloudflare and Netlify each treat commercial projects differently, and the terms change.
 
-Ads are off by default. `monetization.enabled` is `false` in `src/config/site.ts`, and no ad script loads while it stays false.
+Ads are off. `monetization.enabled` is `false` in `src/config/site.ts`, so `src/components/AdSlot.astro` renders nothing and no Google script loads.
 
-After AdSense approval, add `public/ads.txt` with one line, replacing the X's with the real publisher ID:
-
-```text
-google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
-```
-
-Then enable monetization in the site config and deploy. Do not add `ads.txt` before approval, and never commit a placeholder publisher ID.
+Turning ads on is four changes together: the publisher ID and slot IDs in the site config, a `public/ads.txt` line with that same publisher ID (only after approval, never a placeholder), consent handling for EEA, UK and Switzerland visitors, and an update to `src/pages/privacy.astro`. Leave all of it off until the AdSense account is approved.
 
 If you enable analytics or ads, update `src/pages/privacy.astro` in the same change.
 
