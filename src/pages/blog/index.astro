@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+import { absoluteUrl, site } from "../../config/site";
 import { formatDate, isPublished, sortPosts } from "../../lib/blogPosts";
 
 type FilterId = "all" | "tech" | "off-topic";
@@ -12,12 +13,13 @@ const FILTERS: { id: FilterId; label: string }[] = [
 ];
 
 const posts = sortPosts((await getCollection("blog")).filter(isPublished));
+const mediumProfile = site.socials.find((social) => social.label === "medium");
 ---
 
 <Layout
-  title="Blog | amit"
-  description="writing by Amit — go, linux, neovim, and building in public."
-  canonical="https://heyamit.dev/blog"
+  title={`Blog | ${site.name}`}
+  description={`writing by ${site.fullName} — go, linux, neovim, and building in public.`}
+  canonical={absoluteUrl("/blog")}
 >
   <main class="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 pt-16 pb-8">
     <h1 class="sr-only">Blog</h1>
@@ -40,17 +42,19 @@ const posts = sortPosts((await getCollection("blog")).filter(isPublished));
           </div>
         ))}
       </div>
-      <a
-        href="https://medium.com/@amitwt"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-75"
-      >
-        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor">
-          <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"></path>
-        </svg>
-        medium
-      </a>
+      {mediumProfile && (
+        <a
+          href={mediumProfile.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-75"
+        >
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor">
+            <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"></path>
+          </svg>
+          medium
+        </a>
+      )}
     </div>
 
     <ul class="flex flex-col divide-y divide-border/60">

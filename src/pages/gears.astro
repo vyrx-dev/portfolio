@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import GearInteractions from "../components/GearInteractions";
 import GithubIcon from "../components/GithubIcon";
+import { site } from "../config/site";
 import { getImage } from "astro:assets";
 import desktop1 from "../assets/desktop/desktop-1.png";
 import desktop2 from "../assets/desktop/desktop-2.png";
@@ -192,8 +193,8 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
 ---
 
 <Layout
-  title="Gears | amit"
-  description="the hardware, software, and setup vyrx (Amit) uses day to day."
+  title={`Gears | ${site.name}`}
+  description={`the hardware, software, and setup ${site.handle} (${site.fullName}) uses day to day.`}
   ogDescription="desktop setup, gears, and the tools I use."
   canonical="/gears"
   ogImage="/og-image.png"
@@ -205,7 +206,7 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
         <span class="text-terminal">$</span> cat setup.yml
       </p>
       <a
-        href="https://github.com/vyrx-dev/nix-config.git"
+        href={`https://github.com/${site.github}/nix-config.git`}
         target="_blank"
         rel="noopener noreferrer"
         class="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-foreground transition-colors group"
@@ -226,7 +227,7 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
         const Icon = style?.icon ?? Monitor;
         const colorClass = style?.color ?? "text-terminal-dim";
         return (
-          <section class="animate-in fade-in duration-700">
+          <section class="fade-in">
             <div class="flex items-center gap-2 mb-4 border-b border-border/30 pb-2">
               <Icon className={`w-3.5 h-3.5 ${colorClass} opacity-90`} />
               <h2 class={`text-[11px] uppercase tracking-[0.2em] font-bold ${colorClass}`}>
@@ -285,10 +286,7 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
     <p class="text-xs text-terminal-dim mt-6">this page is updated as my setup evolves.</p>
 
     <p class="text-xs text-terminal-dim mt-8">
-      <span class="text-terminal" style="animation: blink 900ms steps(1) infinite;">
-        ▊
-      </span>{" "}
-      end of file
+      <span class="text-terminal blink"> ▊ </span> end of file
     </p>
   </main>
 </Layout>

@@ -206,7 +206,7 @@
   }
 
   .blink {
-    animation: blink 1s step-end infinite;
+    animation: blink 900ms step-end infinite;
   }
 
   .animate-eq-1 {
@@ -224,12 +224,14 @@
     will-change: transform;
   }
 
-  .touch-manipulation {
-    touch-action: manipulation;
-  }
-
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
     .fade-in,
+    .blink,
+    .animate-pulse,
     .animate-eq-1,
     .animate-eq-2,
     .animate-eq-3 {

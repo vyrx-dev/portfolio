@@ -1,7 +1,21 @@
 {
-  "name": "terminal-portfolio",
+  "name": "heyamit-portfolio",
   "private": true,
   "version": "0.0.0",
+  "description": "A personal portfolio and blog built with Astro, React and Tailwind CSS.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vyrx-dev/Portfolio"
+  },
+  "keywords": [
+    "astro",
+    "react",
+    "tailwindcss",
+    "typescript",
+    "portfolio",
+    "blog",
+    "static-site"
+  ],
   "type": "module",
   "scripts": {
     "dev": "astro dev",
@@ -41,7 +55,6 @@
     "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "astro-eslint-parser": "^3.2.0",
     "eslint": "^10.13.0",
     "eslint-plugin-astro": "^3.2.1",
     "eslint-plugin-jsx-a11y": "^6.10.2",

@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { site } from "../../config/site";
 
 export const prerender = false;
 
@@ -7,7 +8,6 @@ const MAX_EMAIL_LENGTH = 254;
 const MAX_SUBJECT_LENGTH = 200;
 const MAX_MESSAGE_LENGTH = 5000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const CONTACT_INBOX = "theamit.969@gmail.com";
 
 function json(body: unknown, status: number) {
   return new Response(JSON.stringify(body), {
@@ -98,7 +98,7 @@ export const POST: APIRoute = async ({ request }) => {
       },
       body: JSON.stringify({
         from: "Portfolio Contact <onboarding@resend.dev>",
-        to: CONTACT_INBOX,
+        to: site.email,
         ...(email ? { reply_to: email } : {}),
         subject: subject || "New connection from portfolio",
         html: `<p><strong>From:</strong> ${escapeHtml(email || "Anonymous")}</p><p><strong>Message:</strong><br/>${escapeHtml(message).replaceAll("\n", "<br/>")}</p>`,

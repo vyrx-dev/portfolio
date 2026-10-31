@@ -6,6 +6,7 @@ import ProjectsWheel from "../components/ProjectsWheel";
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { getProjects } from "../lib/projects";
+import { site } from "../config/site";
 import type { FilterId, ProjectView } from "../components/ProjectsInteractive";
 
 type CardImage = {
@@ -115,8 +116,8 @@ const other = projects
 ---
 
 <Layout
-  title="Projects | amit"
-  description="projects by Amit — flutter apps, TUI tools, neovim plugins, omarchy themes."
+  title={`Projects | ${site.name}`}
+  description={`projects by ${site.fullName} — flutter apps, TUI tools, neovim plugins, omarchy themes.`}
   ogDescription="flutter apps, TUI tools, neovim plugins, omarchy themes."
   canonical="/projects"
   ogImage="/og-image.png"
@@ -127,7 +128,7 @@ const other = projects
       <ProjectsInteractive client:visible projects={wheelProjects} filters={FILTERS} />
       <div>
         <a
-          href="https://github.com/vyrx-dev"
+          href={`https://github.com/${site.github}`}
           target="_blank"
           rel="noopener noreferrer"
           class="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-75"

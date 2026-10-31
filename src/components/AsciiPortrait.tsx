@@ -20,7 +20,6 @@ const AsciiPortrait = ({
   colorSrc = "/icons/icon-512x512.png",
   fallbackColor = "#d4be98",
 }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particlesRef = useRef<Particle[]>([]);
   const mouseRef = useRef({ x: -9999, y: -9999 });
@@ -59,7 +58,7 @@ const AsciiPortrait = ({
             colorCtx.drawImage(img, 0, 0, w, h);
           }
         } catch {
-          // fallback if colorSrc is absent
+          // colour sampling needs a same-origin image; without it every glyph keeps the SVG fill
         }
 
         const particles: Particle[] = [];
@@ -168,7 +167,6 @@ const AsciiPortrait = ({
             p.vx = (p.vx + (targetX - p.x) * 0.16) * 0.78;
             p.vy = (p.vy + (targetY - p.y) * 0.16) * 0.78;
 
-            // Occasional micro-glitch twitch on random particles
             if (Math.random() < 0.02) {
               p.vx += (Math.random() - 0.5) * 1.8;
               p.vy += (Math.random() - 0.5) * 1.8;
@@ -232,17 +230,19 @@ const AsciiPortrait = ({
   }, []);
 
   const handleClick = useCallback(() => {
-    for (const p of particlesRef.current) {
+    particlesRef.current = particlesRef.current.map((particle) => {
       const angle = Math.random() * Math.PI * 2;
       const dist = Math.random() * 260 + 80;
-      // eslint-disable-next-line react-hooks/immutability
-      p.x = p.baseX + Math.cos(angle) * dist;
-      p.y = p.baseY + Math.sin(angle) * dist;
-    }
+      return {
+        ...particle,
+        x: particle.baseX + Math.cos(angle) * dist,
+        y: particle.baseY + Math.sin(angle) * dist,
+      };
+    });
   }, []);
 
   return (
-    <div ref={containerRef} className="flex w-full justify-center">
+    <div className="flex w-full justify-center">
       <canvas
         ref={canvasRef}
         width={480}

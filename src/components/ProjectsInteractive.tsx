@@ -180,9 +180,7 @@ const ProjectsInteractive = ({ projects, filters }: ProjectsInteractiveProps) =>
             </div>
 
             <div className="mt-2 mb-4 space-y-4">
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                {activeProject.description}
-              </p>
+              <p className="text-sm leading-relaxed text-foreground/75">{activeProject.tagline}</p>
               {activeProject.highlights.length > 0 && (
                 <ul className="ml-4 list-none space-y-2 text-xs text-muted-foreground">
                   {activeProject.highlights.map((highlight) => (

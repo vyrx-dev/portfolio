@@ -1,9 +1,5 @@
 ---
-const NAV = [
-  { to: "/projects", label: "projects" },
-  { to: "/blog", label: "blog" },
-  { to: "/gears", label: "gears" },
-] as const;
+import { site } from "../config/site";
 
 const { pathname } = Astro.url;
 
@@ -18,10 +14,10 @@ const isActive = (to: string) =>
         href="/"
         class="text-terminal terminal-glow text-sm font-semibold tracking-wider hover:opacity-80 transition-opacity"
       >
-        amit
+        {site.name}
       </a>
       <a
-        href="https://ko-fi.com/vyrxx"
+        href={site.supportUrl}
         target="_blank"
         rel="noopener noreferrer"
         title="support on ko-fi"
@@ -49,7 +45,7 @@ const isActive = (to: string) =>
       </a>
     </div>
     <div class="flex items-center gap-2.5 sm:gap-4 overflow-x-auto scrollbar-none">
-      {NAV.map((link) => (
+      {site.nav.map((link) => (
         <a
           href={link.to}
           aria-current={isActive(link.to) ? "page" : undefined}

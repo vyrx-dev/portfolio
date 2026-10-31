@@ -1,7 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-
-const CONTACT_EMAIL = "theamit.969@gmail.com";
+import { site } from "../config/site";
 
 const LOCAL_STORAGE_KEYS = [
   {
@@ -16,8 +15,8 @@ const LOCAL_STORAGE_KEYS = [
 ---
 
 <Layout
-  title="Privacy Policy | amit"
-  description="what heyamit.dev processes, the cookies and local storage it uses, the analytics in place, and how to ask for your data to be removed."
+  title={`Privacy Policy | ${site.name}`}
+  description={`what ${site.seo.siteName} processes, the cookies and local storage it uses, the analytics in place, and how to ask for your data to be removed.`}
   canonical="/privacy"
 >
   <main class="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 pt-20 pb-12">
@@ -45,10 +44,10 @@ const LOCAL_STORAGE_KEYS = [
         </h2>
         <div class="space-y-3">
           <p>
-            heyamit.dev is a static site hosted on Vercel. When you request a page, Vercel processes
-            standard request data such as your IP address, browser user agent, the URL you asked for
-            and the time of the request. That data is needed to serve the page, keep the site secure
-            and produce aggregated traffic numbers. Vercel handles it under its own
+            {site.seo.siteName} is a static site hosted on Vercel. When you request a page, Vercel
+            processes standard request data such as your IP address, browser user agent, the URL you
+            asked for and the time of the request. That data is needed to serve the page, keep the
+            site secure and produce aggregated traffic numbers. Vercel handles it under its own
             <a
               href="https://vercel.com/legal/privacy-policy"
               target="_blank"
@@ -155,10 +154,10 @@ const LOCAL_STORAGE_KEYS = [
             </a>{" "}
             to my inbox at
             <a
-              href={`mailto:${CONTACT_EMAIL}`}
+              href={`mailto:${site.email}`}
               class="text-terminal hover:opacity-80 transition-opacity"
             >
-              {CONTACT_EMAIL}
+              {site.email}
             </a>
             .
           </p>
@@ -178,10 +177,10 @@ const LOCAL_STORAGE_KEYS = [
           <p>
             Email
             <a
-              href={`mailto:${CONTACT_EMAIL}`}
+              href={`mailto:${site.email}`}
               class="text-terminal hover:opacity-80 transition-opacity"
             >
-              {CONTACT_EMAIL}
+              {site.email}
             </a>
             to ask what data related to you is held, to correct it, or to have it deleted. If you
             have emailed me, that message is the only thing I would hold, and I will delete it when

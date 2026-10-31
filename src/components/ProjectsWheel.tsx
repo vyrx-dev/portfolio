@@ -335,7 +335,7 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
   }
 
   return (
-    <div className="animate-in fade-in hidden duration-300 lg:block">
+    <div className="fade-in hidden lg:block">
       <div className="relative">
         <div
           ref={stageRef}
@@ -444,14 +444,14 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
             {selected.name}
           </h2>
           {(selected.repo || selected.live) && (
-            <span className="ml-1.5 flex items-center gap-2.5 text-terminal-dim">
+            <span className="-mr-1.25 ml-0.25 flex items-center text-terminal-dim">
               {selected.repo && (
                 <a
                   href={selected.repo}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="github"
-                  className="pointer-events-auto transition-colors duration-150 hover:text-foreground"
+                  className="pointer-events-auto p-1.25 transition-colors duration-150 hover:text-foreground"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -477,7 +477,7 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="live"
-                  className="pointer-events-auto transition-colors duration-150 hover:text-foreground"
+                  className="pointer-events-auto p-1.25 transition-colors duration-150 hover:text-foreground"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"

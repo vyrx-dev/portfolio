@@ -1,17 +1,17 @@
 import type { APIRoute } from "astro";
+import { site } from "../../config/site";
 
 export const prerender = false;
 
 type FilterType = "merged" | "open" | "closed";
 
-const GITHUB_USERNAME = "vyrx-dev";
 const MAX_BODY_BYTES = 2 * 1024;
 const MAX_AFTER_LENGTH = 512;
 
 const SEARCH_QUERIES: Record<FilterType, string> = {
-  merged: `author:${GITHUB_USERNAME} type:pr is:merged`,
-  open: `author:${GITHUB_USERNAME} type:pr is:open`,
-  closed: `author:${GITHUB_USERNAME} type:pr is:closed is:unmerged`,
+  merged: `author:${site.github} type:pr is:merged`,
+  open: `author:${site.github} type:pr is:open`,
+  closed: `author:${site.github} type:pr is:closed is:unmerged`,
 };
 
 function json(body: unknown, status: number) {

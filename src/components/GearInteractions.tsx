@@ -153,7 +153,7 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
             key={i}
             onClick={() => setScreenshotIdx(i)}
             aria-label={`screenshot ${i + 1}`}
-            className={`h-2 w-2 rounded-full transition-colors duration-150 ${i === screenshotIdx ? "bg-terminal shadow-[0_0_8px_rgba(var(--terminal),0.5)]" : "bg-border hover:bg-muted-foreground"}`}
+            className={`relative h-2 w-2 rounded-full transition-colors duration-150 before:absolute before:-inset-2 before:content-[''] ${i === screenshotIdx ? "bg-terminal shadow-[0_0_8px_rgba(var(--terminal),0.5)]" : "bg-border hover:bg-muted-foreground"}`}
           />
         ))}
       </div>
@@ -201,7 +201,7 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
                   key={i}
                   onClick={() => setLauncherIdx(i)}
                   aria-label={`launcher ${i + 1}`}
-                  className={`h-2 w-2 rounded-full transition-colors duration-150 ${i === launcherIdx ? "bg-terminal" : "bg-border hover:bg-muted-foreground"}`}
+                  className={`relative h-2 w-2 rounded-full transition-colors duration-150 before:absolute before:-inset-2 before:content-[''] ${i === launcherIdx ? "bg-terminal" : "bg-border hover:bg-muted-foreground"}`}
                 />
               ))}
             </div>
