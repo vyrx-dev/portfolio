@@ -7,9 +7,9 @@ interface ProjectsWheelProps {
 
 const CARD_W = 460;
 const CARD_H = 259;
-const ARC_RADIUS = 1000;
-const ARC_STEP = 0.3;
-const ARC_TILT = 0.5;
+const ARC_RADIUS = 1050;
+const ARC_STEP = 0.36;
+const ARC_TILT = 0.55;
 const ARC_SMALL = 0.64;
 const ARC_REACH = 1.0;
 const SPRING_RESPONSE = 0.34;
@@ -419,7 +419,7 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
                     alt={project.name}
                     width={project.thumbWidth ?? CARD_W}
                     height={project.thumbHeight ?? CARD_H}
-                    loading="lazy"
+                    loading={active ? "eager" : "lazy"}
                     fetchPriority={active ? "high" : undefined}
                     decoding="async"
                     draggable={false}
