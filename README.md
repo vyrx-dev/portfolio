@@ -62,4 +62,4 @@ scripts/        local preview server
 
 ## License
 
-No license has been chosen yet. `LICENSE` still carries the previous author's MIT notice; the owner should pick the license they want, with legal advice if the code will be sold, and replace that file before distributing the code.
+MIT. See [LICENSE](LICENSE).
