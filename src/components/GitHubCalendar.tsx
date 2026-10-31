@@ -1,6 +1,6 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { GitHubCalendar as ReactGitHubCalendar } from "react-github-calendar";
-import { emptySubscribe, getClientSnapshot, getServerSnapshot } from "../lib/hooks";
+import { useHydrated } from "../lib/useHydrated";
 
 const useWindowSize = () => {
   const [windowSize, setWindowSize] = useState({
@@ -33,12 +33,12 @@ interface GitHubCalendarProps {
 
 const GitHubCalendar = ({ username }: GitHubCalendarProps) => {
   const { width } = useWindowSize();
-  const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
+  const mounted = useHydrated();
 
-  if (!mounted) return <div className="min-h-[129px] flex-shrink-0" aria-hidden="true" />;
+  if (!mounted) return <div className="min-h-[129px] shrink-0" aria-hidden="true" />;
 
   return (
-    <div className="flex-shrink-0">
+    <div className="shrink-0">
       <ReactGitHubCalendar
         username={username}
         colorScheme="dark"

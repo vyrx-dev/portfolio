@@ -1,0 +1,154 @@
+---
+// Code blocks are emitted by src/lib/blogMarkdown.mjs, so this component only owns their behaviour.
+---
+
+<script>
+  const codeBlocks = Array.from(document.querySelectorAll<HTMLElement>(".blog-code"));
+
+  codeBlocks.forEach((block) => {
+    const code = block.querySelector("pre code");
+    const copyButton = block.querySelector<HTMLButtonElement>(".code-copy-btn");
+    const expandButton = block.querySelector<HTMLButtonElement>(".code-expand-btn");
+    const collapseButton = block.querySelector<HTMLButtonElement>(".code-collapse-btn");
+    const text = code?.textContent ?? "";
+    const lines = text.replace(/\n+$/, "").split("\n").length;
+    const collapsible = lines > 40;
+
+    block.classList.toggle("is-collapsible", collapsible);
+    block.classList.toggle("is-collapsed", collapsible);
+
+    let copyTimer = 0;
+
+    copyButton?.addEventListener("click", () => {
+      if (!navigator.clipboard || !copyButton) return;
+      const clean = text.replace(/\n+$/, "") + "\n";
+      navigator.clipboard
+        .writeText(clean)
+        .then(() => {
+          copyButton.textContent = "copied";
+          block.classList.add("is-copied");
+          window.clearTimeout(copyTimer);
+          copyTimer = window.setTimeout(() => {
+            copyButton.textContent = "copy";
+            block.classList.remove("is-copied");
+          }, 1500);
+        })
+        .catch(() => undefined);
+    });
+
+    expandButton?.addEventListener("click", () => {
+      block.classList.remove("is-collapsed");
+    });
+
+    collapseButton?.addEventListener("click", () => {
+      const top = block.getBoundingClientRect().top + window.scrollY;
+      block.classList.add("is-collapsed");
+      window.scrollTo({ top: Math.max(0, top - 96) });
+    });
+  });
+</script>
+
+<style is:global>
+  .blog-code {
+    position: relative;
+    margin: 1.25rem 0;
+    max-width: 100%;
+  }
+
+  .blog-code .code-shell {
+    max-width: 100%;
+    border-radius: var(--radius-md);
+  }
+
+  .blog-code.is-collapsed .code-shell {
+    position: relative;
+    max-height: 400px;
+    overflow: hidden;
+  }
+
+  .blog-code .code-expand-btn {
+    display: none;
+  }
+
+  .blog-code.is-collapsed .code-expand-btn {
+    display: flex;
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 7rem;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 0.75rem;
+    font-size: 11px;
+    color: var(--color-muted-foreground);
+    background-image: linear-gradient(
+      to top,
+      var(--color-card),
+      color-mix(in oklab, var(--color-card) 80%, transparent),
+      transparent
+    );
+  }
+
+  .blog-code .code-collapse-row {
+    display: none;
+  }
+
+  .blog-code.is-collapsible:not(.is-collapsed) .code-collapse-row {
+    display: flex;
+    margin-top: 0.5rem;
+    justify-content: center;
+  }
+
+  .blog-code .code-collapse-btn,
+  .blog-code .code-copy-btn {
+    font-size: 11px;
+    color: var(--color-muted-foreground);
+    cursor: pointer;
+    transition: color 150ms;
+  }
+
+  .blog-code .code-copy-btn {
+    position: absolute;
+    right: 0.5rem;
+    top: 0.5rem;
+    user-select: none;
+    border-radius: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    background-color: var(--color-card);
+  }
+
+  .blog-code .code-expand-btn:hover,
+  .blog-code .code-collapse-btn:hover,
+  .blog-code .code-copy-btn:hover,
+  .blog-code.is-copied .code-copy-btn {
+    color: var(--color-terminal);
+  }
+
+  .blog-code .code-expand-btn:focus-visible,
+  .blog-code .code-collapse-btn:focus-visible,
+  .blog-code .code-copy-btn:focus-visible {
+    color: var(--color-terminal);
+  }
+
+  .blog-code pre.astro-code {
+    margin: 0;
+    padding: 1rem 4rem 1rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-card) !important;
+    font-size: 13px;
+    line-height: 1.625;
+    overflow-x: auto;
+  }
+
+  .blog-code pre.astro-code code {
+    font-family: inherit;
+  }
+
+  [data-reading-theme="dark"] .blog-code pre.astro-code,
+  [data-reading-theme="dark"] .blog-code pre.astro-code span,
+  [data-reading-theme="nord"] .blog-code pre.astro-code,
+  [data-reading-theme="nord"] .blog-code pre.astro-code span {
+    color: var(--shiki-dark, #ebdbb2) !important;
+  }
+</style>

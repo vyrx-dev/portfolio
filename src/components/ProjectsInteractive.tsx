@@ -32,22 +32,36 @@ interface ProjectsInteractiveProps {
 
 const ProjectImage = ({ project }: { project: ProjectView }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
   const [imgLoaded, setImgLoaded] = useState(false);
 
   useEffect(() => {
     videoRef.current?.play().catch(() => {});
   }, [project.video]);
 
+  useEffect(() => {
+    const image = imageRef.current;
+    if (!image) return;
+    // a cached image is already complete before the listener attaches
+    if (image.complete) {
+      if (image.naturalWidth > 0) setImgLoaded(true);
+      return;
+    }
+    const markLoaded = () => setImgLoaded(true);
+    image.addEventListener("load", markLoaded, { once: true });
+    return () => image.removeEventListener("load", markLoaded);
+  }, [project.preview]);
+
   if (project.video || project.image) {
     return (
       <div className="relative aspect-video w-full overflow-hidden rounded-sm bg-black/10">
         {project.image && (
           <img
+            ref={imageRef}
             src={project.preview}
             alt={project.name}
             width={project.previewWidth}
             height={project.previewHeight}
-            onLoad={() => setImgLoaded(true)}
             className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ease-out ${
               !imgLoaded || project.video ? "opacity-0" : "opacity-100"
             }`}

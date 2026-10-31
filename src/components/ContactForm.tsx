@@ -89,13 +89,13 @@ const ContactForm = ({ email }: ContactFormProps) => {
         className="rounded-sm border border-border transition-colors duration-500"
       >
         <div className="flex min-w-0 items-center gap-2 border-b border-border px-4 py-2 text-sm">
-          <span className="w-16 flex-shrink-0 text-terminal-aqua">to:</span>
+          <span className="w-16 shrink-0 text-terminal-aqua">to:</span>
           <span className="text-xs break-all text-foreground sm:text-sm">{email}</span>
         </div>
         <div className="flex items-center gap-2 border-b border-border px-4 py-2 text-sm">
           <label
             htmlFor="contact-email"
-            className="w-16 flex-shrink-0 text-xs text-terminal-aqua sm:text-sm"
+            className="w-16 shrink-0 text-xs text-terminal-aqua sm:text-sm"
           >
             from:
           </label>
@@ -120,7 +120,7 @@ const ContactForm = ({ email }: ContactFormProps) => {
         <div className="flex items-center gap-2 border-b border-border px-4 py-2 text-sm">
           <label
             htmlFor="contact-subject"
-            className="w-16 flex-shrink-0 text-xs text-terminal-aqua sm:text-sm"
+            className="w-16 shrink-0 text-xs text-terminal-aqua sm:text-sm"
           >
             subject:
           </label>

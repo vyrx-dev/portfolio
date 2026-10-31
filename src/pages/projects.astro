@@ -195,7 +195,7 @@ const other = projects
               project={project}
               image={cardImages[index]}
               index={index}
-              eager={slot < 3}
+              eager={slot < 4}
             />
           ))}
         </div>
@@ -205,8 +205,13 @@ const other = projects
           <div class="flex-1 h-px bg-border"></div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10" data-grid="other">
-          {other.map(({ project, index }) => (
-            <ProjectCard project={project} image={cardImages[index]} index={index} />
+          {other.map(({ project, index }, slot) => (
+            <ProjectCard
+              project={project}
+              image={cardImages[index]}
+              index={index}
+              eager={slot < 2}
+            />
           ))}
         </div>
 

@@ -1,7 +1,7 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { emptySubscribe, getClientSnapshot, getServerSnapshot } from "../lib/hooks";
-import { useDialog } from "./Modal";
+import { useHydrated } from "../lib/useHydrated";
+import { useDialog } from "../lib/useDialog";
 
 type Project = { name: string; text: string; percent: number };
 type Lang = { name: string; percent: number; text: string };
@@ -27,7 +27,7 @@ const BAR_COLORS = [
 ];
 
 const ActivityBars = ({ live = true }: { live?: boolean }) => (
-  <span className="flex h-2.5 w-2.5 shrink-0 items-end gap-[2px]" aria-hidden="true">
+  <span className="flex h-2.5 w-2.5 shrink-0 items-end gap-0.5" aria-hidden="true">
     <span
       className={`animate-eq-1 h-full w-[1.5px] origin-bottom rounded-full bg-terminal ${live ? "" : "opacity-75"}`}
     />
@@ -43,7 +43,7 @@ const ActivityBars = ({ live = true }: { live?: boolean }) => (
 const CodingStatus = () => {
   const [status, setStatus] = useState<CodingStatusData | null>(null);
   const [open, setOpen] = useState(false);
-  const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
+  const mounted = useHydrated();
   const panelRef = useDialog(open, () => setOpen(false));
 
   useEffect(() => {
@@ -84,18 +84,23 @@ const CodingStatus = () => {
       {mounted &&
         open &&
         createPortal(
-          <div
-            className="fixed inset-0 z-[200] flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
-            role="dialog"
-            aria-modal="true"
-            aria-label="coding stats"
-            onClick={() => setOpen(false)}
-          >
+          <div className="fixed inset-0 z-[200] flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm">
+            {/* the backdrop is a real button so a pointer click closes the panel
+                without turning the dialog wrapper into a click target */}
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-hidden="true"
+              onClick={() => setOpen(false)}
+              className="absolute inset-0 cursor-default"
+            />
             <div
               ref={panelRef}
               tabIndex={-1}
-              className="max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto overscroll-contain rounded-sm border border-border bg-card shadow-lg focus:outline-none"
-              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-label="coding stats"
+              className="relative max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto overscroll-contain rounded-sm border border-border bg-card shadow-lg focus:outline-none"
             >
               <div className="space-y-5 p-5">
                 {status ? (
@@ -119,10 +124,10 @@ const CodingStatus = () => {
                       <div className="space-y-2">
                         {status.week_languages.map((lang, i) => (
                           <div key={lang.name} className="flex items-center gap-2">
-                            <span className="w-[72px] shrink-0 truncate text-[11px] text-muted-foreground">
+                            <span className="w-18 shrink-0 truncate text-[11px] text-muted-foreground">
                               {lang.name}
                             </span>
-                            <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-border">
+                            <div className="h-0.5 flex-1 overflow-hidden rounded-full bg-border">
                               <div
                                 className="h-full rounded-full transition-all duration-700"
                                 style={{

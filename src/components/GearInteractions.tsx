@@ -82,7 +82,7 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
               aria-label={`open setup screenshot ${i + 1}`}
               aria-hidden={i === screenshotIdx ? undefined : true}
               tabIndex={i === screenshotIdx ? 0 : -1}
-              className="block w-full flex-shrink-0 cursor-zoom-in border-0 bg-transparent p-0"
+              className="block w-full shrink-0 cursor-zoom-in border-0 bg-transparent p-0"
             >
               <img
                 src={s.src}
@@ -92,7 +92,7 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
                 fetchPriority={i === screenshotIdx ? "high" : undefined}
                 decoding="async"
                 alt=""
-                className="block max-h-[500px] w-full object-contain"
+                className="block max-h-125 w-full object-contain"
               />
             </button>
           ))}

@@ -235,7 +235,7 @@ const RepoGroup = ({ repoName, prs }: { repoName: string; prs: PR[] }) => {
             isOpen ? "" : "-rotate-90"
           }`}
         />
-        <GithubIcon className="h-4 w-4 flex-shrink-0 text-muted-foreground transition-colors group-hover:text-terminal" />
+        <GithubIcon className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-terminal" />
         <span className="truncate text-sm font-medium text-foreground transition-colors group-hover:text-terminal">
           {repoName}
         </span>
@@ -249,10 +249,10 @@ const RepoGroup = ({ repoName, prs }: { repoName: string; prs: PR[] }) => {
             return (
               <div key={pr.id} className="relative flex gap-2 pb-2 sm:gap-3">
                 {!isLast && (
-                  <div className="absolute top-3 -bottom-[16px] left-[4px] w-px bg-terminal-dim/30 sm:left-[5px]" />
+                  <div className="absolute top-3 -bottom-4 left-1 w-px bg-terminal-dim/30 sm:left-[5px]" />
                 )}
                 <div
-                  className={`relative z-10 mt-[8px] h-[9px] w-[9px] flex-shrink-0 rounded-full border-[2px] border-background sm:mt-[10px] sm:h-[11px] sm:w-[11px] ${STATE_COLORS[pr.state]}`}
+                  className={`relative z-10 mt-2 h-[9px] w-[9px] shrink-0 rounded-full border-2 border-background sm:mt-2.5 sm:h-[11px] sm:w-[11px] ${STATE_COLORS[pr.state]}`}
                 />
                 <a
                   href={pr.url}
@@ -263,7 +263,7 @@ const RepoGroup = ({ repoName, prs }: { repoName: string; prs: PR[] }) => {
                   <span className="truncate text-xs text-foreground transition-colors duration-150 group-hover/pr:text-terminal sm:text-sm">
                     {pr.title}
                   </span>
-                  <ExternalLink className="h-3 w-3 flex-shrink-0 text-muted-foreground opacity-0 transition-opacity duration-150 group-hover/pr:opacity-100" />
+                  <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground opacity-0 transition-opacity duration-150 group-hover/pr:opacity-100" />
                 </a>
               </div>
             );
