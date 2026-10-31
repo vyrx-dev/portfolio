@@ -150,10 +150,6 @@
     @apply border-border;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     @apply bg-background font-mono text-foreground antialiased;
     font-size: 14px;
@@ -249,4 +245,17 @@
   html[data-projects-layout="grid"] .projects-wheel {
     display: none;
   }
+}
+
+/* layout switcher icons */
+#layout-toggle .layout-icon-wheel {
+  display: none;
+}
+
+html[data-projects-layout="grid"] #layout-toggle .layout-icon-grid {
+  display: none;
+}
+
+html[data-projects-layout="grid"] #layout-toggle .layout-icon-wheel {
+  display: block;
 }

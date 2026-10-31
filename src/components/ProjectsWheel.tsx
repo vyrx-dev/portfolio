@@ -371,7 +371,7 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
   }
 
   return (
-    <div className="fade-in hidden lg:block">
+    <div className="hidden lg:block">
       <div className="relative">
         <div
           ref={stageRef}

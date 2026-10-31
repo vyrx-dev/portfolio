@@ -143,15 +143,41 @@ const other = projects
           id="layout-toggle"
           aria-label="switch to grid view"
           aria-pressed="false"
-          class="hidden lg:inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-75 cursor-pointer"
+          class="hidden lg:inline-flex items-center p-1 -m-1 text-muted-foreground hover:text-terminal transition-colors duration-75 cursor-pointer"
         >
-          grid
+          <svg
+            class="layout-icon layout-icon-grid h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <svg
+            class="layout-icon layout-icon-wheel h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <rect x="2" y="7" width="5" height="10" rx="1"></rect>
+            <rect x="9.5" y="4" width="5" height="16" rx="1"></rect>
+            <rect x="17" y="7" width="5" height="10" rx="1"></rect>
+          </svg>
         </button>
       </div>
     </div>
 
     <div class="projects-shell" data-projects-shell>
-      <div class="projects-grid animate-in fade-in duration-300 lg:hidden" data-projects-root>
+      <div class="projects-grid lg:hidden" data-projects-root>
         <div class="flex items-center gap-3 mb-4" data-section-header>
           <span class="text-xs font-medium text-terminal tracking-widest uppercase">featured</span>
           <div class="flex-1 h-px bg-border"></div>
@@ -194,7 +220,6 @@ const other = projects
       const apply = (layout) => {
         document.documentElement.dataset.projectsLayout = layout;
         const onWheel = layout === "wheel";
-        toggle.textContent = onWheel ? "grid" : "wheel";
         toggle.setAttribute("aria-label", onWheel ? "switch to grid view" : "switch to wheel view");
         toggle.setAttribute("aria-pressed", String(!onWheel));
       };
