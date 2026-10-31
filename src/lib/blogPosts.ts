@@ -29,6 +29,8 @@ export const getOgImagePath = (post: CollectionEntry<"blog">): string =>
 
 export const formatDate = (date: Date): string => date.toISOString().slice(0, 10);
 
+export const isPublished = (post: CollectionEntry<"blog">): boolean => !post.data.draft;
+
 export const sortPosts = (posts: CollectionEntry<"blog">[]): CollectionEntry<"blog">[] =>
   [...posts].sort((a, b) => {
     if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
