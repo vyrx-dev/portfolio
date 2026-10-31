@@ -1,5 +1,4 @@
 import type { APIRoute } from "astro";
-import { codingStatusMock } from "../../lib/devMocks";
 
 export const prerender = false;
 
@@ -13,9 +12,6 @@ export const GET: APIRoute = async () => {
   const apiKey = process.env.WAKATIME_API_KEY;
 
   if (!apiKey) {
-    if (import.meta.env.DEV) {
-      return Response.json({ status: codingStatusMock });
-    }
     return Response.json({ status: null }, { status: 503 });
   }
 

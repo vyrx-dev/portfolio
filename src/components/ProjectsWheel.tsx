@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { FilterId, ProjectView } from "./ProjectsInteractive";
 
 interface ProjectsWheelProps {
@@ -15,30 +14,6 @@ const ARC_SMALL = 0.64;
 const ARC_REACH = 1.0;
 const SPRING_RESPONSE = 0.34;
 const DRAG_STEP = 240;
-
-interface WheelArrowProps {
-  direction: -1 | 1;
-  onMove: (direction: number) => void;
-}
-
-const WheelArrow = ({ direction, onMove }: WheelArrowProps) => {
-  const previous = direction < 0;
-  return (
-    <button
-      type="button"
-      aria-label={previous ? "previous project" : "next project"}
-      onClick={() => onMove(direction)}
-      onPointerDown={(event) => event.stopPropagation()}
-      className={`absolute top-1/2 z-[220] flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-sm border border-border/60 bg-card/80 text-muted-foreground transition-colors duration-150 hover:text-terminal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal ${previous ? "left-2" : "right-2"}`}
-    >
-      {previous ? (
-        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-      ) : (
-        <ChevronRight className="h-4 w-4" aria-hidden="true" />
-      )}
-    </button>
-  );
-};
 
 // shortest signed offset, so the arc wraps cleanly at the ends
 const offOf = (k: number, p: number, count: number) => {
@@ -457,8 +432,6 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
             className="pointer-events-none absolute inset-x-0 bottom-0 z-[200] h-24 bg-gradient-to-t from-background to-transparent"
           />
         </div>
-        <WheelArrow direction={-1} onMove={move} />
-        <WheelArrow direction={1} onMove={move} />
       </div>
 
       <div className="pointer-events-none relative -mt-32">

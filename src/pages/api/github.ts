@@ -1,5 +1,4 @@
 import type { APIRoute } from "astro";
-import { githubMock } from "../../lib/devMocks";
 
 export const prerender = false;
 
@@ -94,12 +93,8 @@ export const POST: APIRoute = async ({ request }) => {
 
   const token = process.env.GITHUB_TOKEN;
 
-  if (!token && !import.meta.env.DEV) {
-    return json({ error: "GITHUB_TOKEN not configured" }, 503);
-  }
-
   if (!token) {
-    return json(githubMock(filter), 200);
+    return json({ error: "GITHUB_TOKEN not configured" }, 503);
   }
 
   try {
