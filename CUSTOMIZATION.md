@@ -55,60 +55,11 @@ Keep the file names. Replace the images at the same sizes. Per-post social image
 
 ## Deploy
 
-The build command is `npm run build`. Astro 7 writes the static files to `dist/client`; use that when a host asks for a publish or output directory. If a host preset insists on `dist`, either point it at `dist/client` or set `build.client: "./dist"` in `astro.config.mjs`. Vercel's adapter writes its own build output to `.vercel/output`.
+When the content is ready, deploy the static build to any host you prefer. Run `npm run build`; the output is in `dist/client/`. Check the host's current terms before adding ads, affiliate links or sponsored content.
 
-### Vercel
+## Monetization
 
-1. Import the repository in Vercel. Astro is detected automatically.
-2. Set the build command to `npm run build`. Leave the output directory on the framework default; the adapter writes `.vercel/output`.
-3. Add `WAKATIME_API_KEY`, `GITHUB_TOKEN` and `RESEND_API_KEY` under Project Settings → Environment Variables.
-4. Deploy. The `@astrojs/vercel` adapter serves the three API routes, and `vercel.json` sets the security and cache headers.
-5. Optional: enable Vercel Web Analytics and Speed Insights. They are already injected in `src/layouts/Layout.astro`.
-
-### Cloudflare Pages
-
-1. Create a Pages project from the repository.
-2. Build command `npm run build`, output directory `dist/client`.
-3. Add the three environment variables in the Pages settings.
-4. Add headers in `public/_headers`. Cloudflare copies the file into the publish directory on build.
-5. This deploys the static pages. The `@astrojs/cloudflare` adapter (v14) no longer supports Cloudflare Pages, so the three API routes need a Cloudflare Worker instead. To keep them, replace `@astrojs/vercel` with `@astrojs/cloudflare` in `astro.config.mjs`, add the Wrangler configuration the adapter docs ask for, and test the endpoints.
-6. Use Cloudflare Web Analytics instead of Vercel Analytics, then remove the Vercel analytics and speed-insights calls from `src/layouts/Layout.astro`. Set `analytics.vercel` and `analytics.speedInsights` to `false` in `src/config/site.ts` if you do not want them.
-
-### Netlify
-
-1. Create a site from the repository.
-2. Build command `npm run build`, publish directory `dist/client`.
-3. Add the three environment variables under Site configuration → Environment variables.
-4. Add headers in `public/_headers`, the same file format as Cloudflare Pages.
-5. Replace `@astrojs/vercel` with `@astrojs/netlify` if the API routes must work, and test them. Otherwise only the static pages deploy.
-6. Netlify Analytics is a paid add-on. For a free option, use Cloudflare Web Analytics or leave analytics off, and remove the Vercel calls from `src/layouts/Layout.astro`.
-
-### Headers file
-
-`public/_headers` is used by Cloudflare Pages and Netlify. It mirrors `vercel.json`:
-
-```text
-/*
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  X-Frame-Options: DENY
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
-
-/_astro/*
-  Cache-Control: public, max-age=31536000, immutable
-```
-
-Keep `vercel.json` for Vercel and add `_headers` under `public/`. Each host reads its own file.
-
-## Hosting terms and monetization
-
-Free hosting plans often restrict commercial use. Before you add ads, affiliate links or sponsored content, read the current terms for your host and plan. Vercel, Cloudflare and Netlify each treat commercial projects differently, and the terms change.
-
-Ads are off. `monetization.enabled` is `false` in `src/config/site.ts`, so `src/components/AdSlot.astro` renders nothing and no Google script loads.
-
-Turning ads on is four changes together: the publisher ID and slot IDs in the site config, a `public/ads.txt` line with that same publisher ID (only after approval, never a placeholder), consent handling for EEA, UK and Switzerland visitors, and an update to `src/pages/privacy.astro`. Leave all of it off until the AdSense account is approved.
-
-If you enable analytics or ads, update `src/pages/privacy.astro` in the same change.
+Ads are off. `monetization.enabled` is `false` in `src/config/site.ts`, so no ad script loads. If you enable them later, add the real publisher ID and slot IDs, publish `public/ads.txt` with that ID after approval, add consent handling for EEA/UK/Switzerland visitors, and update `src/pages/privacy.astro` in the same change.
 
 ## Before you publish
 
