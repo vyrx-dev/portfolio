@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Code, ExternalLink } from "lucide-react";
+import { Code, ExternalLink, Star } from "lucide-react";
 import Modal from "./Modal";
-import StarCounter from "./StarCounter";
 
 export type FilterId = "all" | "apps" | "tui";
 
@@ -12,6 +11,7 @@ export interface ProjectView {
   accent: string;
   repo?: string;
   live?: string;
+  stars?: number;
   video?: string;
   tags: string[];
   status?: "completed" | "building" | "pending";
@@ -212,15 +212,11 @@ const ProjectsInteractive = ({ projects, filters }: ProjectsInteractiveProps) =>
               >
                 {activeProject.tech.join(" · ")}
               </span>
-              {activeProject.repo &&
-                activeProject.repo.includes("github.com") &&
-                !activeProject.repo.includes("/blob/") &&
-                !activeProject.repo.includes("/tree/") && (
-                  <StarCounter
-                    url={activeProject.repo}
-                    className="text-[11px] whitespace-nowrap opacity-80"
-                  />
-                )}
+              {typeof activeProject.stars === "number" && (
+                <span className="flex items-center gap-1 text-[11px] whitespace-nowrap opacity-80">
+                  <Star className="h-3 w-3" /> {activeProject.stars}
+                </span>
+              )}
             </div>
 
             <div className="flex items-center gap-3">

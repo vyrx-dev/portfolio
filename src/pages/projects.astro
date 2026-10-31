@@ -6,6 +6,7 @@ import ProjectsWheel from "../components/ProjectsWheel";
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { getProjects } from "../lib/projects";
+import { getRepoStars, githubRepoSlug } from "../lib/githubStars";
 import { site } from "../config/site";
 import type { FilterId, ProjectView } from "../components/ProjectsInteractive";
 
@@ -25,6 +26,14 @@ const projectVideos = import.meta.glob("../content/projects/*/preview.mp4", {
 }) as Record<string, string>;
 
 const projects = await getProjects();
+
+// stars come from one build-time batch; repos GitHub refuses stay undefined
+const starsByRepo = await getRepoStars(projects.map((project) => project.data.repo));
+
+const starsFor = (repo?: string) => {
+  const slug = githubRepoSlug(repo);
+  return slug ? starsByRepo.get(slug) : undefined;
+};
 
 // clamp to the source width so images are never upscaled
 const variantSize = (source: ImageMetadata, width: number) => {
@@ -96,6 +105,7 @@ const [cardImages, wheelProjects] = await Promise.all([
         accent: data.accent ?? "text-terminal-purple",
         repo: data.repo,
         live: data.live,
+        stars: starsFor(data.repo),
         video: data.video ? video : undefined,
         tags: data.tags,
         status: data.status,
@@ -195,6 +205,7 @@ const other = projects
               project={project}
               image={cardImages[index]}
               index={index}
+              stars={starsFor(project.data.repo)}
               eager={slot < 4}
             />
           ))}
@@ -210,6 +221,7 @@ const other = projects
               project={project}
               image={cardImages[index]}
               index={index}
+              stars={starsFor(project.data.repo)}
               eager={slot < 2}
             />
           ))}

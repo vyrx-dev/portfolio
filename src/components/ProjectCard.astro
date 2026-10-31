@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import StarCounter from "./StarCounter";
+import { Star } from "lucide-react";
 import type { Project } from "../lib/projects";
 
 interface CardImage {
@@ -15,20 +15,16 @@ interface Props {
   project: Project;
   image: CardImage;
   index: number;
+  stars?: number;
   eager?: boolean;
 }
 
-const { project, image, index, eager = false } = Astro.props;
-const { title, tagline, tech, accent, repo, live, tags, featured } = project.data;
+const { project, image, index, stars, eager = false } = Astro.props;
+const { title, tagline, tech, accent, live, tags, featured } = project.data;
 
 const cardWidths = [
   ...new Set([400, 800].map((width) => Math.min(width, project.data.image.width))),
 ];
-
-const starUrl =
-  repo && repo.includes("github.com") && !repo.includes("/blob/") && !repo.includes("/tree/")
-    ? repo
-    : null;
 ---
 
 <button
@@ -75,6 +71,10 @@ const starUrl =
 
   <div class="flex items-center gap-3 text-xs">
     <span class={accent ?? "text-terminal-purple"}>{tech.join(" · ")}</span>
-    {starUrl && <StarCounter client:visible url={starUrl} className="text-terminal-dim" />}
+    {typeof stars === "number" && (
+      <span class="flex items-center gap-1 text-terminal-dim">
+        <Star className="h-3 w-3" /> {stars}
+      </span>
+    )}
   </div>
 </button>
