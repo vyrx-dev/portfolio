@@ -279,3 +279,8 @@ html[data-projects-layout="grid"] #layout-toggle .layout-icon-grid {
 html[data-projects-layout="grid"] #layout-toggle .layout-icon-wheel {
   display: block;
 }
+
+/* the hire form keeps the caret as the only focus cue; the section pulse is the highlight */
+.hire-form :is(input, textarea):focus-visible {
+  outline: none;
+}

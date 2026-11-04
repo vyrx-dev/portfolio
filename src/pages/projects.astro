@@ -264,18 +264,23 @@ const other = projects
   <script is:inline>
     // loading depends on the viewport, so it cannot be decided at build time:
     // promote only images measured above the fold and keep the rest lazy.
+    const promoteImage = (img) => {
+      let position = 0;
+      let node = img;
+      while (node) {
+        position += node.offsetTop;
+        node = node.offsetParent;
+      }
+      const aboveFold = position <= window.innerHeight;
+      img.setAttribute("loading", aboveFold ? "eager" : "lazy");
+      if (aboveFold) img.setAttribute("fetchpriority", "high");
+    };
     const promoteAboveFoldImages = () => {
-      const viewportHeight = window.innerHeight;
-      document.querySelectorAll("[data-projects-root] img").forEach((img) => {
-        let position = 0;
-        let node = img;
-        while (node) {
-          position += node.offsetTop;
-          node = node.offsetParent;
-        }
-        const aboveFold = position <= viewportHeight;
-        img.setAttribute("loading", aboveFold ? "eager" : "lazy");
-        if (aboveFold) img.setAttribute("fetchpriority", "high");
+      document.querySelectorAll("[data-projects-root] img").forEach(promoteImage);
+      // below lg the wheel is display:none, so it has no offsetParent: those images stay
+      // lazy or a hidden arc would download every thumb on a phone.
+      document.querySelectorAll(".projects-wheel img").forEach((img) => {
+        if (img.offsetParent !== null) promoteImage(img);
       });
     };
     if (document.readyState === "loading") {

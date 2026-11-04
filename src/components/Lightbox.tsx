@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type TouchEvent } from "react";
 import { X } from "lucide-react";
 import { useDialog } from "../lib/useDialog";
 
@@ -17,6 +17,7 @@ const Lightbox = ({
 }) => {
   const [portrait, setPortrait] = useState(true);
   const imageRef = useRef<HTMLImageElement>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const panelRef = useDialog(true, onClose);
   const goPrev = useEffectEvent(() => onPrev?.());
   const goNext = useEffectEvent(() => onNext?.());
@@ -30,6 +31,25 @@ const Lightbox = ({
     image.addEventListener("load", measure);
     return () => image.removeEventListener("load", measure);
   }, [src]);
+
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    const touch = event.touches[0];
+    touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
+  };
+
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    const touch = event.changedTouches[0];
+    if (!start || !touch) return;
+
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+
+    if (deltaX < 0) onNext?.();
+    else onPrev?.();
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -47,6 +67,8 @@ const Lightbox = ({
       role="dialog"
       aria-modal="true"
       aria-label="Image preview"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
       className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-background/90 p-4 backdrop-blur-sm focus:outline-none"
     >
       <button

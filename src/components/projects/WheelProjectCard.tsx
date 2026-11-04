@@ -1,5 +1,16 @@
+import type { CSSProperties } from "react";
 import type { ProjectView } from "../ProjectsInteractive";
 import { CARD_H, CARD_W } from "./wheelGeometry";
+
+// The resting placement of a card, mirrored from place() in useWheelNavigation.ts. It is
+// only the first paint: place() overwrites these values once the spring loop owns the cards.
+export interface WheelPlacement {
+  visible: boolean;
+  transform?: string;
+  zIndex?: number;
+  filter?: string;
+  shadeOpacity: string;
+}
 
 interface WheelProjectCardProps {
   project: ProjectView;
@@ -7,6 +18,7 @@ interface WheelProjectCardProps {
   active: boolean;
   distance: number;
   hydrated: boolean;
+  placement: WheelPlacement;
   onClick: () => void;
   registerButton: (element: HTMLButtonElement | null) => void;
   registerShade: (element: HTMLSpanElement | null) => void;
@@ -18,12 +30,22 @@ const WheelProjectCard = ({
   active,
   distance,
   hydrated,
+  placement,
   onClick,
   registerButton,
   registerShade,
 }: WheelProjectCardProps) => {
   const showImage = (project.thumb || project.image) && distance <= 4;
-  const renderImage = showImage && (hydrated || distance === 0);
+  const renderImage = showImage && (hydrated || distance <= 2);
+
+  const style: CSSProperties = {
+    width: CARD_W,
+    height: CARD_H,
+    visibility: placement.visible ? "visible" : "hidden",
+    transform: placement.transform,
+    zIndex: placement.zIndex,
+    filter: placement.filter,
+  };
 
   return (
     <button
@@ -34,7 +56,7 @@ const WheelProjectCard = ({
       aria-selected={active}
       tabIndex={-1}
       onClick={onClick}
-      style={{ width: CARD_W, height: CARD_H, visibility: "hidden" }}
+      style={style}
       className={`absolute top-0 left-0 cursor-pointer overflow-hidden rounded-sm border bg-card text-left will-change-transform ${
         active
           ? "border-foreground/25 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.9)]"
@@ -47,8 +69,10 @@ const WheelProjectCard = ({
           alt={project.name}
           width={project.thumbWidth ?? CARD_W}
           height={project.thumbHeight ?? CARD_H}
-          loading="eager"
+          loading={hydrated ? "eager" : "lazy"}
           fetchPriority={active ? "high" : undefined}
+          // the inline above-fold script flips loading/fetchpriority before React hydrates
+          suppressHydrationWarning
           decoding="async"
           draggable={false}
           className="absolute inset-0 h-full w-full object-contain"
@@ -69,7 +93,7 @@ const WheelProjectCard = ({
         ref={registerShade}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-background"
-        style={{ opacity: active ? 0 : 1 }}
+        style={{ opacity: placement.shadeOpacity }}
       />
     </button>
   );

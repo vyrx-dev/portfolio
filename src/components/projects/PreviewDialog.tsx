@@ -5,9 +5,17 @@ interface PreviewDialogProps {
   preview: ProjectView | null;
   onDismiss: () => void;
   onDialogClose: () => void;
+  onPrev: () => void;
+  onNext: () => void;
 }
 
-const PreviewDialog = ({ preview, onDismiss, onDialogClose }: PreviewDialogProps) => {
+const PreviewDialog = ({
+  preview,
+  onDismiss,
+  onDialogClose,
+  onPrev,
+  onNext,
+}: PreviewDialogProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -19,6 +27,24 @@ const PreviewDialog = ({ preview, onDismiss, onDialogClose }: PreviewDialogProps
     }
     if (dialog.open) dialog.close();
   }, [preview]);
+
+  useEffect(() => {
+    if (!preview) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, [contenteditable='true']")) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        onPrev();
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        onNext();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [preview, onPrev, onNext]);
 
   return (
     <dialog

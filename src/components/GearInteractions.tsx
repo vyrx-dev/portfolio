@@ -87,7 +87,7 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
                 setZoomed(true);
               }}
               aria-label={`open setup screenshot ${i + 1}`}
-              aria-hidden={i === screenshotIdx ? undefined : true}
+              inert={i === screenshotIdx ? undefined : true}
               tabIndex={i === screenshotIdx ? 0 : -1}
               className="block w-full shrink-0 cursor-zoom-in border-0 bg-transparent p-0"
             >

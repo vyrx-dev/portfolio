@@ -347,6 +347,7 @@ const useWheelNavigation = ({
 
   return {
     activeIndex,
+    move,
     resetWheel,
     onPointerDown,
     onPointerMove,
