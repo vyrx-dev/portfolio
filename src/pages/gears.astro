@@ -226,7 +226,7 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
         const Icon = style?.icon ?? Monitor;
         const colorClass = style?.color ?? "text-terminal-dim";
         return (
-          <section class="fade-in">
+          <section>
             <div class="flex items-center gap-2 mb-4 border-b border-border/30 pb-2">
               <Icon className={`w-3.5 h-3.5 ${colorClass} opacity-90`} />
               <h2 class={`text-[11px] uppercase tracking-[0.2em] font-bold ${colorClass}`}>
