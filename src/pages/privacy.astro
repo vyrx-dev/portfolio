@@ -33,9 +33,9 @@ const LOCAL_STORAGE_KEYS = [
 
     <article class="max-w-3xl space-y-8 text-sm text-muted-foreground leading-relaxed">
       <p>
-        This is my personal portfolio and blog. This page explains, in plain language, what data is
-        processed when you visit, what is stored in your browser, and how to ask me to remove
-        something. It describes this site only, and only the services it actually uses today.
+        My personal portfolio and blog. This page explains what data is processed when you visit,
+        what is stored in your browser, and how to ask me to delete it. It covers this site and the
+        services it uses today.
       </p>
 
       <section>
@@ -47,7 +47,7 @@ const LOCAL_STORAGE_KEYS = [
             {site.seo.siteName} is a static site hosted on Vercel. When you request a page, Vercel
             processes standard request data such as your IP address, browser user agent, the URL you
             asked for and the time of the request. That data is needed to serve the page, keep the
-            site secure and produce aggregated traffic numbers. Vercel handles it under its own
+            site secure and produce aggregated traffic numbers. Vercel handles it under its own{" "}
             <a
               href="https://vercel.com/legal/privacy-policy"
               target="_blank"
@@ -94,12 +94,12 @@ const LOCAL_STORAGE_KEYS = [
           <p>
             The GitHub contributions calendar on the home page fetches its public data directly from
             github-contributions-api.jogruber.de in your browser, so your IP address reaches that
-            service. The pull request list uses this site's own
+            service. The pull request list uses this site's own{" "}
             <code class="text-xs text-foreground">/api/github</code> endpoint, so GitHub sees the
             server's request rather than yours.
           </p>
           <p>
-            The coding status widget asks this site's
+            The coding status widget asks this site's{" "}
             <code class="text-xs text-foreground">/api/coding-status</code> endpoint, which reads my
             own WakaTime statistics. It does not receive data about you.
           </p>
@@ -111,7 +111,7 @@ const LOCAL_STORAGE_KEYS = [
         <div class="space-y-3">
           <p>
             This site uses two analytics tools from Vercel, the host:
-            <strong class="font-medium text-foreground">Vercel Web Analytics</strong> and
+            <strong class="font-medium text-foreground">Vercel Web Analytics</strong> and{" "}
             <strong class="font-medium text-foreground">Vercel Speed Insights</strong>. They are the
             only analytics on the site.
           </p>
@@ -141,9 +141,8 @@ const LOCAL_STORAGE_KEYS = [
         <div class="space-y-3">
           <p>
             The contact form asks for your email address, an optional subject and a message. It
-            sends them to this site's
-            <code class="text-xs text-foreground">/api/send</code> endpoint, which forwards them
-            through{" "}
+            sends them to this site's <code class="text-xs text-foreground">/api/send</code>{" "}
+            endpoint, which forwards them through{" "}
             <a
               href="https://resend.com"
               target="_blank"
@@ -152,7 +151,7 @@ const LOCAL_STORAGE_KEYS = [
             >
               Resend
             </a>{" "}
-            to my inbox at
+            to my inbox at{" "}
             <a
               href={`mailto:${site.email}`}
               class="text-terminal hover:opacity-80 transition-opacity"
@@ -175,7 +174,7 @@ const LOCAL_STORAGE_KEYS = [
         </h2>
         <div class="space-y-3">
           <p>
-            Email
+            Email{" "}
             <a
               href={`mailto:${site.email}`}
               class="text-terminal hover:opacity-80 transition-opacity"
@@ -202,9 +201,8 @@ const LOCAL_STORAGE_KEYS = [
             load on blog posts, Google and its partners could set cookies or use identifiers to
             select and measure ads, and visitors in the EEA, UK and Switzerland would see a consent
             prompt before personalised ads or non-essential cookies. A real seller line would be
-            added to
-            <code class="text-xs text-foreground">ads.txt</code> only after the account is approved.
-            Nothing is active now.
+            added to <code class="text-xs text-foreground">ads.txt</code> only after the account is
+            approved. Nothing is active now.
           </p>
         </div>
       </section>
