@@ -84,7 +84,7 @@ const ProjectsWheel = ({ projects }: ProjectsWheelProps) => {
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
           onKeyDown={onStageKeyDown}
-          className="relative h-125 cursor-grab touch-none overflow-hidden select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal active:cursor-grabbing"
+          className="relative h-125 cursor-grab touch-none overflow-hidden select-none active:cursor-grabbing"
         >
           {visibleProjects.map((project, projectIndex) => {
             const distance = Math.min(

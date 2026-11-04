@@ -197,7 +197,8 @@ const useWheelNavigation = ({
       if (stage.contains(event.target as Node)) return;
 
       const target = event.target as HTMLElement | null;
-      if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+      if (target?.closest("a, button, input, textarea, select, summary, [contenteditable='true']"))
+        return;
 
       const rect = stage.getBoundingClientRect();
       if (rect.bottom < 120 || rect.top > window.innerHeight - 120) return;
@@ -208,12 +209,17 @@ const useWheelNavigation = ({
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
         move(-1);
+      } else if (event.key === "Enter") {
+        const selected = projects[activeIndex];
+        if (!selected) return;
+        event.preventDefault();
+        onActivate(selected);
       }
     };
 
     window.addEventListener("keydown", onWindowKeyDown);
     return () => window.removeEventListener("keydown", onWindowKeyDown);
-  }, [move, previewOpen, stageRef]);
+  }, [activeIndex, move, onActivate, previewOpen, projects, stageRef]);
 
   useEffect(() => {
     const stage = stageRef.current;

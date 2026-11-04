@@ -14,6 +14,7 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
   const [isAnimating, setIsAnimating] = useState(false);
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
+  const hasMoved = useRef(false);
 
   const changeScreenshot = useCallback(
     (newIdx: number) => {
@@ -48,17 +49,23 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
   }, [prevScreenshot, nextScreenshot, zoomed]);
 
   const handleTouchStart = (e: TouchEvent) => {
+    if (zoomed) return;
     touchStartX.current = e.touches[0].clientX;
+    touchEndX.current = e.touches[0].clientX;
+    hasMoved.current = false;
   };
   const handleTouchMove = (e: TouchEvent) => {
+    if (zoomed) return;
     touchEndX.current = e.touches[0].clientX;
+    if (Math.abs(touchStartX.current - touchEndX.current) > 10) hasMoved.current = true;
   };
   const handleTouchEnd = () => {
+    if (zoomed || !hasMoved.current) return;
+    hasMoved.current = false;
     const diff = touchStartX.current - touchEndX.current;
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) nextScreenshot();
-      else prevScreenshot();
-    }
+    if (Math.abs(diff) <= 50) return;
+    if (diff > 0) nextScreenshot();
+    else prevScreenshot();
   };
 
   return (

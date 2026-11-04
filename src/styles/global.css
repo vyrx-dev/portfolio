@@ -236,6 +236,26 @@
   }
 }
 
+/* transient highlight when the hero email link is used */
+.hire-form {
+  transition:
+    border-color 600ms ease-out,
+    box-shadow 600ms ease-out;
+}
+
+.hire-form.is-highlighted {
+  border-color: var(--color-terminal);
+  box-shadow: 0 0 15px rgb(184 197 114 / 0.12);
+  transition-duration: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hire-form,
+  .hire-form.is-highlighted {
+    transition: none;
+  }
+}
+
 /* desktop projects: wheel by default, grid on request */
 @media (min-width: 1024px) {
   html[data-projects-layout="grid"] .projects-grid {

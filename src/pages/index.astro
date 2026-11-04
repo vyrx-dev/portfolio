@@ -363,6 +363,24 @@ const keyProjectsJsonLd = [
     });
   });
 
+  const HIGHLIGHT_DURATION = 1800;
+  let highlightTimer: number | undefined;
+
+  const highlightHireForm = () => {
+    const form = document.querySelector<HTMLFormElement>("#hire form");
+    if (!form) return;
+
+    form.scrollIntoView({ block: "center", behavior: "instant" });
+    document.getElementById("contact-email")?.focus({ preventScroll: true });
+
+    window.clearTimeout(highlightTimer);
+    form.classList.add("is-highlighted");
+    highlightTimer = window.setTimeout(
+      () => form.classList.remove("is-highlighted"),
+      HIGHLIGHT_DURATION,
+    );
+  };
+
   if ("ontouchstart" in window || navigator.maxTouchPoints > 0) {
     document.querySelectorAll("a[data-social-email]").forEach((link) => {
       const email = link.getAttribute("data-email");
@@ -370,8 +388,9 @@ const keyProjectsJsonLd = [
     });
   } else {
     document.querySelectorAll("a[data-social-email]").forEach((link) => {
-      link.addEventListener("click", () => {
-        document.getElementById("contact-email")?.focus({ preventScroll: true });
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        highlightHireForm();
       });
     });
   }

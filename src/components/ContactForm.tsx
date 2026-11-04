@@ -77,17 +77,11 @@ const ContactForm = ({ email }: ContactFormProps) => {
         : "";
 
   return (
-    <section
-      id="hire"
-      className="mx-auto w-full max-w-4xl scroll-mt-24 px-4 py-6 sm:px-6 [&:target>form]:border-terminal [&:target>form]:shadow-[0_0_15px_rgba(184,197,114,0.12)]"
-    >
+    <section id="hire" className="mx-auto w-full max-w-4xl scroll-mt-24 px-4 py-6 sm:px-6">
       <p className="mb-6 text-xs text-muted-foreground">
         <span className="text-terminal">$</span> cat hire.me
       </p>
-      <form
-        onSubmit={handleSubmit}
-        className="rounded-sm border border-border transition-colors duration-500"
-      >
+      <form onSubmit={handleSubmit} className="hire-form rounded-sm border border-border">
         <div className="flex min-w-0 items-center gap-2 border-b border-border px-4 py-2 text-sm">
           <span className="w-16 shrink-0 text-terminal-aqua">to:</span>
           <span className="text-xs break-all text-foreground sm:text-sm">{email}</span>
