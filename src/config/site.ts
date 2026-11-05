@@ -77,7 +77,7 @@ export const site = {
   seo: {
     title: "Amit",
     description: "Backend engineer building terminal tools and mobile apps. Go, Flutter, Neovim plugins and open-source work.",
-    ogImage: "/og-image.png",
+    ogImage: "/og-image.jpg",
     ogImageAlt:
       "Amit's portfolio — an ASCII portrait, tech stack tags and a GitHub contribution graph on a dark gruvbox background.",
     siteName: new URL(domain).host,
