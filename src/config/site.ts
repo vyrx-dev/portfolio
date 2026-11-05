@@ -78,7 +78,8 @@ export const site = {
     title: "Amit",
     description: "Backend Engineer · Terminal tools · Mobile apps · Open source",
     ogImage: "/og-image.png",
-    ogImageAlt: "Amit — Backend Engineer",
+    ogImageAlt:
+      "Amit's portfolio — an ASCII portrait, tech stack tags and a GitHub contribution graph on a dark gruvbox background.",
     siteName: new URL(domain).host,
     locale: "en_US",
     twitter: "@amitwt",
