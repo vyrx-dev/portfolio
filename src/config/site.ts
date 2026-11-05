@@ -76,7 +76,7 @@ export const site = {
   ],
   seo: {
     title: "Amit",
-    description: "Backend Engineer · Terminal tools · Mobile apps · Open source",
+    description: "Backend Engineer · TUI · Mobile · Open Source",
     ogImage: "/og-image.png",
     ogImageAlt:
       "Amit's portfolio — an ASCII portrait, tech stack tags and a GitHub contribution graph on a dark gruvbox background.",
