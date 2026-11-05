@@ -75,10 +75,10 @@ export const site = {
     { to: "/gears", label: "gears" },
   ],
   seo: {
-    title: "amit",
-    description: "backend engineer · terminal tools · mobile apps · oss lover",
+    title: "Amit",
+    description: "Backend Engineer · Terminal tools · Mobile apps · Open source",
     ogImage: "/og-image.png",
-    ogImageAlt: "vyrx — Amit's developer portfolio",
+    ogImageAlt: "Amit — Backend Engineer",
     siteName: new URL(domain).host,
     locale: "en_US",
     twitter: "@amitwt",
