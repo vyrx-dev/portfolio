@@ -84,9 +84,9 @@ const PreviewDialog = ({
               controls
               className="relative z-10 max-h-[90vh] max-w-[92vw] rounded-sm border border-border/60 bg-card"
             />
-          ) : preview.image ? (
+          ) : preview.preview ? (
             <img
-              src={preview.preview ?? preview.image}
+              src={preview.preview}
               width={preview.previewWidth}
               height={preview.previewHeight}
               alt={preview.name}

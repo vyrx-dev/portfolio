@@ -8,8 +8,6 @@ readTime: "5 min"
 ogImage: "/og/post-slug.png"
 pinned: false
 draft: true
-cover: ./cover.webp
-coverAlt: "Describe what the cover image shows."
 ---
 
 <!--
@@ -23,7 +21,6 @@ Copy this file to <slug>/index.md, put the post images in that same folder, and 
 - ogImage is the social preview path; it falls back to the first body image or /og/<slug>.png.
 - pinned moves the post to the top of the blog index.
 - draft: true keeps the post out of the build, sitemap and RSS.
-- cover is an image path relative to index.md; coverAlt describes it for screen readers.
 - Only <slug>/index.md files are collected, and folders starting with an underscore are ignored, so this template is never built.
 - Delete this comment block and add the post body below it.
 -->

@@ -16,7 +16,6 @@ export interface ProjectView {
   tags: string[];
   status?: "completed" | "building" | "pending";
   highlights: string[];
-  image: string;
   thumb: string;
   thumbWidth: number;
   thumbHeight: number;
@@ -52,10 +51,10 @@ const ProjectImage = ({ project }: { project: ProjectView }) => {
     return () => image.removeEventListener("load", markLoaded);
   }, [project.preview]);
 
-  if (project.video || project.image) {
+  if (project.video || project.preview) {
     return (
       <div className="relative aspect-video w-full overflow-hidden rounded-sm bg-black/10">
-        {project.image && (
+        {project.preview && (
           <img
             ref={imageRef}
             src={project.preview}

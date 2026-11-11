@@ -102,7 +102,7 @@ Copy an existing folder in `src/content/projects/` as the starting point, then r
 
 1. Copy `src/content/blog/_template.md` to `src/content/blog/<slug>/index.md`. The folder name becomes the URL: `/blog/<slug>`.
 2. Keep that post's images in the same folder and reference them as `./image.webp`. Do not create a shared or nested image folder.
-3. Fill in the front matter. Only `title` and `date` are required. `tags`, `excerpt`, `readTime`, `ogImage`, `pinned`, `updated`, `cover` and `coverAlt` are optional.
+3. Fill in the front matter. Only `title` and `date` are required. `tags`, `excerpt`, `readTime`, `ogImage`, `pinned` and `updated` are optional.
 4. Leave `draft: true` while writing. Drafts are excluded from the build, the sitemap and the RSS feed.
 5. Set `draft: false` to publish. Write the body below the front matter and delete the template comment.
 6. Run `npm run check` and `npm run build`, then confirm `/blog/<slug>` appears in the output.

@@ -8,7 +8,7 @@ const blog = defineCollection({
     pattern: ["**/index.md", "!**/_*/**"],
     generateId: ({ entry }) => entry.replace(/\/index\.md$/, ""),
   }),
-  schema: ({ image }) =>
+  schema: () =>
     z.object({
       title: z.string(),
       date: z.coerce.date(),
@@ -19,8 +19,6 @@ const blog = defineCollection({
       pinned: z.boolean().default(false),
       draft: z.boolean().default(false),
       updated: z.coerce.date().optional(),
-      cover: image().optional(),
-      coverAlt: z.string().optional(),
     }),
 });
 

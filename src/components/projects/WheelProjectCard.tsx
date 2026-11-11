@@ -35,7 +35,7 @@ const WheelProjectCard = ({
   registerButton,
   registerShade,
 }: WheelProjectCardProps) => {
-  const showImage = (project.thumb || project.image) && distance <= 4;
+  const showImage = Boolean(project.thumb) && distance <= 4;
   const renderImage = showImage && (hydrated || distance <= 2);
 
   const style: CSSProperties = {
@@ -65,7 +65,7 @@ const WheelProjectCard = ({
     >
       {renderImage ? (
         <img
-          src={project.thumb ?? project.image}
+          src={project.thumb}
           alt={project.name}
           width={project.thumbWidth ?? CARD_W}
           height={project.thumbHeight ?? CARD_H}
