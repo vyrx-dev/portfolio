@@ -7,6 +7,7 @@ import "../styles/global.css";
 
 interface Props {
   title?: string;
+  ogTitle?: string;
   description?: string;
   ogDescription?: string;
   canonical?: string;
@@ -22,6 +23,7 @@ interface Props {
 
 const {
   title = site.seo.title,
+  ogTitle = title,
   description = site.seo.description,
   ogDescription = description,
   canonical = Astro.url.pathname,
@@ -62,7 +64,7 @@ const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
     />
 
     <meta property="og:type" content={ogType} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={site.seo.siteName} />
@@ -78,7 +80,7 @@ const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content={site.seo.twitter} />
     <meta name="twitter:creator" content={site.seo.twitter} />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
