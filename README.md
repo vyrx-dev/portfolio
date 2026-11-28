@@ -1,14 +1,14 @@
 # Personal portfolio and blog
 
-A static-first personal site built with Astro: home page, project gallery, Markdown blog, gear list, contact form and privacy page.
+A static-first personal site built with Astro: home page, project gallery, Markdown blog, gear list and contact form.
 
 ## Features
 
 - Static HTML by default. React only where the interaction is real: project grid and desktop wheel, GitHub calendar, coding status badge, contact form.
-- Projects and posts are Markdown files in `src/content/`; identity, SEO, navigation, analytics and monetization live in `src/config/site.ts`.
+- Projects and posts are Markdown files in `src/content/`; identity, SEO, navigation and analytics live in `src/config/site.ts`.
 - Blog with drafts, RSS, sitemap and generated social images.
 - Contact form through Resend; GitHub contributions and WakaTime status through three small API routes.
-- Security headers in `vercel.json`; ads off by default.
+- Security headers in `vercel.json`.
 
 ## Quick start
 
@@ -45,7 +45,7 @@ Built for Vercel: `npm run build`, then set the three environment variables in t
 ```text
 src/
   components/   Astro and React UI
-  config/       site settings: identity, SEO, analytics, monetization
+  config/       site settings: identity, SEO, analytics
   content/      blog and project Markdown
   layouts/      page shell and metadata
   lib/          content helpers

@@ -34,15 +34,6 @@ export type SiteConfig = {
     readonly vercel: boolean;
     readonly speedInsights: boolean;
   };
-  readonly monetization: {
-    readonly enabled: boolean;
-    readonly adsenseClient: string;
-    readonly slots: {
-      readonly postTop: string;
-      readonly postBottom: string;
-    };
-    readonly consent: boolean;
-  };
 };
 
 const domain = "https://heyamit.dev";
@@ -76,7 +67,8 @@ export const site = {
   ],
   seo: {
     title: "Amit",
-    description: "Backend engineer building terminal tools and mobile apps. Go, Flutter, Neovim plugins and open-source work.",
+    description:
+      "Backend engineer building terminal tools and mobile apps. Go, Flutter, Neovim plugins and open-source work.",
     ogImage: "/og-image.jpg",
     ogImageAlt:
       "Amit's portfolio — an ASCII portrait, tech stack tags and a GitHub contribution graph on a dark gruvbox background.",
@@ -87,16 +79,6 @@ export const site = {
   analytics: {
     vercel: true,
     speedInsights: true,
-  },
-  // Ads stay off until AdSense approves the site and a client ID exists.
-  monetization: {
-    enabled: false,
-    adsenseClient: "",
-    slots: {
-      postTop: "",
-      postBottom: "",
-    },
-    consent: false,
   },
 } as const satisfies SiteConfig;
 

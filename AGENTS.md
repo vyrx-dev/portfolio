@@ -33,7 +33,7 @@ Run `npm run check`, `npm run lint` and `npm run build` before claiming a change
 ```text
 src/
   components/   Astro and React UI
-  config/       site.ts: identity, SEO, navigation, analytics, monetization
+  config/       site.ts: identity, SEO, navigation, analytics
   content/
     blog/       one folder per post: <slug>/index.md plus its images, and _template.md
     projects/   one folder per project: <slug>/index.md, image and optional preview.mp4
@@ -47,30 +47,29 @@ scripts/        local static preview server
 
 `src/config/site.ts` is the single source for personal settings. Import `site` or `absoluteUrl` from it. If a personal value is still hardcoded elsewhere, move it there while keeping the rendered output identical.
 
-| Field          | Contents                                                                                                                            |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `name`         | Short display name used in the navigation and page titles.                                                                          |
-| `fullName`     | Full name used in metadata and structured data.                                                                                     |
-| `role`         | One-line role, for example "backend engineer".                                                                                      |
-| `bio`          | Short bio used on the home page and in metadata.                                                                                    |
-| `domain`       | Production URL without a trailing slash. Keep `site` in `astro.config.mjs` in sync.                                                 |
-| `email`        | Public contact address used by the contact form and privacy page.                                                                   |
-| `github`       | GitHub username used by the contributions API and calendar.                                                                         |
-| `handle`       | Short handle printed on the gear page and in structured data.                                                                       |
-| `aliases`      | Alternate handles used in structured data.                                                                                          |
-| `supportUrl`   | Support or donation link shown in the navigation.                                                                                   |
-| `socials`      | List of `{ label, url }` links shown on the home page.                                                                              |
-| `nav`          | List of `{ to, label }` navigation links.                                                                                           |
-| `seo`          | `title`, `description`, `ogImage`, `ogImageAlt`, `siteName`, `locale` and `twitter`.                                                |
-| `analytics`    | `vercel` and `speedInsights` booleans. `src/layouts/Layout.astro` injects each one only when its flag is true.                      |
-| `monetization` | `enabled`, `adsenseClient`, `slots` and `consent`. Ads stay off while `enabled` is false or the client ID is not a `ca-pub-` value. |
+| Field        | Contents                                                                                                       |
+| ------------ | -------------------------------------------------------------------------------------------------------------- |
+| `name`       | Short display name used in the navigation and page titles.                                                     |
+| `fullName`   | Full name used in metadata and structured data.                                                                |
+| `role`       | One-line role, for example "backend engineer".                                                                 |
+| `bio`        | Short bio used on the home page and in metadata.                                                               |
+| `domain`     | Production URL without a trailing slash. Keep `site` in `astro.config.mjs` in sync.                            |
+| `email`      | Public contact address used by the contact form.                                                               |
+| `github`     | GitHub username used by the contributions API and calendar.                                                    |
+| `handle`     | Short handle printed on the gear page and in structured data.                                                  |
+| `aliases`    | Alternate handles used in structured data.                                                                     |
+| `supportUrl` | Support or donation link shown in the navigation.                                                              |
+| `socials`    | List of `{ label, url }` links shown on the home page.                                                         |
+| `nav`        | List of `{ to, label }` navigation links.                                                                      |
+| `seo`        | `title`, `description`, `ogImage`, `ogImageAlt`, `siteName`, `locale` and `twitter`.                           |
+| `analytics`  | `vercel` and `speedInsights` booleans. `src/layouts/Layout.astro` injects each one only when its flag is true. |
 
 ## Conventions
 
 - **Naming.** Components are `PascalCase.astro` or `PascalCase.tsx`. Modules are `camelCase.ts`. Avoid a shared `utils.ts`; name helpers after what they do.
 - **Islands.** Add React only for real interactivity. One island per concern. Use `client:visible` unless the interaction must be ready immediately.
 - **Comments.** Explain why, not what. No banner comments and no commented-out code.
-- **Content.** Components and pages render content; they do not own it. Blog posts and projects live in `src/content/**`. Identity, SEO defaults, navigation, analytics and monetization live in `src/config/site.ts`.
+- **Content.** Components and pages render content; they do not own it. Blog posts and projects live in `src/content/**`. Identity, SEO defaults, navigation and analytics live in `src/config/site.ts`.
 - **Styling.** Use the existing `@theme` tokens from `src/styles/global.css`. Do not use an arbitrary value when a token already exists.
 - **Blog URLs.** Every published post URL is `/blog/<slug>` and must never change. A rename needs a redirect plus a note in the pull request.
 - **Secrets.** Never commit real keys. `.env*` files are ignored; `.env.example` lists the variables.
@@ -121,7 +120,6 @@ When the buyer says "run AGENTS.md" or asks to make the site theirs, follow this
 6. **Projects:** title, tagline, stack, repository and live URL, and a screenshot for each project.
 7. **Blog:** keep, delete or replace the existing posts, and choose future topics.
 8. **Analytics:** keep Vercel Analytics, switch to the host's analytics, or turn analytics off.
-9. **Ads:** leave ads off unless the owner has an approved AdSense account. The default is `monetization.enabled: false`.
 
 Then:
 
@@ -131,7 +129,7 @@ Then:
 - Update `package.json` metadata and the README if the project name changes.
 - Remove the original author's content, assets and identifiers. Do not leave their name, domain, email, handles, repository links, screenshots, portrait or resume behind.
 - Run `npm run check`, `npm run lint` and `npm run build`.
-- Print the manual checklist: point the domain's DNS at the host, create the hosting project and set the three environment variables, verify the domain in Search Console and submit the sitemap, and only then configure AdSense if it is being used.
+- Print the manual checklist: point the domain's DNS at the host, create the hosting project and set the three environment variables, and verify the domain in Search Console and submit the sitemap.
 
 ## Files containing personal content
 
@@ -139,7 +137,7 @@ Verified with `grep` for `heyamit`, `vyrx`, `Amit`, `amit`, the contact email an
 
 **Configuration and metadata**
 
-- `src/config/site.ts` (identity, socials, navigation, SEO, analytics, monetization)
+- `src/config/site.ts` (identity, socials, navigation, SEO, analytics)
 - `astro.config.mjs` (`site` URL)
 - `package.json` (project name and repository)
 - `public/manifest.json` (app name and description)
@@ -155,7 +153,6 @@ Verified with `grep` for `heyamit`, `vyrx`, `Amit`, `amit`, the contact email an
 - `src/pages/blog/index.astro`
 - `src/pages/blog/[slug].astro` (author and publisher JSON-LD)
 - `src/pages/gears.astro` (personal setup and configuration links)
-- `src/pages/privacy.astro` (contact email and browser storage keys)
 - `src/pages/rss.xml.ts`
 - `src/pages/llms.txt.ts`
 - `src/pages/og/[slug].png.ts`
@@ -181,5 +178,3 @@ Verified with `grep` for `heyamit`, `vyrx`, `Amit`, `amit`, the contact email an
 - `public/avatar.png`, `public/ascii-dp.svg`, `public/resume.pdf`
 - `public/icons/*` and `public/og-image.png`
 - `src/assets/desktop/**`
-
-The privacy page at `/privacy` is linked from the footer. If analytics or ads change, update that page in the same change.

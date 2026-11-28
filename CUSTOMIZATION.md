@@ -13,7 +13,7 @@ Coding agents should follow `AGENTS.md`. It has the full field tables, conventio
 
 ## Identity and site settings
 
-All personal settings live in `src/config/site.ts`, in the exported `site` object: name, fullName, role, bio, domain, email, github, handle, aliases, supportUrl, socials, nav, seo, analytics and monetization. Import that object instead of hardcoding values.
+All personal settings live in `src/config/site.ts`, in the exported `site` object: name, fullName, role, bio, domain, email, github, handle, aliases, supportUrl, socials, nav, seo and analytics. Import that object instead of hardcoding values.
 
 Also update:
 
@@ -55,11 +55,7 @@ Keep the file names. Replace the images at the same sizes. Per-post social image
 
 ## Deploy
 
-When the content is ready, deploy the static build to any host you prefer. Run `npm run build`; the output is in `dist/client/`. Check the host's current terms before adding ads, affiliate links or sponsored content.
-
-## Monetization
-
-Ads are off. `monetization.enabled` is `false` in `src/config/site.ts`, so no ad script loads. If you enable them later, add the real publisher ID and slot IDs, publish `public/ads.txt` with that ID after approval, add consent handling for EEA/UK/Switzerland visitors, and update `src/pages/privacy.astro` in the same change.
+When the content is ready, deploy the static build to any host you prefer. Run `npm run build`; the output is in `dist/client/`.
 
 ## Before you publish
 
@@ -71,4 +67,4 @@ npm run lint
 npm run build
 ```
 
-Then check the manual items: domain DNS, the hosting project and its environment variables, Search Console verification with the sitemap submitted, and AdSense only if you are using it.
+Then check the manual items: domain DNS, the hosting project and its environment variables, and Search Console verification with the sitemap submitted.

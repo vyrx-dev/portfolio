@@ -18,7 +18,6 @@ interface Props {
   ogType?: string;
   articlePublishedTime?: string;
   readingTheme?: string;
-  ads?: boolean;
 }
 
 const {
@@ -34,16 +33,12 @@ const {
   ogType = "website",
   articlePublishedTime,
   readingTheme,
-  ads = false,
 } = Astro.props;
 
 const baseUrl = Astro.site ?? new URL(site.domain);
 const canonicalUrl = new URL(canonical, baseUrl).href;
 const ogImageUrl = new URL(ogImage, baseUrl).href;
 
-const adsenseReady =
-  site.monetization.enabled && site.monetization.adsenseClient.startsWith("ca-pub-");
-const showAds = ads && adsenseReady;
 const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
 ---
 
@@ -93,15 +88,6 @@ const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
     <Font cssVariable="--font-jetbrains-mono" preload={[{ subset: "latin", style: "normal" }]} />
 
     <meta name="theme-color" content="#0d0e0f" />
-
-    {showAds && (
-      <script
-        async
-        is:inline
-        crossorigin="anonymous"
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.monetization.adsenseClient}`}
-      />
-    )}
 
     <slot name="head" />
   </head>
