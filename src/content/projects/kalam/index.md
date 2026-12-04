@@ -10,7 +10,7 @@ highlights:
   - "priority-based task management and scheduling"
   - "kalam pro integration handling in-app purchases for multiple custom categories"
   - "flutter architecture with local sqlite storage"
-order: 4
+order: 8
 featured: false
 status: building
 accent: text-terminal-purple

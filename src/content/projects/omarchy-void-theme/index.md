@@ -11,7 +11,7 @@ highlights:
   - "5th most popular theme on omarchythemes.com"
   - "featured in the official omarchy manual"
   - "deep, vibrant dark palette with red accents"
-order: 12
+order: 15
 featured: false
 status: completed
 accent: text-terminal-purple

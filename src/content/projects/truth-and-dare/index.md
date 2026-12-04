@@ -7,7 +7,7 @@ tags: [apps]
 highlights:
   - "no paywalls — the full question set is unlocked from the start"
   - "curated to actually be fun to play with friends"
-order: 7
+order: 10
 featured: false
 status: completed
 accent: text-terminal-purple

@@ -11,7 +11,7 @@ highlights:
   - "vertical drag gesture for precise brightness intensity control"
   - "screen light mode (double tap) to illuminate your face in the dark"
   - "warm/white toggle specifically designed to look better during late night video calls"
-order: 6
+order: 9
 featured: false
 status: completed
 accent: text-terminal-purple

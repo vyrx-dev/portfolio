@@ -9,7 +9,7 @@ tags: []
 highlights:
   - "fully responsive layout for phone and desktop"
   - "built with vanilla html, css and js — no frameworks"
-order: 10
+order: 13
 featured: false
 status: completed
 accent: text-terminal-red

@@ -8,7 +8,7 @@ tags: [freelance]
 highlights:
   - "minimalist terminal-themed design inspired by my own portfolio"
   - "dedicated landing page section for his apps"
-order: 9
+order: 12
 featured: false
 status: completed
 accent: text-terminal-yellow

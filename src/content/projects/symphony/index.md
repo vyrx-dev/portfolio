@@ -12,7 +12,7 @@ highlights:
   - "organized scripts that are easy to maintain"
   - "custom CLI commands to control the entire environment from the terminal"
   - "bundled with symphony-tui to install and manage external themes"
-order: 0
+order: 3
 featured: true
 status: building
 accent: text-terminal-purple

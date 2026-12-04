@@ -12,7 +12,7 @@ highlights:
   - "genetic algorithm iteratively evolves driving behavior over generations"
   - "feed-forward network and 2D spatial collision detection written from scratch"
   - "custom canvas rendering and game loop without relying on a game engine"
-order: 5
+order: 6
 featured: false
 status: completed
 accent: text-terminal-yellow

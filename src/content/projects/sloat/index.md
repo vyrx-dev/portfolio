@@ -11,7 +11,7 @@ highlights:
   - "configurable width and height for the floating terminal"
   - "adjustable height for the bottom split terminal"
   - "auto-detects project root from .git, Makefile, or package.json"
-order: 3
+order: 4
 featured: false
 status: completed
 accent: text-terminal-aqua

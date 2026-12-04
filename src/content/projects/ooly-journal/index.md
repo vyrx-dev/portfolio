@@ -10,8 +10,8 @@ highlights:
   - "native cloud tts for natural, human-like audio playback of summaries"
   - "github-style activity streak calendar to motivate weekly reading consistency"
   - "local persistence with hive and a minimal layout"
-order: 2
-featured: true
+order: 5
+featured: false
 status: building
 accent: text-terminal-purple
 ---

@@ -11,7 +11,7 @@ highlights:
   - "interactively choose and set your preferred shell"
   - "install, switch, or delete themes and web apps directly from the TUI"
   - "built with gum and fzf for a fluid, mouse-free terminal experience and chafa for image rendering"
-order: 11
+order: 14
 featured: false
 status: completed
 accent: text-terminal-orange

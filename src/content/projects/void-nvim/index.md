@@ -10,7 +10,7 @@ highlights:
   - "works out of the box with lazy.nvim"
   - "extended highlight support for many popular community plugins"
   - "supports the latest neovim 0.9.0+ API and features"
-order: 8
+order: 11
 featured: false
 status: pending
 accent: text-terminal-aqua
