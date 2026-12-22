@@ -1,0 +1,82 @@
+---
+import { getImage, Image } from "astro:assets";
+import desktop from "../content/blog/my-journey/desktop-setup.jpg";
+import boxing from "../content/blog/my-journey/boxing.png";
+import old from "../content/blog/my-journey/old-laptop-2.jpg";
+import farewell from "../content/blog/my-journey/farewell-big.jpg";
+import iems from "../content/blog/my-journey/iems.jpg";
+import started from "../content/blog/my-journey/started-flutter.jpg";
+import friend from "../content/blog/my-journey/friend-birthday-2.jpg";
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const photos = [
+  {
+    image: desktop,
+    caption: "My desk",
+    alt: "A laptop showing a personal dashboard, a large monitor showing code, a tablet playing a show, a keyboard, headphones, speakers and a mouse on a desk.",
+  },
+  {
+    image: boxing,
+    caption: "Boxing",
+    alt: "A black-and-white photo of a person punching a heavy bag in a dim gym.",
+  },
+  {
+    image: old,
+    caption: "My old laptop",
+    alt: "An HP laptop open to a blue desktop with a mountain wallpaper and an Applications menu.",
+  },
+  {
+    image: farewell,
+    caption: "Farewell",
+    alt: "A large group of students in white shirts covered in signatures, sitting and standing together on grass.",
+  },
+  {
+    image: iems,
+    caption: "In-ear monitors",
+    alt: "In-ear monitors with braided cables beside a phone and their packaging on a light surface.",
+  },
+  {
+    image: started,
+    caption: "Learning Flutter",
+    alt: "A dark desk with a laptop showing a code editor, a monitor showing Dart documentation and a phone with a pink grid on a stand.",
+  },
+  {
+    image: friend,
+    caption: "A friend’s birthday",
+    alt: "A group selfie of six friends smiling outdoors.",
+  },
+];
+---
+
+<ul
+  class:list={[
+    "grid grid-cols-2",
+    compact ? "gap-2 max-md:grid-cols-4" : "gap-x-4 gap-y-6 sm:grid-cols-3",
+  ]}
+>
+  {photos.slice(0, compact ? 4 : undefined).map(async ({ image, caption, alt }) => {
+    const full = await getImage({ src: image, width: Math.min(image.width, 1440), format: "webp" });
+    return (
+      <li>
+        <a
+          href={full.src}
+          data-preview="image"
+          class="block cursor-zoom-in hover:text-foreground"
+          aria-label={`Enlarge photo: ${caption}`}
+        >
+          <Image
+            src={image}
+            alt={alt}
+            width={compact ? 216 : 552}
+            height={compact ? 162 : 414}
+            format="webp"
+            class="aspect-4/3 w-full rounded-sm object-cover transition-opacity hover:opacity-85"
+          />
+          {!compact && <span class="mt-2 block text-xs text-muted-foreground">{caption}</span>}
+        </a>
+      </li>
+    );
+  })}
+</ul>
