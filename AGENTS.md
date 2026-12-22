@@ -4,10 +4,10 @@ Instructions for coding agents working in this repository. Humans should read `C
 
 ## Project overview
 
-A personal portfolio and blog built with Astro. Almost every page is static HTML. React is used only where the page needs real interaction: the project grid and desktop wheel, the GitHub calendar, the coding status badge, and the contact form.
+A personal portfolio and blog built with Astro. Almost every page is static HTML. React is used only for the setup gallery on `/gears`.
 
 - Astro 7.4.0, `output: "static"`, `trailingSlash: "never"`.
-- Three API routes are server-rendered because they call external services: `/api/coding-status`, `/api/github`, `/api/send`.
+- Four API routes are server-rendered because they call external services: `/api/coding-status`, `/api/github`, `/api/send` and `/api/contributions` (`GET`). `/api/contributions` returns public merged pull requests from other repositories and needs no key.
 - React 19.2.4 through `@astrojs/react`. Tailwind CSS 4.2.1 with a CSS-first theme in `src/styles/global.css`. TypeScript 5.9.
 - npm, Node >= 22.22.0.
 - Deployed on Vercel through `@astrojs/vercel`.
@@ -47,22 +47,22 @@ scripts/        local static preview server
 
 `src/config/site.ts` is the single source for personal settings. Import `site` or `absoluteUrl` from it. If a personal value is still hardcoded elsewhere, move it there while keeping the rendered output identical.
 
-| Field        | Contents                                                                                                       |
-| ------------ | -------------------------------------------------------------------------------------------------------------- |
-| `name`       | Short display name used in the navigation and page titles.                                                     |
-| `fullName`   | Full name used in metadata and structured data.                                                                |
-| `role`       | One-line role, for example "backend engineer".                                                                 |
-| `bio`        | Short bio used on the home page and in metadata.                                                               |
-| `domain`     | Production URL without a trailing slash. Keep `site` in `astro.config.mjs` in sync.                            |
-| `email`      | Public contact address used by the contact form.                                                               |
-| `github`     | GitHub username used by the contributions API and calendar.                                                    |
-| `handle`     | Short handle printed on the gear page and in structured data.                                                  |
-| `aliases`    | Alternate handles used in structured data.                                                                     |
-| `supportUrl` | Support or donation link shown in the navigation.                                                              |
-| `socials`    | List of `{ label, url }` links shown on the home page.                                                         |
-| `nav`        | List of `{ to, label }` navigation links.                                                                      |
-| `seo`        | `title`, `description`, `ogImage`, `ogImageAlt`, `siteName`, `locale` and `twitter`.                           |
-| `analytics`  | `vercel` and `speedInsights` booleans. `src/layouts/Layout.astro` injects each one only when its flag is true. |
+| Field       | Contents                                                                                                       |
+| ----------- | -------------------------------------------------------------------------------------------------------------- |
+| `name`      | Short display name used in the navigation and page titles.                                                     |
+| `fullName`  | Full name used in metadata and structured data.                                                                |
+| `role`      | One-line role, for example "backend engineer".                                                                 |
+| `bio`       | Short bio used on the home page and in metadata.                                                               |
+| `domain`    | Production URL without a trailing slash. Keep `site` in `astro.config.mjs` in sync.                            |
+| `email`     | Public contact address shown on the home page and `/support`.                                                  |
+| `github`    | GitHub username used by the contributions API and profile links.                                               |
+| `handle`    | Short handle printed on the gear page and in structured data.                                                  |
+| `aliases`   | Alternate handles used in structured data.                                                                     |
+| `support`   | List of `{ label, url }` support links shown on `/support`.                                                    |
+| `socials`   | List of `{ label, url }` links shown on the home page.                                                         |
+| `nav`       | List of `{ to, label, key }` navigation links.                                                                 |
+| `seo`       | `title`, `description`, `ogImage`, `ogImageAlt`, `siteName`, `locale` and `twitter`.                           |
+| `analytics` | `vercel` and `speedInsights` booleans. `src/layouts/Layout.astro` injects each one only when its flag is true. |
 
 ## Conventions
 
@@ -76,7 +76,7 @@ scripts/        local static preview server
 
 ## Add a project
 
-Create one folder at `src/content/projects/<slug>/` containing `index.md` and the project image. Put the image next to the Markdown file and reference it as `./image.png`; do not create a shared or nested image folder. The collection is validated by the Zod schema in `src/content.config.ts`, and `src/pages/projects.astro` reads it through `src/lib/projects.ts`. Nothing else needs editing. The folder name is the project slug; keep it stable.
+Create one folder at `src/content/projects/<slug>/` containing `index.md` and the project image. Put the image next to the Markdown file and reference it as `./image.png`; do not create a shared or nested image folder. The collection is validated by the Zod schema in `src/content.config.ts`, and `src/pages/projects.astro` reads it through `src/lib/projects.ts`. Nothing else needs editing. The folder name is the project slug; keep it stable. Every project publishes its Markdown body at `/projects/<slug>`.
 
 | Field        | Required | Notes                                                                             |
 | ------------ | -------- | --------------------------------------------------------------------------------- |
@@ -91,11 +91,11 @@ Create one folder at `src/content/projects/<slug>/` containing `index.md` and th
 | `category`   | varies   | Required unless featured. Use `tools`, `mobile`, `linux` or `web`.                |
 | `highlights` | no       | List of short outcome or feature lines.                                           |
 | `order`      | yes      | Number controlling the display order.                                             |
-| `featured`   | no       | Publishes the Markdown body at `/projects/<slug>` and links it from home.         |
+| `featured`   | no       | Includes the project on the home page.                                            |
 | `status`     | no       | `completed`, `building` or `pending`.                                             |
 | `accent`     | no       | One of the terminal colour tokens defined in `src/styles/global.css`.             |
 
-Copy an existing folder in `src/content/projects/` as the starting point, then replace the values and the image. A project folder holds `index.md`, its image and, if the project has a preview, `preview.mp4`. Put the video next to the Markdown file as `preview.mp4` and set `video: true`; `src/components/ProjectLinks.astro` resolves the file to a hashed asset URL at build time, so the path never appears in the front matter.
+Copy an existing folder in `src/content/projects/` as the starting point, then replace the values and the image. A project folder holds `index.md`, its image and, if the project has a preview, `preview.mp4`. Put the video next to the Markdown file as `preview.mp4` and set `video: true`; `src/pages/projects/[slug].astro` resolves the file to a hashed asset URL at build time, so the path never appears in the front matter.
 
 ## Write and publish a blog post
 
