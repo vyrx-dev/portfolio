@@ -89,11 +89,18 @@ const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
 
     <meta name="theme-color" content="#1d2021" />
 
+    <script is:inline>
+      try {
+        if (localStorage.getItem("portfolio-theme") === "paper") {
+          document.documentElement.dataset.readingTheme = "paper";
+        }
+      } catch {}
+    </script>
     <slot name="head" />
   </head>
   <body id="top">
     <div class="min-h-screen bg-background flex flex-col">
-      <NavBar />
+      <NavBar readingTheme={readingTheme} />
       <slot />
       <Footer />
     </div>

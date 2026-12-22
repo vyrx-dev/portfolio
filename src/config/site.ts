@@ -1,5 +1,6 @@
 export type NavLink = {
   readonly to: string;
+  readonly key: string;
   readonly label: string;
 };
 
@@ -75,7 +76,7 @@ export const site = {
   support: [
     {
       label: "GitHub Sponsors",
-      url: "https://github.com/sponsors/vyrx-dev",
+      url: `https://github.com/sponsors/${github}`,
     },
     { label: "Ko-fi", url: "https://ko-fi.com/vyrxx" },
     {
@@ -104,9 +105,9 @@ export const site = {
     },
   ],
   nav: [
-    { to: "/projects", label: "projects" },
-    { to: "/blog", label: "blog" },
-    { to: "/gears", label: "gears" },
+    { to: "/projects", label: "projects", key: "p" },
+    { to: "/blog", label: "blog", key: "b" },
+    { to: "/gears", label: "gears", key: "e" },
   ],
   seo: {
     title: "Amit | Go backend engineer",

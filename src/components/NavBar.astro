@@ -1,6 +1,10 @@
 ---
+import { Moon, Sun } from "lucide-react";
 import { site } from "../config/site";
-
+interface Props {
+  readingTheme?: boolean;
+}
+const { readingTheme } = Astro.props;
 const { pathname } = Astro.url;
 ---
 
@@ -13,24 +17,85 @@ const { pathname } = Astro.url;
   </a>
   <nav
     aria-label="Main"
+    data-github={`https://github.com/${site.github}`}
     class="mx-auto flex h-12 max-w-4xl items-center gap-3 px-4 text-xs sm:gap-5 sm:px-6"
   >
-    <a href="/" class="mr-auto py-2 text-sm font-bold text-terminal hover:underline">
+    <a
+      href="/"
+      aria-label={`${site.fullName} home`}
+      data-key="h"
+      class="mr-auto py-2 font-bold text-terminal hover:underline"
+    >
+      <span class="hint" aria-hidden="true">
+        [h]{" "}
+      </span>
       {site.name}
     </a>
-    {site.nav.map(({ to, label }) => (
+    {site.nav.map(({ to, label, key }) => (
       <a
         href={to}
+        data-key={key}
         aria-current={
           pathname === to ? "page" : pathname.startsWith(to + "/") ? "location" : undefined
         }
         class="py-2 text-muted-foreground underline-offset-4 hover:text-foreground aria-[current]:text-foreground aria-[current]:underline"
       >
+        <span class="hint" aria-hidden="true">
+          [{key}]{" "}
+        </span>
         {label}
       </a>
     ))}
-    <a href="/#hire" class="py-2 font-medium text-terminal-orange hover:underline">
-      contact
-    </a>
+    {!readingTheme && (
+      <button
+        type="button"
+        id="site-theme"
+        hidden
+        class="size-8 cursor-pointer place-items-center text-terminal-orange hover:text-foreground"
+        aria-label="Light theme"
+        aria-pressed="false"
+      >
+        <Sun size={16} aria-hidden="true" className="sun" />
+        <Moon size={16} aria-hidden="true" className="moon" />
+      </button>
+    )}
   </nav>
 </header>
+
+<style>
+  #site-theme:not([hidden]) {
+    display: grid;
+  }
+  .hint {
+    color: var(--color-terminal-orange);
+  }
+  a:not([aria-keyshortcuts]) .hint,
+  #site-theme[aria-pressed="true"] :global(.sun),
+  #site-theme[aria-pressed="false"] :global(.moon) {
+    display: none;
+  }
+  @media (max-width: 27rem) {
+    .hint {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const theme = document.querySelector<HTMLButtonElement>("#site-theme");
+  if (theme) {
+    const root = document.documentElement;
+    theme.hidden = false;
+    theme.setAttribute("aria-pressed", String(root.dataset.readingTheme === "paper"));
+    theme.addEventListener("click", () => {
+      const light = root.dataset.readingTheme !== "paper";
+      root.dataset.readingTheme = light ? "paper" : "dark";
+      theme.setAttribute("aria-pressed", String(light));
+      try {
+        localStorage.setItem("portfolio-theme", root.dataset.readingTheme);
+      } catch {
+        // Private browsing can disable persistent preferences.
+      }
+    });
+  }
+</script>

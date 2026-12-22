@@ -30,7 +30,7 @@
   --font-mono: var(--font-jetbrains-mono);
 }
 
-/* reading themes (blog only) */
+/* The site shares paper and dark with the article reader. */
 [data-reading-theme="paper"] {
   /* light cream */
   color-scheme: light;
@@ -43,6 +43,10 @@
   --color-terminal: #5e7034;
   --color-terminal-orange: #814608;
   --color-terminal-dim: #665947;
+  --color-terminal-yellow: #805a00;
+  --color-terminal-red: #9d2421;
+  --color-terminal-purple: #8f3f71;
+  --color-terminal-aqua: #386353;
 }
 
 [data-reading-theme="sepia"] {
