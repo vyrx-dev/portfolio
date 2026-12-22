@@ -32,7 +32,7 @@ export const GET: APIRoute = async (context) => {
     "",
     ...projects.map(
       ({ id, data }) =>
-        `- [${data.title}](${url("/projects/" + id)}) (${data.tech.join(", ")}): ${data.tagline}${data.detail ? " " + data.detail : ""}${data.repo ? " [Source](" + data.repo + ")" : ""}`,
+        `- [${data.title}](${url("/projects/" + id)}) (${data.tech.join(", ")}): ${data.tagline}${data.repo ? " [Source](" + data.repo + ")" : ""}`,
     ),
     "",
     "## Blog posts",

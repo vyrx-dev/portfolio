@@ -1,7 +1,6 @@
 ---
 title: "Bulk-rename"
-tagline: "Rename a batch of files in your editor."
-detail: "To swap two filenames, I park one under a temporary name. For a chain of renames, I just run the moves in reverse order."
+tagline: "a cli command to rename many files at once"
 tech: [Go, Cobra]
 image: ./image.png
 imageAlt: "Bulk-rename terminal session showing a dry run that renames IMG_ files to trip- files."
@@ -17,5 +16,3 @@ featured: false
 status: completed
 accent: text-terminal-orange
 ---
-
-To swap two filenames, I park one under a temporary name. For a chain of renames, I just run the moves in reverse order. You can also pipe pairs of filenames into the tool from a script.

@@ -54,7 +54,7 @@ scripts/        local static preview server
 | `role`      | One-line role, for example "backend engineer".                                                                 |
 | `bio`       | Short bio used on the home page and in metadata.                                                               |
 | `domain`    | Production URL without a trailing slash. Keep `site` in `astro.config.mjs` in sync.                            |
-| `email`     | Public contact address shown on the home page and `/support`.                                                  |
+| `email`     | Public contact address shown on the home page.                                                                 |
 | `github`    | GitHub username used by the contributions API and profile links.                                               |
 | `handle`    | Short handle printed on the gear page and in structured data.                                                  |
 | `aliases`   | Alternate handles used in structured data.                                                                     |
@@ -76,7 +76,7 @@ scripts/        local static preview server
 
 ## Add a project
 
-Create one folder at `src/content/projects/<slug>/` containing `index.md` and the project image. Put the image next to the Markdown file and reference it as `./image.png`; do not create a shared or nested image folder. The collection is validated by the Zod schema in `src/content.config.ts`, and `src/pages/projects.astro` reads it through `src/lib/projects.ts`. Nothing else needs editing. The folder name is the project slug; keep it stable. Every project publishes its Markdown body at `/projects/<slug>`.
+Create one folder at `src/content/projects/<slug>/` containing `index.md` and the project image. Put the image next to the Markdown file and reference it as `./image.png`; do not create a shared or nested image folder. The collection is validated by the Zod schema in `src/content.config.ts`, and `src/pages/projects.astro` reads it through `src/lib/projects.ts`. Nothing else needs editing. The folder name is the project slug; keep it stable. Every project lists its `highlights` at `/projects/<slug>`.
 
 | Field        | Required | Notes                                                                             |
 | ------------ | -------- | --------------------------------------------------------------------------------- |
@@ -88,7 +88,7 @@ Create one folder at `src/content/projects/<slug>/` containing `index.md` and th
 | `repo`       | no       | Repository URL.                                                                   |
 | `live`       | no       | Live demo URL.                                                                    |
 | `video`      | no       | `true` when the folder also holds a `preview.mp4`; add the file, nothing else.    |
-| `category`   | varies   | Required unless featured. Use `tools`, `mobile`, `linux` or `web`.                |
+| `category`   | varies   | Required unless featured. Use `tools`, `mobile`, `linux`, `web` or `ml`.          |
 | `highlights` | no       | List of short outcome or feature lines.                                           |
 | `order`      | yes      | Number controlling the display order.                                             |
 | `featured`   | no       | Includes the project on the home page.                                            |

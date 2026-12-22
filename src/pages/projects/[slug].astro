@@ -1,6 +1,5 @@
 ---
 import { getImage } from "astro:assets";
-import { render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import MediaPreview from "../../components/MediaPreview.astro";
 import { getProjects, type Project } from "../../lib/projects";
@@ -18,7 +17,6 @@ interface Props {
 }
 const { project } = Astro.props;
 const { id, data } = project;
-const { Content } = await render(project);
 const videos = import.meta.glob<string>("../../content/projects/*/preview.mp4", {
   query: "?url",
   import: "default",
@@ -36,7 +34,7 @@ const screenshot = await getImage({
   title={`${data.title} | ${site.fullName}`}
   ogImage={`/og/project-${id}.png`}
   ogImageAlt={`${site.fullName} · ${data.title}`}
-  description={[data.tagline, data.detail].filter(Boolean).join(" ")}
+  description={data.tagline}
 >
   <main id="main" class="mx-auto w-full max-w-2xl flex-1 px-4 pt-20 pb-10 sm:px-6">
     <h1 class="text-2xl font-bold tracking-tight text-terminal">{data.title}</h1>
@@ -86,9 +84,13 @@ const screenshot = await getImage({
         </a>
       )}
     </div>
-    <article class="space-y-4 leading-6">
-      <Content />
-    </article>
+    {data.highlights.length > 0 && (
+      <ul class="list-disc space-y-2 pl-5 leading-6 marker:text-terminal-orange">
+        {data.highlights.map((point) => (
+          <li>{point}</li>
+        ))}
+      </ul>
+    )}
     <a class="mt-8 inline-block" href={`/projects#${id}`}>
       ← all projects
     </a>
@@ -96,10 +98,6 @@ const screenshot = await getImage({
   <MediaPreview />
 </Layout>
 <style>
-  article :global(h2) {
-    font-size: var(--text-xl);
-    font-weight: 600;
-  }
   main :global(a) {
     color: var(--color-terminal-blue);
     text-decoration: underline;

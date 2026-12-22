@@ -1,6 +1,6 @@
 ---
 title: "Symphony-tui"
-tagline: "Manage Symphony and Omarchy themes in the terminal."
+tagline: "TUI manager for symphony & omarchy themes"
 tech: [Bash]
 image: ./image.png
 repo: https://github.com/vyrx-dev/symphony/blob/main/install/themes/symphony-tui
@@ -16,5 +16,3 @@ featured: false
 status: completed
 accent: text-terminal-orange
 ---
-
-I used gum and fzf for keyboard navigation and chafa to preview themes in the terminal. You can browse, install and switch themes from the same interface.

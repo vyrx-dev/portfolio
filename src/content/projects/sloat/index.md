@@ -1,6 +1,6 @@
 ---
 title: "Sloat"
-tagline: "Open a terminal in a floating window or split in Neovim."
+tagline: "minimal float/bottom terminal plugin for neovim"
 tech: [Lua]
 image: ./image.png
 repo: https://github.com/vyrx-dev/sloat
@@ -16,5 +16,3 @@ featured: false
 status: completed
 accent: text-terminal-aqua
 ---
-
-Sloat looks for a .git directory, Makefile or package.json to find the project root. You can set the size of the floating window and the height of the split separately.

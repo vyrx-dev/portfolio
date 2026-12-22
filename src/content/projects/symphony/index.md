@@ -1,6 +1,6 @@
 ---
 title: "Symphony"
-tagline: "A Linux desktop with switchable themes for Hyprland and Waybar."
+tagline: "a setup i wish already existed"
 tech: [Shell, Lua, CSS]
 image: ./image.png
 repo: https://github.com/vyrx-dev/symphony
@@ -16,5 +16,3 @@ featured: false
 status: building
 accent: text-terminal-purple
 ---
-
-The same desktop can switch between a themed layout and a quieter focus mode. I bundled the terminal theme manager so you can install and switch themes without leaving the keyboard.

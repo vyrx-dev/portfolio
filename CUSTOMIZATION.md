@@ -28,11 +28,11 @@ Replace `public/resume.pdf` with your own PDF. Set `site.showResume` to `true` t
 
 Create one folder at `src/content/projects/<slug>/` containing `index.md` and the project image. The folder name is the project slug, and the projects page picks it up automatically. Every project has a detail page at `/projects/<slug>`.
 
-Give each project a `title`, `tagline`, `tech`, `image` and `order`. Choose a `category` of `tools`, `mobile`, `linux` or `web` for projects outside the featured list.
+Give each project a `title`, `tagline`, `tech`, `image` and `order`. Choose a `category` of `tools`, `mobile`, `linux`, `web` or `ml` for projects outside the featured list.
 
 `image` is a path relative to `index.md`, normally `./image.png`. Project thumbnails use a 16:9 frame by default. A project folder holds `index.md`, its image and optionally `preview.mp4`. Copy an existing project folder as the starting point. If the project has a preview video, put it next to `index.md` as `preview.mp4` and set `video: true`. The build turns it into a hashed asset URL and embeds it on the detail page with playback on request. See `AGENTS.md` for the full field table.
 
-Set `featured: true` to include a project on the home page. Use `detail` for a short explanation of a specific engineering decision. The Markdown body becomes the write-up at `/projects/<slug>`. Include a concrete example and a link to the relevant code.
+Set `featured: true` to include a project on the home page. Use `highlights` for the bullet list at `/projects/<slug>` and `repo` for the source link.
 
 ## Photos
 
