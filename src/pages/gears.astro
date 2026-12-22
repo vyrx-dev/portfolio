@@ -192,34 +192,49 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
 ---
 
 <Layout
-  title={`Gears | ${site.name}`}
-  ogTitle="Gears"
-  description={`the hardware, software, and setup ${site.handle} (${site.fullName}) uses day to day.`}
-  ogDescription="desktop setup, gears, and the tools I use."
-  canonical="/gears"
-  ogImage="/og-image.jpg"
+  title={`About ${site.fullName} | NixOS setup and tools`}
+  description={`How ${site.fullName} got into Linux, plus the hardware, software and NixOS configuration he uses.`}
 >
-  <main id="main" class="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-20 pb-6 flex-1">
-    <h1 class="sr-only">gears</h1>
-    <div class="flex items-center justify-between flex-wrap gap-y-2 mb-8">
-      <p class="text-xs text-muted-foreground">
-        <span class="text-terminal">$</span> cat setup.yml
+  <main id="main" class="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-24 pb-6 flex-1">
+    <h1 class="text-3xl font-bold tracking-tight">About me</h1>
+    <div class="mt-6 space-y-4 text-base leading-relaxed">
+      <p>
+        I'm {site.fullName}, a {site.role}. I mostly write Go and use NixOS. I got into custom ROMs
+        when my phone got too slow.
       </p>
-      <a
-        href={`https://github.com/${site.github}/nix-config.git`}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-foreground transition-colors group"
-      >
-        <GithubIcon className="w-3.5 h-3.5 group-hover:text-terminal transition-colors" />
-        <span>nix-config</span>
+      <p>
+        I used to maintain LineageOS builds for the Redmi 9 and Poco M2. At college I taught Linux
+        and Git, from partitioning a disk to resolving merge conflicts. I've also built web and
+        mobile apps for clients I met through X and Discord.
+      </p>
+      <p>
+        I use Neovim for code, Bruno for APIs, Android Studio for mobile development and Obsidian
+        for notes.
+      </p>
+    </div>
+    <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-terminal-blue underline-offset-4">
+      <a class="underline hover:text-foreground" href="/blog/my-journey">
+        My journey
+      </a>
+      {site.socials.map((social) => (
+        <a class="underline hover:text-foreground" href={social.url}>
+          {social.label}
+        </a>
+      ))}
+      <a class="underline hover:text-foreground" href={site.supportUrl}>
+        Ko-fi
       </a>
     </div>
-
-    <div class="mb-10">
-      <p class="text-xs text-terminal-dim mb-3">## setup</p>
-      <GearInteractions client:visible screenshots={screenshots} />
+    <div class="flex items-center justify-between gap-2 mt-12 mb-5">
+      <h2 class="text-xl font-bold">My setup</h2>
+      <a
+        href={`https://github.com/${site.github}/nix-config`}
+        class="flex items-center gap-2 text-terminal-blue hover:underline"
+      >
+        <GithubIcon className="w-4 h-4" /> nix-config
+      </a>
     </div>
+    <GearInteractions client:visible screenshots={screenshots} />
 
     <div class="flex flex-col gap-12 mt-10 max-w-4xl">
       {CATEGORIES.map((category) => {
@@ -230,9 +245,7 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
           <section>
             <div class="flex items-center gap-2 mb-4 border-b border-border/30 pb-2">
               <Icon className={`w-3.5 h-3.5 ${colorClass} opacity-90`} />
-              <h2 class={`text-[11px] uppercase tracking-[0.2em] font-bold ${colorClass}`}>
-                {category.name}
-              </h2>
+              <h2 class={`text-base font-bold ${colorClass}`}>{category.name}</h2>
             </div>
             <div class="flex flex-col space-y-0 text-[13px]">
               {category.items.map((item) => {
@@ -240,12 +253,12 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
                   <span
                     class={`py-3 flex items-center border-b border-border/5 last:border-0 group/item ${item.url ? "cursor-pointer" : ""}`}
                   >
-                    <span class="flex items-center gap-6 sm:gap-12 w-full overflow-hidden">
-                      <span class="text-[10px] uppercase font-medium text-muted-foreground w-25 sm:w-40 shrink-0 tracking-wider group-hover/item:text-terminal-dim transition-colors">
+                    <span class="flex items-center gap-6 sm:gap-12 w-full">
+                      <span class="text-xs font-medium text-muted-foreground w-25 sm:w-40 shrink-0 tracking-wider group-hover/item:text-terminal-dim transition-colors">
                         {item.key}
                       </span>
-                      <span class="flex items-center gap-2 overflow-hidden">
-                        <span class="text-xs sm:text-[13px] text-foreground font-light group-hover/item:text-terminal transition-colors truncate">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <span class="text-sm text-foreground group-hover/item:text-terminal transition-colors wrap-anywhere">
                           {item.value}
                         </span>
                         {item.url && (
@@ -270,10 +283,5 @@ const CATEGORY_STYLES: Record<string, { color: string; icon: typeof Monitor }> =
         );
       })}
     </div>
-    <p class="text-xs text-terminal-dim mt-6">this page is updated as my setup evolves.</p>
-
-    <p class="text-xs text-terminal-dim mt-8">
-      <span class="text-terminal blink"> ▊ </span> end of file
-    </p>
   </main>
 </Layout>
