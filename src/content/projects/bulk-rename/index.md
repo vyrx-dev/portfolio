@@ -12,8 +12,8 @@ highlights:
   - "reads src/dest pairs from stdin, so it composes with fzf, find, or any tool"
   - "rename in $EDITOR or through a command like sed"
   - "every move is still a real mv(1) call, so all mv flags work"
-order: 2
-featured: true
+order: 7
+featured: false
 status: completed
 accent: text-terminal-orange
 ---

@@ -100,51 +100,6 @@
   }
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes eq-1 {
-  0%,
-  100% {
-    transform: scaleY(0.3);
-  }
-
-  50% {
-    transform: scaleY(0.85);
-  }
-}
-
-@keyframes eq-2 {
-  0%,
-  100% {
-    transform: scaleY(1);
-  }
-
-  50% {
-    transform: scaleY(0.35);
-  }
-}
-
-@keyframes eq-3 {
-  0%,
-  100% {
-    transform: scaleY(0.4);
-  }
-
-  50% {
-    transform: scaleY(0.9);
-  }
-}
-
 @layer base {
   * {
     @apply border-border;
@@ -188,79 +143,12 @@
   }
 }
 
-@layer utilities {
-  .scrollbar-none {
-    scrollbar-width: none;
-  }
-
-  .scrollbar-none::-webkit-scrollbar {
-    display: none;
-  }
-
-  .terminal-glow {
-    text-shadow: 0 0 8px rgb(169 182 101 / 0.2);
-  }
-
-  .fade-in {
-    animation: fade-in 0.4s ease-out both;
-  }
-
-  .blink {
-    animation: blink 900ms step-end infinite;
-  }
-
-  .animate-eq-1 {
-    animation: eq-1 1.1s ease-in-out infinite;
-    will-change: transform;
-  }
-
-  .animate-eq-2 {
-    animation: eq-2 1.35s ease-in-out infinite;
-    will-change: transform;
-  }
-
-  .animate-eq-3 {
-    animation: eq-3 0.95s ease-in-out infinite;
-    will-change: transform;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    .fade-in,
-    .blink,
-    .animate-pulse,
-    .animate-eq-1,
-    .animate-eq-2,
-    .animate-eq-3 {
-      animation: none;
-    }
-  }
-}
-
-/* transient highlight when the hero email link is used */
-.hire-form {
-  transition:
-    border-color 600ms ease-out,
-    box-shadow 600ms ease-out;
-}
-
-.hire-form.is-highlighted {
-  border-color: var(--color-terminal);
-  box-shadow: 0 0 15px rgb(184 197 114 / 0.12);
-  transition-duration: 150ms;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hire-form,
-  .hire-form.is-highlighted {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
-}
-
-/* the hire form keeps the caret as the only focus cue; the section pulse is the highlight */
-.hire-form :is(input, textarea):focus-visible {
-  outline: none;
 }

@@ -11,6 +11,7 @@ export type SocialLink = {
 export type SiteConfig = {
   readonly name: string;
   readonly fullName: string;
+  readonly stack: readonly string[];
   readonly role: string;
   readonly bio: string;
   readonly domain: string;
@@ -46,6 +47,22 @@ export const site = {
   name: "amit",
   fullName: "Amit",
   role: "backend engineer",
+  stack: [
+    "Go",
+    "Redis",
+    "Docker",
+    "Linux",
+    "Git",
+    "Bash",
+    "Lua",
+    "JavaScript",
+    "Dart",
+    "Flutter",
+    "Riverpod",
+    "Firebase",
+    "SQLite",
+    "Vercel",
+  ],
   bio,
   domain,
   showResume: false,
@@ -55,10 +72,9 @@ export const site = {
   aliases: [handle, "amitwt", github],
   supportUrl: "https://ko-fi.com/vyrxx",
   socials: [
-    { label: "github", url: `https://github.com/${github}` },
-    { label: "x", url: "https://x.com/amitwt" },
-    { label: "linkedin", url: "https://linkedin.com/in/vyrx" },
-    { label: "email", url: "#hire" },
+    { label: "GitHub", url: `https://github.com/${github}` },
+    { label: "X", url: "https://x.com/amitwt" },
+    { label: "LinkedIn", url: "https://linkedin.com/in/vyrx" },
     { label: "medium", url: "https://medium.com/@amitwt" },
     { label: "reddit", url: "https://reddit.com/user/Amit7985" },
   ],
@@ -68,9 +84,9 @@ export const site = {
     { to: "/gears", label: "gears" },
   ],
   seo: {
-    title: "Amit",
+    title: "Amit | Go backend engineer",
     description:
-      "Backend engineer building terminal tools and mobile apps. Go, Flutter, Neovim plugins and open-source work.",
+      "Amit is a backend engineer working primarily in Go. Explore his terminal tools, Linux projects, mobile apps and writing.",
     ogImage: "/og-image.jpg",
     ogImageAlt:
       "Amit's portfolio — an ASCII portrait, tech stack tags and a GitHub contribution graph on a dark gruvbox background.",
