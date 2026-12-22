@@ -13,7 +13,7 @@ Coding agents should follow `AGENTS.md`. It has the full field tables, conventio
 
 ## Identity and site settings
 
-All personal settings live in `src/config/site.ts`, in the exported `site` object: name, fullName, role, bio, stack, domain, email, showResume, github, handle, aliases, supportUrl, socials, nav, seo and analytics. Import that object instead of hardcoding values.
+All personal settings live in `src/config/site.ts`, in the exported `site` object: name, fullName, role, bio, stack, domain, email, showResume, github, handle, aliases, supportUrl, socials, contributions, nav, seo and analytics. Import that object instead of hardcoding values.
 
 Also update:
 
@@ -28,11 +28,15 @@ Replace `public/resume.pdf` with your own PDF. Set `site.showResume` to `true` t
 
 Create one folder at `src/content/projects/<slug>/` containing `index.md` and the project image. The folder name is the project slug, and the projects page picks it up automatically.
 
-Required fields: `title`, `tagline`, `tech`, `image` and `order`. Optional: `detail`, `imageAlt`, `repo`, `live`, `video`, `tags`, `highlights`, `featured`, `status` and `accent`.
+Give each project a `title`, `tagline`, `tech`, `image` and `order`. Choose a `category` of `tools`, `mobile`, `linux` or `web` for projects outside the featured list.
 
 `image` is a path relative to `index.md`, normally `./image.png`. A project folder holds `index.md`, its image and optionally `preview.mp4`. Copy an existing project folder as the starting point. If the project has a preview video, put it next to `index.md` as `preview.mp4` and set `video: true`; the build turns it into a hashed asset URL. See `AGENTS.md` for the full field table.
 
-Set `featured: true` to include a project on the home page. Use `detail` for a short explanation of a specific engineering decision.
+Set `featured: true` to include a project on the home page. Use `detail` for a short explanation of a specific engineering decision. The Markdown body becomes the write-up at `/projects/<slug>`. Include a concrete example and a link to the relevant code.
+
+## Photos
+
+Edit the list and imports in `src/components/Photos.astro` to change the gallery. The homepage uses the first four photos. The full gallery at `/photos` uses the same order and adds captions.
 
 ## Write and publish a post
 

@@ -88,14 +88,14 @@ Create one folder at `src/content/projects/<slug>/` containing `index.md` and th
 | `repo`       | no       | Repository URL.                                                                   |
 | `live`       | no       | Live demo URL.                                                                    |
 | `video`      | no       | `true` when the folder also holds a `preview.mp4`; add the file, nothing else.    |
-| `tags`       | no       | Filter tags. Defaults to an empty list.                                           |
+| `category`   | varies   | Required unless featured. Use `tools`, `mobile`, `linux` or `web`.                |
 | `highlights` | no       | List of short outcome or feature lines.                                           |
 | `order`      | yes      | Number controlling the display order.                                             |
-| `featured`   | no       | `true` includes the project in featured lists. Defaults to `false`.               |
+| `featured`   | no       | Publishes the Markdown body at `/projects/<slug>` and links it from home.         |
 | `status`     | no       | `completed`, `building` or `pending`.                                             |
 | `accent`     | no       | One of the terminal colour tokens defined in `src/styles/global.css`.             |
 
-Copy an existing folder in `src/content/projects/` as the starting point, then replace the values and the image. A project folder holds `index.md`, its image and, if the project has a preview, `preview.mp4`. Put the video next to the Markdown file as `preview.mp4` and set `video: true`; `src/pages/projects.astro` resolves the file to a hashed asset URL at build time, so the path never appears in the front matter.
+Copy an existing folder in `src/content/projects/` as the starting point, then replace the values and the image. A project folder holds `index.md`, its image and, if the project has a preview, `preview.mp4`. Put the video next to the Markdown file as `preview.mp4` and set `video: true`; `src/components/ProjectLinks.astro` resolves the file to a hashed asset URL at build time, so the path never appears in the front matter.
 
 ## Write and publish a blog post
 

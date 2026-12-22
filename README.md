@@ -4,7 +4,7 @@ Amit’s personal site, built with Astro. The home page introduces his Go work, 
 
 ## Features
 
-- Static home and project pages with on-demand media. React powers the setup gallery on the About page at `/gears`.
+- Static project pages with on-demand demos, a photo gallery at `/photos` and a React setup gallery at `/gears`.
 - Markdown projects and posts in `src/content/`. Identity, stack, links and analytics live in `src/config/site.ts`.
 - Reading themes, `/rss.xml`, `/sitemap-index.xml`, `/llms.txt` and generated social images.
 - A public email address with a copy button. The original PDF is available at `/resume` and `/resume.pdf`. Set `showResume` to `true` to show the home page link.
