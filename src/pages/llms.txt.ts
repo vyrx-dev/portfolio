@@ -1,5 +1,6 @@
 import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
+import { getProjects } from "../lib/projects";
 import { site } from "../config/site";
 import { getExcerpt, isPublished, sortPosts } from "../lib/blogPosts";
 
@@ -8,19 +9,30 @@ export const GET: APIRoute = async (context) => {
   const posts = sortPosts((await getCollection("blog")).filter(isPublished));
   const url = (path: string): string => new URL(path, siteUrl).href;
 
+  const projects = await getProjects();
   const lines = [
-    `# ${site.name}`,
+    `# ${site.fullName}`,
     "",
-    "> backend engineer. terminal tools and mobile apps. oss lover.",
+    `> ${site.seo.description}`,
+    "",
+    `Stack: ${site.stack.join(", ")}. Contact: ${site.email}`,
     "",
     "## pages",
     "",
-    `- [home](${url("/")}): flutter apps, TUI tools, neovim plugins, and open source.`,
+    `- [home](${url("/")}): profile and featured work.`,
     `- [projects](${url("/projects")}): things ${site.name} has built, with source and live links.`,
     `- [blog](${url("/blog")}): writing about linux, dev tools and whatever is breaking this week.`,
-    `- [gears](${url("/gears")}): the hardware, software, and setup ${site.name} uses day to day.`,
+    `- [RSS](${url("/rss.xml")})`,
+    `- [about and setup](${url("/gears")}): the hardware, software, and setup ${site.name} uses day to day.`,
     "",
-    "## blog posts",
+    "## Projects",
+    "",
+    ...projects.map(
+      ({ id, data }) =>
+        `- [${data.title}](${url("/projects#" + id)}) (${data.tech.join(", ")}): ${data.tagline}${data.detail ? " " + data.detail : ""}${data.repo ? " [Source](" + data.repo + ")" : ""}`,
+    ),
+    "",
+    "## Blog posts",
     "",
     ...posts.map(
       (post) => `- [${post.data.title}](${url(`/blog/${post.id}`)}): ${getExcerpt(post)}`,

@@ -87,9 +87,8 @@ export const site = {
     title: "Amit | Go backend engineer",
     description:
       "Amit is a backend engineer working primarily in Go. Explore his terminal tools, Linux projects, mobile apps and writing.",
-    ogImage: "/og-image.jpg",
-    ogImageAlt:
-      "Amit's portfolio — an ASCII portrait, tech stack tags and a GitHub contribution graph on a dark gruvbox background.",
+    ogImage: "/og/_site.png",
+    ogImageAlt: "Amit | Go backend engineer. Terminal tools, mobile apps and Linux.",
     siteName: new URL(domain).host,
     locale: "en_US",
     twitter: "@amitwt",
