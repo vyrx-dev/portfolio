@@ -1,6 +1,5 @@
 import { useState, useRef, type TouchEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Lightbox from "./Lightbox";
 
 interface GearScreenshot {
   src: string;
@@ -10,7 +9,7 @@ interface GearScreenshot {
 
 const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) => {
   const [screenshotIdx, setScreenshotIdx] = useState(0);
-  const [zoomed, setZoomed] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
 
   const screenshot = screenshots[screenshotIdx];
   const touchStart = useRef<{ x: number; y: number } | null>(null);
@@ -23,7 +22,6 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (zoomed) return;
     if (e.key === "ArrowLeft") prevScreenshot();
     if (e.key === "ArrowRight") nextScreenshot();
   };
@@ -40,16 +38,20 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
   };
 
   return (
-    <div role="group" aria-label="Desktop screenshots" onKeyDown={onKeyDown}>
+    <div
+      role="group"
+      aria-label="Desktop screenshots"
+      onKeyDown={onKeyDown}
+      onTouchStart={({ touches }) => {
+        touchStart.current = { x: touches[0].clientX, y: touches[0].clientY };
+      }}
+      onTouchEnd={handleTouchEnd}
+    >
       <button
         type="button"
         className="mb-2 block w-full cursor-zoom-in"
         aria-label={`Open setup screenshot ${screenshotIdx + 1}`}
-        onClick={() => setZoomed(true)}
-        onTouchStart={({ touches }) => {
-          touchStart.current = { x: touches[0].clientX, y: touches[0].clientY };
-        }}
-        onTouchEnd={handleTouchEnd}
+        onClick={() => dialog.current?.showModal()}
       >
         <img {...screenshot} alt="" className="max-h-125 w-full object-contain" />
       </button>
@@ -72,15 +74,29 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
           <ChevronRight className="h-4 w-4" />
         </button>
       </div>
-      {zoomed && (
-        <Lightbox
-          src={screenshot.src}
-          alt="setup screenshot"
-          onClose={() => setZoomed(false)}
-          onPrev={prevScreenshot}
-          onNext={nextScreenshot}
+      <dialog
+        ref={dialog}
+        aria-label="Desktop preview"
+        className="m-auto max-w-[95vw] bg-background backdrop:bg-black/90"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <form method="dialog" className="flex items-center justify-between px-2 text-foreground">
+          <button type="button" className="p-2" onClick={prevScreenshot}>
+            prev
+          </button>
+          <button className="p-2">close</button>
+          <button type="button" className="p-2" onClick={nextScreenshot}>
+            next
+          </button>
+        </form>
+        <img
+          {...screenshot}
+          alt={`Desktop screenshot ${screenshotIdx + 1}`}
+          className="max-h-[85dvh] w-auto object-contain"
         />
-      )}
+      </dialog>
     </div>
   );
 };

@@ -6,19 +6,10 @@
   --color-foreground: #d4be98;
 
   --color-card: #131415;
-  --color-card-foreground: #d4be98;
 
-  --color-primary: #a9b665;
-  --color-primary-foreground: #0d0e0f;
-
-  --color-secondary: #1a1c1e;
-  --color-secondary-foreground: #ddc7a1;
-
-  --color-muted: #1a1c1e;
   --color-muted-foreground: #aa9d8b;
 
   --color-border: #252729;
-  --color-ring: #a9b665;
 
   /* terminal colors */
   --color-terminal: #b8c572;
@@ -88,6 +79,10 @@
   html {
     scroll-padding-top: 4rem;
     color-scheme: dark;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   body {
