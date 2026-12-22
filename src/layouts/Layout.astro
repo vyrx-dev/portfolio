@@ -96,7 +96,9 @@ const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
         if (localStorage.getItem("portfolio-theme") === "paper") {
           document.documentElement.dataset.readingTheme = "paper";
         }
-      } catch {}
+      } catch {
+        // Keep the default palette when local storage is unavailable.
+      }
     </script>
     <slot name="head" />
   </head>

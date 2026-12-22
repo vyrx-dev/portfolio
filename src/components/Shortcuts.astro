@@ -39,7 +39,9 @@ import { Keyboard } from "lucide-react";
     update();
     try {
       localStorage.setItem("portfolio-shortcuts", enabled ? "on" : "off");
-    } catch {}
+    } catch {
+      // The preference still applies for the current page.
+    }
   });
 
   document.addEventListener("keydown", (event) => {
