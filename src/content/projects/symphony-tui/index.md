@@ -16,3 +16,5 @@ featured: false
 status: completed
 accent: text-terminal-orange
 ---
+
+I used gum and fzf for keyboard navigation and chafa to preview themes in the terminal. You can browse, install and switch themes from the same interface.

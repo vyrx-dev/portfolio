@@ -14,3 +14,5 @@ featured: false
 status: completed
 accent: text-terminal-red
 ---
+
+I built the layout with HTML and CSS, adapting the food delivery page for phones and desktop screens.

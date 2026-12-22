@@ -16,3 +16,5 @@ featured: false
 status: completed
 accent: text-terminal-purple
 ---
+
+Void uses red accents against a dark desktop. The CSS theme is available through Omarchy Themes.

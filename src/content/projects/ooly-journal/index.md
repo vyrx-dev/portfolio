@@ -15,3 +15,5 @@ featured: false
 status: building
 accent: text-terminal-purple
 ---
+
+The journal stores reading sessions locally with Hive. You can get a summary from Gemini and listen to it with Cloud Text-to-Speech.

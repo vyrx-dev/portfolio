@@ -17,3 +17,5 @@ featured: false
 status: completed
 accent: text-terminal-yellow
 ---
+
+The cars cast rays to detect obstacles and track boundaries. A neural network uses those inputs to steer, and a genetic algorithm evolves the drivers over successive generations. I drew the simulation on an HTML canvas.

@@ -15,3 +15,5 @@ featured: false
 status: pending
 accent: text-terminal-aqua
 ---
+
+A dark color scheme for Neovim that you can install with lazy.nvim. It includes highlighting for community plugins.

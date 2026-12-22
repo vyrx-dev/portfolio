@@ -24,12 +24,10 @@ export async function getStaticPaths() {
       params: { slug: "_site" },
       props: { title: site.seo.title, subtitle: "Terminal tools, mobile apps and Linux" },
     },
-    ...(await getProjects())
-      .filter(({ data }) => data.featured)
-      .map(({ id, data }) => ({
-        params: { slug: `project-${id}` },
-        props: { title: data.title, subtitle: data.tagline },
-      })),
+    ...(await getProjects()).map(({ id, data }) => ({
+      params: { slug: `project-${id}` },
+      props: { title: data.title, subtitle: data.tagline },
+    })),
     ...posts.map((post) => ({
       params: { slug: post.id },
       props: {

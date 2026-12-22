@@ -13,3 +13,5 @@ featured: false
 status: completed
 accent: text-terminal-yellow
 ---
+
+I built a terminal-inspired portfolio with a dedicated space for the creator’s apps. The site uses React and TypeScript, with Vite for the build.

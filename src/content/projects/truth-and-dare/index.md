@@ -12,3 +12,5 @@ featured: false
 status: completed
 accent: text-terminal-purple
 ---
+
+I built this party game in Flutter. Everyone gets the full set of questions from the first round.

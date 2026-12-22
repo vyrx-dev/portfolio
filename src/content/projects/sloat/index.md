@@ -16,3 +16,5 @@ featured: false
 status: completed
 accent: text-terminal-aqua
 ---
+
+Sloat looks for a .git directory, Makefile or package.json to find the project root. You can set the size of the floating window and the height of the split separately.

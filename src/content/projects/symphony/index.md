@@ -16,3 +16,5 @@ featured: false
 status: building
 accent: text-terminal-purple
 ---
+
+The same desktop can switch between a themed layout and a quieter focus mode. I bundled the terminal theme manager so you can install and switch themes without leaving the keyboard.

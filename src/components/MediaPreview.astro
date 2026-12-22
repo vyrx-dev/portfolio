@@ -7,12 +7,10 @@
     <button class="cursor-pointer p-2 text-sm focus-visible:-outline-offset-4">close ×</button>
   </form>
   <img hidden alt="" />
-  <video hidden controls playsinline muted preload="none"></video>
 </dialog>
 
 <style>
-  img,
-  video {
+  img {
     max-height: 84dvh;
     max-width: 94vw;
     object-fit: contain;
@@ -23,7 +21,6 @@
 <script>
   const dialog = document.querySelector<HTMLDialogElement>("#media-preview")!;
   const preview = dialog.querySelector("img")!;
-  const video = dialog.querySelector("video")!;
 
   function showImage(src: string, alt: string) {
     preview.alt = alt;
@@ -32,21 +29,11 @@
     dialog.showModal();
   }
 
-  document.querySelectorAll<HTMLAnchorElement>("a[data-preview]").forEach((link) => {
+  document.querySelectorAll<HTMLAnchorElement>('a[data-preview="image"]').forEach((link) => {
     link.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (link.dataset.preview === "video") {
-        video.src = link.href;
-        video.setAttribute("aria-label", link.getAttribute("aria-label") || "Project demo");
-        video.hidden = false;
-        dialog.showModal();
-        void video.play().catch(() => {
-          // Playback may require a second gesture on the native controls.
-        });
-      } else {
-        showImage(link.href, link.querySelector("img")?.alt || "");
-      }
+      showImage(link.href, link.querySelector("img")?.alt || link.getAttribute("aria-label") || "");
     });
   });
 
@@ -65,12 +52,7 @@
     if (event.target === dialog || event.target === preview) dialog.close();
   });
   dialog.addEventListener("close", () => {
-    preview.hidden = video.hidden = true;
+    preview.hidden = true;
     preview.removeAttribute("src");
-    if (video.hasAttribute("src")) {
-      video.pause();
-      video.removeAttribute("src");
-      video.load();
-    }
   });
 </script>

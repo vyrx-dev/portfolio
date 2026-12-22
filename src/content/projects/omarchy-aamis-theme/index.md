@@ -15,3 +15,5 @@ featured: false
 status: completed
 accent: text-terminal-purple
 ---
+
+Aamis pairs a dark background with warm yellow accents. The theme extends to syntax highlighting in Neovim.

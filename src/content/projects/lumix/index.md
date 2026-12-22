@@ -16,3 +16,5 @@ featured: false
 status: completed
 accent: text-terminal-purple
 ---
+
+Swipe across to toggle the flashlight and drag vertically to adjust its brightness. A double tap turns the screen into a light with a choice of warm or white tones.

@@ -15,3 +15,5 @@ featured: false
 status: building
 accent: text-terminal-purple
 ---
+
+Notes, voice memos and scheduled tasks live in the same app. I used SQLite for local storage and Riverpod to manage state in Flutter.

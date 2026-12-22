@@ -17,3 +17,5 @@ featured: false
 status: completed
 accent: text-terminal-orange
 ---
+
+To swap two filenames, I park one under a temporary name. For a chain of renames, I just run the moves in reverse order. You can also pipe pairs of filenames into the tool from a script.
