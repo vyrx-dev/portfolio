@@ -260,30 +260,6 @@
   }
 }
 
-/* desktop projects: wheel by default, grid on request */
-@media (min-width: 1024px) {
-  html[data-projects-layout="grid"] .projects-grid {
-    display: block;
-  }
-
-  html[data-projects-layout="grid"] .projects-wheel {
-    display: none;
-  }
-}
-
-/* layout switcher icons */
-#layout-toggle .layout-icon-wheel {
-  display: none;
-}
-
-html[data-projects-layout="grid"] #layout-toggle .layout-icon-grid {
-  display: none;
-}
-
-html[data-projects-layout="grid"] #layout-toggle .layout-icon-wheel {
-  display: block;
-}
-
 /* the hire form keeps the caret as the only focus cue; the section pulse is the highlight */
 .hire-form :is(input, textarea):focus-visible {
   outline: none;

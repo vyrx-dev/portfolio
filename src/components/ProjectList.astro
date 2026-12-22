@@ -1,0 +1,75 @@
+---
+import { getImage } from "astro:assets";
+import type { Project } from "../lib/projects";
+
+interface Props {
+  projects: Project[];
+  previews?: boolean;
+}
+
+const { projects, previews = false } = Astro.props;
+const videos = import.meta.glob<string>("../content/projects/*/preview.mp4", {
+  query: "?url",
+  import: "default",
+  eager: true,
+});
+---
+
+<ul class="space-y-8">
+  {projects.map(async ({ id, data }) => {
+    const video = previews && data.video && videos[`../content/projects/${id}/preview.mp4`];
+    const screenshot =
+      previews && !video && (!data.repo || data.tech.includes("CSS"))
+        ? await getImage({
+            src: data.image,
+            width: Math.min(1280, data.image.width),
+            format: "webp",
+          })
+        : undefined;
+    return (
+      <li id={id} class="grid gap-2 sm:grid-cols-[11rem_1fr] sm:gap-6">
+        <div class="flex flex-wrap items-baseline gap-x-3 sm:block">
+          <h3 class="text-base font-bold text-terminal">{data.title}</h3>
+          <p class="mt-1 text-xs text-muted-foreground">{data.tech.join(" · ")}</p>
+        </div>
+        <div>
+          <p class="text-base text-foreground">{data.tagline}</p>
+          {data.detail && <p class="mt-1 leading-6 text-muted-foreground">{data.detail}</p>}
+          <div class="mt-2 flex flex-wrap gap-x-5 text-sm text-terminal-blue">
+            {data.repo && (
+              <a href={data.repo} aria-label={`Code for ${data.title}`}>
+                code
+              </a>
+            )}
+            {data.live && (
+              <a href={data.live} aria-label={`${data.live.startsWith("https://x.com/") ? "On X" : "Website"} for ${data.title}`}>
+                {data.live.startsWith("https://x.com/") ? "on X" : "website"}
+              </a>
+            )}
+            {video && (
+              <a href={video} aria-label={`Watch demo of ${data.title}`}>
+                watch demo
+              </a>
+            )}
+            {screenshot && (
+              <a href={screenshot.src} aria-label={`View ${data.title} screenshot`}>
+                screenshot
+              </a>
+            )}
+          </div>
+        </div>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  a {
+    line-height: 1.75rem;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+  a:hover {
+    color: var(--color-foreground);
+  }
+</style>

@@ -1,6 +1,6 @@
 ---
 title: "Rasoi"
-tagline: "food delivery website"
+tagline: "A food delivery website."
 tech: [HTML, CSS]
 image: ./image.png
 repo: https://github.com/vyrx-dev/rasoi

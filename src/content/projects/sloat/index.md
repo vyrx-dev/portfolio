@@ -1,6 +1,6 @@
 ---
 title: "Sloat"
-tagline: "minimal float/bottom terminal plugin for neovim"
+tagline: "Open a terminal in a floating window or split in Neovim."
 tech: [Lua]
 image: ./image.png
 repo: https://github.com/vyrx-dev/sloat

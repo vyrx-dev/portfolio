@@ -1,6 +1,7 @@
 ---
 title: "Toofan"
-tagline: "monkeytype for the terminal"
+tagline: "A terminal typing test against your past self."
+detail: "I save elapsed time and text length as you type. The ghost replays those points, including the pauses and backspaces."
 tech: [Go]
 image: ./image.png
 repo: https://github.com/vyrx-dev/toofan

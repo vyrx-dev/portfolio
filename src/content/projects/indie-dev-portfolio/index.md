@@ -1,6 +1,6 @@
 ---
 title: "Indie dev portfolio"
-tagline: "minimal portfolio for the creator of olauncher"
+tagline: "A portfolio for the creator of Olauncher."
 tech: [React, TypeScript, Tailwind, Vite]
 image: ./image.png
 live: https://tanuj-portfolio-silk.vercel.app/

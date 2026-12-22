@@ -1,6 +1,6 @@
 ---
 title: "Omarchy-aamis-theme"
-tagline: "aamis theme for omarchy"
+tagline: "The Aamis theme for Omarchy."
 tech: [CSS]
 image: ./image.png
 repo: https://github.com/vyrx-dev/omarchy-aamis-theme

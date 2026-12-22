@@ -1,6 +1,6 @@
 ---
 title: "Self-Driving-Car"
-tagline: "neural network car sim from scratch"
+tagline: "A car simulator with a neural network built from scratch."
 tech: [JavaScript]
 image: ./image.png
 repo: https://github.com/vyrx-dev/Self-Driving-Car

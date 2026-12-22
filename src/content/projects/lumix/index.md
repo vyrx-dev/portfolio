@@ -1,9 +1,9 @@
 ---
 title: "Lumix"
-tagline: "mobile flashlight intensity controller"
+tagline: "Control the brightness of your phone’s flashlight."
 tech: [Dart, Flutter, Platform Channels]
 image: ./image.png
-repo: https://github.com/vyrx-dev/lumix.git
+repo: https://github.com/vyrx-dev/lumix
 live: https://lumix-website-delta.vercel.app/
 tags: [apps]
 highlights:

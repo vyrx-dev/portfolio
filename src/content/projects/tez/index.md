@@ -1,6 +1,6 @@
 ---
 title: "Tez"
-tagline: "a typing game with a stretchy blob"
+tagline: "A typing game with a stretchy blob."
 tech: [Go, Raylib]
 image: ./image.png
 repo: https://github.com/vyrx-dev/tez
@@ -11,8 +11,8 @@ highlights:
   - "framerate-independent exponential easing so it feels the same on every monitor"
   - "blob maths unit-tested without raylib or a window"
   - "audio embedded in the binary, plus prebuilt binaries, an aur package and a nix flake"
-order: 2
-featured: true
+order: 7
+featured: false
 status: completed
 accent: text-terminal-yellow
 ---

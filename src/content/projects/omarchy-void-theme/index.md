@@ -1,6 +1,6 @@
 ---
 title: "Omarchy-void-theme"
-tagline: "void theme for omarchy"
+tagline: "The Void theme for Omarchy."
 tech: [CSS]
 image: ./image.png
 repo: https://github.com/vyrx-dev/omarchy-void-theme

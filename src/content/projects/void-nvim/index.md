@@ -1,6 +1,6 @@
 ---
 title: "Void.nvim"
-tagline: "neovim colorscheme — void palette for late-night coding"
+tagline: "A dark Neovim theme for late-night coding."
 tech: [Lua]
 image: ./image.png
 repo: https://github.com/vyrx-dev/void.nvim

@@ -1,6 +1,6 @@
 ---
 title: "Truth & dare"
-tagline: "the party game that doesn't gatekeep the good questions"
+tagline: "A party game with the whole question set unlocked."
 tech: [Dart, Flutter]
 image: ./image.png
 tags: [apps]
