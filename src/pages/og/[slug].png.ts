@@ -6,6 +6,7 @@ import { createElement } from "react";
 import type { APIRoute } from "astro";
 import { site } from "../../config/site";
 import { getProjects } from "../../lib/projects";
+import { pageCards } from "../../lib/shareCards";
 import { isPublished } from "../../lib/blogPosts";
 
 const FONT_DIR = "src/assets/fonts/og";
@@ -13,61 +14,64 @@ const regular = readFileSync(`${FONT_DIR}/JetBrainsMono-Regular.ttf`);
 const bold = readFileSync(`${FONT_DIR}/JetBrainsMono-Bold.ttf`);
 
 interface OgProps {
-  title: string;
-  subtitle: string;
+  section: string;
+  title?: string;
 }
 
 export async function getStaticPaths() {
   const posts = (await getCollection("blog")).filter(isPublished);
   return [
-    {
-      params: { slug: "_site" },
-      props: { title: site.seo.title, subtitle: "Terminal tools, mobile apps and Linux" },
-    },
+    ...pageCards.map(({ slug, label }) => ({ params: { slug }, props: { section: label } })),
     ...(await getProjects()).map(({ id, data }) => ({
       params: { slug: `project-${id}` },
-      props: { title: data.title, subtitle: data.tagline },
+      props: { section: "projects", title: data.title },
     })),
-    ...posts.map((post) => ({
-      params: { slug: post.id },
-      props: {
-        title: post.data.title,
-        subtitle: post.data.date.toISOString().slice(0, 10),
-      },
+    ...posts.map(({ id, data }) => ({
+      params: { slug: id },
+      props: { section: "blog", title: data.title },
     })),
   ];
 }
 
-const card = ({ title, subtitle }: OgProps) =>
+const card = ({ section, title }: OgProps) =>
   createElement(
     "div",
     {
       style: {
         display: "flex",
         flexDirection: "column",
-        justifyContent: "space-between",
-        boxSizing: "border-box",
-        width: "1200px",
-        height: "630px",
-        padding: "72px 80px",
+        justifyContent: "center",
+        alignItems: "center",
+        width: 1200,
+        height: 630,
         backgroundColor: "#1d2021",
         color: "#ebdbb2",
         fontFamily: "JetBrains Mono",
       },
     },
-    createElement("div", { style: { fontSize: 32, color: "#b8bb26" } }, site.seo.siteName),
     createElement(
       "div",
-      {
-        style: {
-          fontWeight: 700,
-          lineHeight: 1.2,
-          fontSize: title.length > 100 ? 40 : title.length > 55 ? 52 : 64,
-        },
-      },
-      title,
+      { style: { display: "flex", alignItems: "center", fontSize: title ? 42 : 60 } },
+      createElement("span", { style: { color: "#fe8019", fontWeight: 700, marginRight: 14 } }, "*"),
+      `${site.name} · ${section}`,
     ),
-    createElement("div", { style: { fontSize: 30, color: "#83a598" } }, subtitle),
+    title &&
+      createElement(
+        "div",
+        {
+          style: {
+            display: "flex",
+            maxWidth: 1020,
+            marginTop: 34,
+            justifyContent: "center",
+            textAlign: "center",
+            fontSize: title.length > 80 ? 42 : 52,
+            lineHeight: 1.32,
+            fontWeight: 700,
+          },
+        },
+        title,
+      ),
   );
 
 export const GET: APIRoute<OgProps> = async ({ props }) => {

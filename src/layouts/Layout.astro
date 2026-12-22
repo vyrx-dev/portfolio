@@ -2,6 +2,7 @@
 import { Font } from "astro:assets";
 import NavBar from "../components/NavBar.astro";
 import Footer from "../components/Footer.astro";
+import { pageCard } from "../lib/shareCards";
 import { site } from "../config/site";
 import "../styles/global.css";
 
@@ -20,14 +21,15 @@ interface Props {
   readingTheme?: boolean;
 }
 
+const card = pageCard(Astro.url.pathname);
 const {
   title = site.seo.title,
   ogTitle = title,
   description = site.seo.description,
   ogDescription = description,
   canonical = Astro.url.pathname,
-  ogImage = site.seo.ogImage,
-  ogImageAlt = site.seo.ogImageAlt,
+  ogImage = card.image,
+  ogImageAlt = card.alt,
   ogImageWidth = 1200,
   ogImageHeight = 630,
   ogType = "website",
