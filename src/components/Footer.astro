@@ -1,16 +1,11 @@
----
-import Shortcuts from "./Shortcuts.astro";
----
-
-<footer class="mx-auto mt-auto flex w-full max-w-4xl items-center gap-5 px-4 py-6 text-xs sm:px-6">
-  <a class="mr-auto py-2 text-terminal-blue hover:underline" href="/support">
+<footer class="mx-auto mt-auto flex w-full max-w-4xl items-center gap-5 px-4 py-6 text-xs text-muted-foreground sm:px-6">
+  <a class="mr-auto py-2 hover:text-foreground" href="/support">
     Support
   </a>
-  <Shortcuts />
-  <a href="/rss.xml" class="py-2 text-terminal-orange hover:underline">
+  <a href="/rss.xml" class="py-2 hover:text-foreground">
     RSS
   </a>
-  <a href="#top" class="py-2 text-muted-foreground hover:text-foreground">
+  <a href="#top" class="py-2 hover:text-foreground">
     top ↑
   </a>
 </footer>

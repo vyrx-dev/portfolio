@@ -9,16 +9,17 @@ const xUrl = site.socials.find((social) => social.label === "X")?.url;
   title={`Support | ${site.fullName}`}
   description={`Ways to support ${site.fullName}’s open source projects.`}
 >
-  <main id="main" class="mx-auto w-full max-w-4xl flex-1 px-4 pt-20 pb-10 sm:px-6">
-    <h1 class="mb-6 text-2xl font-bold">Support :)</h1>
-    <p>Thanks for checking out my work.</p>
-    <p class="mt-4">
-      If you use one of <a href="/projects">my tools</a>, I’d love to see your setup. Tag me{" "}
-      <a href={xUrl}>on X</a> or
-      <a href={`mailto:${site.email}`}>send me a screenshot</a>.
-    </p>
-    <p class="mt-6">You can also buy me a coffee.</p>
-    <ul class="mt-3 list-disc pl-5">
+  <main id="main" class="mx-auto w-full max-w-2xl flex-1 px-4 pt-20 pb-10 sm:px-6">
+    <h1 class="mb-4 text-2xl font-bold">Support :)</h1>
+    <div class="max-w-[60ch] space-y-3 text-pretty">
+      <p>Thx for considering supporting me!</p>
+      <p>
+        The best way to do so would be to use any of <a href="/projects">my tools</a>, share them on{" "}
+        <a href={xUrl}>X</a> or Reddit, and tag me.
+      </p>
+      <p>You could also buy me a coffee. :)</p>
+    </div>
+    <ul class="mt-4 list-disc pl-5">
       {site.support.map((item) => (
         <li>
           <a href={item.url}>{item.label}</a>
@@ -36,6 +37,8 @@ const xUrl = site.socials.find((social) => social.label === "X")?.url;
   }
 
   li a {
-    line-height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 </style>

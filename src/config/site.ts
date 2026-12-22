@@ -94,7 +94,7 @@ export const site = {
   nav: [
     { to: "/projects", label: "projects", key: "p" },
     { to: "/blog", label: "blog", key: "b" },
-    { to: "/gears", label: "gears", key: "e" },
+    { to: "/gears", label: "gears", key: "g" },
   ],
   seo: {
     title: "Amit | Go backend engineer",
