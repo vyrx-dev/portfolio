@@ -136,10 +136,18 @@
     font-family: inherit;
   }
 
-  [data-reading-theme="dark"] .blog-code pre.astro-code,
-  [data-reading-theme="dark"] .blog-code pre.astro-code span,
-  [data-reading-theme="nord"] .blog-code pre.astro-code,
+  /* Shiki's stock comments and green tokens lose contrast on the reading surfaces. */
+  .blog-code pre.astro-code,
+  .blog-code pre.astro-code span {
+    color: var(--shiki-dark, var(--color-foreground)) !important;
+  }
+
   [data-reading-theme="nord"] .blog-code pre.astro-code span {
-    color: var(--shiki-dark, #ebdbb2) !important;
+    color: color-mix(in srgb, var(--shiki-dark, var(--color-foreground)) 60%, white) !important;
+  }
+
+  :is([data-reading-theme="paper"], [data-reading-theme="sepia"]) .blog-code pre.astro-code,
+  :is([data-reading-theme="paper"], [data-reading-theme="sepia"]) .blog-code pre.astro-code span {
+    color: color-mix(in srgb, var(--shiki-dark, #ebdbb2) 45%, black) !important;
   }
 </style>
