@@ -22,6 +22,7 @@ export type SiteConfig = {
   readonly aliases: readonly string[];
   readonly supportUrl: string;
   readonly socials: readonly SocialLink[];
+  readonly contributions: readonly { name: string; url: string; change: string }[];
   readonly nav: readonly NavLink[];
   readonly seo: {
     readonly title: string;
@@ -41,7 +42,8 @@ export type SiteConfig = {
 const domain = "https://heyamit.dev";
 const handle = "vyrx";
 const github = "vyrx-dev";
-const bio = "backend engineer who also loves building terminal tools and mobile apps";
+const bio =
+  "backend engineer working mostly in Go. I also love building terminal tools and mobile apps";
 
 export const site = {
   name: "amit",
@@ -78,10 +80,22 @@ export const site = {
     { label: "medium", url: "https://medium.com/@amitwt" },
     { label: "reddit", url: "https://reddit.com/user/Amit7985" },
   ],
+  contributions: [
+    {
+      name: "nvim-chainsaw",
+      url: "https://github.com/chrisgrieser/nvim-chainsaw/pull/48",
+      change: "Added Go variable detection and shortcuts for stack traces and breakpoints.",
+    },
+    {
+      name: "Umbriel",
+      url: "https://github.com/noctalia-dev/umbriel/pull/397",
+      change: "Let users choose which window layouts to cycle through and in what order.",
+    },
+  ],
   nav: [
     { to: "/projects", label: "projects" },
     { to: "/blog", label: "blog" },
-    { to: "/gears", label: "about" },
+    { to: "/gears", label: "gears" },
   ],
   seo: {
     title: "Amit | Go backend engineer",

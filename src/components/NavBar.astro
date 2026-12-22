@@ -13,9 +13,9 @@ const { pathname } = Astro.url;
   </a>
   <nav
     aria-label="Main"
-    class="mx-auto flex h-14 max-w-4xl items-center gap-3 px-4 text-xs sm:gap-6 sm:px-6 sm:text-sm"
+    class="mx-auto flex h-12 max-w-4xl items-center gap-3 px-4 text-xs sm:gap-5 sm:px-6"
   >
-    <a href="/" class="mr-auto py-2 text-base font-bold text-terminal hover:underline">
+    <a href="/" class="mr-auto py-2 text-sm font-bold text-terminal hover:underline">
       {site.name}
     </a>
     {site.nav.map(({ to, label }) => (
@@ -29,7 +29,7 @@ const { pathname } = Astro.url;
         {label}
       </a>
     ))}
-    <a href="#hire" class="py-2 font-medium text-terminal-orange hover:underline">
+    <a href="/#hire" class="py-2 font-medium text-terminal-orange hover:underline">
       contact
     </a>
   </nav>

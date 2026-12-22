@@ -2,51 +2,14 @@
 import { site } from "../config/site";
 ---
 
-<footer
-  id="hire"
-  tabindex="-1"
-  class="mx-auto mt-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-x-2 gap-y-0 px-4 py-8 text-xs sm:px-6 sm:text-sm"
->
-  <div class="flex items-center gap-2">
-    <a class="select-all text-terminal-blue hover:underline" href={`mailto:${site.email}`}>
-      {site.email}
-    </a>
-    <button
-      id="copy-email"
-      type="button"
-      hidden
-      aria-live="polite"
-      class="min-h-8 cursor-pointer text-muted-foreground hover:text-foreground"
-    >
-      copy
-    </button>
-  </div>
-  <a href="/rss.xml" class="ml-auto sm:mr-3 py-2 text-terminal-orange hover:underline">
+<footer class="mx-auto mt-auto flex w-full max-w-4xl items-center gap-5 px-4 py-6 text-xs sm:px-6">
+  <a class="mr-auto py-2 text-terminal-blue hover:underline" href={site.supportUrl}>
+    Buy me a coffee
+  </a>
+  <a href="/rss.xml" class="py-2 text-terminal-orange hover:underline">
     RSS
   </a>
   <a href="#top" class="py-2 text-muted-foreground hover:text-foreground">
     top ↑
   </a>
 </footer>
-
-<script>
-  const copy = document.querySelector<HTMLButtonElement>("#copy-email");
-  const address = document.querySelector<HTMLAnchorElement>("#hire a");
-  if (copy && address && navigator.clipboard?.writeText) {
-    copy.hidden = false;
-    let reset: number;
-    copy.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(address.textContent.trim());
-        copy.textContent = "copied";
-      } catch {
-        window.getSelection()?.selectAllChildren(address);
-        copy.textContent = "select & copy";
-      }
-      clearTimeout(reset);
-      reset = window.setTimeout(() => {
-        copy.textContent = "copy";
-      }, 2500);
-    });
-  }
-</script>
