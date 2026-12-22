@@ -12,33 +12,7 @@ export const BLOG_THEMES: {
   { id: "nord", label: "nord", bg: "#2e3440", accent: "#a3be8c" },
 ];
 
-const STORAGE_KEY = "vyrx_blog_theme";
-
-export const getBlogTheme = (): BlogTheme => {
-  let stored: string | null = null;
-
-  try {
-    stored = localStorage.getItem(STORAGE_KEY);
-  } catch {
-    stored = null;
-  }
-
-  const match = BLOG_THEMES.find((theme) => theme.id === stored);
-
-  if (match) {
-    return match.id;
-  }
-
-  if (
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-color-scheme: light)").matches
-  ) {
-    return "paper";
-  }
-
-  return "dark";
-};
+export const STORAGE_KEY = "vyrx_blog_theme";
 
 export const setBlogTheme = (theme: BlogTheme) => {
   try {

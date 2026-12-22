@@ -17,7 +17,7 @@ interface Props {
   ogImageHeight?: number;
   ogType?: string;
   articlePublishedTime?: string;
-  readingTheme?: string;
+  readingTheme?: boolean;
 }
 
 const {
@@ -43,7 +43,7 @@ const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-reading-theme={readingTheme ? "dark" : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -92,7 +92,7 @@ const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
     <slot name="head" />
   </head>
   <body id="top">
-    <div class="min-h-screen bg-background flex flex-col" data-reading-theme={readingTheme}>
+    <div class="min-h-screen bg-background flex flex-col">
       <NavBar />
       <slot />
       <Footer />

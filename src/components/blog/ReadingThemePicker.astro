@@ -10,7 +10,7 @@ import { BLOG_THEMES } from "../../lib/blogTheme";
       aria-label={`${t.label} theme`}
       aria-pressed={t.id === "dark" ? "true" : "false"}
       title={t.label}
-      class={`grid h-5 w-5 place-items-center rounded-full border transition-transform duration-150 ${
+      class={`grid h-7 w-7 cursor-pointer place-items-center rounded-full border transition-transform duration-150 ${
         t.id === "dark" ? "border-terminal ring-1 ring-terminal" : "border-border hover:scale-110"
       }`}
       style={`background: ${t.bg}`}
@@ -21,7 +21,7 @@ import { BLOG_THEMES } from "../../lib/blogTheme";
 </div>
 
 <script>
-  import { BLOG_THEMES, getBlogTheme, setBlogTheme, type BlogTheme } from "../../lib/blogTheme";
+  import { BLOG_THEMES, setBlogTheme, type BlogTheme } from "../../lib/blogTheme";
 
   const themedRoot = document.querySelector<HTMLElement>("[data-reading-theme]");
   const picker = document.querySelector<HTMLElement>("[data-theme-picker]");
@@ -42,7 +42,7 @@ import { BLOG_THEMES } from "../../lib/blogTheme";
       });
     };
 
-    applyTheme(getBlogTheme());
+    applyTheme(themedRoot.dataset.readingTheme as BlogTheme);
 
     buttons.forEach((button) => {
       button.addEventListener("click", () => {

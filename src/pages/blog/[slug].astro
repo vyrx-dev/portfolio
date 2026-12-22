@@ -9,6 +9,7 @@ import BlogLightbox from "../../components/blog/BlogLightbox.astro";
 import CodeBlockTools from "../../components/blog/CodeBlockTools.astro";
 import ReadingThemePicker from "../../components/blog/ReadingThemePicker.astro";
 import TableOfContents from "../../components/blog/TableOfContents.astro";
+import { BLOG_THEMES, STORAGE_KEY } from "../../lib/blogTheme";
 import { absoluteUrl, site } from "../../config/site";
 import {
   firstImage,
@@ -84,8 +85,17 @@ const blogPostingJsonLd = {
   ogImageWidth={ogImageWidth}
   ogImageHeight={ogImageHeight}
   articlePublishedTime={date}
-  readingTheme="dark"
+  readingTheme
 >
+  <script slot="head" define:vars={{ key: STORAGE_KEY, themes: BLOG_THEMES.map((t) => t.id) }}>
+    // Restore the reader's choice before the article paints.
+    try {
+      const saved = localStorage.getItem(key);
+      if (themes.includes(saved)) document.documentElement.dataset.readingTheme = saved;
+    } catch {
+      // Private browsing can disable storage.
+    }
+  </script>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(blogPostingJsonLd)} />
   <main id="main" class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-16 pb-20">
     <article>

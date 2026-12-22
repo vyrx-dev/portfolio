@@ -40,41 +40,32 @@
 }
 
 /* reading themes (blog only) */
-[data-reading-theme="dark"] {
-  /* default gruvbox dark */
-  --color-background: #0d0e0f;
-  --color-foreground: #d4be98;
-  --color-card: #131415;
-  --color-muted-foreground: #aa9d8b;
-  --color-border: #252729;
-  --color-terminal: #b8c572;
-  --color-terminal-dim: #a79986;
-}
-
 [data-reading-theme="paper"] {
   /* light cream */
   color-scheme: light;
+  --color-terminal-blue: #225963;
   --color-background: #fbf1c7;
   --color-foreground: #3c3836;
   --color-card: #f4e8be;
   --color-muted-foreground: #6b5d52;
   --color-border: #d5c4a1;
   --color-terminal: #5e7034;
-  --color-terminal-orange: #b57614;
-  --color-terminal-dim: #8a7a64;
+  --color-terminal-orange: #814608;
+  --color-terminal-dim: #665947;
 }
 
 [data-reading-theme="sepia"] {
   /* warm sepia */
   color-scheme: light;
+  --color-terminal-blue: #225963;
   --color-background: #f4ecd8;
   --color-foreground: #433422;
   --color-card: #ece2c9;
-  --color-muted-foreground: #7d6f59;
+  --color-muted-foreground: #64533e;
   --color-border: #e0d4b8;
-  --color-terminal: #9d5c26;
-  --color-terminal-orange: #a15c1d;
-  --color-terminal-dim: #a08a6a;
+  --color-terminal: #81451d;
+  --color-terminal-orange: #81451d;
+  --color-terminal-dim: #66523a;
 }
 
 [data-reading-theme="nord"] {
@@ -82,11 +73,11 @@
   --color-background: #2e3440;
   --color-foreground: #e5e9f0;
   --color-card: #3b4252;
-  --color-muted-foreground: #9aa2b1;
+  --color-muted-foreground: #b8c1d2;
   --color-border: #434c5e;
   --color-terminal: #a3be8c;
   --color-terminal-orange: #ebcb8b;
-  --color-terminal-dim: #7b8496;
+  --color-terminal-dim: #aeb8cc;
 }
 
 @layer base {
@@ -96,6 +87,7 @@
 
   html {
     scroll-padding-top: 4rem;
+    color-scheme: dark;
   }
 
   body {
@@ -106,29 +98,12 @@
 
   ::selection {
     background: rgb(169 182 101 / 0.25);
-    color: #ddc7a1;
+    color: var(--color-foreground);
   }
 
   :focus-visible {
     outline: 2px solid var(--color-terminal);
     outline-offset: 2px;
-  }
-
-  ::-webkit-scrollbar {
-    width: 4px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #0d0e0f;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #252729;
-    border-radius: 2px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #3a3d40;
   }
 }
 
