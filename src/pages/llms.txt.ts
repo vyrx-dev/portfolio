@@ -21,6 +21,7 @@ export const GET: APIRoute = async (context) => {
     "",
     `- [home](${url("/")}): profile and featured work.`,
     `- [photos](${url("/photos")}): personal photo gallery.`,
+    `- [open source](${url("/contributions")}): merged pull requests in other projects.`,
     `- [support](${url("/support")}): ways to support projects.`,
     `- [projects](${url("/projects")}): things ${site.name} has built, with source and live links.`,
     `- [blog](${url("/blog")}): writing about linux, dev tools and whatever is breaking this week.`,
@@ -33,10 +34,6 @@ export const GET: APIRoute = async (context) => {
       ({ id, data }) =>
         `- [${data.title}](${url("/projects/" + id)}) (${data.tech.join(", ")}): ${data.tagline}${data.detail ? " " + data.detail : ""}${data.repo ? " [Source](" + data.repo + ")" : ""}`,
     ),
-    "",
-    "## Contributions",
-    "",
-    ...site.contributions.map(({ name, url, change }) => `- [${name}](${url}): ${change}`),
     "",
     "## Blog posts",
     "",

@@ -1,0 +1,87 @@
+---
+import { contributions, historyUrl } from "../lib/contributions";
+interface Props {
+  limit?: number;
+}
+const { limit = 100 } = Astro.props;
+const changes = (await contributions()).slice(0, limit);
+---
+
+<ul
+  id="merged-work"
+  data-limit={limit}
+  data-refresh={changes.length ? Date.now() + 3600000 : 0}
+  class="space-y-3"
+>
+  {changes.map(({ repo, title, url }) => (
+    <li>
+      <a href={url}>
+        <strong>{repo}</strong> <span>{title}</span>
+      </a>
+    </li>
+  ))}
+  {!changes.length && (
+    <li>
+      <a href={historyUrl}>View merged pull requests on GitHub →</a>
+    </li>
+  )}
+</ul>
+
+<style is:global>
+  #merged-work a {
+    display: block;
+    color: var(--color-terminal-blue);
+    overflow-wrap: anywhere;
+  }
+  #merged-work strong {
+    display: block;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+  }
+  #merged-work span {
+    color: var(--color-muted-foreground);
+  }
+  #merged-work a:hover span {
+    color: var(--color-foreground);
+  }
+</style>
+
+<script>
+  import type { Contribution } from "../lib/contributions";
+  const list = document.querySelector<HTMLUListElement>("#merged-work")!;
+  async function refresh() {
+    try {
+      const response = await fetch("/api/contributions", { signal: AbortSignal.timeout(6000) });
+      if (!response.ok) return;
+      const changes: Contribution[] = await response.json();
+      if (!changes.length || list.contains(document.activeElement)) return;
+      const rows = changes.slice(0, Number(list.dataset.limit)).map(({ repo, title, url }) => {
+        const row = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = url;
+        const name = document.createElement("strong");
+        name.textContent = repo;
+        const change = document.createElement("span");
+        change.textContent = title;
+        link.append(name, " ", change);
+        row.append(link);
+        return row;
+      });
+      list.replaceChildren(...rows);
+    } catch {
+      // The build-time snapshot remains usable offline or during a GitHub outage.
+    }
+  }
+  if (Number(list.dataset.refresh) <= Date.now()) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        void refresh();
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(list);
+  }
+</script>

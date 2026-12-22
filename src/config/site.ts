@@ -23,7 +23,6 @@ export type SiteConfig = {
   readonly aliases: readonly string[];
   readonly support: readonly SocialLink[];
   readonly socials: readonly SocialLink[];
-  readonly contributions: readonly { name: string; url: string; change: string }[];
   readonly nav: readonly NavLink[];
   readonly seo: {
     readonly title: string;
@@ -91,18 +90,6 @@ export const site = {
     { label: "LinkedIn", url: "https://linkedin.com/in/vyrx" },
     { label: "medium", url: "https://medium.com/@amitwt" },
     { label: "reddit", url: "https://reddit.com/user/Amit7985" },
-  ],
-  contributions: [
-    {
-      name: "nvim-chainsaw",
-      url: "https://github.com/chrisgrieser/nvim-chainsaw/pull/48",
-      change: "Added Go variable detection and shortcuts for stack traces and breakpoints.",
-    },
-    {
-      name: "Umbriel",
-      url: "https://github.com/noctalia-dev/umbriel/pull/397",
-      change: "Let users choose which window layouts to cycle through and in what order.",
-    },
   ],
   nav: [
     { to: "/projects", label: "projects", key: "p" },
