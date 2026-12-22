@@ -16,6 +16,7 @@ const videos = import.meta.glob<string>("../content/projects/*/preview.mp4", {
 
 <ul class="space-y-8">
   {projects.map(async ({ id, data }) => {
+    const liveLabel = data.live?.startsWith("https://x.com/") ? "on X" : "website";
     const video = data.video && videos[`../content/projects/${id}/preview.mp4`];
     const screenshot =
       !video && (!data.repo || data.tech.includes("CSS"))
@@ -41,11 +42,8 @@ const videos = import.meta.glob<string>("../content/projects/*/preview.mp4", {
               </a>
             )}
             {data.live && (
-              <a
-                href={data.live}
-                aria-label={`${data.live.startsWith("https://x.com/") ? "On X" : "Website"} for ${data.title}`}
-              >
-                {data.live.startsWith("https://x.com/") ? "on X" : "website"}
+              <a href={data.live} aria-label={`${liveLabel} for ${data.title}`}>
+                {liveLabel}
               </a>
             )}
             {video && (

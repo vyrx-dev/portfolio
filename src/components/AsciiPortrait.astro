@@ -29,6 +29,7 @@
   }
 
   let glyphs: Awaited<ReturnType<typeof readGlyphs>> = [];
+  let loading = false;
   let visible = false;
   let frame = 0;
   let pointer: { x: number; y: number } | undefined;
@@ -44,7 +45,7 @@
   function draw() {
     frame = 0;
     let moving = false;
-    ctx.clearRect(0, 0, 480, 480);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.font = "8px monospace";
     ctx.textBaseline = "middle";
     ctx.textAlign = "center";
@@ -83,8 +84,8 @@
     if (!motion.matches || event.pointerType === "touch") return;
     const rect = portrait.getBoundingClientRect();
     pointer = {
-      x: ((event.clientX - rect.left) * 480) / rect.width,
-      y: ((event.clientY - rect.top) * 480) / rect.height,
+      x: ((event.clientX - rect.left) * canvas.width) / rect.width,
+      y: ((event.clientY - rect.top) * canvas.height) / rect.height,
     };
     wake();
   });
@@ -93,12 +94,15 @@
     wake();
   });
   portrait.addEventListener("pointerenter", async (event) => {
-    if (!motion.matches || event.pointerType === "touch" || glyphs.length) return;
+    if (!motion.matches || event.pointerType === "touch" || glyphs.length || loading) return;
+    loading = true;
     try {
       glyphs = await readGlyphs();
       if (pointer) wake();
     } catch {
       // The static portrait still works when the SVG can't be fetched again.
+    } finally {
+      loading = false;
     }
   });
 </script>
