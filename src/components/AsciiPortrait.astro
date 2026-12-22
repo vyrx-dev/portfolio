@@ -1,9 +1,9 @@
 <div
   id="portrait"
   aria-hidden="true"
-  class="pointer-events-none absolute top-16 right-4 w-24 md:static md:col-start-1 md:row-start-1 md:w-full [@media(hover:hover)]:pointer-events-auto"
+  class="absolute top-16 right-4 w-24 touch-manipulation select-none md:static md:col-start-1 md:row-start-1 md:w-full"
 >
-  <img src="/ascii-dp.svg" alt="" width="480" height="480" fetchpriority="low" />
+  <img src="/ascii-dp.svg" alt="" width="480" height="480" fetchpriority="low" draggable="false" />
   <canvas width="480" height="480" hidden class="w-full"></canvas>
 </div>
 
@@ -12,10 +12,10 @@
   const image = portrait.querySelector("img")!;
   const canvas = portrait.querySelector("canvas")!;
   const ctx = canvas.getContext("2d")!;
-  const motion = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 
-  // The SVG is the resting frame. Only unpack its glyphs on the first hover.
   async function readGlyphs() {
+    await image.decode();
     const response = await fetch(image.src, { cache: "force-cache" });
     const doc = new DOMParser().parseFromString(await response.text(), "image/svg+xml");
     return Array.from(doc.querySelectorAll("text"), (node) => ({
@@ -23,17 +23,21 @@
       color: node.getAttribute("fill")!,
       x: Number(node.getAttribute("x")),
       y: Number(node.getAttribute("y")),
+      speed: 5 + Math.random() * 15,
       dx: 0,
       dy: 0,
     }));
   }
 
   let glyphs: Awaited<ReturnType<typeof readGlyphs>> = [];
+  let pointer: { x: number; y: number } | undefined;
   let loading = false;
   let visible = false;
   let frame = 0;
-  let pointer: { x: number; y: number } | undefined;
-  function reset() {
+  let lastFrame = 0;
+  let settleAt = 0;
+
+  function rest() {
     cancelAnimationFrame(frame);
     frame = 0;
     pointer = undefined;
@@ -42,46 +46,83 @@
     for (const g of glyphs) g.dx = g.dy = 0;
   }
 
-  function draw() {
-    frame = 0;
+  function draw(now: number) {
+    const step = Math.min(2, (now - lastFrame) / (1000 / 60));
+    lastFrame = now;
+    const flutter = Math.min(1, Math.max(0, (settleAt - now) / 600));
     let moving = false;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.font = "8px monospace";
     ctx.textBaseline = "middle";
     ctx.textAlign = "center";
     for (const g of glyphs) {
-      const x = pointer ? g.x - pointer.x : 0;
-      const y = pointer ? g.y - pointer.y : 0;
-      const distance = Math.hypot(x, y);
-      const force = pointer ? Math.max(0, 76 - distance) / Math.max(1, distance) : 0;
-      const dx = (x + y * 0.45) * force - g.dx;
-      const dy = (y - x * 0.45) * force - g.dy;
-      g.dx += dx * 0.22;
-      g.dy += dy * 0.22;
-      if (Math.abs(dx) + Math.abs(dy) > 0.4) moving = true;
-      ctx.fillStyle = force ? "#fff1cd" : g.color;
+      // Repel from the moving position so glyphs can curl around a stationary pointer.
+      const x = pointer ? g.x + g.dx - pointer.x : 0;
+      const y = pointer ? g.y + g.dy - pointer.y : 0;
+      const d2 = x * x + y * y;
+      if (d2 > 0 && d2 < 70 * 70) {
+        const d = Math.sqrt(d2);
+        const force = ((1 - d / 70) * g.speed * step) / d;
+        g.dx += (x + y * 1.5) * force;
+        g.dy += (y - x * 1.5) * force;
+      } else {
+        const ease = 1 - Math.exp((-step * 1.7) / g.speed);
+        const phase = now * 0.008 + g.speed * 7;
+        g.dx += (flutter * 2 * Math.sin(phase) - g.dx) * ease;
+        g.dy += (flutter * 2 * Math.cos(phase) - g.dy) * ease;
+      }
+      const offset = g.dx * g.dx + g.dy * g.dy;
+      if (offset > 0.25) moving = true;
+      ctx.fillStyle = offset > 16 ? "#fff" : g.color;
       ctx.fillText(g.char, g.x + g.dx, g.y + g.dy);
     }
-    if (!pointer && !moving) return reset();
+    if (!pointer && !moving && !flutter) return rest();
     image.hidden = true;
     canvas.hidden = false;
-    if (moving) frame = requestAnimationFrame(draw);
+    // Leave the last frame in place when a mouse is parked over the portrait.
+    frame = pointer && !flutter ? 0 : requestAnimationFrame(draw);
   }
 
   function wake() {
-    if (visible && !document.hidden && motion.matches && glyphs.length && !frame) {
+    if (!visible || document.hidden || !motion.matches || !glyphs.length) return;
+    settleAt = performance.now() + 1200;
+    if (!frame) {
+      lastFrame = performance.now();
       frame = requestAnimationFrame(draw);
+    }
+  }
+
+  function scatter(distance: number) {
+    for (const g of glyphs) {
+      const angle = Math.atan2(g.y - 240, g.x - 240) + g.speed * 0.1;
+      g.dx = Math.cos(angle) * distance * g.speed;
+      g.dy = Math.sin(angle) * distance * g.speed;
+    }
+    wake();
+  }
+
+  async function syncMotion() {
+    if (!visible || document.hidden || !motion.matches) return rest();
+    if (glyphs.length || loading) return;
+    loading = true;
+    try {
+      glyphs = await readGlyphs();
+      if (visible && !document.hidden && motion.matches) scatter(6);
+    } catch {
+      // Keep the static SVG if decoding or loading the glyphs fails.
+    } finally {
+      loading = false;
     }
   }
 
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (!visible) reset();
+    void syncMotion();
   }).observe(portrait);
-  document.addEventListener("visibilitychange", reset);
-  motion.addEventListener("change", reset);
+  document.addEventListener("visibilitychange", syncMotion);
+  motion.addEventListener("change", syncMotion);
   portrait.addEventListener("pointermove", (event) => {
-    if (!motion.matches || event.pointerType === "touch") return;
+    if (!motion.matches) return;
     const rect = portrait.getBoundingClientRect();
     pointer = {
       x: ((event.clientX - rect.left) * canvas.width) / rect.width,
@@ -89,20 +130,13 @@
     };
     wake();
   });
-  portrait.addEventListener("pointerleave", () => {
+  function release() {
     pointer = undefined;
     wake();
-  });
-  portrait.addEventListener("pointerenter", async (event) => {
-    if (!motion.matches || event.pointerType === "touch" || glyphs.length || loading) return;
-    loading = true;
-    try {
-      glyphs = await readGlyphs();
-      if (pointer) wake();
-    } catch {
-      // The static portrait still works when the SVG can't be fetched again.
-    } finally {
-      loading = false;
-    }
+  }
+  portrait.addEventListener("pointerleave", release);
+  portrait.addEventListener("pointercancel", release);
+  portrait.addEventListener("click", () => {
+    if (motion.matches) scatter(14);
   });
 </script>
