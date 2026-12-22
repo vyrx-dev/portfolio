@@ -3,15 +3,16 @@
   aria-label="Media preview"
   class="m-auto max-h-[96dvh] max-w-[94vw] bg-transparent text-white backdrop:bg-black/90"
 >
-  <form method="dialog" class="flex justify-end">
-    <button class="cursor-pointer p-2 text-sm focus-visible:-outline-offset-4">close ×</button>
+  <form method="dialog">
+    <button class="sr-only">Close preview</button>
   </form>
   <img hidden alt="" />
+  <span class="sr-only" role="status"></span>
 </dialog>
 
 <style>
   img {
-    max-height: 84dvh;
+    max-height: 90dvh;
     max-width: 94vw;
     object-fit: contain;
     margin: auto;
@@ -19,6 +20,7 @@
 </style>
 
 <script>
+  import { galleryNavigation } from "../lib/galleryNavigation";
   const dialog = document.querySelector<HTMLDialogElement>("#media-preview")!;
   const preview = dialog.querySelector("img")!;
 
@@ -26,15 +28,34 @@
     preview.alt = alt;
     preview.src = src;
     preview.hidden = false;
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
   }
 
-  document.querySelectorAll<HTMLAnchorElement>('a[data-preview="image"]').forEach((link) => {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-preview="image"]'));
+  const position = dialog.querySelector("[role=status]")!;
+  let current = 0;
+  function showAt(index: number) {
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    const alt = link.querySelector("img")?.alt || link.getAttribute("aria-label") || "";
+    showImage(link.href, alt);
+    if (links.length > 1) position.textContent = `${current + 1} of ${links.length}. ${alt}`;
+  }
+  if (links.length > 1) galleryNavigation(dialog, (step) => showAt(current + step));
+  links.forEach((link, index) => {
     link.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      showImage(link.href, link.querySelector("img")?.alt || link.getAttribute("aria-label") || "");
+      showAt(index);
     });
+    if (links.length > 1)
+      link.addEventListener("keydown", (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const step = event.key === "ArrowRight" ? 1 : -1;
+        links[(index + step + links.length) % links.length].focus();
+      });
   });
 
   document.querySelectorAll<HTMLImageElement>(".blog-content img").forEach((image) => {
@@ -49,9 +70,12 @@
   });
 
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog || event.target === preview) dialog.close();
+    if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener("close", () => {
+    // A queued close event can arrive after the user has reopened the preview.
+    if (dialog.open) return;
+    position.textContent = "";
     preview.hidden = true;
     preview.removeAttribute("src");
   });
