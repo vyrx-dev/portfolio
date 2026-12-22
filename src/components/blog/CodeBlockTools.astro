@@ -139,7 +139,7 @@
   /* Shiki's stock comments and green tokens lose contrast on the reading surfaces. */
   .blog-code pre.astro-code,
   .blog-code pre.astro-code span {
-    color: var(--shiki-dark, var(--color-foreground)) !important;
+    color: color-mix(in srgb, var(--shiki-dark, var(--color-foreground)) 85%, white) !important;
   }
 
   [data-reading-theme="nord"] .blog-code pre.astro-code span {
