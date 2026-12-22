@@ -8,13 +8,14 @@ interface Props {
   featured?: boolean;
 }
 const { projects, featured } = Astro.props;
+const threeColumns = !featured && projects.length % 3 === 0;
 ---
 
 <ul
   class:list={[
     featured
       ? "space-y-9"
-      : ["grid gap-x-6 gap-y-8 sm:grid-cols-2", projects.length % 3 === 0 && "md:grid-cols-3"],
+      : ["grid gap-x-6 gap-y-8 sm:grid-cols-2", threeColumns && "md:grid-cols-3"],
   ]}
 >
   {projects.map(async (project) => {
@@ -38,7 +39,7 @@ const { projects, featured } = Astro.props;
           <Image
             src={data.image}
             alt={data.imageAlt ?? `${data.title} screenshot`}
-            width={Math.min(featured || projects.length === 4 ? 760 : 540, data.image.width)}
+            width={Math.min(threeColumns ? 540 : 760, data.image.width)}
             format="webp"
             loading={data.order === 1 ? "eager" : "lazy"}
             class="aspect-video w-full rounded-sm bg-black object-contain transition-opacity hover:opacity-85"

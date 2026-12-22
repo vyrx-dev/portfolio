@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import type { APIRoute } from "astro";
 import { site } from "../../config/site";
+import { getProjects } from "../../lib/projects";
 import { isPublished } from "../../lib/blogPosts";
 
 const FONT_DIR = "src/assets/fonts/og";
@@ -23,6 +24,12 @@ export async function getStaticPaths() {
       params: { slug: "_site" },
       props: { title: site.seo.title, subtitle: "Terminal tools, mobile apps and Linux" },
     },
+    ...(await getProjects())
+      .filter(({ data }) => data.featured)
+      .map(({ id, data }) => ({
+        params: { slug: `project-${id}` },
+        props: { title: data.title, subtitle: data.tagline },
+      })),
     ...posts.map((post) => ({
       params: { slug: post.id },
       props: {

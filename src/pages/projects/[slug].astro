@@ -26,6 +26,8 @@ const { Content } = await render(project);
 
 <Layout
   title={`${data.title} | ${site.fullName}`}
+  ogImage={`/og/project-${project.id}.png`}
+  ogImageAlt={`${data.title} | ${data.tagline}`}
   description={`${data.tagline} ${data.detail ?? ""}`}
 >
   <main id="main" class="mx-auto w-full max-w-2xl flex-1 px-4 pt-20 pb-10 sm:px-6">
