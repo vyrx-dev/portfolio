@@ -1,63 +1,49 @@
-<footer class="mt-auto max-w-4xl mx-auto w-full px-6 pt-3 pb-4 border-t border-border/30">
-  <div class="flex items-center justify-between text-xs text-terminal-dim">
-    <div class="flex items-center gap-4">
-      <span id="ist-clock" class="font-mono"></span>
-    </div>
+---
+import { site } from "../config/site";
+---
 
-    <div class="flex items-center gap-4">
-      <button
-        type="button"
-        id="back-to-top"
-        aria-label="Back to top"
-        class="inline-flex items-center gap-1 text-muted-foreground hover:text-terminal transition-colors duration-150"
-      >
-        top
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-arrow-up w-3.5 h-3.5"
-        >
-          <path d="m5 12 7-7 7 7"></path>
-          <path d="M12 19V5"></path>
-        </svg>
-      </button>
-    </div>
+<footer
+  id="hire"
+  tabindex="-1"
+  class="mx-auto mt-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-2 px-4 py-8 text-xs sm:px-6 sm:text-sm"
+>
+  <div class="flex items-center gap-2">
+    <a class="select-all text-terminal-blue hover:underline" href={`mailto:${site.email}`}>
+      {site.email}
+    </a>
+    <button
+      id="copy-email"
+      type="button"
+      hidden
+      aria-live="polite"
+      class="min-h-8 cursor-pointer text-muted-foreground hover:text-foreground"
+    >
+      copy
+    </button>
   </div>
-  <script is:inline>
-    const clock = document.getElementById("ist-clock");
-    const tick = () => {
-      if (!clock) return;
-      clock.textContent =
-        new Date()
-          .toLocaleString("en-IN", {
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: false,
-            timeZone: "Asia/Kolkata",
-          })
-          .toLowerCase() + " IST";
-    };
-    tick();
-    const scheduleNext = () => {
-      setTimeout(
-        () => {
-          tick();
-          scheduleNext();
-        },
-        60000 - (Date.now() % 60000),
-      );
-    };
-    scheduleNext();
-    document.getElementById("back-to-top")?.addEventListener("click", () => {
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-    });
-  </script>
+  <a href="#top" class="py-2 text-muted-foreground hover:text-foreground">
+    top ↑
+  </a>
 </footer>
+
+<script>
+  const copy = document.querySelector<HTMLButtonElement>("#copy-email");
+  const address = document.querySelector<HTMLAnchorElement>("#hire a");
+  if (copy && address && navigator.clipboard?.writeText) {
+    copy.hidden = false;
+    let reset: number;
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(address.textContent.trim());
+        copy.textContent = "copied";
+      } catch {
+        window.getSelection()?.selectAllChildren(address);
+        copy.textContent = "select & copy";
+      }
+      clearTimeout(reset);
+      reset = window.setTimeout(() => {
+        copy.textContent = "copy";
+      }, 2500);
+    });
+  }
+</script>

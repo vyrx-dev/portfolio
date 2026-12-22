@@ -33,7 +33,7 @@ export default defineConfig({
   output: "static",
   adapter: vercel(),
   trailingSlash: "never",
-  prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
+  redirects: { "/resume": "/resume.pdf" },
   integrations: [
     react(),
     sitemap({

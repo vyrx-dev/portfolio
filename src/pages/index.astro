@@ -215,7 +215,7 @@ const keyProjectsJsonLd = [
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(profilePageJsonLd)} />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(webSiteJsonLd)} />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(keyProjectsJsonLd)} />
-  <main class="flex flex-1 flex-col">
+  <main id="main" class="flex flex-1 flex-col">
     <section class="min-h-[100dvh] md:min-h-0 w-full flex flex-col justify-center md:block px-4 sm:px-6 pt-20 md:pt-24 pb-16 relative">
       <div
         data-mobile-badge
@@ -278,8 +278,8 @@ const keyProjectsJsonLd = [
                 set:html={s.icon}
               />
             ))}
-            <a
-              href="/resume.pdf"
+            {site.showResume && <a
+              href="/resume"
               target="_blank"
               rel="noopener noreferrer"
               class="p-2.5 text-muted-foreground hover:text-terminal transition-colors duration-150"
@@ -304,7 +304,7 @@ const keyProjectsJsonLd = [
                 <path d="M16 13H8"></path>
                 <path d="M16 17H8"></path>
               </svg>
-            </a>
+            </a>}
           </div>
         </div>
       </div>

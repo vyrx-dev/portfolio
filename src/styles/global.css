@@ -15,7 +15,7 @@
   --color-secondary-foreground: #ddc7a1;
 
   --color-muted: #1a1c1e;
-  --color-muted-foreground: #928374;
+  --color-muted-foreground: #aa9d8b;
 
   --color-border: #252729;
   --color-ring: #a9b665;
@@ -28,7 +28,7 @@
   --color-terminal-aqua: #8fc493;
   --color-terminal-blue: #88bfb3;
   --color-terminal-purple: #d3869b;
-  --color-terminal-dim: #8a8178;
+  --color-terminal-dim: #a79986;
 
   --radius-lg: 0.375rem;
   --radius-md: calc(0.375rem - 2px);
@@ -45,10 +45,10 @@
   --color-background: #0d0e0f;
   --color-foreground: #d4be98;
   --color-card: #131415;
-  --color-muted-foreground: #928374;
+  --color-muted-foreground: #aa9d8b;
   --color-border: #252729;
   --color-terminal: #b8c572;
-  --color-terminal-dim: #8a8178;
+  --color-terminal-dim: #a79986;
 }
 
 [data-reading-theme="paper"] {
@@ -148,6 +148,10 @@
 @layer base {
   * {
     @apply border-border;
+  }
+
+  html {
+    scroll-padding-top: 4rem;
   }
 
   body {

@@ -15,6 +15,7 @@ export type SiteConfig = {
   readonly bio: string;
   readonly domain: string;
   readonly email: string;
+  readonly showResume: boolean;
   readonly github: string;
   readonly handle: string;
   readonly aliases: readonly string[];
@@ -47,6 +48,7 @@ export const site = {
   role: "backend engineer",
   bio,
   domain,
+  showResume: false,
   email: "theamit.969@gmail.com",
   github,
   handle,

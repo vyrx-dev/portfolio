@@ -87,7 +87,7 @@ const blogPostingJsonLd = {
   readingTheme="dark"
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(blogPostingJsonLd)} />
-  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-16 pb-20">
+  <main id="main" class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-16 pb-20">
     <article>
       <div class="flex items-center justify-between gap-3 mb-3">
         <time datetime={date} class="text-xs text-terminal-dim">
