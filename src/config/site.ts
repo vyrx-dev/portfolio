@@ -20,7 +20,7 @@ export type SiteConfig = {
   readonly github: string;
   readonly handle: string;
   readonly aliases: readonly string[];
-  readonly supportUrl: string;
+  readonly support: readonly SocialLink[];
   readonly socials: readonly SocialLink[];
   readonly contributions: readonly { name: string; url: string; change: string }[];
   readonly nav: readonly NavLink[];
@@ -72,7 +72,18 @@ export const site = {
   github,
   handle,
   aliases: [handle, "amitwt", github],
-  supportUrl: "https://ko-fi.com/vyrxx",
+  support: [
+    {
+      label: "GitHub Sponsors",
+      url: "https://github.com/sponsors/vyrx-dev",
+    },
+    { label: "Ko-fi", url: "https://ko-fi.com/vyrxx" },
+    {
+      label: "Buy Me a Coffee",
+      url: "https://www.buymeacoffee.com/vyrx",
+    },
+    { label: "PayPal", url: "https://paypal.me/vyrxxx" },
+  ],
   socials: [
     { label: "GitHub", url: `https://github.com/${github}` },
     { label: "X", url: "https://x.com/amitwt" },
