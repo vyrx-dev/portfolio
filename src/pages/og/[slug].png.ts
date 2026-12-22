@@ -45,12 +45,12 @@ const card = ({ title, subtitle }: OgProps) =>
         width: "1200px",
         height: "630px",
         padding: "72px 80px",
-        backgroundColor: "#0d0e0f",
-        color: "#d4be98",
+        backgroundColor: "#1d2021",
+        color: "#ebdbb2",
         fontFamily: "JetBrains Mono",
       },
     },
-    createElement("div", { style: { fontSize: 32, color: "#b8c572" } }, site.seo.siteName),
+    createElement("div", { style: { fontSize: 32, color: "#b8bb26" } }, site.seo.siteName),
     createElement(
       "div",
       {
@@ -62,7 +62,7 @@ const card = ({ title, subtitle }: OgProps) =>
       },
       title,
     ),
-    createElement("div", { style: { fontSize: 30, color: "#88bfb3" } }, subtitle),
+    createElement("div", { style: { fontSize: 30, color: "#83a598" } }, subtitle),
   );
 
 export const GET: APIRoute<OgProps> = async ({ props }) => {

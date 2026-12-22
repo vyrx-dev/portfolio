@@ -24,31 +24,26 @@ const posts = sortPosts((await getCollection("blog")).filter(isPublished));
   <main id="main" class="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 pt-16 pb-8">
     <h1 class="sr-only">Blog</h1>
 
-    <div class="flex items-center justify-between gap-4 mb-8">
-      <div class="flex items-center gap-3">
-        {FILTERS.map((f, i) => (
-          <div class="flex items-center gap-3">
-            {i > 0 && (
-              <span aria-hidden="true" class="text-border">
-                /
-              </span>
-            )}
-            <button
-              type="button"
-              data-filter={f.id}
-              aria-pressed={i === 0 ? "true" : "false"}
-              class={`min-h-8 cursor-pointer text-xs transition-colors duration-150 cursor-pointer ${
-                i === 0 ? "text-terminal" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {f.label}
-            </button>
-          </div>
-        ))}
-      </div>
-      <a href="/rss.xml" class="py-2 text-sm text-terminal-orange hover:underline">
-        RSS
-      </a>
+    <div class="mb-5 flex items-center gap-3">
+      {FILTERS.map((f, i) => (
+        <div class="flex items-center gap-3">
+          {i > 0 && (
+            <span aria-hidden="true" class="text-border">
+              /
+            </span>
+          )}
+          <button
+            type="button"
+            data-filter={f.id}
+            aria-pressed={i === 0 ? "true" : "false"}
+            class={`min-h-8 cursor-pointer text-xs transition-colors duration-150 ${
+              i === 0 ? "text-terminal" : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {f.label}
+          </button>
+        </div>
+      ))}
     </div>
 
     <ul class="flex flex-col divide-y divide-border/60">

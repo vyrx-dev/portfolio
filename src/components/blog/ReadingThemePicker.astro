@@ -2,7 +2,7 @@
 import { BLOG_THEMES } from "../../lib/blogTheme";
 ---
 
-<div data-theme-picker class="flex items-center gap-1.5">
+<div data-theme-picker class="flex items-center gap-0.5">
   {BLOG_THEMES.map((t) => (
     <button
       type="button"
@@ -10,12 +10,14 @@ import { BLOG_THEMES } from "../../lib/blogTheme";
       aria-label={`${t.label} theme`}
       aria-pressed={t.id === "dark" ? "true" : "false"}
       title={t.label}
-      class={`grid h-7 w-7 cursor-pointer place-items-center rounded-full border transition-transform duration-150 ${
-        t.id === "dark" ? "border-terminal ring-1 ring-terminal" : "border-border hover:scale-110"
-      }`}
-      style={`background: ${t.bg}`}
+      class="group grid size-7 cursor-pointer place-items-center rounded-full"
     >
-      <span class="h-1.5 w-1.5 rounded-full" style={`background: ${t.accent}`} />
+      <span
+        class="grid size-5 place-items-center rounded-full border border-border group-aria-pressed:border-terminal group-aria-pressed:ring-1 group-aria-pressed:ring-terminal group-hover:border-terminal"
+        style={`background: ${t.bg}`}
+      >
+        <span class="size-1.5 rounded-full" style={`background: ${t.accent}`} />
+      </span>
     </button>
   ))}
 </div>
@@ -34,11 +36,6 @@ import { BLOG_THEMES } from "../../lib/blogTheme";
       buttons.forEach((button) => {
         const active = button.dataset.theme === theme;
         button.setAttribute("aria-pressed", String(active));
-        button.classList.toggle("border-terminal", active);
-        button.classList.toggle("ring-1", active);
-        button.classList.toggle("ring-terminal", active);
-        button.classList.toggle("border-border", !active);
-        button.classList.toggle("hover:scale-110", !active);
       });
     };
 

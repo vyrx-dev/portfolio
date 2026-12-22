@@ -3,7 +3,7 @@ import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import BlogContent from "../../components/blog/BlogContent.astro";
-import BlogLightbox from "../../components/blog/BlogLightbox.astro";
+import MediaPreview from "../../components/MediaPreview.astro";
 import CodeBlockTools from "../../components/blog/CodeBlockTools.astro";
 import ReadingThemePicker from "../../components/blog/ReadingThemePicker.astro";
 import TableOfContents from "../../components/blog/TableOfContents.astro";
@@ -69,9 +69,9 @@ const blogPostingJsonLd = {
     }
   </script>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(blogPostingJsonLd)} />
-  <main id="main" class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-16 pb-20">
+  <main id="main" class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-14 pb-12">
     <article>
-      <div class="flex items-center justify-between gap-3 mb-3">
+      <div class="flex items-center justify-between gap-3 mb-2">
         <time datetime={date} class="text-xs text-terminal-dim">
           {date}
         </time>
@@ -90,5 +90,5 @@ const blogPostingJsonLd = {
   </main>
 
   <TableOfContents headings={tocHeadings} />
-  <BlogLightbox />
+  <MediaPreview />
 </Layout>

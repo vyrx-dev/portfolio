@@ -6,7 +6,7 @@ export const BLOG_THEMES: {
   bg: string;
   accent: string;
 }[] = [
-  { id: "dark", label: "dark", bg: "#0d0e0f", accent: "#b8c572" },
+  { id: "dark", label: "dark", bg: "#1d2021", accent: "#b8bb26" },
   { id: "paper", label: "paper", bg: "#fbf1c7", accent: "#5e7034" },
   { id: "sepia", label: "sepia", bg: "#f4ecd8", accent: "#9d5c26" },
   { id: "nord", label: "nord", bg: "#2e3440", accent: "#a3be8c" },

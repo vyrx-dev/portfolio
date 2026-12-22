@@ -1,0 +1,76 @@
+<dialog
+  id="media-preview"
+  aria-label="Media preview"
+  class="m-auto max-h-[96dvh] max-w-[94vw] bg-transparent text-white backdrop:bg-black/90"
+>
+  <form method="dialog" class="flex justify-end">
+    <button class="cursor-pointer p-2 text-sm focus-visible:-outline-offset-4">close ×</button>
+  </form>
+  <img hidden alt="" />
+  <video hidden controls playsinline muted preload="none"></video>
+</dialog>
+
+<style>
+  img,
+  video {
+    max-height: 84dvh;
+    max-width: 94vw;
+    object-fit: contain;
+    margin: auto;
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#media-preview")!;
+  const preview = dialog.querySelector("img")!;
+  const video = dialog.querySelector("video")!;
+
+  function showImage(src: string, alt: string) {
+    preview.alt = alt;
+    preview.src = src;
+    preview.hidden = false;
+    dialog.showModal();
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>("a[data-preview]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (link.dataset.preview === "video") {
+        video.src = link.href;
+        video.setAttribute("aria-label", link.getAttribute("aria-label") || "Project demo");
+        video.hidden = false;
+        dialog.showModal();
+        void video.play().catch(() => {
+          // Playback may require a second gesture on the native controls.
+        });
+      } else {
+        showImage(link.href, link.querySelector("img")?.alt || "");
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLImageElement>(".blog-content img").forEach((image) => {
+    if (image.closest("a")) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "mx-auto my-8 block max-w-full";
+    button.setAttribute("aria-label", image.alt ? `Enlarge image: ${image.alt}` : "Enlarge image");
+    image.replaceWith(button);
+    button.append(image);
+    button.addEventListener("click", () => showImage(image.currentSrc, image.alt));
+  });
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog || event.target === preview) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    preview.hidden = video.hidden = true;
+    preview.removeAttribute("src");
+    if (video.hasAttribute("src")) {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    }
+  });
+</script>

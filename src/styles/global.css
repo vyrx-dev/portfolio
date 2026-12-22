@@ -2,24 +2,24 @@
 
 @theme {
   /* gruvbox base */
-  --color-background: #0d0e0f;
-  --color-foreground: #d4be98;
+  --color-background: #1d2021;
+  --color-foreground: #ebdbb2;
 
-  --color-card: #131415;
+  --color-card: #282828;
 
-  --color-muted-foreground: #aa9d8b;
+  --color-muted-foreground: #bdae93;
 
-  --color-border: #252729;
+  --color-border: #504945;
 
   /* terminal colors */
-  --color-terminal: #b8c572;
-  --color-terminal-red: #ef7d6e;
-  --color-terminal-orange: #f09658;
-  --color-terminal-yellow: #e0b05e;
-  --color-terminal-aqua: #8fc493;
-  --color-terminal-blue: #88bfb3;
+  --color-terminal: #b8bb26;
+  --color-terminal-red: #fb4934;
+  --color-terminal-orange: #fe8019;
+  --color-terminal-yellow: #fabd2f;
+  --color-terminal-aqua: #8ec07c;
+  --color-terminal-blue: #83a598;
   --color-terminal-purple: #d3869b;
-  --color-terminal-dim: #a79986;
+  --color-terminal-dim: #a89984;
 
   --radius-lg: 0.375rem;
   --radius-md: calc(0.375rem - 2px);
@@ -78,6 +78,9 @@
 
   html {
     scroll-padding-top: 4rem;
+    &:has(#top:target) {
+      scroll-behavior: smooth;
+    }
     color-scheme: dark;
   }
 
