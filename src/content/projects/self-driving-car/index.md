@@ -6,7 +6,7 @@ image: ./image.png
 repo: https://github.com/vyrx-dev/Self-Driving-Car
 live: https://self-driving-car-sooty.vercel.app
 video: true
-tags: []
+category: web
 highlights:
   - "artificial ray-cast sensors to detect track boundaries and obstacles"
   - "genetic algorithm iteratively evolves driving behavior over generations"

@@ -6,7 +6,7 @@ image: ./image.png
 repo: https://github.com/vyrx-dev/omarchy-void-theme
 live: https://omarchythemes.com/themes/void
 video: true
-tags: []
+category: linux
 highlights:
   - "5th most popular theme on omarchythemes.com"
   - "featured in the official omarchy manual"

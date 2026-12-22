@@ -5,7 +5,7 @@ tech: [Shell, Lua, CSS]
 image: ./image.png
 repo: https://github.com/vyrx-dev/symphony
 video: true
-tags: []
+category: linux
 highlights:
   - "switches between a themed 'vibe mode' and a distraction-free 'focus mode'"
   - "organized scripts that are easy to maintain"

@@ -3,7 +3,7 @@ title: "Truth & dare"
 tagline: "A party game with the whole question set unlocked."
 tech: [Dart, Flutter]
 image: ./image.png
-tags: [apps]
+category: mobile
 highlights:
   - "no paywalls — the full question set is unlocked from the start"
   - "curated to actually be fun to play with friends"

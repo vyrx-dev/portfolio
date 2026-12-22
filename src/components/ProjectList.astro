@@ -1,75 +1,68 @@
 ---
-import { getImage } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import type { Project } from "../lib/projects";
+import ProjectLinks from "./ProjectLinks.astro";
 
 interface Props {
   projects: Project[];
+  featured?: boolean;
 }
-
-const { projects } = Astro.props;
-const videos = import.meta.glob<string>("../content/projects/*/preview.mp4", {
-  query: "?url",
-  import: "default",
-  eager: true,
-});
+const { projects, featured } = Astro.props;
 ---
 
-<ul class="space-y-8">
-  {projects.map(async ({ id, data }) => {
-    const liveLabel = data.live?.startsWith("https://x.com/") ? "on X" : "website";
-    const video = data.video && videos[`../content/projects/${id}/preview.mp4`];
-    const screenshot =
-      !video && (!data.repo || data.tech.includes("CSS"))
-        ? await getImage({
-            src: data.image,
-            width: Math.min(1280, data.image.width),
-            format: "webp",
-          })
-        : undefined;
+<ul
+  class:list={[
+    featured
+      ? "space-y-9"
+      : ["grid gap-x-6 gap-y-8 sm:grid-cols-2", projects.length % 3 === 0 && "md:grid-cols-3"],
+  ]}
+>
+  {projects.map(async (project) => {
+    const { id, data } = project;
+    const screenshot = await getImage({
+      src: data.image,
+      width: Math.min(1600, data.image.width),
+      format: "webp",
+    });
     return (
-      <li id={id} class="grid gap-2 sm:grid-cols-[11rem_1fr] sm:gap-6">
-        <div class="flex flex-wrap items-baseline gap-x-3 sm:block">
-          <h3 class="text-base font-bold text-terminal">{data.title}</h3>
+      <li
+        id={id}
+        class:list={[featured && "grid items-center gap-4 sm:grid-cols-[42%_1fr] sm:gap-8"]}
+      >
+        <a
+          href={screenshot.src}
+          data-preview="image"
+          class="block cursor-zoom-in"
+          aria-label={`Enlarge ${data.title} screenshot`}
+        >
+          <Image
+            src={data.image}
+            alt={data.imageAlt ?? `${data.title} screenshot`}
+            width={Math.min(featured || projects.length === 4 ? 760 : 540, data.image.width)}
+            format="webp"
+            loading={data.order === 1 ? "eager" : "lazy"}
+            class="aspect-video w-full rounded-sm bg-black object-contain transition-opacity hover:opacity-85"
+          />
+        </a>
+        <div class:list={[!featured && "mt-3"]}>
+          <h3 class:list={["font-bold text-terminal", featured ? "text-lg" : "text-base"]}>
+            {featured ? (
+              <a
+                class="underline underline-offset-4 hover:text-foreground"
+                href={`/projects/${id}`}
+              >
+                {data.title} →
+              </a>
+            ) : (
+              data.title
+            )}
+          </h3>
           <p class="mt-1 text-xs text-muted-foreground">{data.tech.join(" · ")}</p>
-        </div>
-        <div>
-          <p class="text-base text-foreground">{data.tagline}</p>
-          {data.detail && <p class="mt-1 leading-6 text-muted-foreground">{data.detail}</p>}
-          <div class="mt-2 flex flex-wrap gap-x-5 text-sm text-terminal-blue">
-            {data.repo && (
-              <a href={data.repo} aria-label={`Code for ${data.title}`}>
-                code
-              </a>
-            )}
-            {data.live && (
-              <a href={data.live} aria-label={`${liveLabel} for ${data.title}`}>
-                {liveLabel}
-              </a>
-            )}
-            {video && (
-              <a href={video} aria-label={`Watch demo of ${data.title}`}>
-                watch demo
-              </a>
-            )}
-            {screenshot && (
-              <a href={screenshot.src} aria-label={`View ${data.title} screenshot`}>
-                screenshot
-              </a>
-            )}
-          </div>
+          <p class="my-2">{data.tagline}</p>
+          {data.detail && <p class="mb-2 text-muted-foreground">{data.detail}</p>}
+          <ProjectLinks project={project} />
         </div>
       </li>
     );
   })}
 </ul>
-
-<style>
-  a {
-    line-height: 1.75rem;
-    text-decoration: underline;
-    text-underline-offset: 0.25rem;
-  }
-  a:hover {
-    color: var(--color-foreground);
-  }
-</style>

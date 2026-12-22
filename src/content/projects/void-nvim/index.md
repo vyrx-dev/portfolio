@@ -5,7 +5,7 @@ tech: [Lua]
 image: ./image.png
 repo: https://github.com/vyrx-dev/void.nvim
 live: https://vimcolorschemes.com/vyrx-dev/void.nvim
-tags: []
+category: linux
 highlights:
   - "works out of the box with lazy.nvim"
   - "extended highlight support for many popular community plugins"

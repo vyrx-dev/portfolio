@@ -4,7 +4,7 @@ tagline: "A journal and task manager for notes to yourself."
 tech: [Dart, Flutter, Riverpod, SQLite]
 image: ./image.png
 live: https://x.com/kalamapp
-tags: [apps]
+category: mobile
 highlights:
   - "note-to-self journal interface with voice memo support"
   - "priority-based task management and scheduling"

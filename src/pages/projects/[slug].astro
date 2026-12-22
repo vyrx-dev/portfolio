@@ -1,0 +1,67 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import ProjectLinks from "../../components/ProjectLinks.astro";
+import MediaPreview from "../../components/MediaPreview.astro";
+import { getProjects, type Project } from "../../lib/projects";
+import { site } from "../../config/site";
+
+export async function getStaticPaths() {
+  return (await getProjects())
+    .filter(({ data }) => data.featured)
+    .map((project) => ({
+      params: { slug: project.id },
+      props: { project },
+    }));
+}
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+
+<Layout
+  title={`${data.title} | ${site.fullName}`}
+  description={`${data.tagline} ${data.detail ?? ""}`}
+>
+  <main id="main" class="mx-auto w-full max-w-2xl flex-1 px-4 pt-20 pb-10 sm:px-6">
+    <div class="flex items-baseline gap-4">
+      <h1 class="text-3xl font-bold text-terminal">{data.title}</h1>
+      <span class="text-sm text-muted-foreground">{data.tech.join(" · ")}</span>
+    </div>
+    <p class="my-2 text-base">{data.tagline}</p>
+    <ProjectLinks project={project} />
+    <Image
+      src={data.image}
+      alt={data.imageAlt ?? data.title}
+      width={Math.min(1200, data.image.width)}
+      format="webp"
+      loading="eager"
+      class="my-6 max-h-80 w-full rounded-sm bg-black object-contain"
+    />
+    <article class="space-y-4 leading-6">
+      <Content />
+    </article>
+    <a class="mt-8 inline-block" href={`/projects#${project.id}`}>
+      ← all projects
+    </a>
+  </main>
+  <MediaPreview />
+</Layout>
+
+<style>
+  article :global(h2) {
+    font-size: var(--text-xl);
+    font-weight: 600;
+  }
+  main > a,
+  article :global(a) {
+    color: var(--color-terminal-blue);
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+</style>

@@ -4,7 +4,7 @@ tagline: "A reading journal for what you learned."
 tech: [Dart, Flutter, Riverpod, Gemini AI, Cloud TTS]
 image: ./image.png
 live: https://x.com/amitwt/status/2055845331276009544?s=20
-tags: [apps]
+category: mobile
 highlights:
   - "google gemini ai integration to generate smart session summaries"
   - "native cloud tts for natural, human-like audio playback of summaries"

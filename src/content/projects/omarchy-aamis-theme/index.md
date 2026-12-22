@@ -5,7 +5,7 @@ tech: [CSS]
 image: ./image.png
 repo: https://github.com/vyrx-dev/omarchy-aamis-theme
 live: https://omarchythemes.com/themes/aamis
-tags: []
+category: linux
 highlights:
   - "3rd most popular theme on omarchythemes.com"
   - "neovim syntax highlighting support"
