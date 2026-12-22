@@ -1,8 +1,16 @@
 <div
   id="portrait"
-  class="group absolute top-16 right-4 w-24 touch-manipulation select-none md:relative md:inset-auto md:col-start-1 md:row-start-1 md:w-full md:self-center"
+  class="group relative hidden touch-manipulation select-none md:col-start-1 md:row-start-1 md:block md:self-center"
 >
-  <img src="/ascii-dp.svg" alt="" width="480" height="480" fetchpriority="low" draggable="false" />
+  <img
+    src="/ascii-dp.svg"
+    alt=""
+    width="480"
+    height="480"
+    loading="lazy"
+    fetchpriority="low"
+    draggable="false"
+  />
   <canvas aria-hidden="true" width="480" height="480" hidden class="w-full"></canvas>
   <button
     hidden
@@ -34,29 +42,39 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const size = canvas.width;
 
-  // The artwork has thousands of particles, but only seven distinct characters.
-  // Paint their three tones once and reuse the tiles on every animation frame.
-  const atlas = document.createElement("canvas");
-  const tile = 16;
+  // Cache just the ink in each of seven glyphs. One pixel upload per frame
+  // avoids thousands of draw calls when the browser renders in software.
+  let output: ImageData;
+  let pixels: Uint32Array;
   const chars: string[] = [];
+  const tile = 16;
   function paintTiles() {
     const style = getComputedStyle(host);
-    const colors = [
-      "--color-muted-foreground",
-      "--color-foreground",
-      "--color-terminal-orange",
-    ].map((key) => style.getPropertyValue(key));
-    atlas.width = tile * chars.length;
-    atlas.height = tile * colors.length;
-    const pen = atlas.getContext("2d")!;
+    const stamp = document.createElement("canvas");
+    stamp.width = stamp.height = tile;
+    const pen = stamp.getContext("2d", { willReadFrequently: true })!;
     pen.font = "bold 11px monospace";
     pen.textAlign = "center";
     pen.textBaseline = "middle";
-    colors.forEach((color, y) => {
-      pen.fillStyle = color;
-      chars.forEach((char, x) => pen.fillText(char, (x + 0.5) * tile, (y + 0.5) * tile));
-    });
+    return ["--color-muted-foreground", "--color-foreground", "--color-terminal-orange"].map(
+      (key) => {
+        pen.fillStyle = style.getPropertyValue(key);
+        return chars.map((char) => {
+          pen.clearRect(0, 0, tile, tile);
+          pen.fillText(char, tile / 2, tile / 2);
+          const data = pen.getImageData(0, 0, tile, tile).data;
+          const rgba = new Uint32Array(data.buffer);
+          // Store pairs of destination offsets and packed RGBA values.
+          const ink: number[] = [];
+          for (let i = 0; i < rgba.length; i++) {
+            if (data[i * 4 + 3]) ink.push(Math.floor(i / tile) * size + (i % tile), rgba[i]);
+          }
+          return new Uint32Array(ink);
+        });
+      },
+    );
   }
+  let tones: ReturnType<typeof paintTiles> = [];
 
   async function readGlyphs() {
     await fallback.decode();
@@ -72,8 +90,8 @@
       const angle = Math.atan2(dy, dx) + Math.random() * 2;
       const radius = Math.hypot(dx, dy) + 150 + Math.random() * 350;
       return {
-        column: chars.indexOf(char) * tile,
-        row: node.getAttribute("fill") === "#ebdbb2" ? tile : 0,
+        glyphIndex: chars.indexOf(char),
+        tone: node.getAttribute("fill") === "#ebdbb2" ? 1 : 0,
         homeX,
         homeY,
         spawnX: size / 2 + Math.cos(angle) * radius,
@@ -107,8 +125,8 @@
   function draw(now: number) {
     const dt = Math.min(2, (now - last) / (1000 / 60));
     last = now;
-    const radius = host.clientWidth < 150 ? 70 : 65;
-    ctx.clearRect(0, 0, size, size);
+    const radius = 65;
+    pixels.fill(0);
     for (const g of glyphs) {
       const dx = g.x - g.homeX;
       const dy = g.y - g.homeY;
@@ -140,9 +158,14 @@
         g.x += g.vx * dt;
         g.y += g.vy * dt;
       }
-      const row = dx * dx + dy * dy > 16 ? 2 * tile : g.row;
-      ctx.drawImage(atlas, g.column, row, tile, tile, g.x - tile / 2, g.y - tile / 2, tile, tile);
+      const left = Math.round(g.x) - tile / 2;
+      const top = Math.round(g.y) - tile / 2;
+      if (left < 0 || top < 0 || left > size - tile || top > size - tile) continue;
+      const ink = tones[dx * dx + dy * dy > 16 ? 2 : g.tone][g.glyphIndex];
+      const start = top * size + left;
+      for (let i = 0; i < ink.length; i += 2) pixels[start + ink[i]] = ink[i + 1];
     }
+    ctx.putImageData(output, 0, 0);
     frame = requestAnimationFrame(draw);
   }
 
@@ -150,7 +173,7 @@
     const disabled = reduced.matches || !ctx;
     pause.hidden = disabled || !glyphs.length;
     replay.hidden = disabled || paused || !glyphs.length;
-    canvas.hidden = disabled || !glyphs.length;
+    canvas.hidden = disabled || paused || !glyphs.length;
     fallback.hidden = !canvas.hidden;
     if (
       disabled ||
@@ -170,7 +193,9 @@
       try {
         glyphs = await readGlyphs();
         if (!glyphs.length) return;
-        paintTiles();
+        output = new ImageData(size, size);
+        pixels = new Uint32Array(output.data.buffer);
+        tones = paintTiles();
         scatter();
       } catch {
         return; // Keep the original SVG if the animated version cannot load.
@@ -206,7 +231,9 @@
     visible = entry.isIntersecting;
     void sync();
   }).observe(host);
-  new MutationObserver(paintTiles).observe(document.documentElement, {
+  new MutationObserver(() => {
+    if (glyphs.length) tones = paintTiles();
+  }).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-reading-theme"],
   });

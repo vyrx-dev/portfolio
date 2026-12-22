@@ -46,12 +46,12 @@ const posts = sortPosts((await getCollection("blog")).filter(isPublished));
       ))}
     </div>
 
-    <ul class="flex flex-col divide-y divide-border/60">
+    <ul class="flex flex-col">
       {posts.map((post) => (
         <li data-post-item data-tags={post.data.tags.join(",")}>
           <a
             href={`/blog/${post.id}`}
-            class="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-3"
+            class="group flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-3"
           >
             <time
               datetime={formatDate(post.data.date)}

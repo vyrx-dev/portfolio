@@ -30,7 +30,7 @@ const changes = (await contributions()).slice(0, limit);
 <style is:global>
   #merged-work a {
     display: block;
-    color: var(--color-terminal-blue);
+    color: var(--color-terminal);
     overflow-wrap: anywhere;
   }
   #merged-work strong {
@@ -42,6 +42,7 @@ const changes = (await contributions()).slice(0, limit);
   #merged-work span {
     color: var(--color-muted-foreground);
   }
+  #merged-work a:hover,
   #merged-work a:hover span {
     color: var(--color-foreground);
   }
