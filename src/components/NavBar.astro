@@ -20,7 +20,10 @@ const { pathname } = Astro.url;
   </label>
   <nav
     aria-label="Main"
-    class="mx-auto flex h-12 max-w-3xl items-center gap-4 px-4 text-xs sm:gap-5 sm:px-6"
+    class:list={[
+      "mx-auto flex h-12 items-center gap-4 px-4 text-xs sm:gap-5 sm:px-6",
+      readingTheme ? "max-w-4xl" : "max-w-3xl",
+    ]}
   >
     <a
       href="/"

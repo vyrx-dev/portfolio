@@ -33,12 +33,3 @@ export const sortPosts = (posts: CollectionEntry<"blog">[]): CollectionEntry<"bl
 
 export const sortPostsByDate = (posts: CollectionEntry<"blog">[]): CollectionEntry<"blog">[] =>
   [...posts].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-
-const readerDate = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
-export const readingDate = (date: Date) => readerDate.format(date);

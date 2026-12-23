@@ -4,18 +4,22 @@
 
 <style is:global>
   .blog-content {
-    font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.75;
     overflow-wrap: anywhere;
   }
+  @media (min-width: 640px) {
+    .blog-content {
+      font-size: 0.9375rem;
+    }
+  }
   .blog-content :is(h2, h3) {
-    font-family: var(--font-mono);
+    color: var(--color-terminal);
     font-weight: 600;
     line-height: 1.4;
     text-wrap: pretty;
     margin: 2.5rem 0 0.9rem;
-    font-size: 1.3125rem;
+    font-size: 1.5rem;
     scroll-margin-top: 1rem;
   }
   .blog-content h3 {
@@ -45,9 +49,13 @@
     font-weight: 600;
   }
   .blog-content blockquote {
-    border-left: 2px solid var(--color-terminal);
-    padding-inline: 1em 0.5em;
-    color: var(--color-muted-foreground);
+    border-left: 2px solid color-mix(in srgb, var(--color-terminal) 45%, transparent);
+    padding: 0.5rem 1rem;
+    font-style: italic;
+    background: color-mix(in srgb, var(--color-terminal) 5%, transparent);
+  }
+  .blog-content blockquote > p {
+    margin-block: 0.75rem;
   }
   .blog-content table {
     display: block;

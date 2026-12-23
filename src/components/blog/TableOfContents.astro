@@ -1,4 +1,5 @@
 ---
+import { ChevronDown, List } from "lucide-react";
 interface Props {
   headings: { slug: string; text: string; depth: number }[];
 }
@@ -6,22 +7,21 @@ const { headings } = Astro.props;
 ---
 
 {headings.length >= 2 && (
-  <nav
-    aria-label="On this page"
-    class="mt-5 text-xs xl:fixed xl:top-20 xl:left-[calc(50%+25rem)] xl:mt-0 xl:max-h-[calc(100dvh-7rem)] xl:w-48 xl:overflow-y-auto"
-  >
-    <details data-toc>
-      <summary class="cursor-pointer py-1 font-medium text-muted-foreground hover:text-foreground">
-        On this page
+  <nav data-toc aria-label="On this page" class="mt-4 bg-background text-xs">
+    <details>
+      <summary class="flex cursor-pointer items-center gap-2 py-3 text-muted-foreground hover:text-foreground">
+        <List size={15} aria-hidden="true" />
+        <span class="truncate">On this page</span>
+        <ChevronDown size={14} aria-hidden="true" />
       </summary>
-      <ol class="mt-2 border-l border-border">
+      <ol class="bg-background py-2">
         {headings.map(({ slug, text, depth }) => (
           <li>
             <a
               href={`#${slug}`}
               class:list={[
-                "block border-l-2 border-transparent py-1.5 pr-1 text-muted-foreground hover:text-foreground aria-[current]:border-terminal aria-[current]:text-terminal",
-                depth === 3 ? "pl-6" : "pl-3",
+                "block py-2 pr-3 text-muted-foreground hover:bg-card hover:text-foreground aria-[current]:text-terminal aria-[current]:font-semibold",
+                depth === 3 ? "pl-8" : "pl-3",
               ]}
             >
               {text}
@@ -33,33 +33,81 @@ const { headings } = Astro.props;
   </nav>
 )}
 
+<style>
+  :global(html:has([data-toc][data-ready])) {
+    scroll-padding-top: 5.5rem;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] summary :global(svg:last-child) {
+    transform: rotate(180deg);
+  }
+  nav[data-ready] {
+    position: sticky;
+    top: 3rem;
+    z-index: 10;
+    border-bottom: 1px solid var(--color-border);
+  }
+  nav[data-ready] ol {
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+    max-height: min(55dvh, 24rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 12px 16px -12px rgb(0 0 0 / 24%);
+  }
+</style>
+
 <script>
-  const toc = document.querySelector<HTMLDetailsElement>("[data-toc]");
-  if (toc) {
-    const wide = matchMedia("(min-width: 80rem)");
-    const links = Array.from(toc.querySelectorAll("a"));
+  const nav = document.querySelector<HTMLElement>("[data-toc]");
+  if (nav) {
+    const menu = nav.querySelector("details")!;
+    const summary = menu.querySelector("summary")!;
+    const label = summary.querySelector("span")!;
+    const links = Array.from(menu.querySelectorAll("a"));
     const sections = links.map((link) =>
       document.getElementById(decodeURIComponent(link.hash.slice(1))),
     );
+    nav.dataset.ready = "";
     let active: HTMLAnchorElement | undefined;
     function update() {
-      if (!toc?.open || !wide.matches) return;
       const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
       const index = atEnd
         ? links.length - 1
-        : sections.findLastIndex((section) => section && section.getBoundingClientRect().top <= 90);
+        : sections.findLastIndex(
+            (section) => section && section.getBoundingClientRect().top <= 108,
+          );
       if (active === links[index]) return;
       active?.removeAttribute("aria-current");
       active = links[index];
       active?.setAttribute("aria-current", "location");
+      label.textContent = active?.textContent.trim() ?? "On this page";
+      summary.setAttribute(
+        "aria-label",
+        active ? `On this page, ${label.textContent}` : "On this page",
+      );
     }
-    function resize() {
-      if (toc) toc.open = wide.matches;
-      update();
-    }
-    wide.addEventListener("change", resize);
-    toc.addEventListener("toggle", update);
+    menu.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) menu.open = false;
+    });
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        summary.focus();
+      }
+    });
+    menu.addEventListener("focusout", (event) => {
+      if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget))
+        menu.open = false;
+    });
     document.addEventListener("scroll", update, { passive: true });
-    resize();
+    window.addEventListener("resize", update);
+    update();
   }
 </script>
