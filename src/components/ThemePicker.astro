@@ -3,53 +3,58 @@ import { Palette } from "lucide-react";
 import { themes } from "../lib/themes";
 ---
 
-<button
-  type="button"
-  id="site-theme"
-  popovertarget="themes"
-  aria-label="Choose theme"
-  title="Choose theme"
-  class="invisible grid size-8 shrink-0 cursor-pointer place-items-center text-muted-foreground"
->
-  <Palette size={16} aria-hidden="true" />
-</button>
-<div
-  id="themes"
-  popover
-  role="group"
-  aria-label="Colour theme"
-  class="rounded-md border border-border bg-background p-1 text-foreground shadow-md"
->
-  {themes.map(({ id, label, bg, accent }) => (
-    <button
-      type="button"
-      data-theme-option={id}
-      data-background={bg}
-      aria-pressed="false"
-      class="group flex w-full cursor-pointer items-center gap-3 rounded-sm px-3 py-2 text-sm aria-pressed:font-bold aria-pressed:text-terminal"
-    >
-      <span
-        class="grid size-5 place-items-center rounded-full border border-border group-aria-pressed:border-terminal group-aria-pressed:ring-1 group-aria-pressed:ring-terminal"
-        style={{ background: bg }}
+<details class="relative -m-1.5 shrink-0">
+  <summary
+    id="site-theme"
+    aria-label="Choose theme"
+    title="Choose theme"
+    class="grid size-11 cursor-pointer list-none place-items-center text-muted-foreground"
+  >
+    <Palette size={16} aria-hidden="true" className="pointer-events-none" />
+  </summary>
+  <div
+    id="themes"
+    role="group"
+    aria-label="Colour theme"
+    class="rounded-md border border-border bg-background p-1 text-foreground shadow-md"
+  >
+    {themes.map(({ id, label, bg, accent }) => (
+      <button
+        type="button"
+        data-theme-option={id}
+        data-background={bg}
+        aria-pressed="false"
+        class="group flex w-full cursor-pointer items-center gap-3 rounded-sm px-3 py-2 text-sm aria-pressed:font-bold aria-pressed:text-terminal"
       >
-        <span class="size-1.5 rounded-full" style={{ background: accent }} />
-      </span>
-      {label}
-    </button>
-  ))}
-</div>
+        <span
+          class="grid size-5 place-items-center rounded-full border border-border group-aria-pressed:border-terminal group-aria-pressed:ring-1 group-aria-pressed:ring-terminal"
+          style={{ background: bg }}
+        >
+          <span class="size-1.5 rounded-full" style={{ background: accent }} />
+        </span>
+        {label}
+      </button>
+    ))}
+  </div>
+</details>
 
 <style>
-  #site-theme {
-    anchor-name: --theme-trigger;
+  #site-theme::-webkit-details-marker {
+    display: none;
   }
   #themes {
-    inset: auto 1rem 3.75rem auto;
-    margin: 0;
-    right: anchor(--theme-trigger right, 1rem);
-    bottom: calc(anchor(--theme-trigger top, 3.5rem) + 0.25rem);
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.25rem);
+    z-index: 60;
+    max-height: calc(100vh - 8rem);
     max-height: calc(100dvh - 8rem);
     overflow: auto;
+  }
+  @media (pointer: coarse) {
+    #themes [data-theme-option] {
+      min-height: 2.75rem;
+    }
   }
 </style>
 
@@ -57,7 +62,8 @@ import { themes } from "../lib/themes";
   import { themeKey } from "../lib/themes";
 
   const root = document.documentElement;
-  const trigger = document.querySelector<HTMLButtonElement>("#site-theme")!;
+  const trigger = document.querySelector<HTMLElement>("#site-theme")!;
+  const details = trigger.closest("details")!;
   const picker = document.querySelector<HTMLElement>("#themes")!;
   const options = picker.querySelectorAll<HTMLButtonElement>("[data-theme-option]");
   const tint = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
@@ -80,16 +86,30 @@ import { themes } from "../lib/themes";
     }
   }
 
+  function closePicker(restoreFocus = false) {
+    details.open = false;
+    if (restoreFocus) trigger.focus({ preventScroll: true });
+  }
+
   sync();
   window.addEventListener("pageshow", sync);
-  if ("showPopover" in picker) trigger.classList.remove("invisible");
   for (const option of options) {
     option.addEventListener("click", () => {
       applyTheme(option.dataset.themeOption!);
-      picker.hidePopover();
-      trigger.focus({ preventScroll: true });
+      closePicker(true);
     });
   }
+  details.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && details.open) {
+      event.preventDefault();
+      closePicker(true);
+    }
+  });
+  function closeIfOutside(event: Event) {
+    if (details.open && !event.composedPath().includes(details)) closePicker();
+  }
+  document.addEventListener("pointerdown", closeIfOutside);
+  document.addEventListener("focusin", closeIfOutside);
   window.addEventListener("cycle-theme", () => {
     const index = Array.from(options).findIndex(
       (option) => option.dataset.themeOption === root.dataset.theme,
