@@ -1,153 +1,146 @@
+<template id="code-tools">
+  <div class="blog-code">
+    <div class="code-toolbar">
+      <span class="language"></span>
+      <button type="button" class="wrap" aria-pressed="false">
+        Wrap
+      </button>
+      <button type="button" class="copy" aria-live="polite">
+        Copy
+      </button>
+    </div>
+    <button type="button" class="expand" hidden aria-expanded="false"></button>
+  </div>
+</template>
+
 <script>
-  const codeBlocks = Array.from(document.querySelectorAll<HTMLElement>(".blog-code"));
+  const template = document.querySelector<HTMLTemplateElement>("#code-tools")!;
+  for (const pre of document.querySelectorAll<HTMLPreElement>(".blog-content pre.astro-code")) {
+    const code = pre.querySelector("code");
+    if (!code) continue;
 
-  codeBlocks.forEach((block) => {
-    const code = block.querySelector("pre code");
-    const copyButton = block.querySelector<HTMLButtonElement>(".code-copy-btn");
-    const expandButton = block.querySelector<HTMLButtonElement>(".code-expand-btn");
-    const collapseButton = block.querySelector<HTMLButtonElement>(".code-collapse-btn");
-    const text = code?.textContent ?? "";
+    const block = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    const wrap = block.querySelector<HTMLButtonElement>(".wrap")!;
+    const copy = block.querySelector<HTMLButtonElement>(".copy")!;
+    const expand = block.querySelector<HTMLButtonElement>(".expand")!;
+    const language = pre.dataset.language;
+    const lines = code.textContent.trimEnd().split("\n").length;
+    block.querySelector(".language")!.textContent =
+      language === "plaintext" ? "text" : (language ?? "code");
+    pre.replaceWith(block);
+    expand.before(pre);
 
-    let copyTimer = 0;
-
-    copyButton?.addEventListener("click", () => {
-      if (!navigator.clipboard || !copyButton) return;
-      const clean = text.replace(/\n+$/, "") + "\n";
-      navigator.clipboard
-        .writeText(clean)
-        .then(() => {
-          copyButton.textContent = "copied";
-          block.classList.add("is-copied");
-          window.clearTimeout(copyTimer);
-          copyTimer = window.setTimeout(() => {
-            copyButton.textContent = "copy";
-            block.classList.remove("is-copied");
-          }, 1500);
-        })
-        .catch(() => undefined);
+    wrap.addEventListener("click", () => {
+      const wrapped = pre.classList.toggle("wrapped");
+      wrap.setAttribute("aria-pressed", String(wrapped));
     });
 
-    expandButton?.addEventListener("click", () => {
-      block.classList.remove("is-collapsed");
+    let timer: number;
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        copy.textContent = "Copied";
+      } catch {
+        window.getSelection()?.selectAllChildren(code);
+        copy.textContent = "Selected";
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        copy.textContent = "Copy";
+      }, 2000);
     });
 
-    collapseButton?.addEventListener("click", () => {
-      const top = block.getBoundingClientRect().top + window.scrollY;
-      block.classList.add("is-collapsed");
-      window.scrollTo({ top: Math.max(0, top - 96) });
-    });
-  });
+    // Only shorten long snippets after the controls are ready.
+    if (lines > 40) {
+      const label = `Show all ${lines} lines`;
+      expand.hidden = false;
+      expand.textContent = label;
+      pre.classList.add("compact");
+      expand.addEventListener("click", () => {
+        const compact = pre.classList.toggle("compact");
+        expand.setAttribute("aria-expanded", String(!compact));
+        expand.textContent = compact ? label : "Collapse";
+        if (compact) block.scrollIntoView({ block: "start" });
+        else pre.focus({ preventScroll: true });
+      });
+    }
+  }
 </script>
 
 <style is:global>
   .blog-code {
-    position: relative;
-    margin: 1.25rem 0;
-    max-width: 100%;
-  }
-
-  .blog-code .code-shell {
-    max-width: 100%;
-    border-radius: var(--radius-md);
-  }
-
-  .blog-code.is-collapsed .code-shell {
-    position: relative;
-    max-height: 400px;
+    margin-block: 1.5rem;
     overflow: hidden;
-  }
-
-  .blog-code .code-expand-btn {
-    display: none;
-  }
-
-  .blog-code.is-collapsed .code-expand-btn {
-    display: flex;
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: 7rem;
-    align-items: flex-end;
-    justify-content: center;
-    padding-bottom: 0.75rem;
-    font-size: 11px;
-    color: var(--color-muted-foreground);
-    background-image: linear-gradient(
-      to top,
-      var(--color-card),
-      color-mix(in oklab, var(--color-card) 80%, transparent),
-      transparent
-    );
-  }
-
-  .blog-code .code-collapse-row {
-    display: none;
-  }
-
-  .blog-code.is-collapsible:not(.is-collapsed) .code-collapse-row {
-    display: flex;
-    margin-top: 0.5rem;
-    justify-content: center;
-  }
-
-  .blog-code .code-collapse-btn,
-  .blog-code .code-copy-btn {
-    font-size: 11px;
-    color: var(--color-muted-foreground);
-    cursor: pointer;
-    transition: color 150ms;
-  }
-
-  .blog-code .code-copy-btn {
-    position: absolute;
-    right: 0.5rem;
-    top: 0.5rem;
-    user-select: none;
-    border-radius: 0.25rem;
-    padding: 0.25rem 0.5rem;
-    background-color: var(--color-card);
-  }
-
-  .blog-code .code-expand-btn:hover,
-  .blog-code .code-collapse-btn:hover,
-  .blog-code .code-copy-btn:hover,
-  .blog-code.is-copied .code-copy-btn {
-    color: var(--color-terminal);
-  }
-
-  .blog-code .code-expand-btn:focus-visible,
-  .blog-code .code-collapse-btn:focus-visible,
-  .blog-code .code-copy-btn:focus-visible {
-    color: var(--color-terminal);
-  }
-
-  .blog-code pre.astro-code {
-    margin: 0;
-    padding: 1rem 4rem 1rem 1rem;
-    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    background-color: var(--color-card) !important;
-    font-size: 13px;
-    line-height: 1.625;
+    background: var(--color-card);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+  .code-toolbar {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding-inline: 1rem 0.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .code-toolbar .language {
+    margin-right: auto;
+  }
+  .blog-code button {
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+  .blog-code button:hover,
+  .blog-code button[aria-pressed="true"] {
+    color: var(--color-terminal);
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+  }
+  .blog-code .expand {
+    width: 100%;
+    color: var(--color-terminal);
+    border-top: 1px solid var(--color-border);
+  }
+  .blog-content pre.astro-code {
+    background: var(--color-card) !important;
+    font-family: var(--font-mono);
+    font-size: 0.84375rem;
+    line-height: 1.65;
+    tab-size: 2;
+    padding: 1rem;
     overflow-x: auto;
   }
-
-  .blog-code pre.astro-code code {
-    font-family: inherit;
+  .blog-content .blog-code pre {
+    margin: 0;
+  }
+  .blog-code :focus-visible {
+    outline-offset: -3px;
+  }
+  .blog-code .wrapped,
+  .blog-code .wrapped code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .blog-code .compact {
+    max-height: calc(16lh + 1rem);
+    overflow-y: hidden;
   }
 
-  /* Shiki's stock comments and green tokens lose contrast on the reading surfaces. */
-  .blog-code pre.astro-code,
-  .blog-code pre.astro-code span {
-    color: color-mix(in srgb, var(--shiki-dark, var(--color-foreground)) 85%, white) !important;
+  /* The tinted reading surfaces need more contrast than Shiki's defaults. */
+  [data-reading-theme="nord"] .blog-content {
+    --code-ink: 50%;
   }
-
-  [data-reading-theme="nord"] .blog-code pre.astro-code span {
-    color: color-mix(in srgb, var(--shiki-dark, var(--color-foreground)) 60%, white) !important;
+  .blog-content :is(pre.astro-code, pre.astro-code span) {
+    color: color-mix(
+      in srgb,
+      var(--shiki-dark, var(--color-foreground)) var(--code-ink, 72%),
+      white
+    );
   }
-
-  :is([data-reading-theme="paper"], [data-reading-theme="sepia"]) .blog-code pre.astro-code,
-  :is([data-reading-theme="paper"], [data-reading-theme="sepia"]) .blog-code pre.astro-code span {
-    color: color-mix(in srgb, var(--shiki-dark, #ebdbb2) 45%, black) !important;
+  :is([data-reading-theme="paper"], [data-reading-theme="sepia"])
+    .blog-content
+    :is(pre.astro-code, pre.astro-code span) {
+    color: color-mix(in srgb, var(--shiki-light, var(--color-foreground)) 68%, black);
   }
 </style>
