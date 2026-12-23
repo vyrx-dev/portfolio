@@ -89,6 +89,7 @@
 
   html {
     scroll-padding-top: 4rem;
+    scrollbar-gutter: stable;
     &:has(#top:target) {
       scroll-behavior: smooth;
     }

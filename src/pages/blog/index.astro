@@ -23,7 +23,6 @@ const techTags = new Set([
 
     <div
       id="filters"
-      hidden
       role="group"
       aria-label="Filter posts"
       class="mb-8 flex flex-wrap items-center gap-3 text-xs"
@@ -67,11 +66,18 @@ const techTags = new Set([
   </main>
 </Layout>
 
+<style>
+  @media (scripting: none) {
+    #filters {
+      display: none;
+    }
+  }
+</style>
+
 <script>
   const filters = document.querySelector<HTMLElement>("#filters")!;
   const buttons = filters.querySelectorAll<HTMLButtonElement>("[data-filter]");
   const posts = document.querySelectorAll<HTMLElement>("[data-post-item]");
-  filters.hidden = false;
   for (const button of buttons) {
     button.addEventListener("click", () => {
       const selected = button.dataset.filter;
