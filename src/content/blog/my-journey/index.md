@@ -1,7 +1,7 @@
 ---
 title: My Journey
 date: 2026-09-22
-homeNote: My mom’s old phone, custom ROMs and a ₹5,000 laptop.
+homeNote: How my mom’s old phone got me into LineageOS.
 excerpt: computers, linux, chess, and a lot of breaking things to figure out how they work.
 pinned: true
 ---
