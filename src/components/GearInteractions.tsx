@@ -20,13 +20,14 @@ const GearInteractions = ({ screenshots }: { screenshots: GearScreenshot[] }) =>
     },
     [screenshots.length],
   );
-  useEffect(() => galleryNavigation(gallery.current!, move), [move]);
+  useEffect(() => galleryNavigation(gallery.current!, move, { pageKeys: true }), [move]);
 
   return (
     <div
       ref={gallery}
       role="group"
       aria-label="Desktop screenshots"
+      aria-keyshortcuts="ArrowLeft ArrowRight"
       style={{ touchAction: "pan-y pinch-zoom" }}
     >
       <button
