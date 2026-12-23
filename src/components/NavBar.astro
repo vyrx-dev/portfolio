@@ -26,7 +26,8 @@ const { pathname } = Astro.url;
       href="/"
       aria-label={`${site.fullName} home`}
       aria-keyshortcuts="h"
-      class="mr-auto py-2 font-bold text-terminal hover:underline"
+      aria-current={pathname === "/" ? "page" : undefined}
+      class="mr-auto py-2"
     >
       <span class="hint" aria-hidden="true">
         [h]{" "}
@@ -40,7 +41,7 @@ const { pathname } = Astro.url;
         aria-current={
           pathname === to ? "page" : pathname.startsWith(to + "/") ? "location" : undefined
         }
-        class="py-2 text-muted-foreground underline-offset-4 hover:text-foreground aria-[current]:text-foreground aria-[current]:underline"
+        class="py-2"
       >
         <span class="hint" aria-hidden="true">
           [{key}]{" "}
@@ -53,7 +54,7 @@ const { pathname } = Astro.url;
         type="button"
         id="site-theme"
         hidden
-        class="size-8 cursor-pointer place-items-center text-terminal-orange hover:text-foreground"
+        class="size-8 cursor-pointer place-items-center text-foreground hover:text-foreground"
         aria-label="Light theme"
         aria-pressed="false"
       >
@@ -68,8 +69,27 @@ const { pathname } = Astro.url;
   #site-theme:not([hidden]) {
     display: grid;
   }
+  nav a {
+    color: var(--color-muted-foreground);
+  }
+  nav a:hover {
+    color: var(--color-foreground);
+  }
+  nav a[aria-current] {
+    font-weight: 700;
+    color: var(--color-terminal);
+  }
   .hint {
-    color: var(--color-terminal-orange);
+    color: var(--color-terminal-dim);
+    font-weight: 400;
+  }
+  header:has(#letter-keys:not(:checked)) .hint {
+    display: none;
+  }
+  @media (hover: none) and (pointer: coarse) {
+    .hint {
+      display: none;
+    }
   }
   #site-theme[aria-pressed="true"] :global(.sun),
   #site-theme[aria-pressed="false"] :global(.moon) {
@@ -104,38 +124,41 @@ const { pathname } = Astro.url;
 
   // Keyboard users can opt out of single-letter navigation beside the skip link.
   const keys = document.querySelector<HTMLInputElement>("#letter-keys")!;
-  const links = document.querySelectorAll<HTMLAnchorElement>("nav a[aria-keyshortcuts]");
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("nav a[aria-keyshortcuts]"),
+  );
   try {
-    keys.checked = localStorage.getItem("portfolio-shortcuts") !== "off";
+    keys.checked = sessionStorage.getItem("single-key-navigation") !== "off";
   } catch {
     // Shortcuts work without persistent storage.
   }
   keys.addEventListener("change", () => {
     try {
-      localStorage.setItem("portfolio-shortcuts", keys.checked ? "on" : "off");
+      sessionStorage.setItem("single-key-navigation", keys.checked ? "on" : "off");
     } catch {
       // Apply the preference for this page only.
     }
   });
-  document.addEventListener("keydown", (event) => {
+  window.addEventListener("keydown", (event) => {
     if (
       !keys.checked ||
       event.defaultPrevented ||
       event.isComposing ||
       event.altKey ||
       event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey
+      event.metaKey
     )
       return;
     if (
       document.querySelector("dialog[open]") ||
       !(event.target instanceof HTMLElement) ||
       event.target.isContentEditable ||
-      event.target.closest("input, textarea, select, video, audio, [role=textbox]")
+      event.target.closest(
+        "input, textarea, select, video, audio, [role=textbox], astro-dev-toolbar",
+      )
     )
       return;
-    const key = event.key;
+    const key = event.key.toLowerCase();
     if (key === "j" || key === "k") {
       event.preventDefault();
       const smooth = !event.repeat && !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -146,7 +169,7 @@ const { pathname } = Astro.url;
     const href =
       key === "r"
         ? "/resume"
-        : Array.from(links).find((link) => link.getAttribute("aria-keyshortcuts") === key)?.href;
+        : links.find((link) => link.getAttribute("aria-keyshortcuts") === key)?.href;
     if (href) {
       event.preventDefault();
       location.assign(href);

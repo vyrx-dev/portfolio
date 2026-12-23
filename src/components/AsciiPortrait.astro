@@ -1,6 +1,6 @@
 <div
   id="portrait"
-  class="group relative hidden touch-manipulation select-none md:col-start-1 md:row-start-1 md:block md:self-center"
+  class="relative hidden touch-manipulation select-none md:col-start-1 md:row-start-1 md:block md:self-center"
 >
   <img
     src="/ascii-dp.svg"
@@ -18,14 +18,6 @@
     aria-label="Replay portrait"
     class="absolute inset-0 cursor-pointer"
   ></button>
-  <button
-    hidden
-    type="button"
-    aria-label="Pause portrait"
-    class="absolute right-0 bottom-0 size-7 cursor-pointer text-sm text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100"
-  >
-    Ⅱ
-  </button>
 </div>
 <style>
   :global([data-reading-theme="paper"]) #portrait img {
@@ -37,7 +29,7 @@
   const host = document.querySelector<HTMLElement>("#portrait")!;
   const fallback = host.querySelector("img")!;
   const canvas = host.querySelector("canvas")!;
-  const [replay, pause] = host.querySelectorAll("button");
+  const replay = host.querySelector("button")!;
   const ctx = canvas.getContext("2d")!;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const size = canvas.width;
@@ -56,7 +48,7 @@
     pen.font = "bold 11px monospace";
     pen.textAlign = "center";
     pen.textBaseline = "middle";
-    return ["--color-muted-foreground", "--color-foreground", "--color-terminal-orange"].map(
+    return ["--color-muted-foreground", "--color-foreground", "--color-terminal-rose"].map(
       (key) => {
         pen.fillStyle = style.getPropertyValue(key);
         return chars.map((char) => {
@@ -108,7 +100,6 @@
   let glyphs: Awaited<ReturnType<typeof readGlyphs>> = [];
   let pointer: { x: number; y: number } | undefined;
   let visible = false;
-  let paused = false;
   let loading = false;
   let frame = 0;
   let last = 0;
@@ -171,17 +162,10 @@
 
   async function sync() {
     const disabled = reduced.matches || !ctx;
-    pause.hidden = disabled || !glyphs.length;
-    replay.hidden = disabled || paused || !glyphs.length;
-    canvas.hidden = disabled || paused || !glyphs.length;
+    replay.hidden = disabled || !glyphs.length;
+    canvas.hidden = disabled || !glyphs.length;
     fallback.hidden = !canvas.hidden;
-    if (
-      disabled ||
-      paused ||
-      !visible ||
-      document.hidden ||
-      document.querySelector("dialog[open]")
-    ) {
+    if (disabled || !visible || document.hidden || document.querySelector("dialog[open]")) {
       cancelAnimationFrame(frame);
       frame = 0;
       pointer = undefined;
@@ -221,12 +205,6 @@
     pointer = undefined;
   });
   replay.addEventListener("click", scatter);
-  pause.addEventListener("click", () => {
-    paused = !paused;
-    pause.setAttribute("aria-label", paused ? "Resume animation" : "Pause portrait");
-    pause.textContent = paused ? "▶" : "Ⅱ";
-    void sync();
-  });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     void sync();

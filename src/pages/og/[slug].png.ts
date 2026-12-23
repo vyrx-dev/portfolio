@@ -44,15 +44,15 @@ const card = ({ section, title }: OgProps) =>
         alignItems: "center",
         width: 1200,
         height: 630,
-        backgroundColor: "#1d2021",
-        color: "#ebdbb2",
+        backgroundColor: "#181916",
+        color: "#efe9d9",
         fontFamily: "JetBrains Mono",
       },
     },
     createElement(
       "div",
       { style: { display: "flex", alignItems: "center", fontSize: title ? 42 : 60 } },
-      createElement("span", { style: { color: "#fe8019", fontWeight: 700, marginRight: 14 } }, "*"),
+      createElement("span", { style: { color: "#bedb89", fontWeight: 700, marginRight: 14 } }, "*"),
       `${site.name} · ${section}`,
     ),
     title &&

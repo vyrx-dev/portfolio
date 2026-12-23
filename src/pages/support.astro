@@ -10,12 +10,15 @@ const xUrl = site.socials.find((social) => social.label === "X")?.url;
   description={`Ways to support ${site.fullName}’s open source projects.`}
 >
   <main id="main" class="mx-auto w-full max-w-2xl flex-1 px-4 pt-20 pb-10 sm:px-6">
-    <h1 class="mb-4 text-2xl font-bold">Support :)</h1>
-    <div class="max-w-[60ch] space-y-3 text-pretty">
+    <h1 class="mb-4 text-2xl font-bold">Support</h1>
+    <div class="space-y-3">
       <p>Thx for considering supporting me!</p>
       <p>
-        The best way to do so would be to use any of <a href="/projects">my tools</a>, share them on{" "}
-        <a href={xUrl}>X</a> or Reddit, and tag me.
+        The best way to do so would be to use any of <a href="/projects">my tools</a>,{" "}
+        <span class="whitespace-nowrap">
+          share them on <a href={xUrl}>X</a>
+        </span>{" "}
+        or Reddit, and tag me.
       </p>
       <p>You could also buy me a coffee. :)</p>
     </div>
