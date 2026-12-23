@@ -1,6 +1,6 @@
 import { site } from "../config/site";
 
-const CARD_VERSION = 3;
+const CARD_VERSION = 4;
 
 export const shareCardPath = (slug: string): string => `/og/${slug}.png?v=${CARD_VERSION}`;
 
@@ -12,7 +12,7 @@ export const pageCards = [
   { path: "/gears", slug: "_gears", label: "gears" },
   { path: "/photos", slug: "_photos", label: "photos" },
   { path: "/support", slug: "_support", label: "support" },
-  { path: "/contributions", slug: "_contributions", label: "work" },
+  { path: "/contributions", slug: "_contributions", label: "contributions" },
   { path: "/404", slug: "_404", label: "404" },
   { path: "/archives", slug: "_archives", label: "archives" },
 ];
