@@ -134,11 +134,16 @@ const graph = {
         </a>
       </h2>
       <ul>
-        {posts.map((post) => (
-          <li>
-            <a class="block py-1.5" href={`/blog/${post.id}`}>
-              {post.data.title}
+        {posts.map(({ id, data }) => (
+          <li class="py-2">
+            <a class="block leading-6" href={`/blog/${id}`}>
+              {data.title}
             </a>
+            {data.excerpt && (
+              <p class="mt-1 text-[13px] leading-relaxed text-pretty text-muted-foreground">
+                {data.excerpt}
+              </p>
+            )}
           </li>
         ))}
       </ul>
