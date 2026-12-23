@@ -167,10 +167,18 @@
   [data-theme="nord"] .blog-content {
     --code-ink: 50%;
   }
+  [data-theme="gruvbox"] .blog-content {
+    --code-shiki: var(--shiki-gruvbox, var(--shiki-dark, var(--color-foreground)));
+    --code-ink: 82%;
+  }
+  [data-theme="gruvbox"] .blog-code,
+  [data-theme="gruvbox"] .blog-content pre.astro-code {
+    background: var(--color-card);
+  }
   .blog-content :is(pre.astro-code, pre.astro-code span) {
     color: color-mix(
       in srgb,
-      var(--shiki-dark, var(--color-foreground)) var(--code-ink, 72%),
+      var(--code-shiki, var(--shiki-dark, var(--color-foreground))) var(--code-ink, 72%),
       white
     );
   }
@@ -178,5 +186,8 @@
     .blog-content
     :is(pre.astro-code, pre.astro-code span) {
     color: color-mix(in srgb, var(--shiki-light, var(--color-foreground)) 68%, black);
+  }
+  [data-theme="sepia"] .blog-content :is(pre.astro-code, pre.astro-code span) {
+    color: var(--shiki-sepia, var(--color-foreground));
   }
 </style>

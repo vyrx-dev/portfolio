@@ -50,7 +50,12 @@ export default defineConfig({
   markdown: {
     processor: satteri({ hastPlugins: [blogMarkdown()] }),
     shikiConfig: {
-      themes: { light: "github-light", dark: "github-dark" },
+      themes: {
+        light: "github-light",
+        dark: "github-dark",
+        gruvbox: "gruvbox-dark-medium",
+        sepia: "gruvbox-light-medium",
+      },
       defaultColor: false,
     },
   },

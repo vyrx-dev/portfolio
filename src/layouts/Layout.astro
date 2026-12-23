@@ -4,7 +4,7 @@ import NavBar from "../components/NavBar.astro";
 import Footer from "../components/Footer.astro";
 import { pageCard } from "../lib/shareCards";
 import { getPageMeta, site } from "../config/site";
-import { themes, themeKey } from "../lib/themes";
+import { defaultTheme, themes, themeKey } from "../lib/themes";
 import "../styles/global.css";
 
 interface Props {
@@ -46,7 +46,7 @@ const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme={defaultTheme.id}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -90,7 +90,7 @@ const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
 
     <Font cssVariable="--font-jetbrains-mono" preload={[{ subset: "latin", style: "normal" }]} />
 
-    <meta name="theme-color" content="#13151a" />
+    <meta name="theme-color" content={defaultTheme.bg} />
 
     <script define:vars={{ themeKey, ids: themes.map(({ id }) => id) }}>
       function restoreTheme() {
