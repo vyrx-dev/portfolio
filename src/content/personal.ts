@@ -39,17 +39,9 @@ export const archives: Section[] = [
     id: "podcasts",
     title: "Podcasts",
     entries: [
-      { title: "Backend Banter", url: "https://www.backendbanter.fm/", rating: 5 },
-      {
-        title: "The Retrievals",
-        url: "https://podcasts.apple.com/us/podcast/the-retrievals/id1691599042",
-        rating: 5,
-      },
-      {
-        title: "The Stories of Mahabharata",
-        url: "https://shows.acast.com/thestoriesofmahabharata",
-        rating: 5,
-      },
+      { title: "Backend Banter", rating: 5 },
+      { title: "The Retrievals", rating: 5 },
+      { title: "The Stories of Mahabharata", rating: 5 },
     ],
   },
   {
