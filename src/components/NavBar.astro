@@ -10,7 +10,7 @@ const { pathname } = Astro.url;
   >
     Skip to content
   </a>
-  <label class="sr-only focus-within:not-sr-only focus-within:absolute focus-within:top-full focus-within:left-2 focus-within:bg-background focus-within:p-3">
+  <label class="shortcut-opt-out sr-only focus-within:not-sr-only focus-within:absolute focus-within:top-full focus-within:left-2 focus-within:bg-background focus-within:p-3">
     <input type="checkbox" id="letter-keys" checked /> Single-key shortcuts
   </label>
   <nav aria-label="Main" class="flex h-12 items-center gap-4 text-xs sm:gap-5">
@@ -43,6 +43,13 @@ const { pathname } = Astro.url;
     ))}
   </nav>
 </header>
+<div
+  id="copy-feedback"
+  class="copy-feedback"
+  role="status"
+  aria-live="polite"
+  aria-atomic="true"
+></div>
 
 <style>
   nav a {
@@ -62,8 +69,31 @@ const { pathname } = Astro.url;
   header:has(#letter-keys:not(:checked)) .hint {
     display: none;
   }
-  @media (width < 48rem), (hover: none) and (pointer: coarse) {
-    .hint {
+  .copy-feedback {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 50;
+    max-width: calc(100vw - 2rem);
+    padding: 0.375rem 0.625rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-card);
+    color: var(--color-foreground);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .copy-feedback:not(:empty) {
+    opacity: 1;
+  }
+  .copy-feedback[data-tone="error"] {
+    color: var(--color-terminal-rose);
+  }
+  @media not all and (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+    .hint,
+    .shortcut-opt-out {
       display: none;
     }
   }
@@ -83,8 +113,10 @@ const { pathname } = Astro.url;
 
 <script>
   import { site } from "../config/site";
+  import { copyText } from "../lib/copyFeedback";
 
   // Keyboard users can opt out of single-letter navigation beside the skip link.
+  const desktopQuery = "(min-width: 48rem) and (hover: hover) and (pointer: fine)";
   const keys = document.querySelector<HTMLInputElement>("#letter-keys")!;
   const links = Array.from(
     document.querySelectorAll<HTMLAnchorElement>("nav a[aria-keyshortcuts]"),
@@ -103,6 +135,7 @@ const { pathname } = Astro.url;
   });
   window.addEventListener("keydown", (event) => {
     if (
+      !matchMedia(desktopQuery).matches ||
       !keys.checked ||
       event.defaultPrevented ||
       event.isComposing ||
@@ -120,6 +153,7 @@ const { pathname } = Astro.url;
       )
     )
       return;
+    if (event.key.length !== 1) return;
     const key = event.key.toLowerCase();
     if (key === "j" || key === "k") {
       event.preventDefault();
@@ -133,13 +167,24 @@ const { pathname } = Astro.url;
       window.dispatchEvent(new CustomEvent("cycle-theme"));
       return;
     }
-    // Match social keys exactly so G and g can have different destinations.
+    if (event.key === "M") {
+      event.preventDefault();
+      location.href = `mailto:${site.email}`;
+      return;
+    }
+    if (event.key === "m" || event.key === "c") {
+      event.preventDefault();
+      void copyText(event.key === "m" ? "email" : "link");
+      return;
+    }
+    // Match social keys exactly so G and g have different destinations.
     const social = site.socials.find((social) => "key" in social && social.key === event.key);
-    const href =
-      social?.url ??
-      (key === "r"
-        ? "/resume"
-        : links.find((link) => link.getAttribute("aria-keyshortcuts") === key)?.href);
+    if (social || key === "r") {
+      event.preventDefault();
+      window.open(social?.url ?? "/resume", "_blank", "noopener,noreferrer");
+      return;
+    }
+    const href = links.find((link) => link.getAttribute("aria-keyshortcuts") === key)?.href;
     if (href) {
       event.preventDefault();
       location.assign(href);

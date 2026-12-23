@@ -89,7 +89,6 @@ const graph = {
             <Copy size={15} aria-hidden="true" />
             <Check size={16} aria-hidden="true" className="text-terminal" />
           </button>
-          <span id="copy-result" role="status" class="sr-only"></span>
         </li>
         {profiles.map(({ label, url }) => (
           <li>
@@ -227,30 +226,12 @@ const graph = {
 </Layout>
 
 <script>
+  import { copyText } from "../lib/copyFeedback";
+
   const copy = document.querySelector<HTMLButtonElement>("#copy-email");
-  const address = document.querySelector<HTMLAnchorElement>('#hire a[href^="mailto:"]');
-  const status = document.querySelector<HTMLElement>("#copy-result")!;
-  if (copy && address && navigator.clipboard?.writeText) {
+  if (copy && typeof navigator.clipboard?.writeText === "function") {
     copy.hidden = false;
-    const email = address.getAttribute("href")?.replace(/^mailto:/, "") ?? "";
-    let reset: number;
-    copy.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(email);
-        copy.dataset.copied = "true";
-        status.textContent = "Email copied";
-      } catch {
-        window.getSelection()?.selectAllChildren(address);
-        status.textContent = "Email selected. Use your device’s copy command.";
-        status.className = "text-xs text-terminal-rose";
-      }
-      clearTimeout(reset);
-      reset = window.setTimeout(() => {
-        delete copy.dataset.copied;
-        status.textContent = "";
-        status.className = "sr-only";
-      }, 2500);
-    });
+    copy.addEventListener("click", () => void copyText("email"));
   }
 </script>
 
