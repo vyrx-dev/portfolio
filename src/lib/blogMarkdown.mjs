@@ -17,7 +17,7 @@ export function blogMarkdown() {
             ctx.setProperty(
               node,
               "sizes",
-              "(min-width: 896px) 848px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)",
+              "(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)",
             );
             if (eager) ctx.setProperty(node, "fetchpriority", "high");
           },

@@ -8,6 +8,9 @@ const { headings } = Astro.props;
 
 {headings.length >= 2 && (
   <nav data-toc aria-label="On this page" class="mt-4 bg-background text-xs">
+    <p class="hidden mb-3 text-[0.6875rem] uppercase tracking-widest text-muted-foreground">
+      On this page
+    </p>
     <details>
       <summary class="flex cursor-pointer items-center gap-2 py-3 text-muted-foreground hover:text-foreground">
         <List size={15} aria-hidden="true" />
@@ -34,7 +37,7 @@ const { headings } = Astro.props;
 )}
 
 <style>
-  :global(html:has([data-toc][data-ready])) {
+  :global(html:has([data-toc][data-ready]:not([data-wide]))) {
     scroll-padding-top: 5.5rem;
   }
   summary::-webkit-details-marker {
@@ -43,13 +46,13 @@ const { headings } = Astro.props;
   details[open] summary :global(svg:last-child) {
     transform: rotate(180deg);
   }
-  nav[data-ready] {
+  nav[data-ready]:not([data-wide]) {
     position: sticky;
     top: 3rem;
     z-index: 10;
     border-bottom: 1px solid var(--color-border);
   }
-  nav[data-ready] ol {
+  nav[data-ready]:not([data-wide]) ol {
     position: absolute;
     z-index: 1;
     width: 100%;
@@ -58,6 +61,85 @@ const { headings } = Astro.props;
     overscroll-behavior: contain;
     border-bottom: 1px solid var(--color-border);
     box-shadow: 0 12px 16px -12px rgb(0 0 0 / 24%);
+  }
+  nav[data-wide] {
+    position: fixed;
+    left: calc(50% + 25rem);
+    top: 5rem;
+    margin-top: 0;
+    width: 12rem;
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  nav[data-wide] p {
+    display: block;
+  }
+  nav[data-wide] summary {
+    display: none;
+  }
+  nav[data-wide] ol {
+    padding: 0;
+  }
+  nav[data-wide] li {
+    position: relative;
+  }
+  nav[data-wide] a {
+    display: block;
+    padding-left: 1.25rem;
+    background: none;
+    font-weight: 400;
+  }
+  nav[data-wide] a.pl-8 {
+    padding-left: 2rem;
+  }
+  nav[data-wide] li:not(:last-child)::before,
+  nav[data-wide] li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    left: 4px;
+    height: 100%;
+    width: 1px;
+    background: var(--color-border);
+    pointer-events: none;
+  }
+  nav[data-wide] li:not(:last-child)::after {
+    background: var(--color-terminal);
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  nav[data-wide] li:has(~ li a[aria-current])::after {
+    transform: scaleY(1);
+  }
+  nav[data-wide] a::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: calc(1rem - 4px);
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-background);
+  }
+  nav[data-wide] li:has(~ li a[aria-current]) a::before,
+  nav[data-wide] a[aria-current]::before {
+    border-color: var(--color-terminal);
+    background: var(--color-terminal);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    nav[data-wide] li::after {
+      transition: transform 260ms ease-out;
+    }
+    nav[data-wide] a,
+    nav[data-wide] a::before {
+      transition:
+        color 200ms,
+        background-color 200ms,
+        border-color 200ms;
+    }
   }
 </style>
 
@@ -71,6 +153,7 @@ const { headings } = Astro.props;
     const sections = links.map((link) =>
       document.getElementById(decodeURIComponent(link.hash.slice(1))),
     );
+    const wide = matchMedia("(min-width: 78rem)");
     nav.dataset.ready = "";
     let active: HTMLAnchorElement | undefined;
     function update() {
@@ -80,9 +163,10 @@ const { headings } = Astro.props;
         : sections.findLastIndex(
             (section) => section && section.getBoundingClientRect().top <= 108,
           );
-      if (active === links[index]) return;
+      const next = links[wide.matches ? Math.max(0, index) : index];
+      if (active === next) return;
       active?.removeAttribute("aria-current");
-      active = links[index];
+      active = next;
       active?.setAttribute("aria-current", "location");
       label.textContent = active?.textContent.trim() ?? "On this page";
       summary.setAttribute(
@@ -90,24 +174,36 @@ const { headings } = Astro.props;
         active ? `On this page, ${label.textContent}` : "On this page",
       );
     }
+    function layout() {
+      nav?.toggleAttribute("data-wide", wide.matches);
+      menu.open = wide.matches;
+      update();
+    }
+    wide.addEventListener("change", layout);
     menu.addEventListener("click", (event) => {
-      if (event.target instanceof Element && event.target.closest("a")) menu.open = false;
+      if (!wide.matches && event.target instanceof Element && event.target.closest("a"))
+        menu.open = false;
     });
     document.addEventListener("click", (event) => {
-      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+      if (!wide.matches && event.target instanceof Node && !menu.contains(event.target))
+        menu.open = false;
     });
     menu.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && menu.open) {
+      if (!wide.matches && event.key === "Escape" && menu.open) {
         menu.open = false;
         summary.focus();
       }
     });
     menu.addEventListener("focusout", (event) => {
-      if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget))
+      if (
+        !wide.matches &&
+        event.relatedTarget instanceof Node &&
+        !menu.contains(event.relatedTarget)
+      )
         menu.open = false;
     });
     document.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
-    update();
+    layout();
   }
 </script>
