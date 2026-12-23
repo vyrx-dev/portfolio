@@ -37,11 +37,13 @@ const { page } = Astro.props;
               <strong class="font-medium">{entry.title}</strong>
             )}
             <p class="mt-1 text-xs text-muted-foreground">
-              {"author" in entry
-                ? entry.author
-                : "artist" in entry
-                  ? [entry.artist, entry.album].filter(Boolean).join(" · ")
-                  : entry.kind}
+              {"note" in entry
+                ? entry.note
+                : "author" in entry
+                  ? entry.author
+                  : "artist" in entry
+                    ? [entry.artist, entry.album].filter(Boolean).join(" · ")
+                    : entry.kind}
             </p>
           </div>
           {"rating" in entry && (

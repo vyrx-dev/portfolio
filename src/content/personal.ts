@@ -5,6 +5,7 @@ type Entry = { title: string } & (
   | { kind: "Movie" | "TV show"; rating: Rating }
   | { artist: string; album?: string }
   | { kind: string; url: string }
+  | { note: string }
 );
 
 export interface PersonalPage {
@@ -17,6 +18,25 @@ export interface PersonalPage {
 
 // Remove each page's samples flag once you've filled in your own list.
 export const personalPages: PersonalPage[] = [
+  {
+    slug: "milestones",
+    title: "Milestones",
+    intro: "A few things I’m glad I did, in no particular order.",
+    entries: [
+      {
+        title: "Maintained LineageOS builds for the Redmi 9",
+        note: "It started with trying to speed up my mom’s old phone.",
+      },
+      {
+        title: "Taught Linux and Git at a workshop",
+        note: "From installing Linux on a second-hand laptop to teaching it.",
+      },
+      {
+        title: "Taught chess at school",
+        note: "I came second or third in school tournaments. Never first.",
+      },
+    ],
+  },
   {
     slug: "reading",
     title: "Reading",
