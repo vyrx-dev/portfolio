@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import { site } from "../../config/site";
-import { formatDate, isPublished, readingDate, sortPosts } from "../../lib/blogPosts";
+import { formatDate, isPublished, sortPosts } from "../../lib/blogPosts";
 
 const posts = sortPosts((await getCollection("blog")).filter(isPublished));
 const techTags = new Set([
@@ -23,42 +23,47 @@ const techTags = new Set([
   description={`Writing by ${site.fullName} on Go, Linux, developer tools and life outside the terminal.`}
 >
   <main id="main" class="mx-auto w-full max-w-3xl flex-1 px-4 pt-18 pb-10 sm:px-6">
-    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
-      <h1 class="text-2xl font-bold tracking-tight">Writing</h1>
-      <div id="filters" hidden role="group" aria-label="Filter posts" class="space-x-4 text-xs">
-        {["All", "Tech", "Personal"].map((label) => (
+    <h1 class="sr-only">Blog</h1>
+
+    <div
+      id="filters"
+      hidden
+      role="group"
+      aria-label="Filter posts"
+      class="mb-8 flex flex-wrap items-center gap-3 text-xs"
+    >
+      {["All", "Tech", "Personal"].map((label, index) => (
+        <>
+          {index > 0 && (
+            <span aria-hidden="true" class="text-border">
+              /
+            </span>
+          )}
           <button
             type="button"
             data-filter={label}
             aria-pressed={label === "All" ? "true" : "false"}
-            class="cursor-pointer py-2 text-muted-foreground hover:text-foreground aria-pressed:font-bold aria-pressed:text-terminal"
+            class="cursor-pointer py-2 text-muted-foreground transition-colors duration-150 hover:text-foreground aria-pressed:font-bold aria-pressed:text-terminal"
           >
             {label}
           </button>
-        ))}
-      </div>
+        </>
+      ))}
     </div>
-    <ul>
+
+    <ul class="flex flex-col divide-y divide-border/60">
       {posts.map(({ id, data }) => (
         <li data-post-item={data.tags.some((tag) => techTags.has(tag)) ? "Tech" : "Personal"}>
-          <a
-            href={`/blog/${id}`}
-            class="group grid gap-x-5 gap-y-1 py-4 sm:grid-cols-[7rem_minmax(0,1fr)]"
-          >
-            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-0.5 text-xs text-terminal-dim sm:flex-col">
-              <time datetime={formatDate(data.date)}>{readingDate(data.date)}</time>
-              {data.pinned && <span class="text-terminal-orange">Pinned</span>}
-            </div>
-            <div>
-              <h2 class="text-[0.9375rem] font-semibold leading-6 text-pretty text-terminal underline-offset-4 group-hover:underline">
-                {data.title}
-              </h2>
-              {data.excerpt && (
-                <p class="mt-1 text-pretty font-sans text-[0.9375rem] leading-relaxed text-muted-foreground">
-                  {data.excerpt}
-                </p>
-              )}
-            </div>
+          <a href={`/blog/${id}`} class="group flex items-baseline gap-3 py-4">
+            <time
+              datetime={formatDate(data.date)}
+              class="shrink-0 text-xs text-muted-foreground tabular-nums"
+            >
+              {formatDate(data.date)}
+            </time>
+            <span class="min-w-0 text-sm font-medium text-foreground transition-colors duration-150 group-hover:text-terminal">
+              {data.title}
+            </span>
           </a>
         </li>
       ))}
