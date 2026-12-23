@@ -82,6 +82,24 @@
   --color-terminal-dim: #aeb8cc;
 }
 
+[data-theme="gruvbox"] {
+  /* warm retro dark */
+  --color-background: #282828;
+  --color-foreground: #ebdbb2;
+  --color-card: #32302f;
+  --color-muted-foreground: #bdae93;
+  --color-border: #504945;
+  --color-terminal-blue: #83a598;
+  --color-terminal: #fabd2f;
+  --color-terminal-orange: #fe8019;
+  --color-terminal-red: #fb4934;
+  --color-terminal-rose: #d3869b;
+  --color-terminal-yellow: #fabd2f;
+  --color-terminal-aqua: #8ec07c;
+  --color-terminal-purple: #d3869b;
+  --color-terminal-dim: #a89984;
+}
+
 @layer base {
   * {
     @apply border-border;
