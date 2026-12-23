@@ -4,9 +4,10 @@
 
 - Prioritise practicality, readability, then aesthetics. A recruiter should see Amit’s backend focus, Go and email immediately. A developer should be one click from a specific project and its code.
 - Let the work speak. Describe concrete engineering choices in plain English. Keep captions short and personal. Never invent achievements, dates, usage figures, experience or milestone completions. Preserve Amit’s post text.
-- Keep the compact monospace layout, desktop ASCII portrait, small personal photos and restrained colours. Avoid decorative cards, badges, ambient effects and terminal roleplay. Use the tokens in `src/styles/global.css`.
-- Let `Layout.astro` align the header, content and footer. Use the default width for home, `article` for long posts and `wide` for project and photo pages.
-- Keep one persistent theme picker across the site. Only the selected theme is highlighted. Preserve visible keyboard focus, reduced motion, touch gestures and offscreen animation pauses. Shortcuts must leave editable fields, media and dialogs alone.
+- Keep the compact monospace layout, desktop ASCII portrait, small personal photos and restrained colours. Group email and social links below the intro. Use a desktop email copy button and a single row of icons on phones. Avoid decorative cards, badges, ambient effects and terminal roleplay. Use the tokens in `src/styles/global.css`.
+- Let `Layout.astro` align the header, content and footer. Every page uses one `max-w-3xl` width.
+- On home, place My archives above the four photo thumbnails. Show the large latest photo on desktop only.
+- Keep one persistent theme picker in the footer beside top ↑ on every page. Only the selected theme is highlighted. Preserve visible keyboard focus, reduced motion, touch gestures and offscreen animation pauses. Shortcuts must leave editable fields, media and dialogs alone.
 
 ## Editing
 
@@ -14,7 +15,7 @@
 - Posts and projects use `src/content/{blog,projects}/<slug>/index.md`. Start with the corresponding `_template.md`. Keep assets beside the Markdown and preserve published slugs. See [CUSTOMIZATION.md](CUSTOMIZATION.md) for examples and `src/content.config.ts` for accepted fields.
 - Write posts in Markdown under the frontmatter. Keep `draft: true` until ready. The three newest published posts appear on home. Use `homeNote` for a short caption and `excerpt` for the feed and previews. Never fabricate excerpts or alt text.
 - Projects use frontmatter for the listing and detail page. Use a short tagline, source URL and factual highlights. The first three featured projects by order appear on home. Demos play on request.
-- Edit `src/content/personal.ts` for archives and milestones. One page and its homepage links share this list. Keep section IDs stable, preserve half-star ratings and change `done` only with evidence. The checklist is read-only for visitors.
+- Edit `src/content/personal.ts` for archives and milestones. Home has one “My archives” link. Keep section IDs stable, preserve half-star ratings, keep links as unrated bookmarks and change `done` only with evidence. The checklist is read-only for visitors.
 - Keep routes and old links working. Add moves to `src/lib/redirects.mjs`. Check `src/lib/shareCards.ts`, `/llms.txt`, sitemap and RSS when changing routes.
 
 ## Implementation and verification

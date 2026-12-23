@@ -1,7 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ProjectList from "../components/ProjectList.astro";
-import { site } from "../config/site";
 import { getProjects } from "../lib/projects";
 
 const projects = await getProjects();
@@ -20,14 +19,13 @@ const groups = Object.entries({
   .filter(({ items }) => items.length);
 ---
 
-<Layout
-  width="wide"
-  title={`Projects | ${site.fullName}`}
-  description={`Explore ${site.fullName}'s terminal tools, mobile apps and Linux projects, with source code and demos.`}
->
-  <main id="main" class="mx-auto w-full flex-1 px-4 pt-20 pb-12 sm:px-6">
-    <h1 class="text-2xl font-bold tracking-tight">Projects</h1>
-    <nav aria-label="Project categories" class="mt-3 mb-8 flex flex-wrap gap-x-5 text-sm">
+<Layout>
+  <main id="main" class="pt-20 pb-12">
+    <h1 class="text-2xl font-bold tracking-tight max-md:mb-6">Projects</h1>
+    <nav
+      aria-label="Project categories"
+      class="mt-3 mb-8 flex flex-wrap gap-x-5 text-sm max-md:hidden"
+    >
       {groups.map(({ id, label }) => (
         <a
           class="py-1 text-terminal-blue underline underline-offset-4 hover:text-foreground"

@@ -7,6 +7,7 @@ export type NavLink = {
 export type SocialLink = {
   readonly label: string;
   readonly url: string;
+  readonly key?: string;
 };
 
 export type SiteConfig = {
@@ -85,9 +86,9 @@ export const site = {
     { label: "PayPal", url: "https://paypal.me/vyrxxx" },
   ],
   socials: [
-    { label: "GitHub", url: `https://github.com/${github}` },
-    { label: "X", url: "https://x.com/amitwt" },
-    { label: "LinkedIn", url: "https://linkedin.com/in/vyrx" },
+    { label: "GitHub", url: `https://github.com/${github}`, key: "G" },
+    { label: "X", url: "https://x.com/amitwt", key: "x" },
+    { label: "LinkedIn", url: "https://linkedin.com/in/vyrx", key: "l" },
     { label: "medium", url: "https://medium.com/@amitwt" },
     { label: "reddit", url: "https://reddit.com/user/Amit7985" },
   ],
@@ -97,9 +98,9 @@ export const site = {
     { to: "/gears", label: "gears", key: "g" },
   ],
   seo: {
-    title: "Amit | Go backend engineer",
+    title: "Amit",
     description:
-      "Amit is a backend engineer working primarily in Go. Explore his terminal tools, Linux projects, mobile apps and writing.",
+      "Backend engineer building terminal tools and mobile apps. Go, Flutter, Neovim plugins and open-source work.",
     ogImage: "/og/_site.png",
     ogImageAlt: "Amit · home",
     siteName: new URL(domain).host,

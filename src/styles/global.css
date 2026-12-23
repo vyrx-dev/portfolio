@@ -116,6 +116,18 @@
   }
 }
 
+@layer components {
+  .portfolio > main {
+    @apply mx-auto w-full flex-1;
+  }
+
+  .portfolio > main,
+  .portfolio > header > nav,
+  .portfolio > footer {
+    @apply px-4 sm:px-6;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

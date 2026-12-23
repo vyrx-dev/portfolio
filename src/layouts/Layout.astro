@@ -8,7 +8,6 @@ import { themes, themeKey } from "../lib/themes";
 import "../styles/global.css";
 
 interface Props {
-  width?: "standard" | "article" | "wide";
   title?: string;
   ogTitle?: string;
   description?: string;
@@ -24,9 +23,8 @@ interface Props {
 
 const card = pageCard(Astro.url.pathname);
 const {
-  width = "standard",
   title = site.seo.title,
-  ogTitle = title,
+  ogTitle = site.seo.title,
   description = site.seo.description,
   ogDescription = description,
   canonical = Astro.url.pathname,
@@ -109,12 +107,7 @@ const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
     <slot name="head" />
   </head>
   <body id="top">
-    <div
-      class:list={[
-        "mx-auto flex min-h-screen w-full flex-col",
-        { standard: "max-w-3xl", article: "max-w-[52rem]", wide: "max-w-4xl" }[width],
-      ]}
-    >
+    <div class="portfolio mx-auto flex min-h-screen w-full max-w-3xl flex-col">
       <NavBar />
       <slot />
       <Footer />

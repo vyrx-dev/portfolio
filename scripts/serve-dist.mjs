@@ -12,6 +12,7 @@ const mimeTypes = {
   ".json": "application/json; charset=utf-8",
   ".pdf": "application/pdf",
   ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
   ".png": "image/png",
   ".webp": "image/webp",
   ".avif": "image/avif",

@@ -9,7 +9,7 @@ Amit’s personal site, built with Astro. The home page introduces his Go work, 
 - Markdown projects and posts in `src/content/`. Identity, stack, links and analytics live in `src/config/site.ts`.
 - [Personal archives](src/content/personal.ts) and milestones share `/archives`.
 - Four site-wide themes, `/rss.xml`, `/sitemap-index.xml`, `/llms.txt` and generated social images.
-- A public email address with a copy button. The original PDF is available at `/resume` and `/resume.pdf`. Set `showResume` to `true` to show the home page link.
+- A public email address with a copy button on desktop and a `mailto:` link on phones. The original PDF is available at `/resume` and `/resume.pdf`. Set `showResume` to `true` to show the home page link.
 - Security headers in `vercel.json`.
 
 ## Quick start
@@ -21,7 +21,7 @@ npm install
 npm run dev
 ```
 
-No credentials are needed for the portfolio. If you use the existing coding status, GitHub or email API endpoints, copy `.env.example` to `.env` and fill in the relevant keys.
+The site needs no credentials. The static preview uses the build snapshot.
 
 ## Scripts
 
@@ -39,7 +39,7 @@ No credentials are needed for the portfolio. If you use the existing coding stat
 
 ## Deploy
 
-Run `npm run build` for Vercel. Configure any API credentials on the host. The adapter writes the deployable output, and the static files also land in `dist/client` for hosts that ask for a publish directory. On another host, configure a permanent redirect from `/resume` to `/resume.pdf`.
+Run `npm run build` for Vercel. The adapter writes the deployable output, and the static files also land in `dist/client` for hosts that ask for a publish directory. On other hosts, use [src/lib/redirects.mjs](src/lib/redirects.mjs) for all redirects. A static host serves only the build-time contributions list.
 
 ## Project structure
 
@@ -64,3 +64,5 @@ scripts/        local preview server
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+JetBrains Mono fonts are licensed under the SIL Open Font License 1.1. See [src/assets/fonts/og/OFL.txt](src/assets/fonts/og/OFL.txt).

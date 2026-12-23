@@ -6,12 +6,11 @@
   <form method="dialog">
     <button class="sr-only">Close preview</button>
   </form>
-  <img hidden alt="" />
   <span class="sr-only" role="status"></span>
 </dialog>
 
 <style>
-  img {
+  dialog :global(img) {
     max-height: 90dvh;
     max-width: 94vw;
     object-fit: contain;
@@ -22,39 +21,46 @@
 <script>
   import { galleryNavigation } from "../lib/galleryNavigation";
   const dialog = document.querySelector<HTMLDialogElement>("#media-preview")!;
-  const preview = dialog.querySelector("img")!;
+  const preview = new Image();
 
   function showImage(src: string, alt: string) {
     preview.alt = alt;
     preview.src = src;
-    preview.hidden = false;
+    if (!preview.isConnected) position.before(preview);
     if (!dialog.open) dialog.showModal();
   }
 
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-preview="image"]'));
+  const visibleLinks = () => links.filter((link) => link.getClientRects().length > 0);
   const position = dialog.querySelector("[role=status]")!;
   let current = 0;
   function showAt(index: number) {
-    current = (index + links.length) % links.length;
-    const link = links[current];
+    const visible = visibleLinks();
+    if (!visible.length) return;
+    current = (index + visible.length) % visible.length;
+    const link = visible[current];
     const alt = link.querySelector("img")?.alt || link.getAttribute("aria-label") || "";
     showImage(link.href, alt);
-    if (links.length > 1) position.textContent = `${current + 1} of ${links.length}. ${alt}`;
+    if (visible.length > 1) position.textContent = `${current + 1} of ${visible.length}. ${alt}`;
   }
   if (links.length > 1) galleryNavigation(dialog, (step) => showAt(current + step));
-  links.forEach((link, index) => {
+  links.forEach((link) => {
     link.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      showAt(index);
+      const index = visibleLinks().indexOf(link);
+      if (index >= 0) showAt(index);
     });
     if (links.length > 1)
       link.addEventListener("keydown", (event) => {
         if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
         if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
         event.preventDefault();
+        const visible = visibleLinks();
+        const index = visible.indexOf(link);
+        if (index < 0) return;
         const step = event.key === "ArrowRight" ? 1 : -1;
-        links[(index + step + links.length) % links.length].focus();
+        visible[(index + step + visible.length) % visible.length].focus();
       });
   });
 
@@ -76,7 +82,7 @@
     // A queued close event can arrive after the user has reopened the preview.
     if (dialog.open) return;
     position.textContent = "";
-    preview.hidden = true;
+    preview.remove();
     preview.removeAttribute("src");
   });
 </script>

@@ -10,5 +10,4 @@ highlights:
 order: 10
 featured: false
 status: completed
-accent: text-terminal-purple
 ---

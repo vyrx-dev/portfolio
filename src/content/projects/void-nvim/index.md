@@ -13,5 +13,4 @@ highlights:
 order: 11
 featured: false
 status: pending
-accent: text-terminal-aqua
 ---

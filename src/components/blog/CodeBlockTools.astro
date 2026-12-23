@@ -1,10 +1,8 @@
 <template id="code-tools">
   <div class="blog-code">
     <div class="code-toolbar">
+      <span class="language"></span>
       <button type="button" class="expand" hidden aria-expanded="false"></button>
-      <button type="button" class="wrap" aria-pressed="false">
-        Wrap
-      </button>
       <button type="button" class="copy" aria-live="polite">
         Copy
       </button>
@@ -13,24 +11,45 @@
 </template>
 
 <script>
+  const languageNames: Record<string, string> = {
+    bash: "Bash",
+    sh: "Shell",
+    shell: "Shell",
+    zsh: "Zsh",
+    js: "JavaScript",
+    javascript: "JavaScript",
+    ts: "TypeScript",
+    typescript: "TypeScript",
+    py: "Python",
+    python: "Python",
+    nix: "Nix",
+    yml: "YAML",
+    yaml: "YAML",
+    html: "HTML",
+    css: "CSS",
+    json: "JSON",
+    go: "Go",
+  };
   const template = document.querySelector<HTMLTemplateElement>("#code-tools")!;
   for (const pre of document.querySelectorAll<HTMLPreElement>(".blog-content pre.astro-code")) {
     const code = pre.querySelector("code");
     if (!code) continue;
 
     const block = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
-    const wrap = block.querySelector<HTMLButtonElement>(".wrap")!;
+    const language = block.querySelector<HTMLElement>(".language")!;
     const copy = block.querySelector<HTMLButtonElement>(".copy")!;
     const expand = block.querySelector<HTMLButtonElement>(".expand")!;
+    const languageId = (pre.dataset.language ?? "").trim();
+    const languageKey = languageId.toLowerCase();
+    if (languageId && !["plaintext", "text", "txt"].includes(languageKey)) {
+      language.textContent = languageNames[languageKey] ?? languageId;
+    } else {
+      language.remove();
+    }
     const lines = code.textContent.trimEnd().split("\n").length;
     pre.replaceWith(block);
     block.prepend(pre);
     if (lines > 1) code.classList.add("numbered");
-
-    wrap.addEventListener("click", () => {
-      const wrapped = pre.classList.toggle("wrapped");
-      wrap.setAttribute("aria-pressed", String(wrapped));
-    });
 
     let timer: number;
     copy.addEventListener("click", async () => {
@@ -49,16 +68,17 @@
 
     // Only shorten long snippets after the controls are ready.
     if (lines > 40) {
-      const label = `Show all ${lines} lines`;
       expand.hidden = false;
-      expand.textContent = label;
+      expand.textContent = "Expand";
       pre.classList.add("compact");
       expand.addEventListener("click", () => {
         const compact = pre.classList.toggle("compact");
         expand.setAttribute("aria-expanded", String(!compact));
-        expand.textContent = compact ? label : "Collapse";
-        if (compact) block.scrollIntoView({ block: "start" });
-        else pre.focus({ preventScroll: true });
+        expand.textContent = compact ? "Expand" : "Collapse";
+        if (compact) {
+          pre.scrollTop = 0;
+          block.scrollIntoView({ block: "start" });
+        } else pre.focus({ preventScroll: true });
       });
     }
   }
@@ -79,16 +99,26 @@
     padding-inline: 0.25rem;
     border-top: 1px solid var(--color-border);
   }
+  .code-toolbar .language {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-right: auto;
+    padding-inline: 0.5rem;
+    overflow: hidden;
+    font-size: 0.6875rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-muted-foreground);
+  }
   .code-toolbar .expand {
     color: var(--color-terminal);
-    margin-right: auto;
   }
   .blog-code button {
+    flex-shrink: 0;
     cursor: pointer;
     padding: 0.5rem;
   }
-  .blog-code button:hover,
-  .blog-code button[aria-pressed="true"] {
+  .blog-code button:hover {
     color: var(--color-terminal);
     text-decoration: underline;
     text-underline-offset: 0.2rem;
@@ -127,13 +157,10 @@
     user-select: none;
     color: var(--color-terminal-dim);
   }
-  .blog-code .wrapped {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
   .blog-code .compact {
     max-height: calc(16lh + 0.875rem);
-    overflow-y: hidden;
+    overflow: auto;
+    white-space: pre;
   }
 
   /* Lift syntax colours on dark themes and deepen them on tinted paper. */

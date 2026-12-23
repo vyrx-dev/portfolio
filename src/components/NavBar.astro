@@ -1,5 +1,4 @@
 ---
-import ThemePicker from "./ThemePicker.astro";
 import { site } from "../config/site";
 const { pathname } = Astro.url;
 ---
@@ -14,7 +13,7 @@ const { pathname } = Astro.url;
   <label class="sr-only focus-within:not-sr-only focus-within:absolute focus-within:top-full focus-within:left-2 focus-within:bg-background focus-within:p-3">
     <input type="checkbox" id="letter-keys" checked /> Single-key shortcuts
   </label>
-  <nav aria-label="Main" class="flex h-12 items-center gap-4 px-4 text-xs sm:gap-5 sm:px-6">
+  <nav aria-label="Main" class="flex h-12 items-center gap-4 text-xs sm:gap-5">
     <a
       href="/"
       aria-label={`${site.fullName} home`}
@@ -42,7 +41,6 @@ const { pathname } = Astro.url;
         {label}
       </a>
     ))}
-    <ThemePicker />
   </nav>
 </header>
 
@@ -64,14 +62,28 @@ const { pathname } = Astro.url;
   header:has(#letter-keys:not(:checked)) .hint {
     display: none;
   }
-  @media (width < 26rem), (hover: none) and (pointer: coarse) {
+  @media (width < 48rem), (hover: none) and (pointer: coarse) {
     .hint {
       display: none;
+    }
+  }
+  /* Let the header grow with the reader's font size without covering the page. */
+  @media (width < 18rem) {
+    header {
+      position: static;
+      width: 100%;
+    }
+    nav {
+      height: auto;
+      flex-wrap: wrap;
+      row-gap: 0;
     }
   }
 </style>
 
 <script>
+  import { site } from "../config/site";
+
   // Keyboard users can opt out of single-letter navigation beside the skip link.
   const keys = document.querySelector<HTMLInputElement>("#letter-keys")!;
   const links = Array.from(
@@ -116,10 +128,18 @@ const { pathname } = Astro.url;
       return;
     }
     if (event.repeat) return;
+    if (key === "t") {
+      event.preventDefault();
+      window.dispatchEvent(new CustomEvent("cycle-theme"));
+      return;
+    }
+    // Match social keys exactly so G and g can have different destinations.
+    const social = site.socials.find((social) => "key" in social && social.key === event.key);
     const href =
-      key === "r"
+      social?.url ??
+      (key === "r"
         ? "/resume"
-        : links.find((link) => link.getAttribute("aria-keyshortcuts") === key)?.href;
+        : links.find((link) => link.getAttribute("aria-keyshortcuts") === key)?.href);
     if (href) {
       event.preventDefault();
       location.assign(href);

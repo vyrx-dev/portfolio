@@ -19,12 +19,13 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content, headings } = await render(post);
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
 const tocHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const excerpt = getExcerpt(post);
 const siteUrl = absoluteUrl("/");
 
 const ogImage = absoluteUrl(post.data.ogImage ?? getOgCardPath(post));
+const imageAlt = remarkPluginFrontmatter.firstImageAlt;
 
 const date = formatDate(post.data.date);
 const modified = formatDate(post.data.updated ?? post.data.date);
@@ -47,18 +48,17 @@ const blogPostingJsonLd = {
 ---
 
 <Layout
-  width="article"
   title={`${post.data.title} | ${site.name}`}
   ogTitle={post.data.title}
   description={excerpt}
   canonical={postUrl}
   ogType="article"
   ogImage={ogImage}
-  ogImageAlt={post.data.title}
+  ogImageAlt={!post.data.ogImage && typeof imageAlt === "string" ? imageAlt : post.data.title}
   articlePublishedTime={date}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(blogPostingJsonLd)} />
-  <main id="main" class="flex-1 w-full mx-auto px-4 sm:px-6 pt-16 pb-12">
+  <main id="main" class="pt-16 pb-12">
     <article>
       <div class="mb-2 flex flex-wrap items-baseline gap-x-3 text-xs text-terminal-dim">
         <time datetime={date}>{date}</time>
