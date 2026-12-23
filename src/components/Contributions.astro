@@ -48,9 +48,6 @@ const groups = contributionGroups(await contributions(scope), limit);
     color: var(--color-foreground);
     cursor: pointer;
   }
-  #merged-work details[open] summary {
-    color: var(--color-terminal);
-  }
   #merged-work summary::-webkit-details-marker {
     display: none;
   }
@@ -82,12 +79,11 @@ const groups = contributionGroups(await contributions(scope), limit);
     text-decoration: underline;
     text-underline-offset: 0.2rem;
   }
-  #merged-work summary:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2rem;
+  #merged-work summary:hover::before {
+    border-width: 2px 2px 0 0;
   }
   #merged-work a:hover {
-    color: var(--color-foreground);
+    text-decoration-thickness: 2px;
   }
 </style>
 
