@@ -15,7 +15,7 @@ export type SiteConfig = {
   readonly stack: readonly string[];
   readonly role: string;
   readonly bio: string;
-  readonly currentProject: SocialLink & { private: boolean };
+  readonly currentProject: SocialLink;
   readonly domain: string;
   readonly email: string;
   readonly showResume: boolean;
@@ -66,7 +66,7 @@ export const site = {
     "Vercel",
   ],
   bio: "I also love building terminal tools and mobile apps.",
-  currentProject: { label: "obar", url: `https://github.com/${github}/obar`, private: true },
+  currentProject: { label: "obar", url: `https://github.com/${github}/obar` },
   domain,
   showResume: false,
   email: "theamit.969@gmail.com",
