@@ -62,11 +62,23 @@ const graph = {
           </span>
         </a>
       </h1>
-      <p class="mt-2 leading-relaxed">I'm a {site.bio}.</p>
+      <p class="mt-2 leading-relaxed">
+        I'm a <strong>{site.role}</strong> working mostly in <strong>{site.stack[0]}</strong>.{" "}
+        {site.bio}
+      </p>
       <p class="mt-2 leading-relaxed">
         I've built web and mobile apps for clients and maintained{" "}
         <strong class="font-semibold whitespace-nowrap">LineageOS builds</strong>. Taught Linux and
         Git at a workshop.
+      </p>
+      <p class="mt-2">
+        Currently working on{" "}
+        <a class="underline" href={site.currentProject.url}>
+          {site.currentProject.label}
+        </a>{" "}
+        {site.currentProject.private && (
+          <span class="text-xs text-muted-foreground">(private)</span>
+        )}
       </p>
       <div class="contact mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
         <div class="flex flex-wrap items-center gap-1 max-sm:w-full">
@@ -134,18 +146,27 @@ const graph = {
         ))}
       </ul>
     </section>
-    <div class="space-y-7 md:col-start-1 md:row-start-2 md:row-span-3 md:self-start">
+    <section class="md:col-start-2">
+      <h2 class="hidden md:block">Latest photo</h2>
+      <h2 class="md:hidden">
+        <a href="/photos" aria-label="View all photos">
+          Photos
+        </a>
+      </h2>
+      <Photos mode="latest" />
+    </section>
+    <div class="space-y-7 max-md:-mt-5 md:col-start-1 md:row-start-2 md:row-span-3 md:self-start">
       <section>
-        <h2>
+        <h2 class="hidden md:block">
           <a href="/photos" aria-label="View all photos">
             Photos
           </a>
         </h2>
-        <Photos compact />
+        <Photos mode="compact" />
       </section>
-      <nav aria-labelledby="favourites">
-        <h2 id="favourites">My favourites</h2>
-        <ul class="flex flex-wrap gap-x-4 md:block">
+      <nav aria-labelledby="archives">
+        <h2 id="archives">Archives</h2>
+        <ul class="grid grid-cols-2 sm:grid-cols-3 md:block">
           {personalPages.map(({ slug, title }) => (
             <li>
               <a class="block py-1" href={`/${slug}`}>

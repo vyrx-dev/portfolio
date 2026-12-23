@@ -15,6 +15,7 @@ export type SiteConfig = {
   readonly stack: readonly string[];
   readonly role: string;
   readonly bio: string;
+  readonly currentProject: SocialLink & { private: boolean };
   readonly domain: string;
   readonly email: string;
   readonly showResume: boolean;
@@ -43,8 +44,6 @@ export type SiteConfig = {
 const domain = "https://heyamit.dev";
 const handle = "vyrx";
 const github = "vyrx-dev";
-const bio =
-  "backend engineer working mostly in Go. I also love building terminal tools and mobile apps";
 
 export const site = {
   name: "amit",
@@ -66,7 +65,8 @@ export const site = {
     "SQLite",
     "Vercel",
   ],
-  bio,
+  bio: "I also love building terminal tools and mobile apps.",
+  currentProject: { label: "obar", url: `https://github.com/${github}/obar`, private: true },
   domain,
   showResume: false,
   email: "theamit.969@gmail.com",
