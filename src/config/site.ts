@@ -20,7 +20,6 @@ export type SiteConfig = {
   readonly email: string;
   readonly showResume: boolean;
   readonly github: string;
-  readonly lastfm: string;
   readonly handle: string;
   readonly aliases: readonly string[];
   readonly support: readonly SocialLink[];
@@ -71,7 +70,6 @@ export const site = {
   showResume: false,
   email: "theamit.969@gmail.com",
   github,
-  lastfm: "https://last.fm/user/Amit-69",
   handle,
   aliases: [handle, "amitwt", github],
   support: [

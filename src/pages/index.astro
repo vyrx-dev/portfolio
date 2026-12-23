@@ -1,6 +1,6 @@
 ---
 import { Check, Copy } from "lucide-react";
-import { personalPages } from "../content/personal";
+import { archives } from "../content/personal";
 import Contributions from "../components/Contributions.astro";
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
@@ -167,11 +167,13 @@ const graph = {
         <Photos mode="compact" />
       </section>
       <nav aria-labelledby="archives">
-        <h2 id="archives">Archives</h2>
+        <h2 id="archives">
+          <a href="/archives">Archives</a>
+        </h2>
         <ul class="grid grid-cols-2 sm:grid-cols-3 md:block">
-          {personalPages.map(({ slug, title }) => (
+          {archives.map(({ id, title }) => (
             <li>
-              <a class="block py-1" href={`/${slug}`}>
+              <a class="block py-1" href={`/archives#${id}`}>
                 {title}
               </a>
             </li>

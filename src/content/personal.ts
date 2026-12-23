@@ -1,90 +1,90 @@
 type Rating = 0 | 0.5 | 1 | 1.5 | 2 | 2.5 | 3 | 3.5 | 4 | 4.5 | 5;
 
-type Entry = { title: string } & (
-  | { author: string; rating: Rating }
-  | { kind: "Movie" | "TV show"; rating: Rating }
-  | { artist: string; album?: string }
-  | { note: string }
-);
-
-export type PersonalPage = {
-  slug: string;
+type Entry = { title: string; detail?: string; url?: string; rating?: Rating };
+type Section = {
+  id: string;
   title: string;
-  intro: string;
-  samples?: boolean;
-} & ({ entries: Entry[] } | { links: Record<string, { title: string; url: string }[]> });
+  intro?: string;
+} & ({ entries: Entry[] } | { goals: { title: string; done: boolean }[] });
 
-// Remove each page's samples flag once you've filled in your own list.
-export const personalPages: PersonalPage[] = [
+export const archives: Section[] = [
   {
-    slug: "milestones",
-    title: "Milestones",
-    intro: "A few things I’m glad I did, in no particular order.",
+    id: "reading",
+    title: "Books",
+    intro: "Audiobooks count too.",
     entries: [
+      { title: "The Little Prince", detail: "Antoine de Saint-Exupéry", rating: 5 },
+      { title: "Dune", detail: "Frank Herbert · Audible", rating: 5 },
+      { title: "The Palace of Illusions", detail: "Chitra Banerjee Divakaruni", rating: 5 },
+      { title: "Revenge of the Sith", detail: "Matthew Stover · Audible", rating: 5 },
+    ],
+  },
+  {
+    id: "watchlist",
+    title: "Movies & anime",
+    intro: "I enjoyed everything on this list. Even a bad movie can be a good time.",
+    entries: [
+      { title: "La La Land", rating: 5 },
+      { title: "The Godfather", rating: 5 },
+      { title: "The Godfather Part II", rating: 5 },
+      { title: "Dune: Part One", rating: 4.5 },
+      { title: "Dune: Part Two", rating: 5 },
+      { title: "Project Hail Mary", rating: 5 },
+      { title: "Attack on Titan", rating: 5 },
+      { title: "Your Lie in April", rating: 5 },
+      { title: "Grand Blue", rating: 4 },
+    ],
+  },
+  {
+    id: "podcasts",
+    title: "Podcasts",
+    entries: [
+      { title: "Backend Banter", url: "https://www.backendbanter.fm/", rating: 5 },
       {
-        title: "Maintained LineageOS builds for the Redmi 9",
-        note: "It started with trying to speed up my mom’s old phone.",
+        title: "The Retrievals",
+        url: "https://podcasts.apple.com/us/podcast/the-retrievals/id1691599042",
+        rating: 5,
       },
       {
-        title: "Taught Linux and Git at a workshop",
-        note: "From installing Linux on a second-hand laptop to teaching it.",
-      },
-      {
-        title: "Taught chess at school",
-        note: "I came second or third in school tournaments. Never first.",
+        title: "The Stories of Mahabharata",
+        url: "https://shows.acast.com/thestoriesofmahabharata",
+        rating: 5,
       },
     ],
   },
   {
-    slug: "reading",
-    title: "Reading",
-    intro: "A little shelf for the books I’ve finished. Audiobooks count too.",
-    samples: true,
-    entries: [
-      { title: "The Left Hand of Darkness", author: "Ursula K. Le Guin", rating: 4.5 },
-      { title: "Project Hail Mary", author: "Andy Weir", rating: 4 },
-      { title: "The Pragmatic Programmer", author: "David Thomas and Andrew Hunt", rating: 3.5 },
-    ],
-  },
-  {
-    slug: "watchlist",
-    title: "Watchlist",
-    intro:
-      "Only movies and shows I’ve enjoyed make it here. A low rating can still mean I had a great time. Sometimes the plot has holes and I’m too busy having fun to care.",
-    samples: true,
-    entries: [
-      { title: "Cowboy Bebop", kind: "TV show", rating: 4.5 },
-      { title: "Whiplash", kind: "Movie", rating: 4 },
-      { title: "Pacific Rim", kind: "Movie", rating: 3.5 },
-    ],
-  },
-  {
-    slug: "music",
-    title: "Music",
-    intro:
-      "These are some of my favourite tracks. Spoiler: I’m a huge nu-metal and jazz fan, but my taste is pretty flexible. I’m more of a beats and vibes person than a lyrics person.",
-    samples: true,
-    entries: [
-      { title: "Papercut", artist: "Linkin Park", album: "Hybrid Theory" },
-      { title: "Take Five", artist: "The Dave Brubeck Quartet", album: "Time Out" },
-      { title: "Digital Bath", artist: "Deftones", album: "White Pony" },
-    ],
-  },
-  {
-    slug: "links",
+    id: "links",
     title: "Links",
     intro: "Things I saved so I wouldn’t have to dig through my browser history.",
-    samples: true,
-    links: {
-      Videos: [{ title: "The Art of Code", url: "https://www.youtube.com/watch?v=6avJHaC3C2U" }],
-      Podcasts: [{ title: "Go Time", url: "https://changelog.com/gotime" }],
-      Blogs: [{ title: "Julia Evans", url: "https://jvns.ca/" }],
-      Websites: [
-        {
-          title: "The Missing Semester of Your CS Education",
-          url: "https://missing.csail.mit.edu/",
-        },
-      ],
-    },
+    entries: [
+      { title: "directoryyy.com", detail: "Website", url: "https://directoryyy.com/", rating: 5 },
+      {
+        title: "The Art of Code",
+        detail: "Video",
+        url: "https://www.youtube.com/watch?v=6avJHaC3C2U",
+      },
+      { title: "Julia Evans", detail: "Blog", url: "https://jvns.ca/" },
+    ],
+  },
+  {
+    id: "milestones",
+    title: "Milestones",
+    goals: [
+      { title: "Win my first hackathon", done: false },
+      { title: "100 kg Zercher squat", done: false },
+      { title: "37.5 kg weighted pull-up", done: false },
+      { title: "22.5 kg weighted dip", done: false },
+      { title: "Reach 100+ WPM", done: false },
+      { title: "Receive my first coffee donation", done: false },
+      { title: "Receive 100 coffee donations", done: false },
+      { title: "Get my first monthly sponsor", done: false },
+      { title: "Reach 1,000 GitHub stars on a single project", done: false },
+      { title: "Reach 1,000 followers on X", done: false },
+      { title: "Reach 500 followers on GitHub", done: false },
+      { title: "Land a high-paying job", done: false },
+      { title: "Learn to swim", done: false },
+      { title: "Go on a solo trip", done: false },
+      { title: "Buy a gift for my parents", done: false },
+    ],
   },
 ];
