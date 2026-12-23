@@ -9,7 +9,14 @@ import ReadingThemePicker from "../../components/blog/ReadingThemePicker.astro";
 import TableOfContents from "../../components/blog/TableOfContents.astro";
 import { BLOG_THEMES, STORAGE_KEY } from "../../lib/blogTheme";
 import { absoluteUrl, site } from "../../config/site";
-import { formatDate, getExcerpt, getOgCardPath, isPublished, sortPosts } from "../../lib/blogPosts";
+import {
+  formatDate,
+  readingDate,
+  getExcerpt,
+  getOgCardPath,
+  isPublished,
+  sortPosts,
+} from "../../lib/blogPosts";
 
 interface Props {
   post: CollectionEntry<"blog">;
@@ -69,26 +76,33 @@ const blogPostingJsonLd = {
     }
   </script>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(blogPostingJsonLd)} />
-  <main id="main" class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-14 pb-12">
+  <main id="main" class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-18 pb-12">
     <article>
       <div class="flex items-center justify-between gap-3 mb-2">
-        <time datetime={date} class="text-xs text-terminal-dim">
-          {date}
-        </time>
+        <div class="flex flex-wrap items-baseline gap-x-3 text-xs text-terminal-dim">
+          <time datetime={date}>{readingDate(post.data.date)}</time>
+          {post.data.readTime && <span>{post.data.readTime} read</span>}
+        </div>
         <ReadingThemePicker />
       </div>
 
-      <h1 class="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+      <h1 class="text-2xl sm:text-3xl font-bold text-foreground leading-tight tracking-tight text-balance">
         {post.data.title}
       </h1>
 
+      <TableOfContents headings={tocHeadings} />
       <BlogContent>
         <Content />
       </BlogContent>
       <CodeBlockTools />
     </article>
+    <a
+      href="/blog"
+      class="mt-10 inline-block py-2 text-terminal hover:underline underline-offset-4"
+    >
+      ← All writing
+    </a>
   </main>
 
-  <TableOfContents headings={tocHeadings} />
   <MediaPreview />
 </Layout>

@@ -1,142 +1,65 @@
 ---
 interface Props {
-  headings: { slug: string; text: string }[];
+  headings: { slug: string; text: string; depth: number }[];
 }
-
 const { headings } = Astro.props;
 ---
 
 {headings.length >= 2 && (
   <nav
-    aria-label="on this page"
-    data-toc
-    class="fixed top-24 hidden w-44 xl:block"
-    style="left: calc(50% + 29rem)"
+    aria-label="On this page"
+    class="mt-5 text-xs xl:fixed xl:top-20 xl:left-[calc(50%+25rem)] xl:mt-0 xl:max-h-[calc(100dvh-7rem)] xl:w-48 xl:overflow-y-auto"
   >
-    <p class="mb-4 text-[10px] uppercase tracking-widest text-muted-foreground">on this page</p>
-    <div data-toc-container class="relative">
-      <span
-        data-toc-rail
-        class="absolute left-1 w-px bg-border"
-        style="top: 0; height: 0"
-        aria-hidden="true"
-      />
-      <span
-        data-toc-rail
-        class="absolute left-1 w-px bg-terminal transition-[height] duration-300 ease-out"
-        style="top: 0; height: 0"
-        aria-hidden="true"
-      />
-      <ul class="relative flex flex-col gap-4">
-        {headings.map((h, i) => (
-          <li class="flex items-start gap-3">
-            <span
-              data-toc-dot
-              class={`mt-[5px] h-[9px] w-[9px] shrink-0 rounded-full border transition-colors duration-300 ${
-                i === 0 ? "border-terminal bg-terminal" : "border-border bg-background"
-              }`}
-              aria-hidden="true"
-            />
+    <details data-toc>
+      <summary class="cursor-pointer py-1 font-medium text-muted-foreground hover:text-foreground">
+        On this page
+      </summary>
+      <ol class="mt-2 border-l border-border">
+        {headings.map(({ slug, text, depth }) => (
+          <li>
             <a
-              href={`#${h.slug}`}
-              data-toc-link
-              class={`text-xs leading-snug transition-colors duration-200 ${
-                i === 0 ? "text-terminal" : "text-muted-foreground hover:text-foreground"
-              }`}
+              href={`#${slug}`}
+              class:list={[
+                "block border-l-2 border-transparent py-1.5 pr-1 text-muted-foreground hover:text-foreground aria-[current]:border-terminal aria-[current]:text-terminal",
+                depth === 3 ? "pl-6" : "pl-3",
+              ]}
             >
-              {h.text}
+              {text}
             </a>
           </li>
         ))}
-      </ul>
-    </div>
+      </ol>
+    </details>
   </nav>
 )}
 
 <script>
-  const toc = document.querySelector<HTMLElement>("[data-toc]");
-
+  const toc = document.querySelector<HTMLDetailsElement>("[data-toc]");
   if (toc) {
-    const dots = Array.from(toc.querySelectorAll<HTMLElement>("[data-toc-dot]"));
-    const links = Array.from(toc.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"));
-    const container = toc.querySelector<HTMLElement>("[data-toc-container]");
-    const rails = Array.from(toc.querySelectorAll<HTMLElement>("[data-toc-rail]"));
-    const ids = links.map((link) => link.getAttribute("href")?.slice(1) ?? "");
-
-    let activeIndex = 0;
-    let lastIndex = -1;
-    let raf = 0;
-
-    const measure = () => {
-      if (!container) return;
-      const first = dots[0];
-      const last = dots[dots.length - 1];
-      const active = dots[activeIndex];
-      if (!first || !last || !active) return;
-      const containerTop = container.getBoundingClientRect().top;
-      const centerOf = (el: HTMLElement) => {
-        const rect = el.getBoundingClientRect();
-        return rect.top + rect.height / 2 - containerTop;
-      };
-      const top = centerOf(first);
-      const height = centerOf(last) - top;
-      const fill = centerOf(active) - top;
-      rails.forEach((rail, i) => {
-        rail.style.top = `${top}px`;
-        rail.style.height = `${i === 0 ? height : fill}px`;
-      });
-    };
-
-    const apply = () => {
-      dots.forEach((dot, i) => {
-        const reached = i <= activeIndex;
-        dot.classList.toggle("border-terminal", reached);
-        dot.classList.toggle("bg-terminal", reached);
-        dot.classList.toggle("border-border", !reached);
-        dot.classList.toggle("bg-background", !reached);
-      });
-      links.forEach((link, i) => {
-        const active = i === activeIndex;
-        const reached = i <= activeIndex;
-        link.classList.toggle("text-terminal", active);
-        link.classList.toggle("text-foreground", reached && !active);
-        link.classList.toggle("text-muted-foreground", !reached);
-        link.classList.toggle("hover:text-foreground", !reached);
-      });
-    };
-
-    const compute = () => {
-      raf = 0;
-      const doc = document.documentElement;
-      const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 2;
-      if (atBottom) {
-        activeIndex = Math.max(0, dots.length - 1);
-      } else {
-        let current = 0;
-        for (let i = 0; i < ids.length; i++) {
-          const el = document.getElementById(ids[i]);
-          if (!el) continue;
-          if (el.getBoundingClientRect().top <= 120) current = i;
-          else break;
-        }
-        activeIndex = current;
-      }
-      if (activeIndex !== lastIndex) {
-        lastIndex = activeIndex;
-        apply();
-        measure();
-      }
-    };
-
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(compute);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", () => {
-      measure();
-      onScroll();
-    });
-    compute();
+    const wide = matchMedia("(min-width: 80rem)");
+    const links = Array.from(toc.querySelectorAll("a"));
+    const sections = links.map((link) =>
+      document.getElementById(decodeURIComponent(link.hash.slice(1))),
+    );
+    let active: HTMLAnchorElement | undefined;
+    function update() {
+      if (!toc?.open || !wide.matches) return;
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const index = atEnd
+        ? links.length - 1
+        : sections.findLastIndex((section) => section && section.getBoundingClientRect().top <= 90);
+      if (active === links[index]) return;
+      active?.removeAttribute("aria-current");
+      active = links[index];
+      active?.setAttribute("aria-current", "location");
+    }
+    function resize() {
+      if (toc) toc.open = wide.matches;
+      update();
+    }
+    wide.addEventListener("change", resize);
+    toc.addEventListener("toggle", update);
+    document.addEventListener("scroll", update, { passive: true });
+    resize();
   }
 </script>
