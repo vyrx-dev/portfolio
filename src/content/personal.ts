@@ -26,10 +26,10 @@ export const archives: Section[] = [
     entries: [
       { title: "La La Land", rating: 5 },
       { title: "The Godfather", rating: 5 },
-      { title: "The Godfather Part II", rating: 5 },
+      { title: "The Godfather Part II", rating: 4.5 },
       { title: "Dune: Part One", rating: 4.5 },
       { title: "Dune: Part Two", rating: 5 },
-      { title: "Project Hail Mary", rating: 5 },
+      { title: "Project Hail Mary", rating: 4.5 },
       { title: "Attack on Titan", rating: 5 },
       { title: "Your Lie in April", rating: 5 },
       { title: "Grand Blue", rating: 4 },
