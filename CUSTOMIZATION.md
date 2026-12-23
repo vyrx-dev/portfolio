@@ -13,7 +13,7 @@ Coding agents should follow `AGENTS.md`. It has the full field tables, conventio
 
 ## Identity and site settings
 
-All personal settings live in `src/config/site.ts`, in the exported `site` object: name, fullName, role, bio, stack, domain, email, showResume, github, handle, aliases, support, socials, nav, seo and analytics. Import that object instead of hardcoding values.
+All personal settings live in `src/config/site.ts`, in the exported `site` object: name, fullName, role, bio, stack, domain, email, showResume, github, lastfm, handle, aliases, support, socials, nav, seo and analytics. Import that object instead of hardcoding values.
 
 Also update:
 
@@ -37,6 +37,10 @@ Set `featured: true` to include a project on the home page. Use `highlights` for
 ## Photos
 
 Edit the list and imports in `src/components/Photos.astro` to change the gallery. The homepage uses the first four photos. The full gallery at `/photos` uses the same order and adds captions.
+
+## Personal collections
+
+Edit the introductions and entries for Reading, Watchlist, Music and Links in `src/content/personal.ts`. Replace the examples and remove `samples: true` on each page when ready. Book and screen ratings run from 0 to 5 in half-star steps. Albums are optional. Change the Last.fm profile in `src/config/site.ts`.
 
 ## Write and publish a post
 
