@@ -6,8 +6,8 @@ export const BLOG_THEMES: {
   bg: string;
   accent: string;
 }[] = [
-  { id: "dark", label: "dark", bg: "#181916", accent: "#bedb89" },
-  { id: "paper", label: "paper", bg: "#fffdf7", accent: "#426326" },
+  { id: "dark", label: "dark", bg: "#13151a", accent: "#a1bfff" },
+  { id: "paper", label: "paper", bg: "#fcfcfd", accent: "#254eb5" },
   { id: "sepia", label: "sepia", bg: "#f4ecd8", accent: "#9d5c26" },
   { id: "nord", label: "nord", bg: "#2e3440", accent: "#a3be8c" },
 ];

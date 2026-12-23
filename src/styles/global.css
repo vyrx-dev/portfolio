@@ -1,25 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  /* warm charcoal */
-  --color-background: #181916;
-  --color-foreground: #efe9d9;
+  /* Dark */
+  --color-background: #13151a;
+  --color-foreground: #e6e8ef;
 
-  --color-card: #24251f;
+  --color-card: #1d2028;
 
-  --color-muted-foreground: #bbb5a8;
+  --color-muted-foreground: #b3b9c8;
 
-  --color-border: #45473d;
+  --color-border: #343945;
 
   /* terminal colors */
-  --color-terminal: #bedb89;
+  --color-terminal: #a1bfff;
+  --color-terminal-orange: #ff984f;
   --color-terminal-red: #fb4934;
-  --color-terminal-rose: #eba9ae;
+  --color-terminal-rose: #e8b4df;
   --color-terminal-yellow: #fabd2f;
   --color-terminal-aqua: #8ec07c;
-  --color-terminal-blue: #92c9bc;
+  --color-terminal-blue: #a1bfff;
   --color-terminal-purple: #d3869b;
-  --color-terminal-dim: #aaa493;
+  --color-terminal-dim: #9da6ba;
 
   --radius-lg: 0.375rem;
   --radius-md: calc(0.375rem - 2px);
@@ -32,17 +33,18 @@
 
 /* The site shares paper and dark with the article reader. */
 [data-reading-theme="paper"] {
-  /* light cream */
+  /* Light */
   color-scheme: light;
-  --color-terminal-blue: #225e58;
-  --color-background: #fffdf7;
-  --color-foreground: #302f27;
-  --color-card: #f3f0e7;
-  --color-muted-foreground: #665f54;
-  --color-border: #ddd9cc;
-  --color-terminal: #426326;
-  --color-terminal-rose: #934456;
-  --color-terminal-dim: #665947;
+  --color-terminal-blue: #254eb5;
+  --color-background: #fcfcfd;
+  --color-foreground: #20232d;
+  --color-card: #f0f2f7;
+  --color-muted-foreground: #535d71;
+  --color-border: #d6dbe6;
+  --color-terminal: #254eb5;
+  --color-terminal-orange: #ae4600;
+  --color-terminal-rose: #803b78;
+  --color-terminal-dim: #58617a;
   --color-terminal-yellow: #805a00;
   --color-terminal-red: #9d2421;
   --color-terminal-purple: #8f3f71;
@@ -59,6 +61,7 @@
   --color-muted-foreground: #64533e;
   --color-border: #e0d4b8;
   --color-terminal: #81451d;
+  --color-terminal-orange: #994300;
   --color-terminal-rose: #8b4357;
   --color-terminal-dim: #66523a;
 }
@@ -70,7 +73,9 @@
   --color-card: #3b4252;
   --color-muted-foreground: #b8c1d2;
   --color-border: #434c5e;
+  --color-terminal-blue: #abcff5;
   --color-terminal: #a3be8c;
+  --color-terminal-orange: #ffb16f;
   --color-terminal-rose: #e6a8b1;
   --color-terminal-dim: #aeb8cc;
 }
@@ -99,7 +104,7 @@
   }
 
   ::selection {
-    background: rgb(169 182 101 / 0.25);
+    background: color-mix(in srgb, var(--color-terminal) 24%, transparent);
     color: var(--color-foreground);
   }
 
