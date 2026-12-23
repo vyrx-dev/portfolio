@@ -5,9 +5,10 @@ Amit’s personal site, built with Astro. The home page introduces his Go work, 
 ## Features
 
 - Static project pages with on-demand demos, a photo gallery at `/photos` and a React setup gallery at `/gears`.
-- `/contributions` has a build snapshot of public merged pull requests from other repositories and a cached refresh through `/api/contributions` after an hour. The endpoint needs no key and the static preview shows the snapshot.
+- `/contributions` has a build snapshot of public merged pull requests from all repositories and a cached refresh through `/api/contributions` after an hour. Home shows the three most recent external repository groups. The endpoint needs no key and the static preview shows the snapshot.
 - Markdown projects and posts in `src/content/`. Identity, stack, links and analytics live in `src/config/site.ts`.
-- Reading themes, `/rss.xml`, `/sitemap-index.xml`, `/llms.txt` and generated social images.
+- [Personal archives](src/content/personal.ts) and milestones share `/archives`.
+- Four site-wide themes, `/rss.xml`, `/sitemap-index.xml`, `/llms.txt` and generated social images.
 - A public email address with a copy button. The original PDF is available at `/resume` and `/resume.pdf`. Set `showResume` to `true` to show the home page link.
 - Security headers in `vercel.json`.
 
@@ -46,7 +47,7 @@ Run `npm run build` for Vercel. Configure any API credentials on the host. The a
 src/
   components/   Astro and React UI
   config/       site settings: identity, SEO, analytics
-  content/      blog and project Markdown
+  content/      blog and project Markdown, personal archives
   layouts/      page shell and metadata
   lib/          content helpers
   pages/        routes and API endpoints
@@ -58,7 +59,7 @@ scripts/        local preview server
 ## Docs
 
 - `CUSTOMIZATION.md` — make the site yours, deploy it elsewhere.
-- `AGENTS.md` — conventions, content fields and the workflow for coding agents.
+- `AGENTS.md` — design decisions and conventions for coding agents.
 
 ## License
 

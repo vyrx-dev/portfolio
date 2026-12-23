@@ -26,7 +26,7 @@ const blog = defineCollection({
 const projects = defineCollection({
   loader: glob({
     base: "./src/content/projects",
-    pattern: "**/*.md",
+    pattern: ["**/index.md", "!**/_*/**"],
     generateId: ({ entry }) => entry.replace(/\/index\.md$/, ""),
   }),
   schema: ({ image }) =>
