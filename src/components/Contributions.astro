@@ -1,75 +1,120 @@
 ---
 import { contributions, historyUrl } from "../lib/contributions";
+import { contributionGroups } from "../lib/contributionGroups";
+
 interface Props {
   limit?: number;
 }
-const { limit = 100 } = Astro.props;
-const changes = (await contributions()).slice(0, limit);
+const { limit } = Astro.props;
+const groups = contributionGroups(await contributions(), limit);
 ---
 
-<ul
-  id="merged-work"
-  data-limit={limit}
-  data-refresh={changes.length ? Date.now() + 3600000 : 0}
-  class="space-y-3"
->
-  {changes.map(({ repo, title, url }) => (
-    <li>
-      <a href={url}>
-        <strong>{repo}</strong> <span>{title}</span>
-      </a>
-    </li>
+<div id="merged-work" data-limit={limit} data-refresh={groups.length ? Date.now() + 3600000 : 0}>
+  {groups.map(({ repo, items, label }) => (
+    <details id={repo}>
+      <summary aria-label={label}>
+        {repo}
+        <span>{items.length}</span>
+      </summary>
+      <ul>
+        {items.map(({ title, url }) => (
+          <li>
+            <a href={url}>{title}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
   ))}
-  {!changes.length && (
-    <li>
-      <a href={historyUrl}>View merged pull requests on GitHub →</a>
-    </li>
-  )}
-</ul>
+  {!groups.length && <a href={historyUrl}>View merged pull requests on GitHub →</a>}
+</div>
 
 <style is:global>
-  #merged-work a {
-    display: block;
-    color: var(--color-terminal);
+  #merged-work {
     overflow-wrap: anywhere;
   }
-  #merged-work strong {
-    display: block;
-    font-weight: 500;
+  #merged-work summary {
+    display: flex;
+    gap: 0.65rem;
+    align-items: baseline;
+    padding-block: 0.4rem;
+    color: var(--color-terminal);
+    cursor: pointer;
+  }
+  #merged-work summary::-webkit-details-marker {
+    display: none;
+  }
+  #merged-work summary::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    flex: none;
+    align-self: center;
+    border: solid currentColor;
+    border-width: 1.5px 1.5px 0 0;
+    transform: rotate(45deg);
+  }
+  #merged-work details[open] summary::before {
+    transform: rotate(135deg);
+  }
+  #merged-work summary span {
+    margin-left: auto;
+    color: var(--color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  #merged-work ul {
+    padding: 0 0 0.5rem 1.1rem;
+  }
+  #merged-work a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    color: var(--color-terminal-blue);
     text-decoration: underline;
     text-underline-offset: 0.2rem;
   }
-  #merged-work span {
-    color: var(--color-muted-foreground);
-  }
-  #merged-work a:hover,
-  #merged-work a:hover span {
+  #merged-work summary:hover,
+  #merged-work a:hover {
     color: var(--color-foreground);
   }
 </style>
 
 <script>
+  import { contributionGroups } from "../lib/contributionGroups";
   import type { Contribution } from "../lib/contributions";
-  const list = document.querySelector<HTMLUListElement>("#merged-work")!;
+
+  const list = document.querySelector<HTMLElement>("#merged-work")!;
   async function refresh() {
     try {
       const response = await fetch("/api/contributions", { signal: AbortSignal.timeout(6000) });
       if (!response.ok) return;
       const changes: Contribution[] = await response.json();
-      if (!changes.length || list.contains(document.activeElement)) return;
-      const rows = changes.slice(0, Number(list.dataset.limit)).map(({ repo, title, url }) => {
-        const row = document.createElement("li");
-        const link = document.createElement("a");
-        link.href = url;
-        const name = document.createElement("strong");
-        name.textContent = repo;
-        const change = document.createElement("span");
-        change.textContent = title;
-        link.append(name, " ", change);
-        row.append(link);
-        return row;
-      });
-      list.replaceChildren(...rows);
+      if (!changes.length || list.contains(document.activeElement) || list.querySelector("[open]"))
+        return;
+      const groups = contributionGroups(
+        changes,
+        list.dataset.limit ? Number(list.dataset.limit) : undefined,
+      );
+      list.replaceChildren(
+        ...groups.map(({ repo, items, label }) => {
+          const details = document.createElement("details");
+          details.id = repo;
+          const summary = document.createElement("summary");
+          summary.setAttribute("aria-label", label);
+          const count = document.createElement("span");
+          count.textContent = String(items.length);
+          summary.append(repo, count);
+          const links = document.createElement("ul");
+          for (const { url, title } of items) {
+            const li = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = url;
+            link.textContent = title;
+            li.append(link);
+            links.append(li);
+          }
+          details.append(summary, links);
+          return details;
+        }),
+      );
     } catch {
       // The build-time snapshot remains usable offline or during a GitHub outage.
     }
