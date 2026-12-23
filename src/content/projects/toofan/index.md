@@ -3,9 +3,9 @@ title: "Toofan"
 tagline: "monkeytype for the terminal"
 tech: [Go]
 image: ./image.png
+imageAlt: "Toofan’s terminal dashboard showing personal bests, recent typing tests and an activity map."
 repo: https://github.com/vyrx-dev/toofan
 video: true
-tags: [tui]
 highlights:
   - "per-language lessons to practice typing specific syntax patterns"
   - "various time modes from quick 15s sprints to infinite sessions"

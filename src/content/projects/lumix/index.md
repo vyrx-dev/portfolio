@@ -3,9 +3,9 @@ title: "Lumix"
 tagline: "mobile flashlight intensity controller"
 tech: [Dart, Flutter, Platform Channels]
 image: ./image.png
-repo: https://github.com/vyrx-dev/lumix.git
+repo: https://github.com/vyrx-dev/lumix
 live: https://lumix-website-delta.vercel.app/
-tags: [apps]
+category: mobile
 highlights:
   - "horizontal swipe for straightforward flashlight on/off toggling"
   - "vertical drag gesture for precise brightness intensity control"

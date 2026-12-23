@@ -1,0 +1,231 @@
+<div
+  id="portrait"
+  class="relative hidden touch-manipulation select-none md:col-start-1 md:row-start-1 md:block md:self-center"
+>
+  <img
+    src="/ascii-dp.svg"
+    alt=""
+    width="480"
+    height="480"
+    loading="lazy"
+    fetchpriority="low"
+    draggable="false"
+  />
+  <canvas aria-hidden="true" width="480" height="480" hidden class="w-full"></canvas>
+  <button
+    hidden
+    type="button"
+    aria-label="Replay portrait"
+    class="absolute inset-0 cursor-pointer"
+  ></button>
+</div>
+<style>
+  #portrait {
+    --scatter: #fff;
+  }
+  :global(:is([data-theme="paper"], [data-theme="sepia"])) #portrait {
+    --scatter: #101320;
+  }
+  :global(:is([data-theme="paper"], [data-theme="sepia"])) #portrait img {
+    filter: brightness(0.25);
+  }
+</style>
+
+<script>
+  const host = document.querySelector<HTMLElement>("#portrait")!;
+  const fallback = host.querySelector("img")!;
+  const canvas = host.querySelector("canvas")!;
+  const replay = host.querySelector("button")!;
+  const ctx = canvas.getContext("2d")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const size = canvas.width;
+
+  // Cache just the ink in each of seven glyphs. One pixel upload per frame
+  // avoids thousands of draw calls when the browser renders in software.
+  let output: ImageData;
+  let pixels: Uint32Array;
+  const chars: string[] = [];
+  const tile = 16;
+  function paintTiles() {
+    const style = getComputedStyle(host);
+    const stamp = document.createElement("canvas");
+    stamp.width = stamp.height = tile;
+    const pen = stamp.getContext("2d", { willReadFrequently: true })!;
+    pen.font = "bold 10px monospace";
+    pen.textAlign = "center";
+    pen.textBaseline = "middle";
+    return ["--color-muted-foreground", "--color-foreground", "--scatter"].map((key) => {
+      pen.fillStyle = style.getPropertyValue(key);
+      return chars.map((char) => {
+        pen.clearRect(0, 0, tile, tile);
+        pen.fillText(char, tile / 2, tile / 2);
+        const data = pen.getImageData(0, 0, tile, tile).data;
+        const rgba = new Uint32Array(data.buffer);
+        // Store pairs of destination offsets and packed RGBA values.
+        const ink: number[] = [];
+        for (let i = 0; i < rgba.length; i++) {
+          if (data[i * 4 + 3]) ink.push(Math.floor(i / tile) * size + (i % tile), rgba[i]);
+        }
+        return new Uint32Array(ink);
+      });
+    });
+  }
+  let tones: ReturnType<typeof paintTiles> = [];
+
+  async function readGlyphs() {
+    await fallback.decode();
+    const response = await fetch(fallback.src, { cache: "force-cache" });
+    const doc = new DOMParser().parseFromString(await response.text(), "image/svg+xml");
+    return Array.from(doc.querySelectorAll("text"), (node) => {
+      const char = node.textContent;
+      if (!chars.includes(char)) chars.push(char);
+      const homeX = Number(node.getAttribute("x"));
+      const homeY = Number(node.getAttribute("y"));
+      const dx = homeX - size / 2;
+      const dy = homeY - size / 2;
+      const angle = Math.atan2(dy, dx) + Math.random() * 2;
+      const radius = Math.hypot(dx, dy) + 150 + Math.random() * 350;
+      return {
+        glyphIndex: chars.indexOf(char),
+        tone: node.getAttribute("fill") === "#ebdbb2" ? 1 : 0,
+        homeX,
+        homeY,
+        spawnX: size / 2 + Math.cos(angle) * radius,
+        spawnY: size / 2 + Math.sin(angle) * radius,
+        density: 5 + Math.random() * 15,
+        x: homeX,
+        y: homeY,
+        vx: 0,
+        vy: 0,
+      };
+    });
+  }
+
+  let glyphs: Awaited<ReturnType<typeof readGlyphs>> = [];
+  let pointer: { x: number; y: number; scale: number } | undefined;
+  let visible = false;
+  let loading = false;
+  let frame = 0;
+  let last = 0;
+
+  function scatter() {
+    pointer = undefined;
+    for (const g of glyphs) {
+      g.x = g.spawnX;
+      g.y = g.spawnY;
+      g.vx = g.vy = 0;
+    }
+  }
+
+  function draw(now: number) {
+    const dt = Math.min(2, (now - last) / (1000 / 60));
+    last = now;
+    // Match the original 300px portrait's reach and velocity in screen pixels.
+    const scale = pointer?.scale ?? 1;
+    const radius = 65 * scale;
+    pixels.fill(0);
+    for (const g of glyphs) {
+      const dx = g.x - g.homeX;
+      const dy = g.y - g.homeY;
+      const x = pointer ? g.x - pointer.x : 0;
+      const y = pointer ? g.y - pointer.y : 0;
+      const d2 = x * x + y * y;
+      if (d2 > 0 && d2 < radius * radius) {
+        const distance = Math.sqrt(d2);
+        const force = ((1 - distance / radius) * g.density * scale) / distance;
+        const pushX = (x + y * 1.5) * force;
+        const pushY = (y - x * 1.5) * force;
+        g.x += pushX * dt;
+        g.y += pushY * dt;
+        g.vx = pushX * 0.4;
+        g.vy = pushY * 0.4;
+      } else if (dx * dx + dy * dy > 16) {
+        const ease = Math.max(3.5, g.density * 0.65);
+        g.x -= (dx * dt) / ease;
+        g.y -= (dy * dt) / ease;
+        g.vx = g.vy = 0;
+      } else {
+        // Keep the small random kicks even when the pointer is still.
+        g.vx = (g.vx + ((Math.random() - 0.5) * 2.4 - dx) * 0.16) * 0.78;
+        g.vy = (g.vy + ((Math.random() - 0.5) * 2.4 - dy) * 0.16) * 0.78;
+        if (Math.random() < 0.02 * dt) {
+          g.vx += (Math.random() - 0.5) * 1.8;
+          g.vy += (Math.random() - 0.5) * 1.8;
+        }
+        g.x += g.vx * dt;
+        g.y += g.vy * dt;
+      }
+      const left = Math.round(g.x) - tile / 2;
+      const top = Math.round(g.y) - tile / 2;
+      if (left < 0 || top < 0 || left > size - tile || top > size - tile) continue;
+      const displaced = (g.x - g.homeX) ** 2 + (g.y - g.homeY) ** 2 > 16;
+      const ink = tones[displaced ? 2 : g.tone][g.glyphIndex];
+      const start = top * size + left;
+      for (let i = 0; i < ink.length; i += 2) pixels[start + ink[i]] = ink[i + 1];
+    }
+    ctx.putImageData(output, 0, 0);
+    frame = requestAnimationFrame(draw);
+  }
+
+  async function sync() {
+    const disabled = reduced.matches || !ctx;
+    replay.hidden = disabled || !glyphs.length;
+    canvas.hidden = disabled || !glyphs.length;
+    fallback.hidden = !canvas.hidden;
+    if (disabled || !visible || document.hidden || document.querySelector("dialog[open]")) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      pointer = undefined;
+      return;
+    }
+    if (frame || loading) return;
+    if (!glyphs.length) {
+      loading = true;
+      try {
+        glyphs = await readGlyphs();
+        if (!glyphs.length) return;
+        output = new ImageData(size, size);
+        pixels = new Uint32Array(output.data.buffer);
+        tones = paintTiles();
+        scatter();
+      } catch {
+        return; // Keep the original SVG if the animated version cannot load.
+      } finally {
+        loading = false;
+      }
+      return void sync();
+    }
+    last = performance.now();
+    frame = requestAnimationFrame(draw);
+  }
+  replay.addEventListener("pointermove", (event) => {
+    const rect = canvas.getBoundingClientRect();
+    pointer = {
+      scale: 300 / rect.width,
+      x: ((event.clientX - rect.left) * size) / rect.width,
+      y: ((event.clientY - rect.top) * size) / rect.height,
+    };
+  });
+  replay.addEventListener("pointerleave", () => {
+    pointer = undefined;
+  });
+  replay.addEventListener("pointercancel", () => {
+    pointer = undefined;
+  });
+  replay.addEventListener("click", scatter);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    void sync();
+  }).observe(host);
+  new MutationObserver(() => {
+    if (glyphs.length) tones = paintTiles();
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  const dialog = document.querySelector("dialog");
+  if (dialog)
+    new MutationObserver(sync).observe(dialog, { attributes: true, attributeFilter: ["open"] });
+  reduced.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", sync);
+</script>

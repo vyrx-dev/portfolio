@@ -1,59 +1,128 @@
 ---
+import ThemePicker from "./ThemePicker.astro";
 import { site } from "../config/site";
-
 const { pathname } = Astro.url;
-
-const isActive = (to: string) =>
-  to === "/blog" ? pathname === "/blog" || pathname.startsWith("/blog/") : pathname === to;
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
-  <nav class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2 shrink-0">
+<header class="fixed inset-x-0 top-0 z-50 mx-auto max-w-[inherit] bg-background">
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:absolute focus:top-full focus:left-2 focus:bg-background focus:p-3"
+  >
+    Skip to content
+  </a>
+  <label class="sr-only focus-within:not-sr-only focus-within:absolute focus-within:top-full focus-within:left-2 focus-within:bg-background focus-within:p-3">
+    <input type="checkbox" id="letter-keys" checked /> Single-key shortcuts
+  </label>
+  <nav aria-label="Main" class="flex h-12 items-center gap-4 px-4 text-xs sm:gap-5 sm:px-6">
+    <a
+      href="/"
+      aria-label={`${site.fullName} home`}
+      aria-keyshortcuts="h"
+      aria-current={pathname === "/" ? "page" : undefined}
+      class="mr-auto py-2"
+    >
+      <span class="hint" aria-hidden="true">
+        [h]{" "}
+      </span>
+      {site.name}
+    </a>
+    {site.nav.map(({ to, label, key }) => (
       <a
-        href="/"
-        class="text-terminal terminal-glow text-sm font-semibold tracking-wider hover:opacity-80 transition-opacity"
+        href={to}
+        aria-keyshortcuts={key}
+        aria-current={
+          pathname === to ? "page" : pathname.startsWith(to + "/") ? "location" : undefined
+        }
+        class="py-2"
       >
-        {site.name}
+        <span class="hint" aria-hidden="true">
+          [{key}]{" "}
+        </span>
+        {label}
       </a>
-      <a
-        href={site.supportUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        title="support on ko-fi"
-        aria-label="support on ko-fi"
-        class="p-1.5 text-terminal-yellow hover:opacity-80 transition-opacity duration-150"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
-          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
-          <line x1="6" x2="6" y1="2" y2="4"></line>
-          <line x1="10" x2="10" y1="2" y2="4"></line>
-          <line x1="14" x2="14" y1="2" y2="4"></line>
-        </svg>
-      </a>
-    </div>
-    <div class="flex items-center gap-2.5 sm:gap-4 overflow-x-auto scrollbar-none">
-      {site.nav.map((link) => (
-        <a
-          href={link.to}
-          aria-current={isActive(link.to) ? "page" : undefined}
-          class={`text-xs transition-colors duration-150 whitespace-nowrap ${isActive(link.to) ? "text-terminal terminal-glow" : "text-muted-foreground hover:text-foreground"}`}
-        >
-          {link.label}
-        </a>
-      ))}
-    </div>
+    ))}
+    <ThemePicker />
   </nav>
 </header>
+
+<style>
+  nav a {
+    color: var(--color-muted-foreground);
+  }
+  nav a:hover {
+    color: var(--color-foreground);
+  }
+  nav a[aria-current] {
+    font-weight: 700;
+    color: var(--color-terminal);
+  }
+  .hint {
+    color: var(--color-terminal-orange);
+    font-weight: 400;
+  }
+  header:has(#letter-keys:not(:checked)) .hint {
+    display: none;
+  }
+  @media (width < 26rem), (hover: none) and (pointer: coarse) {
+    .hint {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Keyboard users can opt out of single-letter navigation beside the skip link.
+  const keys = document.querySelector<HTMLInputElement>("#letter-keys")!;
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("nav a[aria-keyshortcuts]"),
+  );
+  try {
+    keys.checked = sessionStorage.getItem("single-key-navigation") !== "off";
+  } catch {
+    // Shortcuts work without persistent storage.
+  }
+  keys.addEventListener("change", () => {
+    try {
+      sessionStorage.setItem("single-key-navigation", keys.checked ? "on" : "off");
+    } catch {
+      // Apply the preference for this page only.
+    }
+  });
+  window.addEventListener("keydown", (event) => {
+    if (
+      !keys.checked ||
+      event.defaultPrevented ||
+      event.isComposing ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey
+    )
+      return;
+    if (
+      document.querySelector("dialog[open]") ||
+      !(event.target instanceof HTMLElement) ||
+      event.target.isContentEditable ||
+      event.target.closest(
+        "input, textarea, select, video, audio, [role=textbox], astro-dev-toolbar",
+      )
+    )
+      return;
+    const key = event.key.toLowerCase();
+    if (key === "j" || key === "k") {
+      event.preventDefault();
+      const smooth = !event.repeat && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scrollBy({ top: key === "j" ? 96 : -96, behavior: smooth ? "smooth" : "instant" });
+      return;
+    }
+    if (event.repeat) return;
+    const href =
+      key === "r"
+        ? "/resume"
+        : links.find((link) => link.getAttribute("aria-keyshortcuts") === key)?.href;
+    if (href) {
+      event.preventDefault();
+      location.assign(href);
+    }
+  });
+</script>

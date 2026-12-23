@@ -1,15 +1,13 @@
 ---
-title: "Omarchy-void-theme"
+title: "Void"
 tagline: "void theme for omarchy"
 tech: [CSS]
 image: ./image.png
 repo: https://github.com/vyrx-dev/omarchy-void-theme
 live: https://omarchythemes.com/themes/void
 video: true
-tags: []
+category: linux
 highlights:
-  - "5th most popular theme on omarchythemes.com"
-  - "featured in the official omarchy manual"
   - "deep, vibrant dark palette with red accents"
 order: 15
 featured: false

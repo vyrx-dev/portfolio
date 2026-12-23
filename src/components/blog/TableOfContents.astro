@@ -1,142 +1,227 @@
 ---
+import { ChevronDown, List } from "lucide-react";
 interface Props {
-  headings: { slug: string; text: string }[];
+  headings: { slug: string; text: string; depth: number }[];
 }
-
 const { headings } = Astro.props;
 ---
 
 {headings.length >= 2 && (
-  <nav
-    aria-label="on this page"
-    data-toc
-    class="fixed top-24 hidden w-44 xl:block"
-    style="left: calc(50% + 29rem)"
-  >
-    <p class="mb-4 text-[10px] uppercase tracking-widest text-muted-foreground">on this page</p>
-    <div data-toc-container class="relative">
-      <span
-        data-toc-rail
-        class="absolute left-1 w-px bg-border"
-        style="top: 0; height: 0"
-        aria-hidden="true"
-      />
-      <span
-        data-toc-rail
-        class="absolute left-1 w-px bg-terminal transition-[height] duration-300 ease-out"
-        style="top: 0; height: 0"
-        aria-hidden="true"
-      />
-      <ul class="relative flex flex-col gap-4">
-        {headings.map((h, i) => (
-          <li class="flex items-start gap-3">
-            <span
-              data-toc-dot
-              class={`mt-[5px] h-[9px] w-[9px] shrink-0 rounded-full border transition-colors duration-300 ${
-                i === 0 ? "border-terminal bg-terminal" : "border-border bg-background"
-              }`}
-              aria-hidden="true"
-            />
-            <a
-              href={`#${h.slug}`}
-              data-toc-link
-              class={`text-xs leading-snug transition-colors duration-200 ${
-                i === 0 ? "text-terminal" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {h.text}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+  <nav data-toc aria-label="On this page" class="mt-4 bg-background text-xs">
+    <p class="hidden mb-4 text-[10px] uppercase tracking-widest text-muted-foreground">
+      On this page
+    </p>
+    <details>
+      <summary class="flex cursor-pointer items-center gap-2 py-3 text-muted-foreground hover:text-foreground">
+        <List size={15} aria-hidden="true" />
+        <span class="truncate">On this page</span>
+        <ChevronDown size={14} aria-hidden="true" />
+      </summary>
+      <div data-toc-container class="relative">
+        <span
+          data-toc-rail
+          class="absolute left-1 w-px bg-border"
+          style="top: 0; height: 0"
+          aria-hidden="true"
+        />
+        <span
+          data-toc-rail
+          class="absolute left-1 w-px bg-terminal motion-safe:transition-[height] duration-150 ease-out"
+          style="top: 0; height: 0"
+          aria-hidden="true"
+        />
+        <ul class="relative flex flex-col gap-4">
+          {headings.map((h) => (
+            <li class="flex items-start gap-3">
+              <span
+                data-toc-dot
+                class="mt-[5px] size-[9px] shrink-0 rounded-full border border-border bg-background"
+                aria-hidden="true"
+              />
+              <a
+                href={`#${h.slug}`}
+                data-toc-link
+                class:list={[
+                  "text-xs leading-snug text-muted-foreground hover:text-foreground motion-safe:transition-colors duration-100 aria-[current]:text-terminal",
+                  h.depth === 3 && "subheading",
+                ]}
+              >
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
   </nav>
 )}
 
+<style>
+  :global(html:has([data-toc][data-ready]:not([data-wide]))) {
+    scroll-padding-top: 5.5rem;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] summary :global(svg:last-child) {
+    transform: rotate(180deg);
+  }
+  nav[data-ready]:not([data-wide]) {
+    position: sticky;
+    top: 3rem;
+    z-index: 10;
+    border-bottom: 1px solid var(--color-border);
+  }
+  nav[data-ready]:not([data-wide]) [data-toc-container] {
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+    max-height: min(55dvh, 24rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 12px 16px -12px rgb(0 0 0 / 24%);
+  }
+  nav[data-wide] {
+    position: fixed;
+    left: calc(50% + 27rem);
+    top: 5rem;
+    margin-top: 0;
+    width: min(12rem, 50vw - 28rem);
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  nav[data-wide] p {
+    display: block;
+  }
+  nav[data-wide] summary {
+    display: none;
+  }
+  nav:not([data-wide]) [data-toc-dot],
+  nav:not([data-wide]) [data-toc-rail] {
+    display: none;
+  }
+  nav:not([data-wide]) ul {
+    gap: 0;
+    padding-block: 0.5rem;
+    background: var(--color-background);
+  }
+  nav:not([data-wide]) a {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+  }
+  nav:not([data-wide]) .subheading {
+    padding-left: 2rem;
+  }
+  [data-toc-dot][data-reached] {
+    border-color: var(--color-terminal);
+    background: var(--color-terminal);
+  }
+  [data-reached] + a:not([aria-current]) {
+    color: var(--color-foreground);
+  }
+</style>
+
 <script>
-  const toc = document.querySelector<HTMLElement>("[data-toc]");
-
-  if (toc) {
-    const dots = Array.from(toc.querySelectorAll<HTMLElement>("[data-toc-dot]"));
-    const links = Array.from(toc.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"));
-    const container = toc.querySelector<HTMLElement>("[data-toc-container]");
-    const rails = Array.from(toc.querySelectorAll<HTMLElement>("[data-toc-rail]"));
-    const ids = links.map((link) => link.getAttribute("href")?.slice(1) ?? "");
-
-    let activeIndex = 0;
-    let lastIndex = -1;
+  const nav = document.querySelector<HTMLElement>("[data-toc]");
+  if (nav) {
+    const menu = nav.querySelector("details")!;
+    const summary = menu.querySelector("summary")!;
+    const label = summary.querySelector("span")!;
+    const dots = Array.from(nav.querySelectorAll<HTMLElement>("[data-toc-dot]"));
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"));
+    const container = nav.querySelector<HTMLElement>("[data-toc-container]")!;
+    const [track, fill] = nav.querySelectorAll<HTMLElement>("[data-toc-rail]");
+    const sections = links.map((link) =>
+      document.getElementById(decodeURIComponent(link.hash.slice(1))),
+    );
+    const wide = matchMedia("(min-width: 78rem)");
+    nav.dataset.ready = "";
     let raf = 0;
+    let activeIndex = -1;
+    let offsets: number[] = [];
 
     const measure = () => {
-      if (!container) return;
-      const first = dots[0];
-      const last = dots[dots.length - 1];
-      const active = dots[activeIndex];
-      if (!first || !last || !active) return;
+      if (!wide.matches) return;
       const containerTop = container.getBoundingClientRect().top;
-      const centerOf = (el: HTMLElement) => {
-        const rect = el.getBoundingClientRect();
+      const centers = dots.map((dot) => {
+        const rect = dot.getBoundingClientRect();
         return rect.top + rect.height / 2 - containerTop;
-      };
-      const top = centerOf(first);
-      const height = centerOf(last) - top;
-      const fill = centerOf(active) - top;
-      rails.forEach((rail, i) => {
-        rail.style.top = `${top}px`;
-        rail.style.height = `${i === 0 ? height : fill}px`;
       });
+      offsets = centers.map((center) => center - centers[0]);
+      track.style.top = fill.style.top = `${centers[0]}px`;
+      track.style.height = `${offsets[offsets.length - 1]}px`;
+      fill.style.height = `${offsets[activeIndex]}px`;
     };
 
-    const apply = () => {
-      dots.forEach((dot, i) => {
-        const reached = i <= activeIndex;
-        dot.classList.toggle("border-terminal", reached);
-        dot.classList.toggle("bg-terminal", reached);
-        dot.classList.toggle("border-border", !reached);
-        dot.classList.toggle("bg-background", !reached);
-      });
-      links.forEach((link, i) => {
-        const active = i === activeIndex;
-        const reached = i <= activeIndex;
-        link.classList.toggle("text-terminal", active);
-        link.classList.toggle("text-foreground", reached && !active);
-        link.classList.toggle("text-muted-foreground", !reached);
-        link.classList.toggle("hover:text-foreground", !reached);
-      });
+    // Use the animated rail's actual height, even when jumping across several headings.
+    const paintDots = (height: number) => {
+      dots.forEach((dot, i) => dot.toggleAttribute("data-reached", offsets[i] <= height + 0.5));
     };
+    new ResizeObserver(([entry]) => {
+      if (wide.matches) paintDots(entry.contentRect.height);
+    }).observe(fill);
+    new ResizeObserver(measure).observe(container);
 
-    const compute = () => {
+    function update() {
       raf = 0;
-      const doc = document.documentElement;
-      const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 2;
-      if (atBottom) {
-        activeIndex = Math.max(0, dots.length - 1);
-      } else {
-        let current = 0;
-        for (let i = 0; i < ids.length; i++) {
-          const el = document.getElementById(ids[i]);
-          if (!el) continue;
-          if (el.getBoundingClientRect().top <= 120) current = i;
-          else break;
-        }
-        activeIndex = current;
-      }
-      if (activeIndex !== lastIndex) {
-        lastIndex = activeIndex;
-        apply();
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const index = atEnd
+        ? links.length - 1
+        : sections.findLastIndex(
+            (section) => section && section.getBoundingClientRect().top <= 108,
+          );
+      const next = wide.matches ? Math.max(0, index) : index;
+      if (activeIndex === next) return;
+      links[activeIndex]?.removeAttribute("aria-current");
+      activeIndex = next;
+      const active = links[activeIndex];
+      active?.setAttribute("aria-current", "location");
+      if (wide.matches && offsets.length) fill.style.height = `${offsets[activeIndex]}px`;
+      label.textContent = active?.textContent.trim() ?? "On this page";
+      summary.setAttribute(
+        "aria-label",
+        active ? `On this page, ${label.textContent}` : "On this page",
+      );
+    }
+    function layout() {
+      nav?.toggleAttribute("data-wide", wide.matches);
+      menu.open = wide.matches;
+      update();
+      if (wide.matches) {
         measure();
+        paintDots(fill.getBoundingClientRect().height);
       }
-    };
-
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(compute);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", () => {
-      measure();
-      onScroll();
+    }
+    wide.addEventListener("change", layout);
+    menu.addEventListener("click", (event) => {
+      if (!wide.matches && event.target instanceof Element && event.target.closest("a"))
+        menu.open = false;
     });
-    compute();
+    document.addEventListener("click", (event) => {
+      if (!wide.matches && event.target instanceof Node && !menu.contains(event.target))
+        menu.open = false;
+    });
+    menu.addEventListener("keydown", (event) => {
+      if (!wide.matches && event.key === "Escape" && menu.open) {
+        menu.open = false;
+        summary.focus({ preventScroll: true });
+      }
+    });
+    menu.addEventListener("focusout", (event) => {
+      if (
+        !wide.matches &&
+        event.relatedTarget instanceof Node &&
+        !menu.contains(event.relatedTarget)
+      )
+        menu.open = false;
+    });
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    document.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", update);
+    layout();
   }
 </script>

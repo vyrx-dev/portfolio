@@ -9,6 +9,8 @@ const mimeTypes = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".pdf": "application/pdf",
+  ".jpg": "image/jpeg",
   ".png": "image/png",
   ".webp": "image/webp",
   ".avif": "image/avif",
@@ -39,6 +41,11 @@ function resolveFile(url) {
 }
 
 createServer((request, response) => {
+  // The Vercel adapter writes this redirect to its routing config, outside dist/client.
+  if (new URL(request.url, "http://localhost").pathname === "/resume") {
+    response.writeHead(301, { Location: "/resume.pdf" }).end();
+    return;
+  }
   const filePath = resolveFile(request.url);
   const target = filePath ?? join(root, "404.html");
   const statusCode = filePath ? 200 : 404;

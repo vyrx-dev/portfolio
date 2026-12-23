@@ -4,10 +4,10 @@ tagline: "minimal portfolio for the creator of olauncher"
 tech: [React, TypeScript, Tailwind, Vite]
 image: ./image.png
 live: https://tanuj-portfolio-silk.vercel.app/
-tags: [freelance]
+category: web
 highlights:
-  - "minimalist terminal-themed design inspired by my own portfolio"
-  - "dedicated landing page section for his apps"
+  - "minimal terminal-themed design"
+  - "dedicated landing section for the apps"
 order: 12
 featured: false
 status: completed

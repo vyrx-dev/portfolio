@@ -1,10 +1,5 @@
 import type { CollectionEntry } from "astro:content";
 
-export const firstImage = (md: string): string | undefined => {
-  const m = /!\[.*?\]\((.*?)\)/.exec(md);
-  return m?.[1] || undefined;
-};
-
 const firstSentence = (md: string): string => {
   const plain = md
     .replace(/^#{1,6}\s+/gm, "")

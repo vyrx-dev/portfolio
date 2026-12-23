@@ -3,6 +3,7 @@ title: I tried neovim for 2 years as a college student
 date: 2026-07-09
 tags: [neovim, productivity, linux]
 readTime: 8 min
+homeNote: A year with LazyVim and a weekend rebuilding my config.
 excerpt: two years with neovim during college. here's what that actually looked like.
 ---
 

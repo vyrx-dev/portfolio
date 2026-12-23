@@ -5,7 +5,7 @@ tech: [Lua]
 image: ./image.png
 repo: https://github.com/vyrx-dev/sloat
 video: true
-tags: []
+category: tools
 highlights:
   - "works with lazy.nvim, packer, or any plugin manager"
   - "configurable width and height for the floating terminal"

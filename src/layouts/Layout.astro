@@ -2,10 +2,13 @@
 import { Font } from "astro:assets";
 import NavBar from "../components/NavBar.astro";
 import Footer from "../components/Footer.astro";
+import { pageCard } from "../lib/shareCards";
 import { site } from "../config/site";
+import { themes, themeKey } from "../lib/themes";
 import "../styles/global.css";
 
 interface Props {
+  width?: "standard" | "article" | "wide";
   title?: string;
   ogTitle?: string;
   description?: string;
@@ -17,22 +20,22 @@ interface Props {
   ogImageHeight?: number;
   ogType?: string;
   articlePublishedTime?: string;
-  readingTheme?: string;
 }
 
+const card = pageCard(Astro.url.pathname);
 const {
+  width = "standard",
   title = site.seo.title,
   ogTitle = title,
   description = site.seo.description,
   ogDescription = description,
   canonical = Astro.url.pathname,
-  ogImage = site.seo.ogImage,
-  ogImageAlt = site.seo.ogImageAlt,
+  ogImage = card.image,
+  ogImageAlt = card.alt,
   ogImageWidth = 1200,
   ogImageHeight = 630,
   ogType = "website",
   articlePublishedTime,
-  readingTheme,
 } = Astro.props;
 
 const baseUrl = Astro.site ?? new URL(site.domain);
@@ -43,7 +46,7 @@ const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -87,12 +90,31 @@ const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
 
     <Font cssVariable="--font-jetbrains-mono" preload={[{ subset: "latin", style: "normal" }]} />
 
-    <meta name="theme-color" content="#0d0e0f" />
+    <meta name="theme-color" content="#13151a" />
 
+    <script define:vars={{ themeKey, ids: themes.map(({ id }) => id) }}>
+      function restoreTheme() {
+        try {
+          const saved = localStorage.getItem(themeKey) ?? localStorage.getItem("vyrx_blog_theme");
+          if (ids.includes(saved)) document.documentElement.dataset.theme = saved;
+        } catch {
+          // Keep the default palette when local storage is unavailable.
+        }
+      }
+      restoreTheme();
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted) restoreTheme();
+      });
+    </script>
     <slot name="head" />
   </head>
-  <body>
-    <div class="min-h-screen bg-background flex flex-col" data-reading-theme={readingTheme}>
+  <body id="top">
+    <div
+      class:list={[
+        "mx-auto flex min-h-screen w-full flex-col",
+        { standard: "max-w-3xl", article: "max-w-[52rem]", wide: "max-w-4xl" }[width],
+      ]}
+    >
       <NavBar />
       <slot />
       <Footer />

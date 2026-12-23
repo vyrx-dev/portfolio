@@ -5,10 +5,10 @@ tech: [HTML, CSS]
 image: ./image.png
 repo: https://github.com/vyrx-dev/rasoi
 live: https://rasoi-nine.vercel.app/
-tags: []
+category: web
 highlights:
-  - "fully responsive layout for phone and desktop"
-  - "built with vanilla html, css and js — no frameworks"
+  - "responsive layout for phone and desktop"
+  - "vanilla HTML, CSS and JavaScript, without frameworks"
 order: 13
 featured: false
 status: completed

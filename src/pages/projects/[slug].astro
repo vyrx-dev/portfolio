@@ -1,0 +1,110 @@
+---
+import { getImage } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import MediaPreview from "../../components/MediaPreview.astro";
+import { getProjects, type Project } from "../../lib/projects";
+import { site } from "../../config/site";
+
+export async function getStaticPaths() {
+  return (await getProjects()).map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { id, data } = project;
+const videos = import.meta.glob<string>("../../content/projects/*/preview.mp4", {
+  query: "?url",
+  import: "default",
+  eager: true,
+});
+const video = data.video && videos[`../../content/projects/${id}/preview.mp4`];
+const screenshot = await getImage({
+  src: data.image,
+  width: Math.min(1440, data.image.width),
+  format: "webp",
+});
+---
+
+<Layout
+  width="wide"
+  title={`${data.title} | ${site.fullName}`}
+  ogImage={`/og/project-${id}.png`}
+  ogImageAlt={`${site.fullName} · ${data.title}`}
+  description={data.tagline}
+>
+  <main id="main" class="mx-auto w-full flex-1 px-4 pt-20 pb-10 sm:px-6">
+    <h1 class="text-2xl font-bold tracking-tight text-terminal">{data.title}</h1>
+    <p class="mt-1 text-xs text-muted-foreground">{data.tech.join(" · ")}</p>
+    <p class="mt-3 text-base">{data.tagline}</p>
+    <div class="mt-1 flex flex-wrap gap-x-5 leading-8">
+      {data.repo && <a href={data.repo}>source code</a>}
+      {data.live && (
+        <a href={data.live}>{data.live.startsWith("https://x.com/") ? "on X" : "website"}</a>
+      )}
+      {video && (
+        <a
+          href={screenshot.src}
+          data-preview="image"
+          aria-label={data.imageAlt ?? `${data.title} screenshot`}
+        >
+          screenshot
+        </a>
+      )}
+    </div>
+    <div class="my-5 aspect-video overflow-hidden rounded-sm bg-black">
+      {video ? (
+        <video
+          class="size-full object-contain"
+          controls
+          playsinline
+          muted
+          preload="none"
+          poster={screenshot.src}
+          src={video}
+          aria-label={`${data.title} demo`}
+        >
+          <a href={video}>Watch the demo</a>
+        </video>
+      ) : (
+        <a
+          href={screenshot.src}
+          data-preview="image"
+          class="block size-full cursor-zoom-in"
+          aria-label={`Enlarge ${data.title} screenshot`}
+        >
+          <img
+            src={screenshot.src}
+            alt={data.imageAlt ?? data.title}
+            class="size-full object-contain"
+          />
+        </a>
+      )}
+    </div>
+    {data.highlights.length > 0 && (
+      <ul class="list-disc space-y-2 pl-5 leading-6 marker:text-terminal-rose">
+        {data.highlights.map((point) => (
+          <li>{point}</li>
+        ))}
+      </ul>
+    )}
+    <a class="mt-8 inline-block" href={`/projects#${id}`}>
+      ← all projects
+    </a>
+  </main>
+  <MediaPreview />
+</Layout>
+<style>
+  main :global(a) {
+    color: var(--color-terminal-blue);
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+  main :global(a:hover) {
+    color: var(--color-foreground);
+  }
+</style>

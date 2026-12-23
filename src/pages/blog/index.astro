@@ -1,115 +1,87 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
-import { absoluteUrl, site } from "../../config/site";
+import { site } from "../../config/site";
 import { formatDate, isPublished, sortPosts } from "../../lib/blogPosts";
 
-type FilterId = "all" | "tech" | "off-topic";
-
-const FILTERS: { id: FilterId; label: string }[] = [
-  { id: "all", label: "all" },
-  { id: "tech", label: "tech" },
-  { id: "off-topic", label: "off-topic" },
-];
-
 const posts = sortPosts((await getCollection("blog")).filter(isPublished));
-const mediumProfile = site.socials.find((social) => social.label === "medium");
+const techTags = new Set([
+  "neovim",
+  "linux",
+  "nixos",
+  "ai",
+  "mcp",
+  "productivity",
+  "software-engineering",
+  "go",
+  "tui",
+]);
 ---
 
 <Layout
-  title={`Blog | ${site.name}`}
-  ogTitle="Blog"
-  description={`writing by ${site.fullName} — go, linux, neovim, and building in public.`}
-  canonical={absoluteUrl("/blog")}
+  title={`Blog | ${site.fullName}`}
+  description={`Writing by ${site.fullName} on Go, Linux, developer tools and life outside the terminal.`}
 >
-  <main class="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 pt-16 pb-8">
+  <main id="main" class="mx-auto w-full flex-1 px-4 pt-18 pb-10 sm:px-6">
     <h1 class="sr-only">Blog</h1>
 
-    <div class="flex items-center justify-between gap-4 mb-8">
-      <div class="flex items-center gap-3">
-        {FILTERS.map((f, i) => (
-          <div class="flex items-center gap-3">
-            {i > 0 && <span class="text-border">/</span>}
-            <button
-              type="button"
-              data-filter={f.id}
-              aria-pressed={i === 0 ? "true" : "false"}
-              class={`text-xs transition-colors duration-150 cursor-pointer ${
-                i === 0 ? "text-terminal" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {f.label}
-            </button>
-          </div>
-        ))}
-      </div>
-      {mediumProfile && (
-        <a
-          href={mediumProfile.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-terminal transition-colors duration-75"
-        >
-          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor">
-            <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"></path>
-          </svg>
-          medium
-        </a>
-      )}
+    <div
+      id="filters"
+      hidden
+      role="group"
+      aria-label="Filter posts"
+      class="mb-8 flex flex-wrap items-center gap-3 text-xs"
+    >
+      {["All", "Tech", "Personal"].map((label, index) => (
+        <>
+          {index > 0 && (
+            <span aria-hidden="true" class="text-border">
+              /
+            </span>
+          )}
+          <button
+            type="button"
+            data-filter={label}
+            aria-pressed={label === "All" ? "true" : "false"}
+            class="cursor-pointer py-2 text-muted-foreground transition-colors duration-150 hover:text-foreground aria-pressed:font-bold aria-pressed:text-terminal"
+          >
+            {label}
+          </button>
+        </>
+      ))}
     </div>
 
     <ul class="flex flex-col divide-y divide-border/60">
-      {posts.map((post) => (
-        <li data-post-item data-tags={post.data.tags.join(",")}>
-          <a href={`/blog/${post.id}`} class="group flex items-baseline gap-3 py-4">
+      {posts.map(({ id, data }) => (
+        <li data-post-item={data.tags.some((tag) => techTags.has(tag)) ? "Tech" : "Personal"}>
+          <a href={`/blog/${id}`} class="group flex items-baseline gap-3 py-4">
             <time
-              datetime={formatDate(post.data.date)}
-              class="text-xs text-terminal-dim tabular-nums shrink-0"
+              datetime={formatDate(data.date)}
+              class="shrink-0 text-xs text-muted-foreground tabular-nums"
             >
-              {formatDate(post.data.date)}
+              {formatDate(data.date)}
             </time>
-            <span class="text-sm font-medium text-foreground group-hover:text-terminal transition-colors duration-150 truncate">
-              {post.data.title}
+            <span class="min-w-0 text-sm font-medium text-foreground transition-colors duration-150 group-hover:text-terminal">
+              {data.title}
             </span>
           </a>
         </li>
       ))}
     </ul>
   </main>
-
-  <script>
-    const TECH_TAGS = new Set([
-      "neovim",
-      "linux",
-      "ai",
-      "mcp",
-      "productivity",
-      "software-engineering",
-      "go",
-      "tui",
-    ]);
-
-    const isTech = (tags: string[]) => tags.some((t) => TECH_TAGS.has(t));
-
-    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
-    const items = Array.from(document.querySelectorAll<HTMLLIElement>("[data-post-item]"));
-
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const filter = button.dataset.filter;
-        buttons.forEach((b) => {
-          const active = b === button;
-          b.setAttribute("aria-pressed", String(active));
-          b.classList.toggle("text-terminal", active);
-          b.classList.toggle("text-muted-foreground", !active);
-          b.classList.toggle("hover:text-foreground", !active);
-        });
-        items.forEach((item) => {
-          const tags = (item.dataset.tags ?? "").split(",").filter(Boolean);
-          const show = filter === "all" || (filter === "tech" ? isTech(tags) : !isTech(tags));
-          item.hidden = !show;
-        });
-      });
-    });
-  </script>
 </Layout>
+
+<script>
+  const filters = document.querySelector<HTMLElement>("#filters")!;
+  const buttons = filters.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const posts = document.querySelectorAll<HTMLElement>("[data-post-item]");
+  filters.hidden = false;
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const selected = button.dataset.filter;
+      for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+      for (const post of posts)
+        post.hidden = selected !== "All" && selected !== post.dataset.postItem;
+    });
+  }
+</script>

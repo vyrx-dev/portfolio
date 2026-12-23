@@ -33,7 +33,7 @@ export default defineConfig({
   output: "static",
   adapter: vercel(),
   trailingSlash: "never",
-  prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
+  redirects: { "/resume": "/resume.pdf" },
   integrations: [
     react(),
     sitemap({
@@ -47,7 +47,8 @@ export default defineConfig({
   markdown: {
     processor: satteri({ hastPlugins: [blogMarkdown()] }),
     shikiConfig: {
-      themes: { light: "gruvbox-light-medium", dark: "gruvbox-dark-medium" },
+      themes: { light: "github-light", dark: "github-dark" },
+      defaultColor: false,
     },
   },
   fonts: [

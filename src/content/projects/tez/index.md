@@ -3,9 +3,9 @@ title: "Tez"
 tagline: "a typing game with a stretchy blob"
 tech: [Go, Raylib]
 image: ./image.png
+imageAlt: "A pink blob stretching between words in Tez."
 repo: https://github.com/vyrx-dev/tez
 video: true
-tags: [games]
 highlights:
   - "stretchy two-point blob that pulls apart as you race through words"
   - "framerate-independent exponential easing so it feels the same on every monitor"

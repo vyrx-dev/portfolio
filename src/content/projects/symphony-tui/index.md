@@ -3,9 +3,9 @@ title: "Symphony-tui"
 tagline: "TUI manager for symphony & omarchy themes"
 tech: [Bash]
 image: ./image.png
-repo: https://github.com/vyrx-dev/symphony/blob/symphony-3.0/install/themes/symphony-tui
+repo: https://github.com/vyrx-dev/symphony/blob/main/install/themes/symphony-tui
 video: true
-tags: [tui]
+category: tools
 highlights:
   - "browse community themes directly in the terminal with image previews"
   - "interactively choose and set your preferred shell"

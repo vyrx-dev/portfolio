@@ -6,3 +6,4 @@ public
 src/content/blog
 .cleanup
 .env.example
+.agent

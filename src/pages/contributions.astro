@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Contributions from "../components/Contributions.astro";
+import { site } from "../config/site";
+---
+
+<Layout
+  title={`Open source | ${site.fullName}`}
+  description={`Merged pull requests by ${site.fullName} across public repositories.`}
+>
+  <main id="main" class="mx-auto w-full flex-1 px-4 pt-20 pb-10 sm:px-6">
+    <h1 class="text-2xl font-bold">Open source</h1>
+    <p class="mt-2 mb-7 text-muted-foreground">
+      My merged pull requests, grouped by repository. Most recent merges first.
+    </p>
+    <Contributions />
+  </main>
+</Layout>

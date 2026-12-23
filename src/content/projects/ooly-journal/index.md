@@ -1,15 +1,15 @@
 ---
-title: "Ooly journal"
+title: "Ooly"
 tagline: "track what you learned, not just what you read"
 tech: [Dart, Flutter, Riverpod, Gemini AI, Cloud TTS]
 image: ./image.png
 live: https://x.com/amitwt/status/2055845331276009544?s=20
-tags: [apps]
+category: mobile
 highlights:
-  - "google gemini ai integration to generate smart session summaries"
-  - "native cloud tts for natural, human-like audio playback of summaries"
-  - "github-style activity streak calendar to motivate weekly reading consistency"
-  - "local persistence with hive and a minimal layout"
+  - "Gemini-generated session summaries"
+  - "cloud text-to-speech playback of summaries"
+  - "activity calendar tracks weekly reading streaks"
+  - "local persistence with Hive and a minimal layout"
 order: 5
 featured: false
 status: building

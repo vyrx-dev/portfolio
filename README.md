@@ -1,26 +1,26 @@
 # Personal portfolio and blog
 
-A static-first personal site built with Astro: home page, project gallery, Markdown blog, gear list and contact form.
+Amit’s personal site, built with Astro. The home page introduces his Go work, links to source code and shows how to get in touch.
 
 ## Features
 
-- Static HTML by default. React only where the interaction is real: project grid and desktop wheel, GitHub calendar, coding status badge, contact form.
-- Projects and posts are Markdown files in `src/content/`; identity, SEO, navigation and analytics live in `src/config/site.ts`.
-- Blog with drafts, RSS, sitemap and generated social images.
-- Contact form through Resend; GitHub contributions and WakaTime status through three small API routes.
+- Static project pages with on-demand demos, a photo gallery at `/photos` and a React setup gallery at `/gears`.
+- `/contributions` has a build snapshot of public merged pull requests from other repositories and a cached refresh through `/api/contributions` after an hour. The endpoint needs no key and the static preview shows the snapshot.
+- Markdown projects and posts in `src/content/`. Identity, stack, links and analytics live in `src/config/site.ts`.
+- Reading themes, `/rss.xml`, `/sitemap-index.xml`, `/llms.txt` and generated social images.
+- A public email address with a copy button. The original PDF is available at `/resume` and `/resume.pdf`. Set `showResume` to `true` to show the home page link.
 - Security headers in `vercel.json`.
 
 ## Quick start
 
-Requires Node 22.22.0 or newer.
+Use Node 22.22.0 or newer, below version 25.
 
 ```bash
 npm install
-cp .env.example .env
 npm run dev
 ```
 
-Fill the three keys in `.env` for the coding status, contributions list and contact form. Each variable is explained in `.env.example`; without them those features stay idle or show an error.
+No credentials are needed for the portfolio. If you use the existing coding status, GitHub or email API endpoints, copy `.env.example` to `.env` and fill in the relevant keys.
 
 ## Scripts
 
@@ -38,7 +38,7 @@ Fill the three keys in `.env` for the coding status, contributions list and cont
 
 ## Deploy
 
-Built for Vercel: `npm run build`, then set the three environment variables in the hosting project. The adapter writes the deployable output, and the static files also land in `dist/client` for hosts that ask for a publish directory. Adapter and header changes for Cloudflare Pages or Netlify are in `CUSTOMIZATION.md`.
+Run `npm run build` for Vercel. Configure any API credentials on the host. The adapter writes the deployable output, and the static files also land in `dist/client` for hosts that ask for a publish directory. On another host, configure a permanent redirect from `/resume` to `/resume.pdf`.
 
 ## Project structure
 

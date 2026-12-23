@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site } from "../config/site";
+
+const xUrl = site.socials.find((social) => social.label === "X")?.url;
+---
+
+<Layout
+  title={`Support | ${site.fullName}`}
+  description={`Ways to support ${site.fullName}’s open source projects.`}
+>
+  <main id="main" class="mx-auto w-full flex-1 px-4 pt-20 pb-10 sm:px-6">
+    <h1 class="mb-4 text-2xl font-bold">Support</h1>
+    <div class="space-y-3">
+      <p>Thx for considering supporting me!</p>
+      <p>
+        The best way to do so would be to use any of <a href="/projects">my tools</a>,{" "}
+        <span class="whitespace-nowrap">
+          share them on <a href={xUrl}>X</a>
+        </span>{" "}
+        or Reddit, and tag me.
+      </p>
+      <p>You could also buy me a coffee. :)</p>
+    </div>
+    <ul class="mt-4 list-disc pl-5">
+      {site.support.map((item) => (
+        <li>
+          <a href={item.url}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Layout>
+
+<style>
+  a {
+    color: var(--color-terminal-blue);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+</style>

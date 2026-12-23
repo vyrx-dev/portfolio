@@ -1,5 +1,6 @@
 export type NavLink = {
   readonly to: string;
+  readonly key: string;
   readonly label: string;
 };
 
@@ -11,14 +12,18 @@ export type SocialLink = {
 export type SiteConfig = {
   readonly name: string;
   readonly fullName: string;
+  readonly stack: readonly string[];
   readonly role: string;
   readonly bio: string;
+  readonly currentProject: SocialLink;
   readonly domain: string;
   readonly email: string;
+  readonly showResume: boolean;
   readonly github: string;
+  readonly lastfm: string;
   readonly handle: string;
   readonly aliases: readonly string[];
-  readonly supportUrl: string;
+  readonly support: readonly SocialLink[];
   readonly socials: readonly SocialLink[];
   readonly nav: readonly NavLink[];
   readonly seo: {
@@ -39,39 +44,66 @@ export type SiteConfig = {
 const domain = "https://heyamit.dev";
 const handle = "vyrx";
 const github = "vyrx-dev";
-const bio = "backend engineer who also loves building terminal tools and mobile apps";
 
 export const site = {
   name: "amit",
   fullName: "Amit",
   role: "backend engineer",
-  bio,
+  stack: [
+    "Go",
+    "Redis",
+    "Docker",
+    "Linux",
+    "Git",
+    "Bash",
+    "Lua",
+    "JavaScript",
+    "Dart",
+    "Flutter",
+    "Riverpod",
+    "Firebase",
+    "SQLite",
+    "Vercel",
+  ],
+  bio: "I also love building terminal tools and mobile apps.",
+  currentProject: { label: "obar", url: `https://github.com/${github}/obar` },
   domain,
+  showResume: false,
   email: "theamit.969@gmail.com",
   github,
+  lastfm: "https://last.fm/user/Amit-69",
   handle,
   aliases: [handle, "amitwt", github],
-  supportUrl: "https://ko-fi.com/vyrxx",
+  support: [
+    {
+      label: "GitHub Sponsors",
+      url: `https://github.com/sponsors/${github}`,
+    },
+    { label: "Ko-fi", url: "https://ko-fi.com/vyrxx" },
+    {
+      label: "Buy Me a Coffee",
+      url: "https://www.buymeacoffee.com/vyrx",
+    },
+    { label: "PayPal", url: "https://paypal.me/vyrxxx" },
+  ],
   socials: [
-    { label: "github", url: `https://github.com/${github}` },
-    { label: "x", url: "https://x.com/amitwt" },
-    { label: "linkedin", url: "https://linkedin.com/in/vyrx" },
-    { label: "email", url: "#hire" },
+    { label: "GitHub", url: `https://github.com/${github}` },
+    { label: "X", url: "https://x.com/amitwt" },
+    { label: "LinkedIn", url: "https://linkedin.com/in/vyrx" },
     { label: "medium", url: "https://medium.com/@amitwt" },
     { label: "reddit", url: "https://reddit.com/user/Amit7985" },
   ],
   nav: [
-    { to: "/projects", label: "projects" },
-    { to: "/blog", label: "blog" },
-    { to: "/gears", label: "gears" },
+    { to: "/projects", label: "projects", key: "p" },
+    { to: "/blog", label: "blog", key: "b" },
+    { to: "/gears", label: "gears", key: "g" },
   ],
   seo: {
-    title: "Amit",
+    title: "Amit | Go backend engineer",
     description:
-      "Backend engineer building terminal tools and mobile apps. Go, Flutter, Neovim plugins and open-source work.",
-    ogImage: "/og-image.jpg",
-    ogImageAlt:
-      "Amit's portfolio — an ASCII portrait, tech stack tags and a GitHub contribution graph on a dark gruvbox background.",
+      "Amit is a backend engineer working primarily in Go. Explore his terminal tools, Linux projects, mobile apps and writing.",
+    ogImage: "/og/_site.png",
+    ogImageAlt: "Amit · home",
     siteName: new URL(domain).host,
     locale: "en_US",
     twitter: "@amitwt",
