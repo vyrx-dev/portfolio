@@ -1,7 +1,7 @@
 <template id="code-tools">
   <div class="blog-code">
     <div class="code-toolbar">
-      <span class="language"></span>
+      <button type="button" class="expand" hidden aria-expanded="false"></button>
       <button type="button" class="wrap" aria-pressed="false">
         Wrap
       </button>
@@ -9,7 +9,6 @@
         Copy
       </button>
     </div>
-    <button type="button" class="expand" hidden aria-expanded="false"></button>
   </div>
 </template>
 
@@ -23,12 +22,10 @@
     const wrap = block.querySelector<HTMLButtonElement>(".wrap")!;
     const copy = block.querySelector<HTMLButtonElement>(".copy")!;
     const expand = block.querySelector<HTMLButtonElement>(".expand")!;
-    const language = pre.dataset.language;
     const lines = code.textContent.trimEnd().split("\n").length;
-    block.querySelector(".language")!.textContent =
-      language === "plaintext" ? "text" : (language ?? "code");
     pre.replaceWith(block);
-    expand.before(pre);
+    block.prepend(pre);
+    if (lines > 1) code.classList.add("numbered");
 
     wrap.addEventListener("click", () => {
       const wrapped = pre.classList.toggle("wrapped");
@@ -70,21 +67,20 @@
 <style is:global>
   .blog-code {
     margin-block: 1.5rem;
-    overflow: hidden;
-    border-radius: var(--radius-md);
-    background: var(--color-card);
+    border: 1px solid var(--color-border);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--color-muted-foreground);
   }
   .code-toolbar {
     display: flex;
-    gap: 0.5rem;
+    justify-content: flex-end;
     align-items: center;
-    padding-inline: 1rem 0.5rem;
-    border-bottom: 1px solid var(--color-border);
+    padding-inline: 0.25rem;
+    border-top: 1px solid var(--color-border);
   }
-  .code-toolbar .language {
+  .code-toolbar .expand {
+    color: var(--color-terminal);
     margin-right: auto;
   }
   .blog-code button {
@@ -97,18 +93,13 @@
     text-decoration: underline;
     text-underline-offset: 0.2rem;
   }
-  .blog-code .expand {
-    width: 100%;
-    color: var(--color-terminal);
-    border-top: 1px solid var(--color-border);
-  }
   .blog-content pre.astro-code {
-    background: var(--color-card) !important;
+    background: var(--color-background);
     font-family: var(--font-mono);
-    font-size: 0.84375rem;
-    line-height: 1.65;
+    font-size: 0.875rem;
+    line-height: 1.6;
     tab-size: 2;
-    padding: 1rem;
+    padding: 0.875rem;
     overflow-x: auto;
   }
   .blog-content .blog-code pre {
@@ -117,17 +108,35 @@
   .blog-code :focus-visible {
     outline-offset: -3px;
   }
-  .blog-code .wrapped,
-  .blog-code .wrapped code {
+  /* Keep Shiki's newlines intact when the user selects or copies a snippet. */
+  .blog-code .numbered {
+    display: block;
+    padding-left: 4ch;
+    counter-reset: line;
+  }
+  .blog-code .numbered .line {
+    position: relative;
+  }
+  .blog-code .numbered .line::before {
+    counter-increment: line;
+    content: counter(line);
+    position: absolute;
+    left: -4ch;
+    width: 3ch;
+    text-align: right;
+    user-select: none;
+    color: var(--color-terminal-dim);
+  }
+  .blog-code .wrapped {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
   .blog-code .compact {
-    max-height: calc(16lh + 1rem);
+    max-height: calc(16lh + 0.875rem);
     overflow-y: hidden;
   }
 
-  /* The tinted reading surfaces need more contrast than Shiki's defaults. */
+  /* Lift syntax colours on dark themes and deepen them on tinted paper. */
   [data-reading-theme="nord"] .blog-content {
     --code-ink: 50%;
   }
