@@ -129,7 +129,7 @@ export const site = {
         description: "Gear and software I use every day.",
       },
       "/contributions": {
-        title: "Work | Amit",
+        title: "Contributions | Amit",
         description: "Places I've worked and what I built.",
       },
       "/photos": {
