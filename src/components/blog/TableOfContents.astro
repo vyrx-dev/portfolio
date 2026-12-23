@@ -8,7 +8,7 @@ const { headings } = Astro.props;
 
 {headings.length >= 2 && (
   <nav data-toc aria-label="On this page" class="mt-4 bg-background text-xs">
-    <p class="hidden mb-3 text-[0.6875rem] uppercase tracking-widest text-muted-foreground">
+    <p class="hidden mb-4 text-[10px] uppercase tracking-widest text-muted-foreground">
       On this page
     </p>
     <details>
@@ -17,21 +17,41 @@ const { headings } = Astro.props;
         <span class="truncate">On this page</span>
         <ChevronDown size={14} aria-hidden="true" />
       </summary>
-      <ol class="bg-background py-2">
-        {headings.map(({ slug, text, depth }) => (
-          <li>
-            <a
-              href={`#${slug}`}
-              class:list={[
-                "block py-2 pr-3 text-muted-foreground hover:bg-card hover:text-foreground aria-[current]:text-terminal aria-[current]:font-semibold",
-                depth === 3 ? "pl-8" : "pl-3",
-              ]}
-            >
-              {text}
-            </a>
-          </li>
-        ))}
-      </ol>
+      <div data-toc-container class="relative">
+        <span
+          data-toc-rail
+          class="absolute left-1 w-px bg-border"
+          style="top: 0; height: 0"
+          aria-hidden="true"
+        />
+        <span
+          data-toc-rail
+          class="absolute left-1 w-px bg-terminal motion-safe:transition-[height] duration-300 ease-out"
+          style="top: 0; height: 0"
+          aria-hidden="true"
+        />
+        <ul class="relative flex flex-col gap-4">
+          {headings.map((h) => (
+            <li class="flex items-start gap-3">
+              <span
+                data-toc-dot
+                class="mt-[5px] size-[9px] shrink-0 rounded-full border border-border bg-background"
+                aria-hidden="true"
+              />
+              <a
+                href={`#${h.slug}`}
+                data-toc-link
+                class:list={[
+                  "text-xs leading-snug text-muted-foreground hover:text-foreground motion-safe:transition-colors duration-200 aria-[current]:text-terminal",
+                  h.depth === 3 && "subheading",
+                ]}
+              >
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </details>
   </nav>
 )}
@@ -52,7 +72,7 @@ const { headings } = Astro.props;
     z-index: 10;
     border-bottom: 1px solid var(--color-border);
   }
-  nav[data-ready]:not([data-wide]) ol {
+  nav[data-ready]:not([data-wide]) [data-toc-container] {
     position: absolute;
     z-index: 1;
     width: 100%;
@@ -78,68 +98,28 @@ const { headings } = Astro.props;
   nav[data-wide] summary {
     display: none;
   }
-  nav[data-wide] ol {
-    padding: 0;
+  nav:not([data-wide]) [data-toc-dot],
+  nav:not([data-wide]) [data-toc-rail] {
+    display: none;
   }
-  nav[data-wide] li {
-    position: relative;
-  }
-  nav[data-wide] a {
-    display: block;
-    padding-left: 1.25rem;
-    background: none;
-    font-weight: 400;
-  }
-  nav[data-wide] a.pl-8 {
-    padding-left: 2rem;
-  }
-  nav[data-wide] li:not(:last-child)::before,
-  nav[data-wide] li:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    top: 1rem;
-    left: 4px;
-    height: 100%;
-    width: 1px;
-    background: var(--color-border);
-    pointer-events: none;
-  }
-  nav[data-wide] li:not(:last-child)::after {
-    background: var(--color-terminal);
-    transform: scaleY(0);
-    transform-origin: top;
-  }
-  nav[data-wide] li:has(~ li a[aria-current])::after {
-    transform: scaleY(1);
-  }
-  nav[data-wide] a::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    top: calc(1rem - 4px);
-    left: 0;
-    width: 9px;
-    height: 9px;
-    border: 1px solid var(--color-border);
-    border-radius: 50%;
+  nav:not([data-wide]) ul {
+    gap: 0;
+    padding-block: 0.5rem;
     background: var(--color-background);
   }
-  nav[data-wide] li:has(~ li a[aria-current]) a::before,
-  nav[data-wide] a[aria-current]::before {
+  nav:not([data-wide]) a {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+  }
+  nav:not([data-wide]) .subheading {
+    padding-left: 2rem;
+  }
+  [data-toc-dot][data-reached] {
     border-color: var(--color-terminal);
     background: var(--color-terminal);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    nav[data-wide] li::after {
-      transition: transform 260ms ease-out;
-    }
-    nav[data-wide] a,
-    nav[data-wide] a::before {
-      transition:
-        color 200ms,
-        background-color 200ms,
-        border-color 200ms;
-    }
+  [data-reached] + a:not([aria-current]) {
+    color: var(--color-foreground);
   }
 </style>
 
@@ -149,25 +129,56 @@ const { headings } = Astro.props;
     const menu = nav.querySelector("details")!;
     const summary = menu.querySelector("summary")!;
     const label = summary.querySelector("span")!;
-    const links = Array.from(menu.querySelectorAll("a"));
+    const dots = Array.from(nav.querySelectorAll<HTMLElement>("[data-toc-dot]"));
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"));
+    const container = nav.querySelector<HTMLElement>("[data-toc-container]")!;
+    const [track, fill] = nav.querySelectorAll<HTMLElement>("[data-toc-rail]");
     const sections = links.map((link) =>
       document.getElementById(decodeURIComponent(link.hash.slice(1))),
     );
     const wide = matchMedia("(min-width: 78rem)");
     nav.dataset.ready = "";
-    let active: HTMLAnchorElement | undefined;
+    let raf = 0;
+    let activeIndex = -1;
+    let offsets: number[] = [];
+
+    const measure = () => {
+      if (!wide.matches) return;
+      const containerTop = container.getBoundingClientRect().top;
+      const centers = dots.map((dot) => {
+        const rect = dot.getBoundingClientRect();
+        return rect.top + rect.height / 2 - containerTop;
+      });
+      offsets = centers.map((center) => center - centers[0]);
+      track.style.top = fill.style.top = `${centers[0]}px`;
+      track.style.height = `${offsets[offsets.length - 1]}px`;
+      fill.style.height = `${offsets[activeIndex]}px`;
+    };
+
+    // Use the animated rail's actual height, even when jumping across several headings.
+    const paintDots = (height: number) => {
+      dots.forEach((dot, i) => dot.toggleAttribute("data-reached", offsets[i] <= height + 0.5));
+    };
+    new ResizeObserver(([entry]) => {
+      if (wide.matches) paintDots(entry.contentRect.height);
+    }).observe(fill);
+    new ResizeObserver(measure).observe(container);
+
     function update() {
+      raf = 0;
       const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
       const index = atEnd
         ? links.length - 1
         : sections.findLastIndex(
             (section) => section && section.getBoundingClientRect().top <= 108,
           );
-      const next = links[wide.matches ? Math.max(0, index) : index];
-      if (active === next) return;
-      active?.removeAttribute("aria-current");
-      active = next;
+      const next = wide.matches ? Math.max(0, index) : index;
+      if (activeIndex === next) return;
+      links[activeIndex]?.removeAttribute("aria-current");
+      activeIndex = next;
+      const active = links[activeIndex];
       active?.setAttribute("aria-current", "location");
+      if (wide.matches && offsets.length) fill.style.height = `${offsets[activeIndex]}px`;
       label.textContent = active?.textContent.trim() ?? "On this page";
       summary.setAttribute(
         "aria-label",
@@ -178,6 +189,10 @@ const { headings } = Astro.props;
       nav?.toggleAttribute("data-wide", wide.matches);
       menu.open = wide.matches;
       update();
+      if (wide.matches) {
+        measure();
+        paintDots(fill.getBoundingClientRect().height);
+      }
     }
     wide.addEventListener("change", layout);
     menu.addEventListener("click", (event) => {
@@ -202,7 +217,10 @@ const { headings } = Astro.props;
       )
         menu.open = false;
     });
-    document.addEventListener("scroll", update, { passive: true });
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    document.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", update);
     layout();
   }
