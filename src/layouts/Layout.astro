@@ -7,6 +7,7 @@ import { site } from "../config/site";
 import "../styles/global.css";
 
 interface Props {
+  width?: "standard" | "article" | "wide";
   title?: string;
   ogTitle?: string;
   description?: string;
@@ -23,6 +24,7 @@ interface Props {
 
 const card = pageCard(Astro.url.pathname);
 const {
+  width = "standard",
   title = site.seo.title,
   ogTitle = title,
   description = site.seo.description,
@@ -103,7 +105,12 @@ const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
     <slot name="head" />
   </head>
   <body id="top">
-    <div class="min-h-screen bg-background flex flex-col">
+    <div
+      class:list={[
+        "mx-auto flex min-h-screen w-full flex-col",
+        { standard: "max-w-3xl", article: "max-w-[52rem]", wide: "max-w-4xl" }[width],
+      ]}
+    >
       <NavBar readingTheme={readingTheme} />
       <slot />
       <Footer />

@@ -49,6 +49,7 @@ const blogPostingJsonLd = {
 ---
 
 <Layout
+  width="article"
   title={`${post.data.title} | ${site.name}`}
   ogTitle={post.data.title}
   description={excerpt}
@@ -69,7 +70,7 @@ const blogPostingJsonLd = {
     }
   </script>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(blogPostingJsonLd)} />
-  <main id="main" class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-16 pb-12">
+  <main id="main" class="flex-1 w-full mx-auto px-4 sm:px-6 pt-16 pb-12">
     <article>
       <div class="flex items-center justify-between gap-3 mb-2">
         <div class="flex flex-wrap items-baseline gap-x-3 text-xs text-terminal-dim">

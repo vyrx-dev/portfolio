@@ -26,7 +26,7 @@ const { headings } = Astro.props;
         />
         <span
           data-toc-rail
-          class="absolute left-1 w-px bg-terminal motion-safe:transition-[height] duration-300 ease-out"
+          class="absolute left-1 w-px bg-terminal motion-safe:transition-[height] duration-150 ease-out"
           style="top: 0; height: 0"
           aria-hidden="true"
         />
@@ -42,7 +42,7 @@ const { headings } = Astro.props;
                 href={`#${h.slug}`}
                 data-toc-link
                 class:list={[
-                  "text-xs leading-snug text-muted-foreground hover:text-foreground motion-safe:transition-colors duration-200 aria-[current]:text-terminal",
+                  "text-xs leading-snug text-muted-foreground hover:text-foreground motion-safe:transition-colors duration-100 aria-[current]:text-terminal",
                   h.depth === 3 && "subheading",
                 ]}
               >
@@ -84,10 +84,10 @@ const { headings } = Astro.props;
   }
   nav[data-wide] {
     position: fixed;
-    left: calc(50% + 25rem);
+    left: calc(50% + 27rem);
     top: 5rem;
     margin-top: 0;
-    width: 12rem;
+    width: min(12rem, 50vw - 28rem);
     max-height: calc(100dvh - 7rem);
     overflow-y: auto;
     scrollbar-width: thin;
