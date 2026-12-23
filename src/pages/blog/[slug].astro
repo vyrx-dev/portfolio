@@ -5,9 +5,7 @@ import Layout from "../../layouts/Layout.astro";
 import BlogContent from "../../components/blog/BlogContent.astro";
 import MediaPreview from "../../components/MediaPreview.astro";
 import CodeBlockTools from "../../components/blog/CodeBlockTools.astro";
-import ReadingThemePicker from "../../components/blog/ReadingThemePicker.astro";
 import TableOfContents from "../../components/blog/TableOfContents.astro";
-import { BLOG_THEMES, STORAGE_KEY } from "../../lib/blogTheme";
 import { absoluteUrl, site } from "../../config/site";
 import { formatDate, getExcerpt, getOgCardPath, isPublished, sortPosts } from "../../lib/blogPosts";
 
@@ -58,28 +56,14 @@ const blogPostingJsonLd = {
   ogImage={ogImage}
   ogImageAlt={post.data.title}
   articlePublishedTime={date}
-  readingTheme
 >
-  <script slot="head" define:vars={{ key: STORAGE_KEY, themes: BLOG_THEMES.map((t) => t.id) }}>
-    // Restore the reader's choice before the article paints.
-    try {
-      const saved = localStorage.getItem(key);
-      if (themes.includes(saved)) document.documentElement.dataset.readingTheme = saved;
-    } catch {
-      // Private browsing can disable storage.
-    }
-  </script>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(blogPostingJsonLd)} />
   <main id="main" class="flex-1 w-full mx-auto px-4 sm:px-6 pt-16 pb-12">
     <article>
-      <div class="flex items-center justify-between gap-3 mb-2">
-        <div class="flex flex-wrap items-baseline gap-x-3 text-xs text-terminal-dim">
-          <time datetime={date}>{date}</time>
-          {post.data.readTime && <span>{post.data.readTime} read</span>}
-        </div>
-        <ReadingThemePicker />
+      <div class="mb-2 flex flex-wrap items-baseline gap-x-3 text-xs text-terminal-dim">
+        <time datetime={date}>{date}</time>
+        {post.data.readTime && <span>{post.data.readTime} read</span>}
       </div>
-
       <h1 class="text-2xl sm:text-[1.625rem] font-bold text-foreground leading-tight tracking-tight">
         {post.data.title}
       </h1>

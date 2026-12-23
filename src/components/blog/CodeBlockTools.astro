@@ -137,7 +137,7 @@
   }
 
   /* Lift syntax colours on dark themes and deepen them on tinted paper. */
-  [data-reading-theme="nord"] .blog-content {
+  [data-theme="nord"] .blog-content {
     --code-ink: 50%;
   }
   .blog-content :is(pre.astro-code, pre.astro-code span) {
@@ -147,7 +147,7 @@
       white
     );
   }
-  :is([data-reading-theme="paper"], [data-reading-theme="sepia"])
+  :is([data-theme="paper"], [data-theme="sepia"])
     .blog-content
     :is(pre.astro-code, pre.astro-code span) {
     color: color-mix(in srgb, var(--shiki-light, var(--color-foreground)) 68%, black);

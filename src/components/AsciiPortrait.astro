@@ -23,10 +23,10 @@
   #portrait {
     --scatter: #fff;
   }
-  :global([data-reading-theme="paper"]) #portrait {
+  :global(:is([data-theme="paper"], [data-theme="sepia"])) #portrait {
     --scatter: #101320;
   }
-  :global([data-reading-theme="paper"]) #portrait img {
+  :global(:is([data-theme="paper"], [data-theme="sepia"])) #portrait img {
     filter: brightness(0.25);
   }
 </style>
@@ -221,7 +221,7 @@
     if (glyphs.length) tones = paintTiles();
   }).observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["data-reading-theme"],
+    attributeFilter: ["data-theme"],
   });
   const dialog = document.querySelector("dialog");
   if (dialog)

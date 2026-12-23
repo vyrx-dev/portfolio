@@ -1,0 +1,86 @@
+---
+import { Palette } from "lucide-react";
+import { themes } from "../lib/themes";
+---
+
+<button
+  type="button"
+  id="site-theme"
+  popovertarget="themes"
+  aria-label="Choose theme"
+  title="Choose theme"
+  class="invisible grid size-8 shrink-0 cursor-pointer place-items-center text-muted-foreground hover:text-terminal"
+>
+  <Palette size={16} aria-hidden="true" />
+</button>
+<div
+  id="themes"
+  popover
+  role="group"
+  aria-label="Colour theme"
+  class="rounded-md border border-border bg-background p-1 text-foreground shadow-md"
+>
+  {themes.map(({ id, label, bg, accent }) => (
+    <button
+      type="button"
+      data-theme-option={id}
+      data-background={bg}
+      aria-pressed="false"
+      class="group flex w-full cursor-pointer items-center gap-3 rounded-sm px-3 py-2 text-sm hover:bg-card aria-pressed:font-bold aria-pressed:text-terminal"
+    >
+      <span
+        class="grid size-5 place-items-center rounded-full border border-border group-aria-pressed:border-terminal group-aria-pressed:ring-1 group-aria-pressed:ring-terminal"
+        style={{ background: bg }}
+      >
+        <span class="size-1.5 rounded-full" style={{ background: accent }} />
+      </span>
+      {label}
+    </button>
+  ))}
+</div>
+
+<style>
+  #site-theme {
+    anchor-name: --theme-trigger;
+  }
+  #themes {
+    inset: 2.75rem 1rem auto auto;
+    right: anchor(--theme-trigger right, 1rem);
+    margin: 0;
+  }
+</style>
+
+<script>
+  import { themeKey } from "../lib/themes";
+
+  const root = document.documentElement;
+  const trigger = document.querySelector<HTMLButtonElement>("#site-theme")!;
+  const picker = document.querySelector<HTMLElement>("#themes")!;
+  const options = picker.querySelectorAll<HTMLButtonElement>("[data-theme-option]");
+  const tint = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
+
+  function sync() {
+    for (const option of options) {
+      const selected = option.dataset.themeOption === root.dataset.theme;
+      option.setAttribute("aria-pressed", String(selected));
+      if (selected) tint.content = option.dataset.background!;
+    }
+  }
+
+  sync();
+  window.addEventListener("pageshow", sync);
+  if ("showPopover" in picker) trigger.classList.remove("invisible");
+  for (const option of options) {
+    option.addEventListener("click", () => {
+      root.dataset.theme = option.dataset.themeOption!;
+      sync();
+      picker.hidePopover();
+      trigger.focus({ preventScroll: true });
+      try {
+        localStorage.setItem(themeKey, root.dataset.theme);
+      } catch {
+        // Apply the theme for this page even when storage is disabled.
+      }
+    });
+  }
+</script>

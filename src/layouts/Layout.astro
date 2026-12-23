@@ -4,6 +4,7 @@ import NavBar from "../components/NavBar.astro";
 import Footer from "../components/Footer.astro";
 import { pageCard } from "../lib/shareCards";
 import { site } from "../config/site";
+import { themes, themeKey } from "../lib/themes";
 import "../styles/global.css";
 
 interface Props {
@@ -19,7 +20,6 @@ interface Props {
   ogImageHeight?: number;
   ogType?: string;
   articlePublishedTime?: string;
-  readingTheme?: boolean;
 }
 
 const card = pageCard(Astro.url.pathname);
@@ -36,7 +36,6 @@ const {
   ogImageHeight = 630,
   ogType = "website",
   articlePublishedTime,
-  readingTheme,
 } = Astro.props;
 
 const baseUrl = Astro.site ?? new URL(site.domain);
@@ -47,7 +46,7 @@ const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
 ---
 
 <!doctype html>
-<html lang="en" data-reading-theme={readingTheme ? "dark" : undefined}>
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -93,14 +92,19 @@ const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
 
     <meta name="theme-color" content="#13151a" />
 
-    <script is:inline>
-      try {
-        if (localStorage.getItem("portfolio-theme") === "paper") {
-          document.documentElement.dataset.readingTheme = "paper";
+    <script define:vars={{ themeKey, ids: themes.map(({ id }) => id) }}>
+      function restoreTheme() {
+        try {
+          const saved = localStorage.getItem(themeKey) ?? localStorage.getItem("vyrx_blog_theme");
+          if (ids.includes(saved)) document.documentElement.dataset.theme = saved;
+        } catch {
+          // Keep the default palette when local storage is unavailable.
         }
-      } catch {
-        // Keep the default palette when local storage is unavailable.
       }
+      restoreTheme();
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted) restoreTheme();
+      });
     </script>
     <slot name="head" />
   </head>
@@ -111,7 +115,7 @@ const showAnalytics = site.analytics.vercel || site.analytics.speedInsights;
         { standard: "max-w-3xl", article: "max-w-[52rem]", wide: "max-w-4xl" }[width],
       ]}
     >
-      <NavBar readingTheme={readingTheme} />
+      <NavBar />
       <slot />
       <Footer />
     </div>

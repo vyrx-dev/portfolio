@@ -1,10 +1,6 @@
 ---
-import { Moon, Sun } from "lucide-react";
+import ThemePicker from "./ThemePicker.astro";
 import { site } from "../config/site";
-interface Props {
-  readingTheme?: boolean;
-}
-const { readingTheme } = Astro.props;
 const { pathname } = Astro.url;
 ---
 
@@ -46,26 +42,11 @@ const { pathname } = Astro.url;
         {label}
       </a>
     ))}
-    {!readingTheme && (
-      <button
-        type="button"
-        id="site-theme"
-        hidden
-        class="size-8 cursor-pointer place-items-center text-muted-foreground hover:text-terminal"
-        aria-label="Light theme"
-        aria-pressed="false"
-      >
-        <Sun size={16} aria-hidden="true" className="sun" />
-        <Moon size={16} aria-hidden="true" className="moon" />
-      </button>
-    )}
+    <ThemePicker />
   </nav>
 </header>
 
 <style>
-  #site-theme:not([hidden]) {
-    display: grid;
-  }
   nav a {
     color: var(--color-muted-foreground);
   }
@@ -88,30 +69,9 @@ const { pathname } = Astro.url;
       display: none;
     }
   }
-  #site-theme[aria-pressed="true"] :global(.sun),
-  #site-theme[aria-pressed="false"] :global(.moon) {
-    display: none;
-  }
 </style>
 
 <script>
-  const theme = document.querySelector<HTMLButtonElement>("#site-theme");
-  if (theme) {
-    const root = document.documentElement;
-    theme.hidden = false;
-    theme.setAttribute("aria-pressed", String(root.dataset.readingTheme === "paper"));
-    theme.addEventListener("click", () => {
-      const light = root.dataset.readingTheme !== "paper";
-      root.dataset.readingTheme = light ? "paper" : "dark";
-      theme.setAttribute("aria-pressed", String(light));
-      try {
-        localStorage.setItem("portfolio-theme", root.dataset.readingTheme);
-      } catch {
-        // Private browsing can disable persistent preferences.
-      }
-    });
-  }
-
   // Keyboard users can opt out of single-letter navigation beside the skip link.
   const keys = document.querySelector<HTMLInputElement>("#letter-keys")!;
   const links = Array.from(

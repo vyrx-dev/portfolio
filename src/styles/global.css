@@ -31,10 +31,17 @@
   --font-mono: var(--font-jetbrains-mono);
 }
 
-/* The site shares paper and dark with the article reader. */
-[data-reading-theme="paper"] {
-  /* Light */
+[data-theme="paper"],
+[data-theme="sepia"] {
   color-scheme: light;
+  --color-terminal-yellow: #805a00;
+  --color-terminal-red: #9d2421;
+  --color-terminal-purple: #8f3f71;
+  --color-terminal-aqua: #386353;
+}
+
+[data-theme="paper"] {
+  /* Light */
   --color-terminal-blue: #254eb5;
   --color-background: #fcfcfd;
   --color-foreground: #20232d;
@@ -45,15 +52,10 @@
   --color-terminal-orange: #ae4600;
   --color-terminal-rose: #803b78;
   --color-terminal-dim: #58617a;
-  --color-terminal-yellow: #805a00;
-  --color-terminal-red: #9d2421;
-  --color-terminal-purple: #8f3f71;
-  --color-terminal-aqua: #386353;
 }
 
-[data-reading-theme="sepia"] {
+[data-theme="sepia"] {
   /* warm sepia */
-  color-scheme: light;
   --color-terminal-blue: #225e58;
   --color-background: #f4ecd8;
   --color-foreground: #433422;
@@ -66,7 +68,7 @@
   --color-terminal-dim: #66523a;
 }
 
-[data-reading-theme="nord"] {
+[data-theme="nord"] {
   /* cool dark */
   --color-background: #2e3440;
   --color-foreground: #e5e9f0;
