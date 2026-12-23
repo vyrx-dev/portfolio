@@ -69,20 +69,20 @@
 }
 
 [data-theme="gruvbox"] {
-  /* warm retro dark: Gruvbox Material-inspired accents that stay readable on cards */
+  /* warm retro dark with bright classic Gruvbox accents for clear hierarchy */
   --color-background: #282828;
   --color-foreground: #ebdbb2;
   --color-card: #32302f;
   --color-muted-foreground: #bdae93;
   --color-border: #5f554e;
-  --color-terminal-blue: #7daea3;
-  --color-terminal: #d8a657;
-  --color-terminal-orange: #e78a4e;
-  --color-terminal-red: #f07a70;
+  --color-terminal-blue: #83a598;
+  --color-terminal: #fabd2f;
+  --color-terminal-orange: #fe8019;
+  --color-terminal-red: #ff6655;
   --color-terminal-rose: #d3869b;
-  --color-terminal-yellow: #e5b366;
-  --color-terminal-aqua: #89b482;
-  --color-terminal-purple: #c58fb8;
+  --color-terminal-yellow: #fabd2f;
+  --color-terminal-aqua: #8ec07c;
+  --color-terminal-purple: #d3869b;
   --color-terminal-dim: #a89984;
 }
 
