@@ -87,7 +87,7 @@ Keep published folder names stable. The loaders ignore templates, other Markdown
 - `public/icons/icon-192x192.png`
 - `public/icons/icon-512x512.png`
 
-`src/pages/og/[slug].png.ts` generates 1200 × 630 previews. Project previews use the screenshot from `image` at `/og/project-<slug>.png`. Post previews live at `/og/<slug>.png`. Image previews keep their aspect ratio without upscaling, and `CARD_VERSION` in `src/lib/shareCards.ts` busts cached social previews after a rendering change. The legacy `public/og-image.jpg` is still addressable.
+`src/pages/og/[slug].png.ts` generates 1200 × 630 previews. Project previews use the screenshot from `image` at `/og/project-<slug>.png`. Post previews live at `/og/<slug>.png`. Image previews fill the card without cropping, and very wide logos stay at their natural size instead of upscaling; `CARD_VERSION` in `src/lib/shareCards.ts` busts cached social previews after a rendering change. The legacy `public/og-image.jpg` is still addressable.
 
 ## Deploy
 

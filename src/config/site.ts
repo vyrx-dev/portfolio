@@ -106,7 +106,7 @@ export const site = {
   seo: {
     title: "Amit",
     description: "backend engineer who also builds terminal tools.",
-    ogImage: "/og/_site.png?v=4",
+    ogImage: "/og/_site.png?v=5",
     ogImageAlt: "Amit · home",
     siteName: "Amit",
     locale: "en_US",

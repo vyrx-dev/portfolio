@@ -64,13 +64,19 @@ const OG_ACCENT = "#ff6b35";
 const OG_TEXT = "#ffffff";
 
 const previewPng = async (imagePath: string): Promise<Buffer> => {
+  const meta = await sharp(imagePath).metadata();
+  const width = meta.width ?? 0;
+  const height = meta.height ?? 0;
+  const rotated = (meta.orientation ?? 1) >= 5;
+  const aspect = rotated ? height / width : width / height;
   const { data, info } = await sharp(imagePath)
     .rotate()
     .resize({
       width: OG_WIDTH,
       height: OG_HEIGHT,
       fit: "inside",
-      withoutEnlargement: true,
+      // Keep wide logos and graphics at their natural size instead of stretching them.
+      withoutEnlargement: aspect > 2.2,
     })
     .png()
     .toBuffer({ resolveWithObject: true });
