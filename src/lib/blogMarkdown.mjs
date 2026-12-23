@@ -19,7 +19,13 @@ export function blogMarkdown() {
               "sizes",
               "(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)",
             );
-            if (eager) ctx.setProperty(node, "fetchpriority", "high");
+            if (eager) {
+              ctx.setProperty(node, "fetchpriority", "high");
+              const { frontmatter, localImagePaths } = ctx.data.astro;
+              if (localImagePaths.has(node.properties.src)) {
+                frontmatter.firstImageAlt = node.properties.alt;
+              }
+            }
           },
         },
         {

@@ -9,7 +9,7 @@ import { themes } from "../lib/themes";
   popovertarget="themes"
   aria-label="Choose theme"
   title="Choose theme"
-  class="invisible grid size-8 shrink-0 cursor-pointer place-items-center text-muted-foreground hover:text-terminal"
+  class="invisible grid size-8 shrink-0 cursor-pointer place-items-center text-muted-foreground"
 >
   <Palette size={16} aria-hidden="true" />
 </button>
@@ -26,7 +26,7 @@ import { themes } from "../lib/themes";
       data-theme-option={id}
       data-background={bg}
       aria-pressed="false"
-      class="group flex w-full cursor-pointer items-center gap-3 rounded-sm px-3 py-2 text-sm hover:bg-card aria-pressed:font-bold aria-pressed:text-terminal"
+      class="group flex w-full cursor-pointer items-center gap-3 rounded-sm px-3 py-2 text-sm aria-pressed:font-bold aria-pressed:text-terminal"
     >
       <span
         class="grid size-5 place-items-center rounded-full border border-border group-aria-pressed:border-terminal group-aria-pressed:ring-1 group-aria-pressed:ring-terminal"
@@ -44,9 +44,12 @@ import { themes } from "../lib/themes";
     anchor-name: --theme-trigger;
   }
   #themes {
-    inset: 2.75rem 1rem auto auto;
-    right: anchor(--theme-trigger right, 1rem);
+    inset: auto 1rem 3.75rem auto;
     margin: 0;
+    right: anchor(--theme-trigger right, 1rem);
+    bottom: calc(anchor(--theme-trigger top, 3.5rem) + 0.25rem);
+    max-height: calc(100dvh - 8rem);
+    overflow: auto;
   }
 </style>
 
@@ -67,20 +70,30 @@ import { themes } from "../lib/themes";
     }
   }
 
+  function applyTheme(theme: string) {
+    root.dataset.theme = theme;
+    sync();
+    try {
+      localStorage.setItem(themeKey, theme);
+    } catch {
+      // Apply the theme for this page even when storage is disabled.
+    }
+  }
+
   sync();
   window.addEventListener("pageshow", sync);
   if ("showPopover" in picker) trigger.classList.remove("invisible");
   for (const option of options) {
     option.addEventListener("click", () => {
-      root.dataset.theme = option.dataset.themeOption!;
-      sync();
+      applyTheme(option.dataset.themeOption!);
       picker.hidePopover();
       trigger.focus({ preventScroll: true });
-      try {
-        localStorage.setItem(themeKey, root.dataset.theme);
-      } catch {
-        // Apply the theme for this page even when storage is disabled.
-      }
     });
   }
+  window.addEventListener("cycle-theme", () => {
+    const index = Array.from(options).findIndex(
+      (option) => option.dataset.themeOption === root.dataset.theme,
+    );
+    applyTheme(options[(index + 1) % options.length].dataset.themeOption!);
+  });
 </script>

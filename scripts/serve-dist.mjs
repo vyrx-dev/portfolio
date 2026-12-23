@@ -1,3 +1,4 @@
+import { redirects } from "../src/lib/redirects.mjs";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize, sep } from "node:path";
@@ -11,6 +12,7 @@ const mimeTypes = {
   ".json": "application/json; charset=utf-8",
   ".pdf": "application/pdf",
   ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
   ".png": "image/png",
   ".webp": "image/webp",
   ".avif": "image/avif",
@@ -41,9 +43,10 @@ function resolveFile(url) {
 }
 
 createServer((request, response) => {
-  // The Vercel adapter writes this redirect to its routing config, outside dist/client.
-  if (new URL(request.url, "http://localhost").pathname === "/resume") {
-    response.writeHead(301, { Location: "/resume.pdf" }).end();
+  // The adapter writes redirects outside dist/client.
+  const path = new URL(request.url, "http://localhost").pathname;
+  if (Object.hasOwn(redirects, path)) {
+    response.writeHead(301, { Location: redirects[path] }).end();
     return;
   }
   const filePath = resolveFile(request.url);

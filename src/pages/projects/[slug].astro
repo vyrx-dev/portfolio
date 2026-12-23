@@ -1,5 +1,5 @@
 ---
-import { getImage } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import MediaPreview from "../../components/MediaPreview.astro";
 import { getProjects, type Project } from "../../lib/projects";
@@ -31,13 +31,12 @@ const screenshot = await getImage({
 ---
 
 <Layout
-  width="wide"
   title={`${data.title} | ${site.fullName}`}
+  ogTitle={data.title}
   ogImage={`/og/project-${id}.png`}
-  ogImageAlt={`${site.fullName} · ${data.title}`}
-  description={data.tagline}
+  ogImageAlt={data.imageAlt ?? data.title}
 >
-  <main id="main" class="mx-auto w-full flex-1 px-4 pt-20 pb-10 sm:px-6">
+  <main id="main" class="pt-20 pb-10">
     <h1 class="text-2xl font-bold tracking-tight text-terminal">{data.title}</h1>
     <p class="mt-1 text-xs text-muted-foreground">{data.tech.join(" · ")}</p>
     <p class="mt-3 text-base">{data.tagline}</p>
@@ -77,9 +76,12 @@ const screenshot = await getImage({
           class="block size-full cursor-zoom-in"
           aria-label={`Enlarge ${data.title} screenshot`}
         >
-          <img
-            src={screenshot.src}
+          <Image
+            src={data.image}
             alt={data.imageAlt ?? data.title}
+            width={Math.min(1440, data.image.width)}
+            format="webp"
+            loading="eager"
             class="size-full object-contain"
           />
         </a>

@@ -26,7 +26,7 @@ const blog = defineCollection({
 const projects = defineCollection({
   loader: glob({
     base: "./src/content/projects",
-    pattern: "**/*.md",
+    pattern: ["**/index.md", "!**/_*/**"],
     generateId: ({ entry }) => entry.replace(/\/index\.md$/, ""),
   }),
   schema: ({ image }) =>
@@ -45,15 +45,6 @@ const projects = defineCollection({
         order: z.number(),
         featured: z.boolean().default(false),
         status: z.enum(["completed", "building", "pending"]).optional(),
-        accent: z
-          .enum([
-            "text-terminal-purple",
-            "text-terminal-aqua",
-            "text-terminal-yellow",
-            "text-terminal-red",
-            "text-terminal-orange",
-          ])
-          .optional(),
       })
       .refine(
         (data) => data.featured || data.category,

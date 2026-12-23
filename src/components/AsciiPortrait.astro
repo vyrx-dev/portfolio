@@ -1,16 +1,18 @@
+---
+import { Image } from "astro:assets";
+---
+
 <div
   id="portrait"
   class="relative hidden touch-manipulation select-none md:col-start-1 md:row-start-1 md:block md:self-center"
 >
-  <img
-    src="/ascii-dp.svg"
-    alt=""
-    width="480"
-    height="480"
-    loading="lazy"
-    fetchpriority="low"
-    draggable="false"
-  />
+  <picture>
+    <source
+      media="(width < 48rem)"
+      srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+    />
+    <Image src="/ascii-dp.svg" width={480} height={480} alt="" loading="eager" draggable="false" />
+  </picture>
   <canvas aria-hidden="true" width="480" height="480" hidden class="w-full"></canvas>
   <button
     hidden

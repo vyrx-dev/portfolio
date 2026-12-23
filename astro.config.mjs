@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { defineConfig, fontProviders } from "astro/config";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
@@ -6,6 +6,7 @@ import vercel from "@astrojs/vercel";
 import tailwindcss from "@tailwindcss/vite";
 import { satteri } from "@astrojs/markdown-satteri";
 import { blogMarkdown } from "./src/lib/blogMarkdown.mjs";
+import { redirects } from "./src/lib/redirects.mjs";
 
 const SITE_URL = "https://heyamit.dev";
 const BLOG_DIR = new URL("./src/content/blog/", import.meta.url);
@@ -21,7 +22,9 @@ const postLastmod = new Map(
   readdirSync(BLOG_DIR, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith("_"))
     .flatMap((entry) => {
-      const source = readFileSync(new URL(`${entry.name}/index.md`, BLOG_DIR), "utf8");
+      const file = new URL(`${entry.name}/index.md`, BLOG_DIR);
+      if (!existsSync(file)) return [];
+      const source = readFileSync(file, "utf8");
       const lastmod = frontMatterDate(source, "updated") ?? frontMatterDate(source, "date");
       if (!lastmod || Number.isNaN(lastmod.getTime())) return [];
       return [[`${SITE_URL}/blog/${entry.name}`, lastmod.toISOString()]];
@@ -33,7 +36,7 @@ export default defineConfig({
   output: "static",
   adapter: vercel(),
   trailingSlash: "never",
-  redirects: { "/resume": "/resume.pdf" },
+  redirects,
   integrations: [
     react(),
     sitemap({

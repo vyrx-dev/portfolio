@@ -15,5 +15,4 @@ highlights:
 order: 6
 featured: false
 status: completed
-accent: text-terminal-yellow
 ---

@@ -1,11 +1,18 @@
-<footer class="mx-auto mt-auto flex w-full items-center gap-5 px-4 py-6 text-xs text-muted-foreground sm:px-6">
+---
+import ThemePicker from "./ThemePicker.astro";
+---
+
+<footer class="mx-auto mt-auto flex w-full flex-wrap items-center gap-5 py-6 text-xs text-muted-foreground">
   <a class="py-2 hover:text-foreground" href="/support">
     Support
   </a>
   <a href="/rss.xml" class="py-2 hover:text-foreground">
     RSS
   </a>
-  <a href="#top" class="ml-auto py-2 hover:text-foreground">
-    top ↑
-  </a>
+  <div class="ml-auto flex items-center gap-5">
+    <ThemePicker />
+    <a href="#top" class="py-2 hover:text-foreground">
+      top ↑
+    </a>
+  </div>
 </footer>

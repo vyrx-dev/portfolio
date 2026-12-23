@@ -13,5 +13,4 @@ highlights:
 order: 5
 featured: false
 status: building
-accent: text-terminal-purple
 ---

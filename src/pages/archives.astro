@@ -1,0 +1,92 @@
+---
+import { Square, SquareCheck, Star } from "lucide-react";
+import Layout from "../layouts/Layout.astro";
+import { site } from "../config/site";
+import { archives } from "../content/personal";
+---
+
+<Layout title={`Archives | ${site.fullName}`}>
+  <main id="main" class="pt-20 pb-10">
+    <h1 class="text-2xl font-bold">Archives</h1>
+    <nav aria-label="Archives" class="mt-3 flex flex-wrap gap-x-5">
+      {archives.map(({ id, title }) => (
+        <a class="py-1" href={`#${id}`}>
+          {title}
+        </a>
+      ))}
+    </nav>
+
+    {archives.map((section) => (
+      <section id={section.id} class="mt-9">
+        <h2 class="border-b border-border pb-2 text-base font-semibold">{section.title}</h2>
+        {section.intro && <p class="mt-3 text-pretty text-muted-foreground">{section.intro}</p>}
+        {"goals" in section ? (
+          <ul class="mt-3 space-y-2">
+            {section.goals.map(({ title, done }) => {
+              const Icon = done ? SquareCheck : Square;
+              return (
+                <li class="flex gap-3">
+                  <Icon
+                    size={16}
+                    aria-hidden="true"
+                    className={`mt-1 shrink-0 ${done ? "text-terminal" : "text-muted-foreground"}`}
+                  />
+                  <span>
+                    <span class="sr-only">{done ? "Completed" : "Not completed"} — </span>
+                    {title}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <ul class="mt-2">
+            {section.entries.map(({ title, url, detail, rating }) => (
+              <li class="flex items-baseline justify-between gap-3 py-1.5">
+                <div class="flex min-w-0 flex-wrap items-baseline gap-x-4 wrap-anywhere">
+                  {url ? <a href={url}>{title}</a> : <span>{title}</span>}
+                  {detail && (
+                    <span class="text-xs text-muted-foreground max-sm:basis-full">{detail}</span>
+                  )}
+                </div>
+                {rating !== undefined && (
+                  <span
+                    class="flex shrink-0 gap-0.5 self-center text-terminal"
+                    role="img"
+                    aria-label={`${rating} out of 5 stars`}
+                  >
+                    {[0, 1, 2, 3, 4].map((index) => (
+                      <span class="relative" aria-hidden="true">
+                        <Star
+                          size={15}
+                          strokeWidth={1.5}
+                          fill={index + 1 <= rating ? "currentColor" : "none"}
+                        />
+                        {rating === index + 0.5 && (
+                          <span class="absolute inset-0 w-1/2 overflow-hidden">
+                            <Star size={15} fill="currentColor" className="max-w-none" />
+                          </span>
+                        )}
+                      </span>
+                    ))}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))}
+  </main>
+</Layout>
+
+<style>
+  a {
+    color: var(--color-terminal-blue);
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+  a:hover {
+    color: var(--color-foreground);
+  }
+</style>

@@ -1,6 +1,6 @@
 ---
-import { Check, Copy } from "lucide-react";
-import { personalPages } from "../content/personal";
+import { Check, Copy, Mail } from "lucide-react";
+import GithubIcon from "../components/GithubIcon";
 import Contributions from "../components/Contributions.astro";
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
@@ -13,7 +13,7 @@ import { isPublished, sortPostsByDate } from "../lib/blogPosts";
 
 const featured = (await getProjects()).filter(({ data }) => data.featured).slice(0, 3);
 const posts = sortPostsByDate((await getCollection("blog")).filter(isPublished)).slice(0, 3);
-const profiles = site.socials.filter(({ label }) => ["GitHub", "LinkedIn", "X"].includes(label));
+const profiles = site.socials.filter(({ label }) => ["GitHub", "X", "LinkedIn"].includes(label));
 const personId = absoluteUrl(`/#${site.name}`);
 const graph = {
   "@context": "https://schema.org",
@@ -51,16 +51,14 @@ const graph = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(graph)} />
   <main
     id="main"
-    class="mx-auto grid w-full flex-1 content-start gap-y-7 px-4 pt-16 pb-10 sm:px-6 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-10"
+    class="grid content-start gap-y-7 pt-16 pb-10 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-10"
   >
     <div class="md:col-start-2 md:self-center">
       <h1 class="text-2xl font-bold tracking-tight">
-        <a href="/">
-          {site.fullName}
-          <span aria-hidden="true" class="text-terminal-orange">
-            *
-          </span>
-        </a>
+        {site.fullName}
+        <span aria-hidden="true" class="text-terminal-orange">
+          *
+        </span>
       </h1>
       <p class="mt-2 leading-relaxed">
         I'm a <strong>{site.role}</strong> working mostly in <strong>{site.stack[0]}</strong>.{" "}
@@ -71,16 +69,14 @@ const graph = {
         <strong class="font-semibold whitespace-nowrap">LineageOS builds</strong>. Taught Linux and
         Git at a workshop.
       </p>
-      <p class="mt-2">
-        Currently working on{" "}
-        <a class="underline" href={site.currentProject.url}>
-          {site.currentProject.label}
-        </a>
-      </p>
-      <div class="contact mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-        <div class="flex flex-wrap items-center gap-1 max-sm:w-full">
-          <a id="hire" class="scroll-mt-20 select-all" href={`mailto:${site.email}`}>
-            {site.email}
+      <ul
+        id="hire"
+        class="contact scroll-mt-20 mt-2 -ml-3 flex flex-wrap items-center md:ml-0 md:gap-x-4"
+      >
+        <li class="flex items-center gap-1">
+          <a class="select-all" href={`mailto:${site.email}`} aria-label={`Email ${site.email}`}>
+            <Mail className="md:hidden" size={20} strokeWidth={1.75} aria-hidden="true" />
+            <span class="max-md:sr-only">{site.email}</span>
           </a>
           <button
             id="copy-email"
@@ -94,20 +90,76 @@ const graph = {
             <Check size={16} aria-hidden="true" className="text-terminal" />
           </button>
           <span id="copy-result" role="status" class="sr-only"></span>
-        </div>
+        </li>
         {profiles.map(({ label, url }) => (
-          <a href={url}>{label}</a>
+          <li>
+            <a href={url}>
+              {label === "GitHub" && (
+                <GithubIcon
+                  className="md:hidden"
+                  width={20}
+                  height={20}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              )}
+              {label === "X" && (
+                <svg
+                  class="md:hidden"
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.25 6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3Z" />
+                </svg>
+              )}
+              {label === "LinkedIn" && (
+                <svg
+                  class="md:hidden"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect width="4" height="12" x="2" y="9" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              )}
+              <span class="max-md:sr-only">{label}</span>
+            </a>
+          </li>
         ))}
-        {site.showResume && <a href="/resume">resume</a>}
-      </div>
+        {site.showResume && (
+          <li class="max-md:hidden">
+            <a href="/resume">resume</a>
+          </li>
+        )}
+      </ul>
     </div>
     <AsciiPortrait />
     <section class="md:col-start-2 md:row-start-2">
-      <h2>
-        <a href="/projects" aria-label="View all projects">
-          Projects
-        </a>
-      </h2>
+      <div class="heading-row flex flex-wrap items-baseline justify-between gap-2">
+        <h2>
+          <a href="/projects" aria-label="View all projects">
+            Projects
+          </a>
+        </h2>
+        <p class="text-xs text-muted-foreground">
+          Working on{" "}
+          <a class="underline" href={site.currentProject.url}>
+            {site.currentProject.label}
+          </a>
+        </p>
+      </div>
       <ul>
         {featured.map(({ id, data }) => (
           <li class="flex items-baseline gap-x-3 py-1.5 max-sm:flex-col">
@@ -148,36 +200,27 @@ const graph = {
         ))}
       </ul>
     </section>
-    <section class="md:col-start-2">
-      <h2 class="hidden md:block">Latest photo</h2>
-      <h2 class="md:hidden">
-        <a href="/photos" aria-label="View all photos">
-          Photos
-        </a>
-      </h2>
+    <section class="hidden md:col-start-2 md:block">
+      <h2>Latest photo</h2>
       <Photos mode="latest" />
     </section>
-    <div class="space-y-7 max-md:-mt-5 md:col-start-1 md:row-start-2 md:row-span-3 md:self-start">
+    <div class="space-y-7 md:col-start-1 md:row-start-2 md:row-span-3 md:self-start">
       <section>
-        <h2 class="hidden md:block">
+        <h2 id="archives">
+          <a href="/archives">My archives</a>
+        </h2>
+        <p class="text-[13px] leading-relaxed text-pretty text-muted-foreground">
+          Things I’ve enjoyed and goals I’m working on.
+        </p>
+      </section>
+      <section>
+        <h2>
           <a href="/photos" aria-label="View all photos">
             Photos
           </a>
         </h2>
         <Photos mode="compact" />
       </section>
-      <nav aria-labelledby="archives">
-        <h2 id="archives">Archives</h2>
-        <ul class="grid grid-cols-2 sm:grid-cols-3 md:block">
-          {personalPages.map(({ slug, title }) => (
-            <li>
-              <a class="block py-1" href={`/${slug}`}>
-                {title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </div>
   </main>
   <MediaPreview />
@@ -185,14 +228,15 @@ const graph = {
 
 <script>
   const copy = document.querySelector<HTMLButtonElement>("#copy-email");
-  const address = document.querySelector<HTMLAnchorElement>("#hire");
+  const address = document.querySelector<HTMLAnchorElement>('#hire a[href^="mailto:"]');
   const status = document.querySelector<HTMLElement>("#copy-result")!;
   if (copy && address && navigator.clipboard?.writeText) {
     copy.hidden = false;
+    const email = address.getAttribute("href")?.replace(/^mailto:/, "") ?? "";
     let reset: number;
     copy.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(address.textContent.trim());
+        await navigator.clipboard.writeText(email);
         copy.dataset.copied = "true";
         status.textContent = "Email copied";
       } catch {
@@ -211,25 +255,28 @@ const graph = {
 </script>
 
 <style>
-  h1 a {
-    color: inherit;
-    text-decoration: none;
-    line-height: inherit;
+  #copy-email {
+    display: none;
   }
-  #copy-email:not([hidden]) {
-    display: grid;
-    place-items: center;
+  @media (width >= 48rem) {
+    #copy-email:not([hidden]) {
+      display: grid;
+      place-items: center;
+    }
   }
   #copy-email:not([data-copied]) :global(svg:last-child),
   #copy-email[data-copied] :global(svg:first-child) {
     display: none;
   }
   h2 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  section > h2,
+  .heading-row {
     padding-bottom: 0.25rem;
     margin-bottom: 0.4rem;
     border-bottom: 1px solid var(--color-border);
-    font-size: 0.9375rem;
-    font-weight: 600;
   }
   h2 a {
     display: flex;
@@ -247,6 +294,20 @@ const graph = {
   }
   .contact a {
     text-decoration: underline;
+  }
+  .heading-row p a {
+    color: var(--color-foreground);
+  }
+  .heading-row p a:hover {
+    color: var(--color-terminal-blue);
+  }
+  @media (width < 48rem) {
+    .contact li a {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+    }
   }
   li a:hover,
   h2 a:hover {

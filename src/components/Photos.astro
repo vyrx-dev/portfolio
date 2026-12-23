@@ -1,71 +1,12 @@
 ---
 import { getImage, Image } from "astro:assets";
-import setup from "../assets/photos/current-setup.webp";
-import frame from "../assets/photos/framed-portrait.webp";
-import desktop from "../content/blog/my-journey/desktop-setup.jpg";
-import boxing from "../content/blog/my-journey/boxing.png";
-import old from "../content/blog/my-journey/old-laptop-2.jpg";
-import farewell from "../content/blog/my-journey/farewell-big.jpg";
-import iems from "../content/blog/my-journey/iems.jpg";
-import started from "../content/blog/my-journey/started-flutter.jpg";
-import friend from "../content/blog/my-journey/friend-birthday-2.jpg";
+import { photos } from "../content/photos";
 interface Props {
   mode?: "gallery" | "compact" | "latest";
 }
 const { mode = "gallery" } = Astro.props;
 const compact = mode === "compact";
 const latest = mode === "latest";
-const photos = [
-  {
-    image: setup,
-    caption: "My current setup",
-    alt: "My laptop and vertical monitor under a desk lamp, with a keyboard and a copy of Learning Go.",
-  },
-  {
-    image: frame,
-    caption: "A gift from a friend",
-    alt: "A framed sketch of me wearing glasses.",
-  },
-  {
-    image: farewell,
-    preview: true,
-    caption: "Farewell",
-    alt: "A large group of students in white shirts covered in signatures, sitting and standing together on grass.",
-  },
-  {
-    image: iems,
-    preview: true,
-    caption: "In-ear monitors",
-    alt: "In-ear monitors with braided cables beside a phone and their packaging on a light surface.",
-  },
-  {
-    image: boxing,
-    preview: true,
-    caption: "Boxing",
-    alt: "A person punching a heavy bag in a dim gym, in black and white.",
-  },
-  {
-    image: friend,
-    preview: true,
-    caption: "A friend’s birthday",
-    alt: "A group selfie of six friends smiling outdoors.",
-  },
-  {
-    image: old,
-    caption: "My old laptop",
-    alt: "An HP laptop open to a blue desktop with a mountain wallpaper and an Applications menu.",
-  },
-  {
-    image: desktop,
-    caption: "My previous desk",
-    alt: "A laptop showing a personal dashboard, a large monitor showing code, a tablet playing a show, a keyboard, headphones, speakers and a mouse on a desk.",
-  },
-  {
-    image: started,
-    caption: "Learning Flutter",
-    alt: "A dark desk with a laptop showing a code editor, a monitor showing Dart documentation and a phone with a pink grid on a stand.",
-  },
-];
 const visible = latest
   ? photos.slice(0, 1)
   : compact
@@ -80,9 +21,9 @@ const visible = latest
     mode === "gallery" && "grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3",
   ]}
 >
-  {visible.map(async ({ image, caption, alt }) => {
+  {visible.map(async ({ image, caption, alt, uncropped }) => {
     const full =
-      image.format === "webp"
+      uncropped || image.format === "webp"
         ? image
         : await getImage({ src: image, width: Math.min(image.width, 1440), format: "webp" });
     return (
@@ -97,12 +38,14 @@ const visible = latest
             src={image}
             alt={alt}
             width={latest ? 900 : compact ? 216 : 552}
-            height={latest ? 1200 : compact ? 162 : 414}
+            height={uncropped ? undefined : latest ? 1200 : compact ? 162 : 414}
             widths={latest ? [400, 600, 900] : undefined}
             sizes={latest ? "(min-width: 768px) 520px, 100vw" : undefined}
             format="webp"
+            loading="lazy"
             class:list={[
-              "w-full rounded-sm object-cover transition-opacity hover:opacity-85",
+              "w-full rounded-sm transition-opacity hover:opacity-85",
+              uncropped ? "aspect-4/3 bg-card object-contain" : "object-cover",
               latest && "aspect-3/2 object-[50%_65%]",
             ]}
           />
@@ -117,10 +60,13 @@ const visible = latest
 
 <script>
   // The same thumbnails sit beside the intro on desktop and below the posts on phones.
-  for (const image of document.querySelectorAll<HTMLImageElement>("[data-photos] img")) {
-    if (image.getBoundingClientRect().top < innerHeight) {
-      image.loading = "eager";
-      image.fetchPriority = "high";
+  document.fonts.ready.then(() => {
+    for (const image of document.querySelectorAll<HTMLImageElement>("[data-photos] img")) {
+      const rect = image.getBoundingClientRect();
+      if (rect.width > 0 && rect.bottom > 0 && Math.round(rect.top) < innerHeight) {
+        image.loading = "eager";
+        image.fetchPriority = "high";
+      }
     }
-  }
+  });
 </script>

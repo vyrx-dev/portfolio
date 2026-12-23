@@ -14,5 +14,4 @@ highlights:
 order: 4
 featured: false
 status: completed
-accent: text-terminal-aqua
 ---

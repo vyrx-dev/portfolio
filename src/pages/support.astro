@@ -5,11 +5,8 @@ import { site } from "../config/site";
 const xUrl = site.socials.find((social) => social.label === "X")?.url;
 ---
 
-<Layout
-  title={`Support | ${site.fullName}`}
-  description={`Ways to support ${site.fullName}’s open source projects.`}
->
-  <main id="main" class="mx-auto w-full flex-1 px-4 pt-20 pb-10 sm:px-6">
+<Layout title={`Support | ${site.fullName}`}>
+  <main id="main" class="pt-20 pb-10">
     <h1 class="mb-4 text-2xl font-bold">Support</h1>
     <div class="space-y-3">
       <p>Thx for considering supporting me!</p>

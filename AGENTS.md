@@ -1,180 +1,27 @@
-# AGENTS.md
+# Amit’s portfolio
 
-Instructions for coding agents working in this repository. Humans should read `CUSTOMIZATION.md`. `README.md` is the short overview.
+## Design and voice
 
-## Project overview
+- Prioritise practicality, readability, then aesthetics. A recruiter should see Amit’s backend focus, Go and email immediately. A developer should be one click from a specific project and its code.
+- Let the work speak. Describe concrete engineering choices in plain English. Keep captions short and personal. Never invent achievements, dates, usage figures, experience or milestone completions. Preserve Amit’s post text.
+- Keep the compact monospace layout, desktop ASCII portrait, small personal photos and restrained colours. Group email and social links below the intro. Use a desktop email copy button and a single row of icons on phones. Avoid decorative cards, badges, ambient effects and terminal roleplay. Use the tokens in `src/styles/global.css`.
+- Let `Layout.astro` align the header, content and footer. Every page uses one `max-w-3xl` width.
+- On home, place My archives above the four photo thumbnails. Show the large latest photo on desktop only.
+- Keep one persistent theme picker in the footer beside top ↑ on every page. Only the selected theme is highlighted. Preserve visible keyboard focus, reduced motion, touch gestures and offscreen animation pauses. Shortcuts must leave editable fields, media and dialogs alone.
 
-A personal portfolio and blog built with Astro. Almost every page is static HTML. React is used only for the setup gallery on `/gears`.
+## Editing
 
-- Astro 7.4.0, `output: "static"`, `trailingSlash: "never"`.
-- Four API routes are server-rendered because they call external services: `/api/coding-status`, `/api/github`, `/api/send` and `/api/contributions` (`GET`). `/api/contributions` returns public merged pull requests from other repositories and needs no key.
-- React 19.2.4 through `@astrojs/react`. Tailwind CSS 4.2.1 with a CSS-first theme in `src/styles/global.css`. TypeScript 5.9.
-- npm, Node >= 22.22.0.
-- Deployed on Vercel through `@astrojs/vercel`.
+- Identity, Go-first stack, social links, navigation, SEO and analytics live in `src/config/site.ts`. Leave `showResume` off unless requested. Keep `/resume` and `/resume.pdf` accessible.
+- Posts and projects use `src/content/{blog,projects}/<slug>/index.md`. Start with the corresponding `_template.md`. Keep assets beside the Markdown and preserve published slugs. See [CUSTOMIZATION.md](CUSTOMIZATION.md) for examples and `src/content.config.ts` for accepted fields.
+- Write posts in Markdown under the frontmatter. Keep `draft: true` until ready. The three newest published posts appear on home. Use `homeNote` for a short caption and `excerpt` for the feed and previews. Never fabricate excerpts or alt text.
+- Projects use frontmatter for the listing and detail page. Use a short tagline, source URL and factual highlights. The first three featured projects by order appear on home. Demos play on request.
+- Edit `src/content/personal.ts` for archives and milestones. Home has one “My archives” link. Keep section IDs stable, preserve half-star ratings, keep links as unrated bookmarks and change `done` only with evidence. The checklist is read-only for visitors.
+- Keep routes and old links working. Add moves to `src/lib/redirects.mjs`. Check `src/lib/shareCards.ts`, `/llms.txt`, sitemap and RSS when changing routes.
 
-## Commands
+## Implementation and verification
 
-| Command                | What it does                                                                                                                     |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`          | Start the local dev server.                                                                                                      |
-| `npm run dev:reset`    | Stop the dev server, clear `node_modules/.vite`, start again.                                                                    |
-| `npm run build`        | Build the static site into `dist/client/`.                                                                                       |
-| `npm run preview`      | Serve `dist/client` (or `dist` when that folder is absent) with `scripts/serve-dist.mjs`. The API routes are not available here. |
-| `npm run check`        | Run `astro check` (types and Astro diagnostics).                                                                                 |
-| `npm run lint`         | Run ESLint.                                                                                                                      |
-| `npm run format`       | Format the repository with Prettier.                                                                                             |
-| `npm run format:check` | Check formatting without writing.                                                                                                |
-| `npm run sync`         | Generate Astro types.                                                                                                            |
+Use npm with Node 22.22 or newer, below 25. Prefer static Astro markup and native browser controls. The Gears gallery uses React. Keep components in PascalCase and helpers in camelCase. Avoid new dependencies for simple interactions.
 
-Run `npm run check`, `npm run lint` and `npm run build` before claiming a change is complete.
+Run `npm run dev` for local development. Before finishing, run `npm run check`, `npm run lint`, `npm run format:check` and `npm run build`. There is no test script. Use `npm run preview` for static output and redirects. Server APIs need the dev server.
 
-## Folder map
-
-```text
-src/
-  components/   Astro and React UI
-  config/       site.ts: identity, SEO, navigation, analytics
-  content/
-    blog/       one folder per post: <slug>/index.md plus its images, and _template.md
-    projects/   one folder per project: <slug>/index.md, image and optional preview.mp4
-  layouts/      Layout.astro: head, SEO tags, navigation, footer
-  lib/          content helpers, markdown plugin, theme storage
-  pages/        routes, API routes, RSS, llms.txt, OG image endpoint
-  styles/       global.css with Tailwind @theme tokens
-public/         files copied as-is: icons, images, robots.txt, manifest
-scripts/        local static preview server
-```
-
-`src/config/site.ts` is the single source for personal settings. Import `site` or `absoluteUrl` from it. If a personal value is still hardcoded elsewhere, move it there while keeping the rendered output identical.
-
-| Field       | Contents                                                                                                       |
-| ----------- | -------------------------------------------------------------------------------------------------------------- |
-| `name`      | Short display name used in the navigation and page titles.                                                     |
-| `fullName`  | Full name used in metadata and structured data.                                                                |
-| `role`      | One-line role, for example "backend engineer".                                                                 |
-| `bio`       | Short bio used on the home page and in metadata.                                                               |
-| `domain`    | Production URL without a trailing slash. Keep `site` in `astro.config.mjs` in sync.                            |
-| `email`     | Public contact address shown on the home page.                                                                 |
-| `github`    | GitHub username used by the contributions API and profile links.                                               |
-| `handle`    | Short handle printed on the gear page and in structured data.                                                  |
-| `aliases`   | Alternate handles used in structured data.                                                                     |
-| `support`   | List of `{ label, url }` support links shown on `/support`.                                                    |
-| `socials`   | List of `{ label, url }` links shown on the home page.                                                         |
-| `nav`       | List of `{ to, label, key }` navigation links.                                                                 |
-| `seo`       | `title`, `description`, `ogImage`, `ogImageAlt`, `siteName`, `locale` and `twitter`.                           |
-| `analytics` | `vercel` and `speedInsights` booleans. `src/layouts/Layout.astro` injects each one only when its flag is true. |
-
-## Conventions
-
-- **Naming.** Components are `PascalCase.astro` or `PascalCase.tsx`. Modules are `camelCase.ts`. Avoid a shared `utils.ts`; name helpers after what they do.
-- **Islands.** Add React only for real interactivity. One island per concern. Use `client:visible` unless the interaction must be ready immediately.
-- **Comments.** Explain why, not what. No banner comments and no commented-out code.
-- **Content.** Components and pages render content; they do not own it. Blog posts and projects live in `src/content/**`. Identity, SEO defaults, navigation and analytics live in `src/config/site.ts`.
-- **Styling.** Use the existing `@theme` tokens from `src/styles/global.css`. Do not use an arbitrary value when a token already exists.
-- **Blog URLs.** Every published post URL is `/blog/<slug>` and must never change. A rename needs a redirect plus a note in the pull request.
-- **Secrets.** Never commit real keys. `.env*` files are ignored; `.env.example` lists the variables.
-
-## Add a project
-
-Create one folder at `src/content/projects/<slug>/` containing `index.md` and the project image. Put the image next to the Markdown file and reference it as `./image.png`; do not create a shared or nested image folder. The collection is validated by the Zod schema in `src/content.config.ts`, and `src/pages/projects.astro` reads it through `src/lib/projects.ts`. Nothing else needs editing. The folder name is the project slug; keep it stable. Every project lists its `highlights` at `/projects/<slug>`.
-
-| Field        | Required | Notes                                                                             |
-| ------------ | -------- | --------------------------------------------------------------------------------- |
-| `title`      | yes      | Project name.                                                                     |
-| `tagline`    | yes      | Short line shown in cards.                                                        |
-| `tech`       | yes      | List of technologies.                                                             |
-| `image`      | yes      | Path relative to `index.md`, normally `./image.png`. Processed by `astro:assets`. |
-| `imageAlt`   | no       | Description for screen readers. Add it when the image carries information.        |
-| `repo`       | no       | Repository URL.                                                                   |
-| `live`       | no       | Live demo URL.                                                                    |
-| `video`      | no       | `true` when the folder also holds a `preview.mp4`; add the file, nothing else.    |
-| `category`   | varies   | Required unless featured. Use `tools`, `mobile`, `linux`, `web` or `ml`.          |
-| `highlights` | no       | List of short outcome or feature lines.                                           |
-| `order`      | yes      | Number controlling the display order.                                             |
-| `featured`   | no       | Includes the project on the home page.                                            |
-| `status`     | no       | `completed`, `building` or `pending`.                                             |
-| `accent`     | no       | One of the terminal colour tokens defined in `src/styles/global.css`.             |
-
-Copy an existing folder in `src/content/projects/` as the starting point, then replace the values and the image. A project folder holds `index.md`, its image and, if the project has a preview, `preview.mp4`. Put the video next to the Markdown file as `preview.mp4` and set `video: true`; `src/pages/projects/[slug].astro` resolves the file to a hashed asset URL at build time, so the path never appears in the front matter.
-
-## Write and publish a blog post
-
-1. Copy `src/content/blog/_template.md` to `src/content/blog/<slug>/index.md`. The folder name becomes the URL: `/blog/<slug>`.
-2. Keep that post's images in the same folder and reference them as `./image.webp`. Do not create a shared or nested image folder.
-3. Fill in the front matter. Only `title` and `date` are required. `tags`, `excerpt`, `readTime`, `ogImage`, `pinned` and `updated` are optional.
-4. Leave `draft: true` while writing. Drafts are excluded from the build, the sitemap and the RSS feed.
-5. Set `draft: false` to publish. Write the body below the front matter and delete the template comment.
-6. Run `npm run check` and `npm run build`, then confirm `/blog/<slug>` appears in the output.
-
-Rules: never change a published slug (the folder name is the slug), never rewrite an existing post's body to satisfy a schema change, and never invent an `excerpt`, cover image or alt text that the author did not provide. Only `<slug>/index.md` files are collected; `_template.md` and any folder whose name starts with an underscore are ignored.
-
-## Make it yours
-
-When the buyer says "run AGENTS.md" or asks to make the site theirs, follow this workflow. Ask one question group at a time, wait for the answer, then continue. Do not ask everything at once.
-
-1. **Identity:** name, role and one-line bio.
-2. **Domain:** production domain and the contact email.
-3. **Socials:** the links to show on the home page.
-4. **Brand:** accent colours and font choices. Colours map to the `@theme` tokens in `src/styles/global.css`; fonts are configured in `astro.config.mjs`.
-5. **Hero image:** replace the portrait and avatar assets.
-6. **Projects:** title, tagline, stack, repository and live URL, and a screenshot for each project.
-7. **Blog:** keep, delete or replace the existing posts, and choose future topics.
-8. **Analytics:** keep Vercel Analytics, switch to the host's analytics, or turn analytics off.
-
-Then:
-
-- Update `src/config/site.ts`, `astro.config.mjs` (site URL, fonts, adapter if the host changes), `public/manifest.json` and `public/robots.txt`.
-- Replace the content in `src/content/projects/` and `src/content/blog/`, and every personal value listed in the inventory below.
-- Replace `public/icons/favicon.ico`, `public/icons/apple-touch-icon.png`, `public/icons/icon-192x192.png`, `public/icons/icon-512x512.png` and `public/og-image.png`.
-- Update `package.json` metadata and the README if the project name changes.
-- Remove the original author's content, assets and identifiers. Do not leave their name, domain, email, handles, repository links, screenshots, portrait or resume behind.
-- Run `npm run check`, `npm run lint` and `npm run build`.
-- Print the manual checklist: point the domain's DNS at the host, create the hosting project and set the three environment variables, and verify the domain in Search Console and submit the sitemap.
-
-## Files containing personal content
-
-Verified with `grep` for `heyamit`, `vyrx`, `Amit`, `amit`, the contact email and the social handles. Excludes build output and `.cleanup/`.
-
-**Configuration and metadata**
-
-- `src/config/site.ts` (identity, socials, navigation, SEO, analytics)
-- `astro.config.mjs` (`site` URL)
-- `package.json` (project name and repository)
-- `public/manifest.json` (app name and description)
-- `public/robots.txt` (sitemap URL)
-- `LICENSE` (copyright holder)
-
-**Layout and pages**
-
-- `src/layouts/Layout.astro` reads the defaults from `src/config/site.ts`; check it when you change SEO or analytics. It does not hold literal personal values anymore.
-- `src/pages/index.astro` (name, bio, socials, email, JSON-LD, resume link)
-- `src/pages/404.astro`
-- `src/pages/projects.astro`
-- `src/pages/blog/index.astro`
-- `src/pages/blog/[slug].astro` (author and publisher JSON-LD)
-- `src/pages/gears.astro` (personal setup and configuration links)
-- `src/pages/rss.xml.ts`
-- `src/pages/llms.txt.ts`
-- `src/pages/og/[slug].png.ts`
-- `src/pages/api/github.ts` (GitHub username)
-- `src/pages/api/send.ts` (contact inbox)
-
-**Components and libraries**
-
-- `src/components/ContactForm.tsx` (contact email)
-- `src/components/Footer.astro` (India Standard Time clock)
-- `src/components/GitHubCalendar.tsx` (GitHub username)
-- `src/components/ProjectsInteractive.tsx` and `src/components/ProjectsWheel.tsx` (custom event name)
-- `src/lib/blogTheme.ts` (local storage key)
-
-**Content**
-
-- `src/content/projects/*/index.md` (all project facts and repository or live links)
-- `src/content/blog/**/index.md` (all posts)
-- `src/content/blog/**` and `src/content/projects/**` images and videos
-
-**Assets**
-
-- `public/avatar.png`, `public/ascii-dp.svg`, `public/resume.pdf`
-- `public/icons/*` and `public/og-image.png`
-- `src/assets/desktop/**`
+Check changed pages at 360, 768, 1280 and 1440 px. Test keyboard, touch, light and dark themes, and relevant links. Keep audit tools outside the project. Preserve uncommitted work and use a local branch. Push, merge or deploy only when explicitly requested.
