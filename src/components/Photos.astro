@@ -27,9 +27,28 @@ const photos = [
     alt: "A framed sketch of me wearing glasses.",
   },
   {
+    image: farewell,
+    preview: true,
+    caption: "Farewell",
+    alt: "A large group of students in white shirts covered in signatures, sitting and standing together on grass.",
+  },
+  {
+    image: iems,
+    preview: true,
+    caption: "In-ear monitors",
+    alt: "In-ear monitors with braided cables beside a phone and their packaging on a light surface.",
+  },
+  {
     image: boxing,
+    preview: true,
     caption: "Boxing",
     alt: "A person punching a heavy bag in a dim gym, in black and white.",
+  },
+  {
+    image: friend,
+    preview: true,
+    caption: "A friend’s birthday",
+    alt: "A group selfie of six friends smiling outdoors.",
   },
   {
     image: old,
@@ -37,32 +56,21 @@ const photos = [
     alt: "An HP laptop open to a blue desktop with a mountain wallpaper and an Applications menu.",
   },
   {
-    image: farewell,
-    caption: "Farewell",
-    alt: "A large group of students in white shirts covered in signatures, sitting and standing together on grass.",
-  },
-  {
     image: desktop,
     caption: "My previous desk",
     alt: "A laptop showing a personal dashboard, a large monitor showing code, a tablet playing a show, a keyboard, headphones, speakers and a mouse on a desk.",
-  },
-  {
-    image: iems,
-    caption: "In-ear monitors",
-    alt: "In-ear monitors with braided cables beside a phone and their packaging on a light surface.",
   },
   {
     image: started,
     caption: "Learning Flutter",
     alt: "A dark desk with a laptop showing a code editor, a monitor showing Dart documentation and a phone with a pink grid on a stand.",
   },
-  {
-    image: friend,
-    caption: "A friend’s birthday",
-    alt: "A group selfie of six friends smiling outdoors.",
-  },
 ];
-const visible = latest ? photos.slice(0, 1) : compact ? photos.slice(1, 5) : photos;
+const visible = latest
+  ? photos.slice(0, 1)
+  : compact
+    ? photos.filter((photo) => photo.preview)
+    : photos;
 ---
 
 <ul

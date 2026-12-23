@@ -40,7 +40,7 @@ Edit the list and imports in `src/components/Photos.astro` to change the gallery
 
 ## Personal collections
 
-The homepage highlights the first language in `site.stack`. The first entry in `src/components/Photos.astro` is the latest photo, followed by the four thumbnails.
+The homepage highlights the first language in `site.stack`. The first entry in `src/components/Photos.astro` is the latest photo. Set `preview: true` on the four entries to show in the homepage grid.
 
 Edit the introductions and entries for Milestones, Reading, Watchlist, Music and Links in `src/content/personal.ts`. Replace the examples and remove `samples: true` on each page when ready. Book and screen ratings run from 0 to 5 in half-star steps. Albums are optional. Change the Last.fm profile in `src/config/site.ts`.
 
