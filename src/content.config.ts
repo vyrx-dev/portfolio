@@ -14,6 +14,7 @@ const blog = defineCollection({
       date: z.coerce.date(),
       tags: z.array(z.string()).default([]),
       excerpt: z.string().optional(),
+      homeNote: z.string().trim().optional(),
       readTime: z.string().optional(),
       ogImage: z.string().optional(),
       pinned: z.boolean().default(false),

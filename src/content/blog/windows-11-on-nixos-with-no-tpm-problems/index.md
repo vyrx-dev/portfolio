@@ -3,6 +3,7 @@ title: Windows 11 on NixOS with no TPM problems
 date: 2026-10-17
 tags: [nixos, linux, virtualization]
 readTime: 8 min
+homeNote: I set up the VM mostly to prove a friend wrong.
 excerpt: gnome boxes can't do tpm or secure boot for windows 11. here's the setup that actually worked.
 ---
 

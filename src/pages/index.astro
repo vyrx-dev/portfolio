@@ -139,9 +139,9 @@ const graph = {
             <a class="block leading-6" href={`/blog/${id}`}>
               {data.title}
             </a>
-            {data.excerpt && (
+            {(data.homeNote || data.excerpt) && (
               <p class="mt-1 text-[13px] leading-relaxed text-pretty text-muted-foreground">
-                {data.excerpt}
+                {data.homeNote || data.excerpt}
               </p>
             )}
           </li>

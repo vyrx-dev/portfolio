@@ -3,7 +3,7 @@ title: "A clear, specific post title"
 date: 2026-01-01
 updated: 2026-01-02
 tags: [tag-one, tag-two]
-excerpt: "One or two sentences for the blog index, RSS and link previews."
+excerpt: "One or two sentences for RSS and link previews."
 readTime: "5 min"
 ogImage: "/og/post-slug.png"
 pinned: false
@@ -17,6 +17,7 @@ Copy this file to <slug>/index.md, put the post images in that same folder, and 
 - date and updated accept YYYY-MM-DD.
 - tags is a list of plain strings; the blog index does not build tag pages.
 - excerpt falls back to the first sentence of the body when omitted.
+- homeNote is an optional line for Recent writing on the homepage. If omitted, the homepage uses excerpt.
 - readTime is the label shown next to the date.
 - ogImage is the social preview path; it falls back to the first body image or /og/<slug>.png.
 - pinned moves the post to the top of the blog index.
