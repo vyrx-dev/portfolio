@@ -1,6 +1,6 @@
 import { site } from "../config/site";
 
-const CARD_VERSION = 2;
+const CARD_VERSION = 3;
 
 export const shareCardPath = (slug: string): string => `/og/${slug}.png?v=${CARD_VERSION}`;
 

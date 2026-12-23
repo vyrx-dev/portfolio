@@ -59,7 +59,9 @@ export async function getStaticPaths() {
 
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
-const OG_BACKGROUND = "#13151a";
+const OG_BACKGROUND = "#111111";
+const OG_ACCENT = "#ff6b35";
+const OG_TEXT = "#ffffff";
 
 const previewPng = async (imagePath: string): Promise<Buffer> => {
   const { data, info } = await sharp(imagePath)
@@ -103,14 +105,14 @@ const card = ({ section, title }: OgProps) =>
         width: OG_WIDTH,
         height: OG_HEIGHT,
         backgroundColor: OG_BACKGROUND,
-        color: "#e6e8ef",
+        color: OG_TEXT,
         fontFamily: "JetBrains Mono",
       },
     },
     createElement(
       "div",
-      { style: { display: "flex", alignItems: "center", fontSize: title ? 42 : 60 } },
-      createElement("span", { style: { color: "#ff984f", fontWeight: 700, marginRight: 14 } }, "*"),
+      { style: { display: "flex", alignItems: "center", fontSize: 42 } },
+      createElement("span", { style: { color: OG_ACCENT, fontWeight: 700, marginRight: 14 } }, "*"),
       `${site.fullName} · ${section}`,
     ),
     title &&
@@ -120,11 +122,11 @@ const card = ({ section, title }: OgProps) =>
           style: {
             display: "flex",
             maxWidth: 1020,
-            marginTop: 34,
+            marginTop: 30,
             justifyContent: "center",
             textAlign: "center",
-            fontSize: title.length > 80 ? 42 : 52,
-            lineHeight: 1.32,
+            fontSize: title.length > 80 ? 42 : 48,
+            lineHeight: 1.25,
             fontWeight: 700,
           },
         },
