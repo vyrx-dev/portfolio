@@ -10,6 +10,11 @@ export type SocialLink = {
   readonly key?: string;
 };
 
+export type PageMeta = {
+  readonly title: string;
+  readonly description: string;
+};
+
 export type SiteConfig = {
   readonly name: string;
   readonly fullName: string;
@@ -34,6 +39,7 @@ export type SiteConfig = {
     readonly siteName: string;
     readonly locale: string;
     readonly twitter: string;
+    readonly pages: Readonly<Record<string, PageMeta>>;
   };
   readonly analytics: {
     readonly vercel: boolean;
@@ -99,18 +105,58 @@ export const site = {
   ],
   seo: {
     title: "Amit",
-    description:
-      "Backend engineer building terminal tools and mobile apps. Go, Flutter, Neovim plugins and open-source work.",
-    ogImage: "/og/_site.png",
+    description: "backend engineer who also builds terminal tools.",
+    ogImage: "/og/_site.png?v=2",
     ogImageAlt: "Amit · home",
-    siteName: new URL(domain).host,
+    siteName: "Amit",
     locale: "en_US",
     twitter: "@amitwt",
+    pages: {
+      "/": {
+        title: "Amit",
+        description: "backend engineer who also builds terminal tools.",
+      },
+      "/blog": {
+        title: "Blog | Amit",
+        description: "Writings on programming, computer science, and more.",
+      },
+      "/projects": {
+        title: "Projects | Amit",
+        description: "Some of the projects I've worked on.",
+      },
+      "/gears": {
+        title: "Gears | Amit",
+        description: "Gear and software I use every day.",
+      },
+      "/contributions": {
+        title: "Work | Amit",
+        description: "Places I've worked and what I built.",
+      },
+      "/photos": {
+        title: "Photos | Amit",
+        description: "Some photos I've taken.",
+      },
+      "/archives": {
+        title: "Archives | Amit",
+        description: "Things I've enjoyed and goals I'm working on.",
+      },
+      "/support": {
+        title: "Support | Amit",
+        description: "Ways to support my work.",
+      },
+      "/404": {
+        title: "404 | Amit",
+        description: "Page not found.",
+      },
+    },
   },
   analytics: {
     vercel: true,
     speedInsights: true,
   },
 } as const satisfies SiteConfig;
+
+export const getPageMeta = (path: string): PageMeta | undefined =>
+  (site.seo.pages as Readonly<Record<string, PageMeta>>)[path];
 
 export const absoluteUrl = (path: string): string => new URL(path, site.domain).href;

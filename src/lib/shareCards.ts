@@ -1,20 +1,25 @@
 import { site } from "../config/site";
 
+const CARD_VERSION = 2;
+
+export const shareCardPath = (slug: string): string => `/og/${slug}.png?v=${CARD_VERSION}`;
+
 // Underscored slugs reserve the existing post image URLs for articles.
 export const pageCards = [
   { path: "/", slug: "_site", label: "home" },
-  ...["blog", "projects", "gears", "photos", "support", "contributions", "404", "archives"].map(
-    (label) => ({
-      path: `/${label}`,
-      slug: `_${label}`,
-      label,
-    }),
-  ),
+  { path: "/blog", slug: "_blog", label: "blog" },
+  { path: "/projects", slug: "_projects", label: "projects" },
+  { path: "/gears", slug: "_gears", label: "gears" },
+  { path: "/photos", slug: "_photos", label: "photos" },
+  { path: "/support", slug: "_support", label: "support" },
+  { path: "/contributions", slug: "_contributions", label: "work" },
+  { path: "/404", slug: "_404", label: "404" },
+  { path: "/archives", slug: "_archives", label: "archives" },
 ];
 
 export function pageCard(path: string) {
   const card = pageCards.find((item) => item.path === path);
   return card
-    ? { image: `/og/${card.slug}.png`, alt: `${site.fullName} · ${card.label}` }
+    ? { image: shareCardPath(card.slug), alt: `${site.fullName} · ${card.label}` }
     : { image: site.seo.ogImage, alt: site.seo.ogImageAlt };
 }

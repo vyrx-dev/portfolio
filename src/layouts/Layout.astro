@@ -3,7 +3,7 @@ import { Font } from "astro:assets";
 import NavBar from "../components/NavBar.astro";
 import Footer from "../components/Footer.astro";
 import { pageCard } from "../lib/shareCards";
-import { site } from "../config/site";
+import { getPageMeta, site } from "../config/site";
 import { themes, themeKey } from "../lib/themes";
 import "../styles/global.css";
 
@@ -21,11 +21,13 @@ interface Props {
   articlePublishedTime?: string;
 }
 
-const card = pageCard(Astro.url.pathname);
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const card = pageCard(pathname);
+const page = getPageMeta(pathname);
 const {
-  title = site.seo.title,
-  ogTitle = site.seo.title,
-  description = site.seo.description,
+  title = page?.title ?? site.seo.title,
+  ogTitle = title,
+  description = page?.description ?? site.seo.description,
   ogDescription = description,
   canonical = Astro.url.pathname,
   ogImage = card.image,

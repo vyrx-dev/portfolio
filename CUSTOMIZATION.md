@@ -13,7 +13,7 @@ See [AGENTS.md](AGENTS.md) for design decisions and coding conventions.
 
 ## Identity and site settings
 
-All personal settings live in `src/config/site.ts`, in the exported `site` object: name, fullName, role, bio, stack, currentProject, domain, email, showResume, github, handle, aliases, support, socials, nav, seo and analytics. Import that object instead of hardcoding values.
+All personal settings live in `src/config/site.ts`, in the exported `site` object: name, fullName, role, bio, stack, currentProject, domain, email, showResume, github, handle, aliases, support, socials, nav, seo and analytics. Page titles and link-preview descriptions live in `site.seo.pages`, keyed by path. Import that object instead of hardcoding values.
 
 The first intro paragraph on the homepage combines `site.role`, `site.stack[0]` and `site.bio`. The second intro paragraph is plain markup in `src/pages/index.astro`, in the `<p>` immediately after it.
 
@@ -87,7 +87,7 @@ Keep published folder names stable. The loaders ignore templates, other Markdown
 - `public/icons/icon-192x192.png`
 - `public/icons/icon-512x512.png`
 
-`src/pages/og/[slug].png.ts` generates 1200 × 630 previews. Project previews use the screenshot from `image` at `/og/project-<slug>.png`. Post previews live at `/og/<slug>.png`. The legacy `public/og-image.jpg` is still addressable.
+`src/pages/og/[slug].png.ts` generates 1200 × 630 previews. Project previews use the screenshot from `image` at `/og/project-<slug>.png`. Post previews live at `/og/<slug>.png`. Image previews keep their aspect ratio without upscaling, and `CARD_VERSION` in `src/lib/shareCards.ts` busts cached social previews after a rendering change. The legacy `public/og-image.jpg` is still addressable.
 
 ## Deploy
 

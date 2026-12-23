@@ -57,6 +57,40 @@ export async function getStaticPaths() {
   ];
 }
 
+const OG_WIDTH = 1200;
+const OG_HEIGHT = 630;
+const OG_BACKGROUND = "#13151a";
+
+const previewPng = async (imagePath: string): Promise<Buffer> => {
+  const { data, info } = await sharp(imagePath)
+    .rotate()
+    .resize({
+      width: OG_WIDTH,
+      height: OG_HEIGHT,
+      fit: "inside",
+      withoutEnlargement: true,
+    })
+    .png()
+    .toBuffer({ resolveWithObject: true });
+  return sharp({
+    create: {
+      width: OG_WIDTH,
+      height: OG_HEIGHT,
+      channels: 4,
+      background: OG_BACKGROUND,
+    },
+  })
+    .composite([
+      {
+        input: data,
+        left: Math.round((OG_WIDTH - info.width) / 2),
+        top: Math.round((OG_HEIGHT - info.height) / 2),
+      },
+    ])
+    .png({ compressionLevel: 9, palette: true, quality: 80, effort: 10 })
+    .toBuffer();
+};
+
 const card = ({ section, title }: OgProps) =>
   createElement(
     "div",
@@ -66,9 +100,9 @@ const card = ({ section, title }: OgProps) =>
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        width: 1200,
-        height: 630,
-        backgroundColor: "#13151a",
+        width: OG_WIDTH,
+        height: OG_HEIGHT,
+        backgroundColor: OG_BACKGROUND,
         color: "#e6e8ef",
         fontFamily: "JetBrains Mono",
       },
@@ -77,7 +111,7 @@ const card = ({ section, title }: OgProps) =>
       "div",
       { style: { display: "flex", alignItems: "center", fontSize: title ? 42 : 60 } },
       createElement("span", { style: { color: "#ff984f", fontWeight: 700, marginRight: 14 } }, "*"),
-      `${site.name} · ${section}`,
+      `${site.fullName} · ${section}`,
     ),
     title &&
       createElement(
@@ -100,24 +134,20 @@ const card = ({ section, title }: OgProps) =>
 
 export const GET: APIRoute<OgProps> = async ({ props }) => {
   if (props.imagePath) {
-    const png = await sharp(props.imagePath)
-      .rotate()
-      .resize(1200, 630, { fit: "contain", background: "#13151a" })
-      .png()
-      .toBuffer();
+    const png = await previewPng(props.imagePath);
     return new Response(new Uint8Array(png), {
       headers: { "Content-Type": "image/png" },
     });
   }
   const svg = await satori(card(props), {
-    width: 1200,
-    height: 630,
+    width: OG_WIDTH,
+    height: OG_HEIGHT,
     fonts: [
       { name: "JetBrains Mono", data: regular, weight: 400, style: "normal" },
       { name: "JetBrains Mono", data: bold, weight: 700, style: "normal" },
     ],
   });
-  const png = new Resvg(svg, { fitTo: { mode: "width", value: 1200 } }).render().asPng();
+  const png = new Resvg(svg, { fitTo: { mode: "width", value: OG_WIDTH } }).render().asPng();
   return new Response(new Uint8Array(png), {
     headers: { "Content-Type": "image/png" },
   });

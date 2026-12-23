@@ -3,6 +3,7 @@ import { Image, getImage } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import MediaPreview from "../../components/MediaPreview.astro";
 import { getProjects, type Project } from "../../lib/projects";
+import { shareCardPath } from "../../lib/shareCards";
 import { site } from "../../config/site";
 
 export async function getStaticPaths() {
@@ -32,8 +33,9 @@ const screenshot = await getImage({
 
 <Layout
   title={`${data.title} | ${site.fullName}`}
+  description={data.tagline}
   ogTitle={data.title}
-  ogImage={`/og/project-${id}.png`}
+  ogImage={shareCardPath(`project-${id}`)}
   ogImageAlt={data.imageAlt ?? data.title}
 >
   <main id="main" class="pt-20 pb-10">

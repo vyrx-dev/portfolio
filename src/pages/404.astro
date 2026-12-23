@@ -1,9 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { site } from "../config/site";
 ---
 
-<Layout title={`404 | ${site.name}`} canonical="/404">
+<Layout canonical="/404">
   <meta slot="head" name="robots" content="noindex" />
   <main id="main" class="flex items-center justify-center">
     <div class="text-center">

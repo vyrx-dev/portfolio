@@ -1,4 +1,5 @@
 import type { CollectionEntry } from "astro:content";
+import { shareCardPath } from "./shareCards";
 
 const firstSentence = (md: string): string => {
   const plain = md
@@ -19,7 +20,7 @@ const firstSentence = (md: string): string => {
 export const getExcerpt = (post: CollectionEntry<"blog">): string =>
   post.data.excerpt ?? firstSentence(post.body ?? "");
 
-export const getOgCardPath = (post: CollectionEntry<"blog">): string => `/og/${post.id}.png`;
+export const getOgCardPath = (post: CollectionEntry<"blog">): string => shareCardPath(post.id);
 
 export const formatDate = (date: Date): string => date.toISOString().slice(0, 10);
 
