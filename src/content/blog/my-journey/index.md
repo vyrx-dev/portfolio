@@ -1,7 +1,7 @@
 ---
 title: My Journey
 date: 2026-09-22
-homeNote: I’ve always liked messing with computers more than actually using them.
+homeNote: My mom’s old phone, custom ROMs and a ₹5,000 laptop.
 excerpt: computers, linux, chess, and a lot of breaking things to figure out how they work.
 pinned: true
 ---
