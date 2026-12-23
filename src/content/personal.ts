@@ -4,17 +4,15 @@ type Entry = { title: string } & (
   | { author: string; rating: Rating }
   | { kind: "Movie" | "TV show"; rating: Rating }
   | { artist: string; album?: string }
-  | { kind: string; url: string }
   | { note: string }
 );
 
-export interface PersonalPage {
+export type PersonalPage = {
   slug: string;
   title: string;
   intro: string;
   samples?: boolean;
-  entries: Entry[];
-}
+} & ({ entries: Entry[] } | { links: Record<string, { title: string; url: string }[]> });
 
 // Remove each page's samples flag once you've filled in your own list.
 export const personalPages: PersonalPage[] = [
@@ -75,22 +73,18 @@ export const personalPages: PersonalPage[] = [
   {
     slug: "links",
     title: "Links",
-    intro:
-      "I saved these for myself so I wouldn’t have to dig through my browser history again. Maybe you’ll find something useful here too.",
+    intro: "Things I saved so I wouldn’t have to dig through my browser history.",
     samples: true,
-    entries: [
-      { title: "Go Time", kind: "Podcast", url: "https://changelog.com/gotime" },
-      {
-        title: "The Art of Code",
-        kind: "Video",
-        url: "https://www.youtube.com/watch?v=6avJHaC3C2U",
-      },
-      { title: "Julia Evans", kind: "Blog", url: "https://jvns.ca/" },
-      {
-        title: "The Missing Semester of Your CS Education",
-        kind: "Website",
-        url: "https://missing.csail.mit.edu/",
-      },
-    ],
+    links: {
+      Videos: [{ title: "The Art of Code", url: "https://www.youtube.com/watch?v=6avJHaC3C2U" }],
+      Podcasts: [{ title: "Go Time", url: "https://changelog.com/gotime" }],
+      Blogs: [{ title: "Julia Evans", url: "https://jvns.ca/" }],
+      Websites: [
+        {
+          title: "The Missing Semester of Your CS Education",
+          url: "https://missing.csail.mit.edu/",
+        },
+      ],
+    },
   },
 ];

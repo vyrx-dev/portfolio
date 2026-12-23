@@ -27,50 +27,63 @@ const { page } = Astro.props;
       )}
     </p>
     {page.samples && <p class="mt-8 text-xs text-muted-foreground">Sample entries</p>}
-    <ul class="mt-2 divide-y divide-border">
-      {page.entries.map((entry) => (
-        <li class="flex items-center justify-between gap-3 py-4">
-          <div class="min-w-0 wrap-anywhere">
-            {"url" in entry ? (
-              <a href={entry.url}>{entry.title}</a>
-            ) : (
-              <strong class="font-medium">{entry.title}</strong>
-            )}
-            <p class="mt-1 text-xs text-muted-foreground">
-              {"note" in entry
-                ? entry.note
-                : "author" in entry
-                  ? entry.author
-                  : "artist" in entry
-                    ? [entry.artist, entry.album].filter(Boolean).join(" · ")
-                    : entry.kind}
-            </p>
-          </div>
-          {"rating" in entry && (
-            <span
-              class="flex shrink-0 gap-0.5 text-terminal"
-              role="img"
-              aria-label={`${entry.rating} out of 5 stars`}
-            >
-              {[0, 1, 2, 3, 4].map((index) => (
-                <span class="relative" aria-hidden="true">
-                  <Star
-                    size={16}
-                    strokeWidth={1.5}
-                    fill={index + 1 <= entry.rating ? "currentColor" : "none"}
-                  />
-                  {entry.rating === index + 0.5 && (
-                    <span class="absolute inset-0 w-1/2 overflow-hidden">
-                      <Star size={16} fill="currentColor" className="max-w-none" />
-                    </span>
-                  )}
-                </span>
+    {"links" in page ? (
+      <div class="mt-2 divide-y divide-border">
+        {Object.entries(page.links).map(([category, links]) => (
+          <section class="grid gap-2 py-4 sm:grid-cols-[8rem_1fr]">
+            <h2 class="font-semibold">{category}</h2>
+            <ul class="space-y-3">
+              {links.map(({ title, url }) => (
+                <li>
+                  <a href={url}>{title}</a>
+                </li>
               ))}
-            </span>
-          )}
-        </li>
-      ))}
-    </ul>
+            </ul>
+          </section>
+        ))}
+      </div>
+    ) : (
+      <ul class="mt-2 divide-y divide-border">
+        {page.entries.map((entry) => (
+          <li class="flex items-center justify-between gap-3 py-4">
+            <div class="min-w-0 wrap-anywhere">
+              <strong class="font-medium">{entry.title}</strong>
+              <p class="mt-1 text-xs text-muted-foreground">
+                {"note" in entry
+                  ? entry.note
+                  : "author" in entry
+                    ? entry.author
+                    : "artist" in entry
+                      ? [entry.artist, entry.album].filter(Boolean).join(" · ")
+                      : entry.kind}
+              </p>
+            </div>
+            {"rating" in entry && (
+              <span
+                class="flex shrink-0 gap-0.5 text-terminal"
+                role="img"
+                aria-label={`${entry.rating} out of 5 stars`}
+              >
+                {[0, 1, 2, 3, 4].map((index) => (
+                  <span class="relative" aria-hidden="true">
+                    <Star
+                      size={16}
+                      strokeWidth={1.5}
+                      fill={index + 1 <= entry.rating ? "currentColor" : "none"}
+                    />
+                    {entry.rating === index + 0.5 && (
+                      <span class="absolute inset-0 w-1/2 overflow-hidden">
+                        <Star size={16} fill="currentColor" className="max-w-none" />
+                      </span>
+                    )}
+                  </span>
+                ))}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    )}
   </main>
 </Layout>
 
