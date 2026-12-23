@@ -257,7 +257,7 @@ in {
 
 Rebuild, then run:
 
-```
+```bash
 win11-vm              # asks for name, iso, ram, disk
 win11-vm --disk 64G   # flags skip the prompts
 win11-vm --help       # all flags and defaults
