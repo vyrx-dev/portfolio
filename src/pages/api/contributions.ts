@@ -3,8 +3,8 @@ import { contributions } from "../../lib/contributions";
 
 export const prerender = false;
 
-export const GET: APIRoute = async () => {
-  const changes = await contributions();
+export const GET: APIRoute = async ({ url }) => {
+  const changes = await contributions(url.searchParams.get("scope") === "all" ? "all" : "external");
   return Response.json(changes, {
     headers: {
       "Cache-Control": changes.length

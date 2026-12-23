@@ -3,13 +3,21 @@ import { contributions, historyUrl } from "../lib/contributions";
 import { contributionGroups } from "../lib/contributionGroups";
 
 interface Props {
-  limit?: number;
+  preview?: boolean;
 }
-const { limit } = Astro.props;
-const groups = contributionGroups(await contributions(), limit);
+const { preview = false } = Astro.props;
+const scope = preview ? "external" : "all";
+const limit = preview ? 3 : undefined;
+const source = preview ? "/api/contributions" : "/api/contributions?scope=all";
+const groups = contributionGroups(await contributions(scope), limit);
 ---
 
-<div id="merged-work" data-limit={limit} data-refresh={groups.length ? Date.now() + 3600000 : 0}>
+<div
+  id="merged-work"
+  data-source={source}
+  data-limit={limit}
+  data-refresh={groups.length ? Date.now() + 3600000 : 0}
+>
   {groups.map(({ repo, items, label }) => (
     <details id={repo}>
       <summary aria-label={label}>
@@ -25,7 +33,7 @@ const groups = contributionGroups(await contributions(), limit);
       </ul>
     </details>
   ))}
-  {!groups.length && <a href={historyUrl}>View merged pull requests on GitHub →</a>}
+  {!groups.length && <a href={historyUrl(scope)}>View merged pull requests on GitHub →</a>}
 </div>
 
 <style is:global>
@@ -37,8 +45,11 @@ const groups = contributionGroups(await contributions(), limit);
     gap: 0.65rem;
     align-items: baseline;
     padding-block: 0.4rem;
-    color: var(--color-terminal);
+    color: var(--color-foreground);
     cursor: pointer;
+  }
+  #merged-work details[open] summary {
+    color: var(--color-terminal);
   }
   #merged-work summary::-webkit-details-marker {
     display: none;
@@ -71,7 +82,10 @@ const groups = contributionGroups(await contributions(), limit);
     text-decoration: underline;
     text-underline-offset: 0.2rem;
   }
-  #merged-work summary:hover,
+  #merged-work summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+  }
   #merged-work a:hover {
     color: var(--color-foreground);
   }
@@ -84,7 +98,7 @@ const groups = contributionGroups(await contributions(), limit);
   const list = document.querySelector<HTMLElement>("#merged-work")!;
   async function refresh() {
     try {
-      const response = await fetch("/api/contributions", { signal: AbortSignal.timeout(6000) });
+      const response = await fetch(list.dataset.source!, { signal: AbortSignal.timeout(6000) });
       if (!response.ok) return;
       const changes: Contribution[] = await response.json();
       if (!changes.length || list.contains(document.activeElement) || list.querySelector("[open]"))

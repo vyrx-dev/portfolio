@@ -22,7 +22,7 @@ export const GET: APIRoute = async (context) => {
     "",
     `- [home](${url("/")}): profile and featured work.`,
     `- [photos](${url("/photos")}): personal photo gallery.`,
-    `- [open source](${url("/contributions")}): merged pull requests in other projects.`,
+    `- [open source](${url("/contributions")}): merged pull requests in my projects and others.`,
     ...personalPages.map(
       ({ slug, title, samples }) =>
         `- [${title}](${url("/" + slug)})${samples ? " (sample entries)" : ""}`,
