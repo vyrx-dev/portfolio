@@ -1,5 +1,6 @@
 ---
 import { Check, Copy } from "lucide-react";
+import { personalPages } from "../content/personal";
 import Contributions from "../components/Contributions.astro";
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
@@ -129,6 +130,11 @@ const graph = {
         <a href="/photos">see more →</a>
       </div>
       <Photos compact />
+      <nav aria-label="Personal collections" class="mt-5 flex flex-wrap gap-2">
+        {personalPages.map(({ slug, title }) => (
+          <a href={`/${slug}`}>{title}</a>
+        ))}
+      </nav>
     </section>
   </main>
   <MediaPreview />
@@ -187,6 +193,18 @@ const graph = {
   }
   li a {
     color: var(--color-terminal);
+  }
+  nav a {
+    background: var(--color-card);
+    color: var(--color-foreground);
+    border-radius: var(--radius-sm);
+    padding: 0.25rem 0.55rem;
+    font-size: var(--text-xs);
+    text-decoration: none;
+  }
+  nav a:hover {
+    color: var(--color-terminal);
+    text-decoration: underline;
   }
   a:hover {
     color: var(--color-foreground);

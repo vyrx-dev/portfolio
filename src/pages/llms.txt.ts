@@ -1,5 +1,6 @@
 import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
+import { personalPages } from "../content/personal";
 import { getProjects } from "../lib/projects";
 import { site } from "../config/site";
 import { getExcerpt, isPublished, sortPosts } from "../lib/blogPosts";
@@ -22,6 +23,10 @@ export const GET: APIRoute = async (context) => {
     `- [home](${url("/")}): profile and featured work.`,
     `- [photos](${url("/photos")}): personal photo gallery.`,
     `- [open source](${url("/contributions")}): merged pull requests in other projects.`,
+    ...personalPages.map(
+      ({ slug, title, samples }) =>
+        `- [${title}](${url("/" + slug)})${samples ? " (sample entries)" : ""}`,
+    ),
     `- [support](${url("/support")}): ways to support projects.`,
     `- [projects](${url("/projects")}): things ${site.name} has built, with source and live links.`,
     `- [blog](${url("/blog")}): writing about linux, dev tools and whatever is breaking this week.`,

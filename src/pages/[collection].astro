@@ -1,0 +1,84 @@
+---
+import { Star } from "lucide-react";
+import Layout from "../layouts/Layout.astro";
+import { site } from "../config/site";
+import { personalPages, type PersonalPage } from "../content/personal";
+
+export function getStaticPaths() {
+  return personalPages.map((page) => ({ params: { collection: page.slug }, props: { page } }));
+}
+
+interface Props {
+  page: PersonalPage;
+}
+const { page } = Astro.props;
+---
+
+<Layout title={`${page.title} | ${site.fullName}`} description={page.intro}>
+  <main id="main" class="mx-auto w-full max-w-2xl flex-1 px-4 pt-20 pb-10 sm:px-6">
+    <h1 class="text-2xl font-bold">{page.title}</h1>
+    <p class="mt-4 leading-6 text-pretty">
+      {page.intro}
+      {page.slug === "music" && (
+        <>
+          {" "}
+          You can also find me on <a href={site.lastfm}>Last.fm</a>.
+        </>
+      )}
+    </p>
+    {page.samples && <p class="mt-8 text-xs text-muted-foreground">Sample entries</p>}
+    <ul class="mt-2 divide-y divide-border">
+      {page.entries.map((entry) => (
+        <li class="flex items-center justify-between gap-3 py-4">
+          <div class="min-w-0 wrap-anywhere">
+            {"url" in entry ? (
+              <a href={entry.url}>{entry.title}</a>
+            ) : (
+              <strong class="font-medium">{entry.title}</strong>
+            )}
+            <p class="mt-1 text-xs text-muted-foreground">
+              {"author" in entry
+                ? entry.author
+                : "artist" in entry
+                  ? [entry.artist, entry.album].filter(Boolean).join(" · ")
+                  : entry.kind}
+            </p>
+          </div>
+          {"rating" in entry && (
+            <span
+              class="flex shrink-0 gap-0.5 text-terminal"
+              role="img"
+              aria-label={`${entry.rating} out of 5 stars`}
+            >
+              {[0, 1, 2, 3, 4].map((index) => (
+                <span class="relative" aria-hidden="true">
+                  <Star
+                    size={16}
+                    strokeWidth={1.5}
+                    fill={index + 1 <= entry.rating ? "currentColor" : "none"}
+                  />
+                  {entry.rating === index + 0.5 && (
+                    <span class="absolute inset-0 w-1/2 overflow-hidden">
+                      <Star size={16} fill="currentColor" className="max-w-none" />
+                    </span>
+                  )}
+                </span>
+              ))}
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  </main>
+</Layout>
+
+<style>
+  a {
+    color: var(--color-terminal-blue);
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+  a:hover {
+    color: var(--color-foreground);
+  }
+</style>
